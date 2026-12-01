@@ -10,8 +10,8 @@ interface Props {
  */
 export default function Insights({ locale }: Props) {
   const isTr = locale === "tr";
-  // Hero artık yazı sabitlemiyor → filtresiz en yeni 3 yazı (yeni yazı hemen görünür).
-  const posts = getAllPosts(isTr ? "tr" : "en").slice(0, 3);
+  // Hero en yeni yazıyı gösterir → burada onu tekrarlamadan sonraki 3 yazı.
+  const posts = getAllPosts(isTr ? "tr" : "en").slice(1, 4);
   const blogPath = isTr ? "/blog" : "/en/blog";
 
   if (posts.length === 0) return null;
