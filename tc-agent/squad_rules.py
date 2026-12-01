@@ -325,6 +325,35 @@ YAZI:
 {md}"""
 
 
+def delete_prompt(md: str, lang: str, issues: list[dict]) -> str:
+    """Kanıt sorunu kalan iddiaları SİLDİRİR (yumuşatma/kaynak ekleme yok).
+    /yayinla'nın son çaresi: kaynak gösterilemiyorsa iddia yayınlanmaz (Squad kuralı),
+    ama yazının geri kalanı yayına çıkabilir."""
+    lst = "\n".join(f"- [{i['code']}] {i.get('where','')}: {i['detail']}" for i in issues)
+    return f"""Aşağıdaki {lang.upper()} blog yazısında AI SEO Squad kapısı şu iddiaları kaynaksız / doğrulanamaz buldu. Squad kuralı: kaynak gösterilemeyen iddia YAYINLANMAZ. Kaynak bulmak senin görevin DEĞİL — görevin bu iddiaları yazıdan SİLMEK.
+
+SİLME KURALLARI:
+- Her işaretli iddiayı içeren cümleyi tamamen sil (gövdede ve frontmatter faq cevaplarında).
+- Cümleyi yeniden yazma, yumuşatma, 'genellikle / bazı / belirtilir' gibi ifadelerle sulandırma — SİL.
+- Yeni kaynak, link, rakam, iddia EKLEME.
+- İşaretli genel yardım merkezi / kök domain linklerini kaldır; link tek başına bir cümleyse cümleyi sil.
+- Silme sonrası anlamsız kalan paragrafı, tamamen boşalan bölümün başlığını da sil.
+- faq'ta cevabı tamamen silinen soru-cevap çiftini kaldır.
+- Başka hiçbir şeye dokunma: frontmatter alanları (slug, translationSlug, date, image, title, description, category, tags), işaretlenmemiş cümleler ve iç linkler aynen kalır.
+- Frontmatter YAML geçerli kalsın: çift tırnaklı değerlerin içinde düz " kullanma.
+
+SİLİNECEK İDDİALAR:
+{lst}
+
+Tam olarak şu formatta döndür:
+===FIX_START===
+(iddiaları silinmiş markdown, frontmatter dahil)
+===FIX_END===
+
+YAZI:
+{md}"""
+
+
 VERDICT_LABELS = {
     "READY": "✅ Yayına hazır (Squad kapısı geçti)",
     "HOLD": "⏸ İnsan incelemesi gerekli — yayınlanmadı",
