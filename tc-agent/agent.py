@@ -80,6 +80,18 @@ _cancel = False   # /stop komutu bunu True yapar
 
 # ── CLAUDE API ÇAĞRISI (geçici hatalara karşı dayanıklı) ──────────────────────
 
+def _only_text(resp):
+    """Yanıttan yalnızca metin bloklarını bırakır (thinking vb. atılır) ki
+    çağıranlardaki `resp.content[0].text` her modelde metni okusun."""
+    texts = [b for b in resp.content if getattr(b, "type", "") == "text"]
+    if not texts:
+        raise RuntimeError(
+            f"Claude metin döndürmedi (stop_reason={getattr(resp, 'stop_reason', '?')}, "
+            f"bloklar={[getattr(b, 'type', '?') for b in resp.content]})")
+    resp.content = texts
+    return resp
+
+
 def _claude_create(**kwargs):
     """claude.messages.create için retry sarmalayıcısı.
 
@@ -97,9 +109,21 @@ def _claude_create(**kwargs):
     denenmez, anında fırlatılır."""
     max_attempts = 6
     delay = 2.0
+    # Yeni modeller (Sonnet/Haiku 5.x) düşünmeyi VARSAYILAN açık çalıştırır:
+    #  • yanıtın ilk bloğu ThinkingBlock olur → eski `content[0].text` kodu çöker
+    #  • düşünme max_tokens'tan yer → 80 token'lık kısa çağrılarda metin hiç gelmeyebilir
+    # Bot eski modelde de düşünmesiz çalışıyordu → kapatıyoruz. Sonnet 5.5'te
+    # {"type":"disabled"} 400 verir, kapatmanın yolu "between_tools"; Haiku 5.x
+    # "disabled" kabul eder. extra_body: eski SDK sürümlerinde de çalışsın diye.
+    model = str(kwargs.get("model", ""))
+    if "thinking" not in kwargs and "extra_body" not in kwargs:
+        if model.startswith("claude-sonnet-5-5"):
+            kwargs["extra_body"] = {"thinking": {"type": "between_tools"}}
+        elif model.startswith("claude-haiku-5"):
+            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
     for attempt in range(1, max_attempts + 1):
         try:
-            return claude.messages.create(**kwargs)
+            return _only_text(claude.messages.create(**kwargs))
         except anthropic.APIStatusError as e:
             status = getattr(e, "status_code", 0) or 0
             # 5xx ve 429 geçici → tekrar dene; diğer 4xx kalıcı → hemen fırlat
