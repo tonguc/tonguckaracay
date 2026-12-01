@@ -116,11 +116,14 @@ def _claude_create(**kwargs):
     # {"type":"disabled"} 400 verir, kapatmanın yolu "between_tools"; Haiku 5.x
     # "disabled" kabul eder. extra_body: eski SDK sürümlerinde de çalışsın diye.
     model = str(kwargs.get("model", ""))
-    if "thinking" not in kwargs and "extra_body" not in kwargs:
+    extra = dict(kwargs.get("extra_body") or {})
+    if "thinking" not in kwargs and "thinking" not in extra:
         if model.startswith("claude-sonnet-5-5"):
-            kwargs["extra_body"] = {"thinking": {"type": "between_tools"}}
+            extra["thinking"] = {"type": "between_tools"}
         elif model.startswith("claude-haiku-5"):
-            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+            extra["thinking"] = {"type": "disabled"}
+    if extra:
+        kwargs["extra_body"] = extra
     for attempt in range(1, max_attempts + 1):
         try:
             return _only_text(claude.messages.create(**kwargs))
@@ -1404,19 +1407,55 @@ SQUAD_MAX_FIX_ROUNDS = 2
 EVIDENCE_CODES = {"E1", "E2", "E3", "E4", "E-EXPERIENCE", "V2", "G1", "G2"}
 
 
-def _claude_json(prompt: str, max_tokens: int = 3000) -> dict | None:
-    """Squad denetim çağrısı. JSON parse edilemezse None (= kapı çalışmadı)."""
-    try:
-        resp = _claude_create(
-            model=MODEL, max_tokens=max_tokens,
-            system="Sen AI SEO Squad doğrulama kapısısın. Yalnızca istenen JSON'u döndür.",
-            messages=[{"role": "user", "content": prompt}])
-        raw = resp.content[0].text.strip()
-        m = re.search(r"\{.*\}", raw, re.DOTALL)
-        return json.loads(m.group(0)) if m else None
-    except Exception as e:
-        logger.error(f"Squad kapısı çalışmadı: {e}")
-        return None
+# Kapının JSON şeması. Structured outputs (output_config.format) ile API her zaman bu
+# şemaya uyan geçerli JSON döner → "Kapı çalışmadı (API/JSON hatası)" bir daha
+# kesilmiş/bozuk JSON yüzünden oluşmaz (Aralık 2026: TR yazıda 3000 token'da kesiliyordu).
+GATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "issues": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "code": {"type": "string"},
+                "severity": {"type": "string", "enum": ["blocker", "fix", "advisory"]},
+                "where": {"type": "string"},
+                "detail": {"type": "string"},
+                "fix": {"type": "string"},
+            },
+            "required": ["code", "severity", "where", "detail", "fix"],
+            "additionalProperties": False,
+        }},
+        "citable_count": {"type": "integer"},
+        "information_gain": {"type": "string"},
+        "ymyl": {"type": "boolean"},
+    },
+    "required": ["issues", "citable_count", "information_gain", "ymyl"],
+    "additionalProperties": False,
+}
+
+
+def _claude_json(prompt: str, max_tokens: int = 8000) -> dict | None:
+    """Squad denetim çağrısı. 2 deneme; ikisi de başarısızsa None (= kapı çalışmadı).
+    1. deneme şemalı (structured outputs); API şemayı reddederse 2. deneme şemasız."""
+    for attempt, schema in ((1, True), (2, False)):
+        raw = ""
+        try:
+            extra = {"output_config": {"format": {"type": "json_schema", "schema": GATE_SCHEMA}}} if schema else {}
+            resp = _claude_create(
+                model=MODEL, max_tokens=max_tokens,
+                system="Sen AI SEO Squad doğrulama kapısısın. Yalnızca istenen JSON'u döndür.",
+                messages=[{"role": "user", "content": prompt}],
+                extra_body=extra or None)
+            raw = resp.content[0].text.strip()
+            if getattr(resp, "stop_reason", "") == "max_tokens":
+                raise ValueError(f"yanıt max_tokens ({max_tokens}) sınırında kesildi")
+            m = re.search(r"\{.*\}", raw, re.DOTALL)
+            if not m:
+                raise ValueError("yanıtta JSON yok")
+            return json.loads(m.group(0))
+        except Exception as e:
+            logger.error(f"Squad kapısı deneme {attempt}/2 başarısız: {e} | yanıt başı: {raw[:200]!r}")
+    return None
 
 
 def squad_review(md: str, lang: str, primary_question: str, paa: list[str],
