@@ -10,7 +10,7 @@ interface Props {
  */
 export default function Insights({ locale }: Props) {
   const isTr = locale === "tr";
-  // Hero en yeni yazıyı gösterir → burada onu tekrarlamadan sonraki 3 yazı.
+  // FeaturedPost (en üst) en yeni yazıyı gösterir → burada onu tekrarlamadan sonraki 3 yazı.
   const posts = getAllPosts(isTr ? "tr" : "en").slice(1, 4);
   const blogPath = isTr ? "/blog" : "/en/blog";
 

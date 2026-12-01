@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import FeaturedPost from "@/components/home/FeaturedPost";
 import ValueProposition from "@/components/home/ValueProposition";
 import TrustedBy from "@/components/home/TrustedBy";
 import CaseHighlights from "@/components/home/CaseHighlights";
@@ -40,6 +41,7 @@ export default async function Home({ params: { locale } }: Props) {
       {/* 2026-11 yeniden tasarım: siyah/koyu gri/açık/turuncu bölüm ritmi.
           WhyMe ve PreAudit dosyaları duruyor; içerikleri Engagement ve FinalCTASection'a katıldı. */}
       <ValueProposition locale={locale} />
+      <FeaturedPost locale={locale} />
       <TrustedBy locale={locale} />
       <PortfolioMarquee locale={locale} />
       <CaseHighlights locale={locale} />

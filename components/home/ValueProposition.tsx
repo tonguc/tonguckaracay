@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { portfolio, type PortfolioItem } from "@/lib/portfolio";
 import { countriesWithProjectsCount } from "@/lib/geography";
-import { getAllPosts } from "@/lib/blog-utils";
 
 interface Props {
   locale: string;
@@ -15,8 +14,7 @@ interface Props {
  * Sağ: gerçek işlerden iki kolonlu, zıt yönde yavaşça kayan kolaj (Behance kapakları).
  * Kolaj fareyle durur, prefers-reduced-motion'da hareket etmez; ikinci kopya ekran okuyucudan gizli.
  * Turuncu yalnızca butonda — başlıkta vurgu/gradient kelime YOK.
- * Sol sütun altı: EN YENİ blog yazısı (Telegram bot'tan girilen yazı otomatik buraya düşer;
- * sabitleme YOK). Insights bu yazıyı tekrarlamaz, sonraki 3'ü gösterir.
+ * Altında FeaturedPost: en yeni blog yazısı, tam genişlik büyük bant.
  */
 const colA = ["139240279", "73080587", "83025545", "68080669", "251295211"];
 const colB = ["125628811", "73080939", "83026773", "73081745", "83025685"];
@@ -54,8 +52,6 @@ export default function ValueProposition({ locale }: Props) {
   const loc = locale === "tr" ? "tr" : "en";
   const isTr = loc === "tr";
   const contactPath = isTr ? "/iletisim" : "/en/contact";
-  const latest = getAllPosts(loc)[0];
-  const latestPath = latest ? (isTr ? "/" : "/en/") + latest.slug : null;
 
   const facts = [
     { v: "26+", l: isTr ? "yıl" : "years" },
@@ -101,29 +97,6 @@ export default function ValueProposition({ locale }: Props) {
               </span>
             ))}
           </p>
-          {latest && latestPath && (
-            <Link
-              href={latestPath}
-              className="group mt-6 flex items-center gap-4 rounded-lg border border-surface-border bg-surface-card/40 p-3 transition-colors hover:border-primary-500"
-            >
-              {latest.image && (
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded sm:h-[72px] sm:w-28">
-                  <Image src={latest.image} alt="" fill sizes="112px" className="object-cover" />
-                </div>
-              )}
-              <div className="min-w-0">
-                <p className="text-xs uppercase tracking-[0.14em] text-primary-400">
-                  {isTr ? "Yeni yazı" : "New article"}
-                  <span className="mx-2 text-primary-600">·</span>
-                  {new Date(latest.date).toLocaleDateString(isTr ? "tr-TR" : "en-US", { day: "numeric", month: "long", year: "numeric" })}
-                </p>
-                <p className="mt-1 line-clamp-2 font-medium leading-snug text-white">
-                  {latest.title}
-                </p>
-              </div>
-              <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-primary-400 transition-transform group-hover:translate-x-1 group-hover:text-white" />
-            </Link>
-          )}
         </div>
 
         <div
