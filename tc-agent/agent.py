@@ -1526,6 +1526,29 @@ def squad_gate_post(post: dict, primary_tr: str, primary_en: str,
     return reports
 
 
+def delete_evidence_round(post: dict, reports: dict) -> list[str]:
+    """Kanıt sorunu (EVIDENCE_CODES) kalan dillerde işaretli iddiaları SİLDİRİR.
+    Düzeltme turları kaynak uyduramadığı için iddiayı yumuşatıp tekrar takılıyordu;
+    Squad kuralı gereği kaynaksız iddia yayınlanmaz → silinir, yazının kalanı kalır.
+    Değişen dillerin listesini döner."""
+    changed = []
+    for lang in ("tr", "en"):
+        items = [i for i in reports.get(lang, {}).get("open_items", []) if i["code"] in EVIDENCE_CODES]
+        p = post.get(lang)
+        if not items or not p or not p.get("content"):
+            continue
+        try:
+            raw = _call_claude(SQ.delete_prompt(p["content"], lang, items), max_tokens=12000)
+            fixed = _sanitize_frontmatter(_parse_block(raw, "===FIX_START===", "===FIX_END===", lang.upper()))
+            _validate_frontmatter(fixed, lang.upper())
+            p["content"] = fixed
+            changed.append(lang)
+            logger.info(f"Kanıt silme turu ({lang}): {len(items)} iddia")
+        except Exception as e:
+            logger.error(f"Kanıt silme turu başarısız ({lang}): {e}")
+    return changed
+
+
 def squad_report_text(reports: dict) -> str:
     lines = [f"🧭 *Squad kapısı:* {SQ.VERDICT_LABELS[reports['verdict']]}"]
     for lang in ("tr", "en"):
@@ -1741,6 +1764,48 @@ async def _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, prefix):
         f"_Vercel deploy ~1-2 dk içinde._", parse_mode="Markdown")
 
 
+async def _gate_and_update_draft(u, msg, key, new_tr, new_en):
+    """/revize ile düzeltilen TASLAĞI kapıdan geçirir. Geçerse taslağın kendi türüyle
+    (yeni yazı → slug-mappings dahil) yayınlar; geçmezse taslağı günceller, bekletir."""
+    loop = asyncio.get_event_loop()
+    data = _load_pending_posts()
+    d = data.get(key)
+    if not d:
+        return await msg.edit_text(f"❌ `{key}` taslağı artık yok. `/taslaklar`", parse_mode="Markdown")
+    post = d["post"]
+    _validate_frontmatter(new_tr, "TR")
+    post["tr"]["content"] = new_tr
+    post["tr"]["title"] = SQ.fm_value(SQ.split_post(new_tr)[0], "title") or post["tr"].get("title")
+    if new_en and post.get("en"):
+        _validate_frontmatter(new_en, "EN")
+        post["en"]["content"] = new_en
+        post["en"]["title"] = SQ.fm_value(SQ.split_post(new_en)[0], "title") or post["en"].get("title")
+    await msg.edit_text("🧭 AI SEO Squad kapısı çalışıyor _(1-3 dk)_...", parse_mode="Markdown")
+    tr_links = await loop.run_in_executor(None, get_internal_links, "tr")
+    en_links = await loop.run_in_executor(None, get_internal_links, "en")
+    reports = await loop.run_in_executor(None, squad_gate_post, post,
+                                         post["tr"].get("title") or key,
+                                         post.get("en", {}).get("title") or key,
+                                         "", "", tr_links, en_links)
+    report_txt = squad_report_text(reports)
+    data = _load_pending_posts()
+    if reports["verdict"] != "READY":
+        d["post"], d["reports"] = post, reports
+        data[key] = d; _save_pending_posts(data)
+        await msg.edit_text(
+            f"{report_txt}\n\n📝 Taslak güncellendi, hâlâ bekliyor: `{key}`\n"
+            f"`/yayinla` → kaynaksız iddiaları silip yayınlamayı dener.", parse_mode="Markdown")
+        await send_draft_files(u, post)
+        return
+    ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, d["kind"],
+                                              d.get("meta", {}).get("prefix", "blog"))
+    if ok_tr:
+        data.pop(key, None); _save_pending_posts(data)
+    status = "✅ TR + EN yayınlandı" if (ok_tr and ok_en) else "✅ TR yayınlandı" if ok_tr else "⚠️ Push başarısız"
+    await msg.edit_text(f"{report_txt}\n\n{status}\n🇹🇷 `{post['tr']['slug']}`\n"
+                        f"_Vercel deploy ~1-2 dk içinde._", parse_mode="Markdown")
+
+
 def _pending_keys(data: dict) -> list[str]:
     """Bekleyen taslak anahtarları, en yeni üstte (/taslaklar numaraları bu sıradır)."""
     return [k for k, _ in sorted(data.items(), key=lambda kv: kv[1].get("created", ""), reverse=True)]
@@ -1821,25 +1886,47 @@ async def cmd_yayinla(u, ctx):
         return [i for l in ("tr", "en") for i in reps.get(l, {}).get("open_items", [])
                 if i["code"] in EVIDENCE_CODES]
 
+    def _gate_missing(reps):
+        return any(not reps.get(l, {}).get("gate_ran", False) for l in ("tr", "en") if post.get(l))
+
+    links = {}
+
+    async def _regate():
+        if not links:
+            links["tr"] = await loop.run_in_executor(None, get_internal_links, "tr")
+            links["en"] = await loop.run_in_executor(None, get_internal_links, "en")
+        await msg.edit_text(f"🧭 `{key}` Squad kapısından yeniden geçiyor _(1-3 dk)_...", parse_mode="Markdown")
+        return await loop.run_in_executor(None, squad_gate_post, post,
+                                          post["tr"].get("title") or key,
+                                          post.get("en", {}).get("title") or key,
+                                          "", "", links["tr"], links["en"])
+
     reports = d["reports"]
-    if _evidence_open(reports) or removed_all:
-        tr_links = await loop.run_in_executor(None, get_internal_links, "tr")
-        en_links = await loop.run_in_executor(None, get_internal_links, "en")
-        reports = await loop.run_in_executor(None, squad_gate_post, post,
-                                             post["tr"].get("title") or key,
-                                             post.get("en", {}).get("title") or key,
-                                             "", "", tr_links, en_links)
+    deleted_rounds = 0
+    # Kanıt sorunu varsa: işaretli iddiaları SİL (en fazla 2 tur), sonra kapıdan yeniden geçir.
+    # Kaynaksız iddia yine yayınlanmaz (Squad kuralı) ama yazının kalanı yayına çıkabilir.
+    if removed_all or _gate_missing(reports):
+        reports = await _regate()
+    while _evidence_open(reports) and not _gate_missing(reports) and deleted_rounds < 2:
+        deleted_rounds += 1
+        await msg.edit_text(f"✂️ Kaynaksız iddialar siliniyor (tur {deleted_rounds}/2)...", parse_mode="Markdown")
+        changed = await loop.run_in_executor(None, delete_evidence_round, post, reports)
+        if not changed:
+            break
+        reports = await _regate()
     still = _evidence_open(reports)
-    gate_missing = any(not reports.get(l, {}).get("gate_ran", False)
-                       for l in ("tr", "en") if post.get(l))
+    gate_missing = _gate_missing(reports)
     if still or gate_missing:
         d["post"], d["reports"] = post, reports
         data[key] = d; _save_pending_posts(data)
-        why = "kapı çalışmadı" if gate_missing else "kanıt sorunları kaldı"
+        why = "kapı çalışmadı" if gate_missing else "kanıt sorunları silme turlarından sonra da kaldı"
+        num = _pending_keys(data).index(key) + 1
         await msg.edit_text(
             f"{squad_report_text(reports)}\n\n⛔ Yayınlanmadı — {why}. "
-            f"Kanıt sorunları kabul edilemez (Squad kuralı); yazıyı `/revize` ile düzelt.",
+            f"Kanıt sorunları kabul edilemez (Squad kuralı). Taslağı düzeltmek için: "
+            f"`/revize {num} <ne değişsin>` · sonra `/yayinla`",
             parse_mode="Markdown")
+        await send_draft_files(u, post)
         return
     for lang in ("tr", "en"):
         if post.get(lang) and post[lang].get("content"):
@@ -1854,6 +1941,8 @@ async def cmd_yayinla(u, ctx):
     status = "✅ Yayınlandı (senin onayınla)" if ok_tr else "⚠️ Push başarısız"
     open_left = sum(len(reports.get(l, {}).get("open_items", [])) for l in ("tr", "en"))
     warn = f"\n⚠️ {open_left} kanıt dışı açık madde kabul edilerek yayınlandı." if open_left else ""
+    if deleted_rounds:
+        warn += f"\n✂️ Kaynaksız iddialar silinerek yayınlandı ({deleted_rounds} tur)."
     await msg.edit_text(f"{status}\n🇹🇷 `{post['tr']['slug']}`{warn}{rem}", parse_mode="Markdown")
 
 
@@ -1862,27 +1951,44 @@ async def cmd_revize(u, ctx):
     args = ctx.args if ctx.args else []
     if not args:
         return await u.message.reply_text(
-            "❌ Kullanım: `/revize [slug] [istek]`\n"
+            "❌ Kullanım: `/revize [slug veya taslak no] [istek]`\n"
+            "Taslak: `/revize 1 platform iddialarını çıkar` (numara: `/taslaklar`)\n"
             "Örnek: `/revize google-ads-kampanya-optimizasyonu yıl ifadelerini kaldır, daha pratik yap`",
             parse_mode="Markdown")
 
     slug = args[0]
     talimat = " ".join(args[1:]) if len(args) > 1 else "Genel kalite iyileştirmesi yap"
-
-    msg = await u.message.reply_text(
-        f"🔍 `{slug}` GitHub'dan okunuyor...", parse_mode="Markdown")
-
     loop = asyncio.get_event_loop()
 
-    # TR ve EN dosyaları oku
-    tr_content = await loop.run_in_executor(None, gh_read, f"content/blog/tr/{slug}.md")
-    if not tr_content:
-        return await msg.edit_text(f"❌ `content/blog/tr/{slug}.md` bulunamadı.", parse_mode="Markdown")
+    # Bekleyen taslak mı? (numara: /taslaklar sırası, ya da taslak slug'ı) → taslak revize
+    # edilir; yayınlanmamış yazı GitHub'da olmadığı için eskiden "bulunamadı" diyordu.
+    pending = _load_pending_posts()
+    draft_key = None
+    if slug.isdigit() or slug in pending:
+        draft_key, err = _resolve_pending(slug, pending, allow_empty=False)
+        if err:
+            return await u.message.reply_text(err.replace("/yayinla", "/revize"), parse_mode="Markdown")
 
-    # EN slug'ını frontmatter'dan bul
-    en_slug_match = re.search(r'translationSlug:\s*"([^"]+)"', tr_content)
-    en_slug = en_slug_match.group(1) if en_slug_match else slug
-    en_content = await loop.run_in_executor(None, gh_read, f"content/blog/en/{en_slug}.md")
+    if draft_key:
+        dpost = pending[draft_key]["post"]
+        slug = dpost["tr"]["slug"]
+        en_slug = dpost.get("en", {}).get("slug") or slug
+        tr_content = dpost["tr"].get("content", "")
+        en_content = dpost.get("en", {}).get("content")
+        msg = await u.message.reply_text(f"📝 Taslak `{draft_key}` revize ediliyor...", parse_mode="Markdown")
+    else:
+        msg = await u.message.reply_text(
+            f"🔍 `{slug}` GitHub'dan okunuyor...", parse_mode="Markdown")
+
+        # TR ve EN dosyaları oku
+        tr_content = await loop.run_in_executor(None, gh_read, f"content/blog/tr/{slug}.md")
+        if not tr_content:
+            return await msg.edit_text(f"❌ `content/blog/tr/{slug}.md` bulunamadı.", parse_mode="Markdown")
+
+        # EN slug'ını frontmatter'dan bul
+        en_slug_match = re.search(r'translationSlug:\s*"([^"]+)"', tr_content)
+        en_slug = en_slug_match.group(1) if en_slug_match else slug
+        en_content = await loop.run_in_executor(None, gh_read, f"content/blog/en/{en_slug}.md")
 
     await msg.edit_text(f"✍️ TR revize ediliyor: _{talimat}_", parse_mode="Markdown")
 
@@ -1953,7 +2059,10 @@ Respond in exactly this format (nothing else):
             if en_match:
                 new_en = _sanitize_frontmatter(en_match.group(1).strip())
 
-        await _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, "revize")
+        if draft_key:
+            await _gate_and_update_draft(u, msg, draft_key, new_tr, new_en)
+        else:
+            await _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, "revize")
 
     except Exception as e:
         logger.exception("Revize hatası")
