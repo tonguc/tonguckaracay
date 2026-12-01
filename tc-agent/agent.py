@@ -46,7 +46,7 @@ def load_config(path="config-tc.env"):
     for key in ['TELEGRAM_BOT_TOKEN','TELEGRAM_ALLOWED_IDS','ANTHROPIC_API_KEY',
                 'GITHUB_TOKEN','GITHUB_REPO','GITHUB_BRANCH','SERPAPI_KEY',
                 'DATAFORSEO_LOGIN','DATAFORSEO_PASSWORD','UBERSUGGEST_REFRESH_TOKEN',
-                'DAILY_POST_HOUR','DAILY_POST_MINUTE']:
+                'DAILY_POST_HOUR','DAILY_POST_MINUTE','CLAUDE_MODEL','CLAUDE_MODEL_FAST']:
         if os.environ.get(key):
             cfg[key] = os.environ[key]
     return cfg
@@ -69,6 +69,12 @@ DFS_PASS   = config.get("DATAFORSEO_PASSWORD","")
 UBER_RT    = config.get("UBERSUGGEST_REFRESH_TOKEN","")
 DAILY_H    = int(config.get("DAILY_POST_HOUR","7"))
 DAILY_M    = int(config.get("DAILY_POST_MINUTE","0"))
+# Claude modelleri tek yerden. Anthropic eski modelleri emekliye ayırınca API 404
+# döner (Aralık 2026: claude-sonnet-4-5, 2026-11-30'da kaldırıldı → tüm /fikir,
+# /yazi, /revize çöktü). Yeni model için kod değiştirmeye gerek yok: config'e
+# CLAUDE_MODEL=... / CLAUDE_MODEL_FAST=... yaz, servisi restart et.
+MODEL      = config.get("CLAUDE_MODEL","claude-sonnet-5-5")       # yazı/fikir üretimi
+MODEL_FAST = config.get("CLAUDE_MODEL_FAST","claude-haiku-5-5")   # kısa yardımcı çağrılar
 
 _cancel = False   # /stop komutu bunu True yapar
 
@@ -285,7 +291,7 @@ def pick_english_keyword(topic_tr: str) -> str:
     İngilizce SEO/AI ekosisteminde kullanılan terminolojiye göre seçilir."""
     try:
         r = _claude_create(
-            model="claude-haiku-4-5-20251001", max_tokens=80,
+            model=MODEL_FAST, max_tokens=80,
             messages=[{"role": "user", "content":
                 f"""Turkish SEO topic: '{topic_tr}'
 
@@ -1001,7 +1007,7 @@ def extract_paa(serp_data: str) -> list[str]:
 def _call_claude(prompt: str, max_tokens: int = 8000) -> str:
     """Claude API çağrısı yapar, raw metni döner."""
     resp = _claude_create(
-        model="claude-sonnet-4-5", max_tokens=max_tokens,
+        model=MODEL, max_tokens=max_tokens,
         system=SYSTEM,
         messages=[{"role": "user", "content": prompt}]
     )
@@ -1378,7 +1384,7 @@ def _claude_json(prompt: str, max_tokens: int = 3000) -> dict | None:
     """Squad denetim çağrısı. JSON parse edilemezse None (= kapı çalışmadı)."""
     try:
         resp = _claude_create(
-            model="claude-sonnet-4-5", max_tokens=max_tokens,
+            model=MODEL, max_tokens=max_tokens,
             system="Sen AI SEO Squad doğrulama kapısısın. Yalnızca istenen JSON'u döndür.",
             messages=[{"role": "user", "content": prompt}])
         raw = resp.content[0].text.strip()
@@ -1569,7 +1575,7 @@ def pick_topic(used: list[str]) -> str:
         slug = t.lower().replace(" ", "-")
         if not any(SequenceMatcher(None, slug, u).ratio() > 0.5 for u in used):
             return t
-    r = _claude_create(model="claude-sonnet-4-5", max_tokens=80,
+    r = _claude_create(model=MODEL, max_tokens=80,
         messages=[{"role":"user","content":"Dijital pazarlama ve SEO blogu için özgün bir yazı konusu öner. Sadece başlık."}])
     return r.content[0].text.strip()
 
@@ -1813,7 +1819,7 @@ Tam olarak şu formatta döndür (başka hiçbir şey ekleme):
 ===TR_END==="""
 
         tr_raw = await loop.run_in_executor(None, lambda: _claude_create(
-            model="claude-sonnet-4-5", max_tokens=8000,
+            model=MODEL, max_tokens=8000,
             system=SYSTEM,
             messages=[{"role": "user", "content": tr_prompt}]
         ).content[0].text.strip())
@@ -1843,7 +1849,7 @@ Respond in exactly this format (nothing else):
 ===EN_END==="""
 
             en_raw = await loop.run_in_executor(None, lambda: _claude_create(
-                model="claude-sonnet-4-5", max_tokens=8000,
+                model=MODEL, max_tokens=8000,
                 system=SYSTEM,
                 messages=[{"role": "user", "content": en_prompt}]
             ).content[0].text.strip())
@@ -1970,7 +1976,7 @@ Tam olarak şu formatta döndür (başka hiçbir şey ekleme):
 
         await msg.edit_text("✍️ TR optimize ediliyor...", parse_mode="Markdown")
         tr_raw = await loop.run_in_executor(None, lambda: _claude_create(
-            model="claude-sonnet-4-5", max_tokens=16000,
+            model=MODEL, max_tokens=16000,
             system=SYSTEM,
             messages=[{"role": "user", "content": tr_prompt}]
         ).content[0].text.strip())
@@ -1997,7 +2003,7 @@ Respond in exactly this format (nothing else):
 
             await msg.edit_text("✍️ EN optimize ediliyor...", parse_mode="Markdown")
             en_raw = await loop.run_in_executor(None, lambda: _claude_create(
-                model="claude-sonnet-4-5", max_tokens=16000,
+                model=MODEL, max_tokens=16000,
                 system=SYSTEM,
                 messages=[{"role": "user", "content": en_prompt}]
             ).content[0].text.strip())
@@ -2097,7 +2103,7 @@ TAM OLARAK ŞU FORMATTA DÖN:
 
     try:
         resp = await loop.run_in_executor(None, lambda: _claude_create(
-            model="claude-sonnet-4-5", max_tokens=2000,
+            model=MODEL, max_tokens=2000,
             messages=[{"role": "user", "content": prompt}]
         ).content[0].text.strip())
 
@@ -2483,7 +2489,7 @@ Sadece önerileri (en fazla 10) bu formatta listele, başka açıklama ekleme.""
 
     try:
         resp = await loop.run_in_executor(None, lambda: _claude_create(
-            model="claude-sonnet-4-5", max_tokens=5200,
+            model=MODEL, max_tokens=5200,
             messages=[{"role": "user", "content": prompt}]
         ))
         ideas = strip_years(resp.content[0].text.strip())
