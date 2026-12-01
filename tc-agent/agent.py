@@ -1658,7 +1658,7 @@ async def cmd_start(u, _):
         "✏️ `/revize [slug] [istek]` — Mevcut yazıyı düzenle\n"
         "🤖 `/gunluk` — Otomatik konu seç ve yaz\n"
         "🧭 Her yazı AI SEO Squad kapısından geçer; geçemeyen taslak olarak bekler\n"
-        "📝 `/taslaklar` — Bekleyen taslaklar · `/yayinla [slug]` — yayınla · `/taslak_sil [slug]`\n"
+        "📝 `/taslaklar` — Bekleyen taslaklar · `/yayinla` — yayınla (birden fazlaysa `/yayinla 2`) · `/taslak_sil 2`\n"
         "📋 `/brief [konu]` — Sadece içerik brief göster\n"
         "📋 `/liste` — Blog yazılarını listele\n"
         "📊 `/durum` — Agent durumu\n",
@@ -1731,7 +1731,7 @@ async def _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, prefix):
         key = hold_post(post, reports, "update", {"prefix": prefix})
         await msg.edit_text(
             f"{report_txt}\n\n📝 {prefix} taslağı bekletiliyor (canlı yazı değişmedi): `{key}`\n"
-            f"`/yayinla {key}` ile yayınlayabilirsin.", parse_mode="Markdown")
+            f"`/yayinla` ile yayınlayabilirsin (birden fazla taslak varsa `/taslaklar`).", parse_mode="Markdown")
         await send_draft_files(u, post)
         return
     ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, "update", prefix)
@@ -1741,25 +1741,55 @@ async def _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, prefix):
         f"_Vercel deploy ~1-2 dk içinde._", parse_mode="Markdown")
 
 
+def _pending_keys(data: dict) -> list[str]:
+    """Bekleyen taslak anahtarları, en yeni üstte (/taslaklar numaraları bu sıradır)."""
+    return [k for k, _ in sorted(data.items(), key=lambda kv: kv[1].get("created", ""), reverse=True)]
+
+
+def _resolve_pending(arg: str, data: dict, allow_empty: bool) -> tuple[str | None, str | None]:
+    """/yayinla, /taslak_sil argümanını taslak anahtarına çevirir → (key, hata_mesajı).
+    Boş → tek taslak varsa o (allow_empty ise) · sayı → /taslaklar sırası · aksi halde slug."""
+    keys = _pending_keys(data)
+    arg = (arg or "").strip()
+    if not keys:
+        return None, "📭 Bekleyen taslak yok."
+    if not arg:
+        if allow_empty and len(keys) == 1:
+            return keys[0], None
+        lst = "\n".join(f"{i}. `{k}`" for i, k in enumerate(keys, 1))
+        return None, f"Hangisi? Numarayla yaz (örn. `/yayinla 1`):\n{lst}"
+    if arg.isdigit():
+        i = int(arg)
+        if 1 <= i <= len(keys):
+            return keys[i - 1], None
+        return None, f"❌ {i} numaralı taslak yok (1-{len(keys)}). `/taslaklar`"
+    if arg in data:
+        return arg, None
+    return None, f"❌ `{arg}` bulunamadı. `/taslaklar`"
+
+
 async def cmd_taslaklar(u, _):
     if not auth(u): return await deny(u)
     data = _load_pending_posts()
     if not data:
         return await u.message.reply_text("📭 Bekleyen taslak yok.")
     lines = ["📝 *Bekleyen taslaklar* (Squad kapısından geçmedi):"]
-    for key, d in sorted(data.items(), key=lambda kv: kv[1].get("created", ""), reverse=True):
+    for i, key in enumerate(_pending_keys(data), 1):
+        d = data[key]
         n = sum(len(d["reports"].get(l, {}).get("open_items", [])) for l in ("tr", "en"))
-        lines.append(f"• `{key}` — {d['kind']} · {n} açık madde · {d.get('created','')[:16]}")
-    lines.append("\n`/yayinla <slug>` → yayınla · `/taslak_sil <slug>` → sil")
+        lines.append(f"{i}. `{key}` — {d['kind']} · {n} açık madde · {d.get('created','')[:16]}")
+    tip = "`/yayinla` → yayınla" if len(data) == 1 else "`/yayinla 1` → 1 numarayı yayınla"
+    lines.append(f"\n{tip} · `/taslak_sil 1` → sil")
     await u.message.reply_text("\n".join(lines), parse_mode="Markdown")
 
 
 async def cmd_taslak_sil(u, ctx):
     if not auth(u): return await deny(u)
-    key = (ctx.args or [""])[0].strip()
     data = _load_pending_posts()
-    if key not in data:
-        return await u.message.reply_text(f"❌ `{key}` bulunamadı. `/taslaklar`", parse_mode="Markdown")
+    # Silme geri alınamaz → boş argümanla tek taslak olsa bile otomatik silme YOK.
+    key, err = _resolve_pending((ctx.args or [""])[0], data, allow_empty=False)
+    if err:
+        return await u.message.reply_text(err.replace("/yayinla", "/taslak_sil"), parse_mode="Markdown")
     data.pop(key); _save_pending_posts(data)
     await u.message.reply_text(f"🗑 `{key}` taslağı silindi.", parse_mode="Markdown")
 
@@ -1770,10 +1800,11 @@ async def cmd_yayinla(u, ctx):
     - Kanıt sorunu (uydurma rakam/deneyim/kaynak) kabul edilemez → önce bir düzeltme
       turu daha; hâlâ varsa yayınlanmaz."""
     if not auth(u): return await deny(u)
-    key = (ctx.args or [""])[0].strip()
     data = _load_pending_posts()
-    if key not in data:
-        return await u.message.reply_text(f"❌ `{key}` bulunamadı. `/taslaklar`", parse_mode="Markdown")
+    # Slug yazmak zor → /yayinla (tek taslak) veya /yayinla 2 (/taslaklar numarası) yeter.
+    key, err = _resolve_pending((ctx.args or [""])[0], data, allow_empty=True)
+    if err:
+        return await u.message.reply_text(err, parse_mode="Markdown")
     d = data[key]
     post = d["post"]
     msg = await u.message.reply_text(f"🧭 `{key}` yayına hazırlanıyor...", parse_mode="Markdown")
@@ -2696,7 +2727,7 @@ async def _run(u, topic):
                 f"{report_txt}\n\n"
                 f"📝 Taslak bekletiliyor: `{key}`\n"
                 f"• Dosyaları aşağıda gönderiyorum, okuyabilirsin.\n"
-                f"• `/yayinla {key}` → [DATA NEEDED] işaretli cümleleri çıkarıp yayınlar "
+                f"• `/yayinla` → [DATA NEEDED] işaretli cümleleri çıkarıp yayınlar "
                 f"(kanıt sorunu kaldıysa önce bir düzeltme turu daha dener).\n"
                 f"• `/taslaklar` → bekleyenler",
                 parse_mode="Markdown")
@@ -2751,7 +2782,7 @@ async def scheduler(app):
                 serp.get("topic_en", "") or topic, serp["tr_ctx"], serp["en_ctx"], tr_links, en_links)
             key = hold_post(post, reports, "new")
             result = (f"{squad_report_text(reports)}\n\n📝 Günlük taslak hazır (otomatik yayın yok): "
-                      f"`{key}` → `/yayinla {key}`")
+                      f"`{key}` → `/yayinla`")
             for uid in ALLOWED:
                 try: await app.bot.send_message(uid, result, parse_mode="Markdown")
                 except: pass
