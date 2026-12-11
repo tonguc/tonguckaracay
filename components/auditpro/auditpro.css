@@ -170,6 +170,8 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 .ap .price-row { text-align:center; margin-bottom:22px; }
 .ap .price-row .old { font-size:24px; color:var(--muted); text-decoration:line-through; font-weight:600; margin-right:10px; vertical-align:middle; }
 .ap .price { font-size:60px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1; }
+.ap .price .tax { font-size:22px; font-weight:700; letter-spacing:0; color:var(--muted); }
+.ap .mbar .tax { font-size:13px; font-weight:600; color:var(--muted); }
 .ap .price-row p { color:var(--muted); font-size:15px; margin:8px 0 0; }
 .ap .secure { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:16px; font-size:13px; color:var(--muted); }
 .ap .guarantee { margin-top:18px; background:#f0fdf8; border:1px solid #c9f0df; color:#065f46; border-radius:12px; padding:12px 14px; font-size:14px; font-weight:600; text-align:center; }

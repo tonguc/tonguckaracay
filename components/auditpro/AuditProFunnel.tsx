@@ -16,6 +16,8 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
   const p = AUDITPRO_PRICING[locale];
   const other: FunnelLocale = locale === "tr" ? "en" : "tr";
   const buyHref = p.checkoutUrl ?? "#offer";
+  const priceLabel = p.taxNote ? `${p.price} ${p.taxNote}` : p.price;
+  const tax = p.taxNote ? <small className="tax"> {p.taxNote}</small> : null;
   const buyProps = p.checkoutUrl ? { "data-buy": "", rel: "noopener" } : { "data-buy": "" };
 
   const faqSchema = {
@@ -57,7 +59,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
             <p className="lead">{c.hero.lead}</p>
             <ul className="checks">{c.hero.checks.map((t) => <li key={t}>{t}</li>)}</ul>
             <div className="cta-stack" data-hero-cta>
-              <a className="btn btn-primary" href={buyHref} {...buyProps}>{c.hero.cta} {p.price}</a>
+              <a className="btn btn-primary" href={buyHref} {...buyProps}>{c.hero.cta} {priceLabel}</a>
               <a className="btn btn-ghost" href="#report">{c.hero.ghost}</a>
             </div>
             <p className="note"><b>{c.hero.noteStrong}</b>{c.hero.note}</p>
@@ -191,7 +193,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
               </ul>
               <div className="price-row">
                 {p.oldPrice && <span className="old">{p.oldPrice}</span>}
-                <span className="price">{p.price}</span>
+                <span className="price">{p.price}{tax}</span>
                 <p>{c.offer.priceNote}</p>
               </div>
               <a className="btn btn-primary btn-block" href={buyHref} {...buyProps}>{c.offer.cta}</a>
@@ -230,7 +232,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
       <section className="final">
         <div className="wrap">
           <h2>{c.final.h2}</h2>
-          <p className="lead">{c.final.lead.replace("{price}", p.price)}</p>
+          <p className="lead">{c.final.lead.replace("{price}", priceLabel)}</p>
           <a className="btn btn-primary" href={buyHref} {...buyProps}>{c.final.cta}</a>
         </div>
       </section>
@@ -243,7 +245,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
       </footer>
 
       <div className="mbar" data-mbar>
-        <div><b>{p.price}</b>{c.mbar}</div>
+        <div><b>{p.price}{tax}</b>{c.mbar}</div>
         <a className="btn btn-primary" href={buyHref} {...buyProps}>{c.nav.buy}</a>
       </div>
 

@@ -3,8 +3,9 @@
 // /urunler/auditpro and the EN page at /en/products/auditpro; both render
 // components/auditpro/AuditProFunnel.tsx with the copy below.
 //
-// TO GO LIVE: fill in checkoutUrl for each locale and META_PIXEL_ID.
-// While checkoutUrl is null, every buy button scrolls to the offer section.
+// Checkout is the Etsy listing (fixed US$39). Etsy adds Turkish VAT (20%) for
+// buyers in Turkey, so the TR page shows "$39 + KDV" (taxNote).
+// TO GO LIVE: fill in META_PIXEL_ID.
 
 export type FunnelLocale = 'tr' | 'en';
 
@@ -15,9 +16,10 @@ export const AUDITPRO_PRICING: Record<FunnelLocale, {
   currency: string;       // ISO currency code for the ad pixels
   checkoutUrl: string | null; // Shopier / Gumroad / Lemon Squeezy / Stripe link
   refundDays: number;     // > 0 shows a money-back line
+  taxNote: string | null; // small text after the price, e.g. '+ KDV'
 }> = {
-  tr: { price: '$39', oldPrice: null, value: 39, currency: 'USD', checkoutUrl: 'https://www.etsy.com/listing/4510766367/white-label-website-audit-toolkit-for', refundDays: 0 },
-  en: { price: '$39', oldPrice: null, value: 39, currency: 'USD', checkoutUrl: 'https://www.etsy.com/listing/4510766367/white-label-website-audit-toolkit-for', refundDays: 0 },
+  tr: { price: '$39', oldPrice: null, value: 39, currency: 'USD', checkoutUrl: 'https://www.etsy.com/listing/4510766367/white-label-website-audit-toolkit-for', refundDays: 0, taxNote: '+ KDV' },
+  en: { price: '$39', oldPrice: null, value: 39, currency: 'USD', checkoutUrl: 'https://www.etsy.com/listing/4510766367/white-label-website-audit-toolkit-for', refundDays: 0, taxNote: null },
 };
 
 // Meta (Facebook/Instagram) Pixel ID, e.g. '123456789012345'. null = not loaded.
@@ -333,7 +335,7 @@ const tr: AuditProCopy = {
       ['Uygulama ve raporlar Türkçe mi?', 'Hayır, uygulamanın arayüzü ve PDF raporlar İngilizce. Türkçe karakterli müşteri ve ajans adları doğru basılır. Teklif metni düzenlenebilir olduğu için teklifi Türkçe yazabilirsiniz.'],
       ['Siteleri otomatik tarıyor mu?', 'Hayır. Her maddeyi siz kontrol edersiniz (ipucunda önerildiği gibi Search Console veya PageSpeed Insights gibi araçlarla) ve sonucu işaretlersiniz. AuditPro bunu puanlar; raporu, sunumu ve teklifi hazırlar.'],
       ['Ödemeden sonra ne alıyorum?', 'auditpro.html (uygulamanın kendisi), Hızlı Başlangıç rehberi, iki örnek rapor ve README içeren bir ZIP dosyası. ZIP’i açıp auditpro.html’e çift tıklamanız yeterli.'],
-      ['Ödemeyi nasıl yapıyorum, fiyat neden dolar?', 'Satış Etsy üzerinden yapılıyor ve fiyat herkes için 39 ABD doları. Türk banka kartınızla ödeyebilirsiniz; bankanız tutarı günün kuruyla TL’ye çevirir (bazı bankalar küçük bir döviz komisyonu ekleyebilir). Ödemeden sonra dosya Etsy’de Satın Alımlar bölümünden indirilir.'],
+      ['Ödemeyi nasıl yapıyorum, fiyat neden dolar?', 'Satış Etsy üzerinden yapılıyor ve fiyat 39 ABD doları. Etsy, Türkiye’deki alıcılara dijital ürünlerde %20 KDV ekler; ödeme ekranında KDV dahil 46,80 ABD doları görürsünüz. Türk banka kartınızla ödeyebilirsiniz; bankanız tutarı günün kuruyla TL’ye çevirir (bazı bankalar küçük bir döviz komisyonu ekleyebilir). Ödemeden sonra dosya Etsy’de Satın Alımlar bölümünden indirilir.'],
       ['Telefonda kullanabilir miyim?', 'Telefonda açılır, ancak analiz yapmak ve PDF almak için Chrome veya Edge yüklü bir bilgisayar en iyisidir.'],
       ['Kurulum ya da hesap gerekiyor mu?', 'Kurulum, hesap ya da internet bağlantısı gerekmez.'],
       ['Verilerim nerede saklanıyor?', 'Kendi bilgisayarınızdaki tarayıcıda; hiçbir şey sunucuya gönderilmez. Düzenli olarak Export Backup ile yedek alın; tarayıcı verilerini silmek analizlerinizi de siler.'],
