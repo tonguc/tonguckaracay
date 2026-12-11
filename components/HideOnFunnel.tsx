@@ -4,7 +4,9 @@ import { usePathname } from "next/navigation";
 
 // Sales-funnel pages (paid-ad landing pages) render without the site header,
 // footer and WhatsApp button so visitors are not pulled away from the offer.
-const FUNNEL_PATHS = [/^\/urunler\/auditpro(\/|$)/, /^\/en\/products\/auditpro(\/|$)/];
+// On Vercel the TR page is rendered internally as /tr/urunler/..., so the
+// optional /tr prefix must match too (found live: header showed on TR only).
+const FUNNEL_PATHS = [/^(\/tr)?\/urunler\/auditpro(\/|$)/, /^\/en\/products\/auditpro(\/|$)/];
 
 export function isFunnelPath(pathname: string | null): boolean {
   return !!pathname && FUNNEL_PATHS.some((re) => re.test(pathname));
