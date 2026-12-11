@@ -17,11 +17,12 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+              // connect.facebook.net / www.facebook.com: Meta Pixel on the AuditPro ad funnel
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: https://images.unsplash.com https://www.google-analytics.com https://i.etsystatic.com https://raw.githubusercontent.com",
-              "connect-src 'self' https://www.google-analytics.com https://analytics.google.com",
+              "img-src 'self' data: https://images.unsplash.com https://www.google-analytics.com https://i.etsystatic.com https://raw.githubusercontent.com https://www.facebook.com",
+              "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.facebook.com https://connect.facebook.net",
               "frame-ancestors 'self'",
             ].join('; '),
           },

@@ -25,6 +25,12 @@ const products = [
     tagline: "Personal budget, debt, and net worth tracking — one file, fully offline.",
     image: "/products/finance-os/dashboard.jpg",
   },
+  {
+    slug: "auditpro",
+    name: "AuditPro",
+    tagline: "211-point UX, SEO, CRO and AI-visibility audit toolkit with white-label PDF reports.",
+    image: "/products/auditpro/dashboard.jpg",
+  },
 ];
 
 type Props = { params: { locale: string } };

@@ -321,3 +321,10 @@ document.execCommand('insertText', false, content);
 - [ ] Kullanılmayan eski homepage component'lerini temizle (Hero/Services/About/BlogPreview/FinalCTA/Expertise) + `claude/homepage-redesign` branch'i sil
 - [ ] **whattime-city kalıcı çözüm:** eski hesapta kalan whattime + auditpro + agencyos, ay başı reset olunca whattime'ın bot trafiği yüzünden yine paused olur. whattime'ı kendi ayrı hesabına veya DigitalOcean VPS'ine (`clawdbot`, 134.209.202.253) taşı; metered olmayan yerde bot trafiği faturayı/paused'u tetiklemez. (auditpro/agencyos önemliyse onları da ayır.)
 - [ ] tonguckaracay yeni hesabında `RESEND_API_KEY` + `ANTHROPIC_API_KEY` env'lerinin dolu olduğunu ve iletişim formu + /audit'in çalıştığını doğrula
+
+## AuditPro sales funnel (paid-ad landing pages)
+
+- URLs: `/urunler/auditpro` (TR) and `/en/products/auditpro` (EN), both $39 via the Etsy listing; thank-you pages `/urunler/auditpro/tesekkurler` and `/en/products/auditpro/thank-you` (noindex). Set the thank-you URL as the checkout's redirect-after-payment.
+- All copy, prices, checkout links and the Meta Pixel ID live in `lib/products/auditpro.ts`. The page is `components/auditpro/AuditProFunnel.tsx` (light theme, styles scoped under `.ap` in `auditpro.css`); tracking and interactions in `FunnelBehavior.tsx`.
+- Site header, footer and WhatsApp button are hidden on these URLs (`components/HideOnFunnel.tsx`). Keep it that way: a funnel has one exit, the buy button.
+- Language comes from the URL alone (`localeDetection: false` in `middleware.ts`), so a TR ad stays Turkish for every visitor.

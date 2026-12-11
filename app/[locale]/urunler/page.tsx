@@ -25,6 +25,12 @@ const products = [
     tagline: "Kişisel bütçe, borç ve net değer takibi — tek dosya, tamamen çevrimdışı.",
     image: "/products/finance-os/dashboard.jpg",
   },
+  {
+    slug: "auditpro",
+    name: "AuditPro",
+    tagline: "211 maddelik UX, SEO, dönüşüm ve yapay zeka görünürlüğü analiz aracı — markalı PDF raporlarla.",
+    image: "/products/auditpro/dashboard.jpg",
+  },
 ];
 
 type Props = { params: { locale: string } };

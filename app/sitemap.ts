@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/hizmetler/yapay-zeka-cozumleri`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/hizmetler/sosyal-medya-yonetimi`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/ai-egitimi`, changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: `${baseUrl}/urunler/auditpro`, changeFrequency: 'monthly' as const, priority: 0.7 },
   ];
 
   // Static pages - EN
@@ -46,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/en/services/ai-solutions`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/en/services/social-media-management`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/en/ai-training`, changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: `${baseUrl}/en/products/auditpro`, changeFrequency: 'monthly' as const, priority: 0.7 },
   ];
 
   // Blog posts use frontmatter dates, not deployment timestamps.

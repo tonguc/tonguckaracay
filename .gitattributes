@@ -1,0 +1,7 @@
+# Never convert line endings in binary assets (core.autocrlf would corrupt PDFs)
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.zip binary

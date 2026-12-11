@@ -131,6 +131,8 @@ export default function Header() {
       '/products': { tr: '/urunler', en: '/en/products' },
       '/urunler/finance-os': { tr: '/urunler/finance-os', en: '/en/products/finance-os' },
       '/products/finance-os': { tr: '/urunler/finance-os', en: '/en/products/finance-os' },
+      '/urunler/auditpro': { tr: '/urunler/auditpro', en: '/en/products/auditpro' },
+      '/products/auditpro': { tr: '/urunler/auditpro', en: '/en/products/auditpro' },
     };
     
     let newPath: string;

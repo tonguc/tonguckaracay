@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactLinkAnalytics from "@/components/ContactLinkAnalytics";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import HideOnFunnel from "@/components/HideOnFunnel";
 
 const GA_ID = "G-0YHTLZPKKZ";
 
@@ -157,12 +158,12 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
       </head>
       <body className="min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          <Header />
+          <HideOnFunnel><Header /></HideOnFunnel>
           <main className="flex-1">
             {children}
           </main>
-          <Footer />
-          <WhatsAppFloat locale={locale} />
+          <HideOnFunnel><Footer /></HideOnFunnel>
+          <HideOnFunnel><WhatsAppFloat locale={locale} /></HideOnFunnel>
           <ContactLinkAnalytics locale={locale as Locale} />
         </NextIntlClientProvider>
       </body>
