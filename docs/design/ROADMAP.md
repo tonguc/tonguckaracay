@@ -24,12 +24,12 @@ Hedef: sunucu hatası, boş sayfa ve erişilebilirlik FAIL'i kalmasın. Tek PR.
 
 | ID | İş | Dosya | Efor | Bitti sayılma ölçütü | Durum |
 |---|---|---|---|---|---|
-| D-01 | 404'ü düzelt: kendi `<html lang>`, `<body>`, title; TR/EN metin; Ana Sayfa ve Projeler linkleri | `app/not-found.tsx`, yeni `app/[locale]/not-found.tsx` | S | Konsolda React hatası yok, durum kodu 404, /en altında İngilizce | hazır (branch fix/jury-faz-1, 2026-12-12) |
-| D-02 | Uzantılı bilinmeyen URL'lerde 500 → 404 | `app/[locale]/layout.tsx`, `middleware.ts` | S | `/yok.png` 404 döner | hazır (branch fix/jury-faz-1, 2026-12-12) |
-| D-03 | Favicon + apple-touch-icon (TK işareti) | `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | S | `/favicon.ico` 200 | hazır (branch fix/jury-faz-1, 2026-12-12) |
-| D-04 | Footer sosyal linklerine `aria-label` | `components/Footer.tsx` | S | Denetimde 120 FAIL → 0 | hazır (branch fix/jury-faz-1, 2026-12-12) |
-| D-05 | Header'ı tam opak yap (`/95` → dolu renk) ve üstteki 4 px boşluğu kapat. Blur **kullanma** (tasarım kuralı) | `components/Header.tsx` | S | Kaydırınca arkadan metin görünmez | hazır (branch fix/jury-faz-1, 2026-12-12) |
-| D-06 | Varsayılan `og:image`, TR ve EN. Sayfalar `openGraph`'ı ezdiği için layout'a eklemek yetmez; ortak yardımcı gerekir | `lib/`, sayfa metadata'ları | M | 36 uyarı → 0 | hazır (branch fix/jury-faz-1, 2026-12-12) |
+| D-01 | 404'ü düzelt: kendi `<html lang>`, `<body>`, title; TR/EN metin; Ana Sayfa ve Projeler linkleri | `app/not-found.tsx`, yeni `app/[locale]/not-found.tsx` | S | Konsolda React hatası yok, durum kodu 404, /en altında İngilizce | yayında (2026-12-12) |
+| D-02 | Uzantılı bilinmeyen URL'lerde 500 → 404 | `app/[locale]/layout.tsx`, `middleware.ts` | S | `/yok.png` 404 döner | yayında (2026-12-12) |
+| D-03 | Favicon + apple-touch-icon (TK işareti) | `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | S | `/favicon.ico` 200 | yayında (2026-12-12) |
+| D-04 | Footer sosyal linklerine `aria-label` | `components/Footer.tsx` | S | Denetimde 120 FAIL → 0 | yayında (2026-12-12) |
+| D-05 | Header'ı tam opak yap (`/95` → dolu renk) ve üstteki 4 px boşluğu kapat. Blur **kullanma** (tasarım kuralı) | `components/Header.tsx` | S | Kaydırınca arkadan metin görünmez | yayında (2026-12-12) |
+| D-06 | Varsayılan `og:image`, TR ve EN. Sayfalar `openGraph`'ı ezdiği için layout'a eklemek yetmez; ortak yardımcı gerekir | `lib/`, sayfa metadata'ları | M | 36 uyarı → 0 | yayında (2026-12-12) |
 
 ## Faz 2: Hız ve erişilebilirlik
 
