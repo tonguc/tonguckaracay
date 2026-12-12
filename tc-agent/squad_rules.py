@@ -301,7 +301,9 @@ def _hits(sentence: str, parts: list[str]) -> bool:
 
 
 def locate(md: str, quote: str) -> bool:
-    """Alıntı yazıda (gövde veya frontmatter) gerçekten geçiyor mu?"""
+    """Alıntı yazıda (gövde veya frontmatter) gerçekten geçiyor mu? Kod blokları (hazır
+    prompt/şablon) yazının iddiası değildir → sayılmaz."""
+    md = FENCE_RE.sub("", md)
     parts = _quote_parts(quote)
     if not parts:
         return False

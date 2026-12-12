@@ -47,6 +47,8 @@ def gate(*issues):
 
 Q80 = "İşletmelerin %80'i bu yöntemle maliyetini yarıya indirdi."
 
+LONG = MD + "\n## Ek\n\n" + "Reklam metnini yazdıktan sonra açılış sayfasını kontrol edin. " * 60 + "\n"
+
 class Normalize(unittest.TestCase):
     def test_not_a_problem_is_dropped(self):
         self.assertEqual(SQ.normalize_issues([iss("G2", violation=False, severity="fix")], MD), [])
@@ -112,6 +114,45 @@ class Review(unittest.TestCase):
     def test_audit_only_never_rewrites(self):
         md, r, g, f = self.run_review([gate(iss("E1", Q80))], fix=False)
         self.assertEqual((md, g, f), (MD, 1, 0))
+
+def rep_(*items, ran=True):
+    return {"v": 2, "verdict": "HOLD", "gate_ran": ran, "rounds": 0, "open_items": list(items), "advisory": []}
+
+class Settle(unittest.TestCase):
+    def settle(self, md, *items, ran=True, fixed=None):
+        post, reps = {"tr": {"slug": "x", "content": md}}, {"tr": rep_(*items, ran=ran), "verdict": "HOLD"}
+        with mock.patch.object(A, "_squad_fix", side_effect=fixed or (lambda m, *a: m)):
+            return post["tr"], reps, A.settle_post(post, reps, {})
+    def test_blockers_and_markers_are_cut_and_published(self):
+        md = LONG.replace("Sonra test edin.", "Pazar büyüyor [DATA NEEDED: kaynak]. Müşterilerimizde test ettik ve oldu. Deneyimlerimize göre işe yarar. Sonra test edin.")
+        p, r, cut = self.settle(md, iss("E1", Q80), dict(code="E-PENDING", severity="blocker", detail="1"))
+        self.assertEqual(r["verdict"], "READY"); self.assertEqual(len(cut), 4)
+        for gone in ("DATA NEEDED", "Müşterilerimizde", "Deneyimlerimize"): self.assertNotIn(gone, p["content"])
+    def test_unfixable_title_holds_fixed_title_publishes(self):
+        t = "Yapay Zeka ile Ücretsiz Reklam Nasıl Hazırlanır?"
+        self.assertEqual(self.settle(LONG, iss("G2", t))[1]["verdict"], "HOLD")
+        self.assertEqual(self.settle(LONG, iss("G2", t), fixed=lambda m, *a: m.replace(t, "Reklam Hazırlığı Rehberi: Adımlar ve Araçlar"))[1]["verdict"], "READY")
+    def test_unaudited_post_is_never_published(self):
+        self.assertEqual(self.settle(LONG, ran=False)[1]["verdict"], "HOLD")
+
+class Resume(unittest.TestCase):
+    def test_interrupted_job_runs_once_more(self):
+        import asyncio
+        bot = mock.Mock(); bot.send_message = mock.AsyncMock(); app = mock.Mock(bot=bot)
+        seen = []
+        async def dies(u, topic): seen.append(topic); raise asyncio.CancelledError()
+        async def go():
+            with mock.patch.object(A, "_run_post", dies):
+                for _ in range(3):
+                    try: await A._resume_job(app)
+                    except asyncio.CancelledError: pass
+        A._job_save(1, "konu", 1); asyncio.run(go())
+        self.assertEqual(seen, ["konu"]); self.assertFalse(os.path.exists(A._JOB_FILE))
+        self.assertEqual(bot.send_message.await_count, 2)
+        async def ok(u, topic): pass
+        with mock.patch.object(A, "_run_post", ok):
+            asyncio.run(A._run(A._ChatUpdate(bot, 1), "konu"))
+        self.assertFalse(os.path.exists(A._JOB_FILE))
 
 class Misc(unittest.TestCase):
     def test_truncated_answer_is_rejected(self):

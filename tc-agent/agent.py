@@ -1403,7 +1403,8 @@ faq:
 #   3) sorun varsa en fazla 2 düzeltme turu (yalnızca bulunan sorunlar düzeltilir)
 # Yayını yalnızca 'blocker' bulgular durdurur (uydurma/kaynaksız bilgi, çelişki, kesin
 # YMYL hükmü, garanti vaadi, işaretli cümle); kalite notları raporda görünür, engellemez (K-06).
-# READY ise yayınlanır; değilse taslak olarak bekletilir (/taslaklar, /yayinla).
+# Engelleyen cümleleri bot kendisi siler ve yazıyı yayınlar (settle_post); yalnızca kapı
+# çalışmadıysa ya da title/giriş gibi silinemeyen yer düzelmediyse taslak bekler (/yayinla).
 # Kapı çalışmazsa (API/JSON hatası) yazı ASLA "geçti" sayılmaz → bekletilir.
 
 SQUAD_MAX_FIX_ROUNDS = 2
@@ -1537,33 +1538,71 @@ def squad_gate_post(post: dict, primary_tr: str, primary_en: str,
 
 
 def clear_blockers(post: dict, reports: dict, links: dict) -> tuple[list[str], list[dict]]:
-    """/yayinla'nın sonucu garanti eden adımı: yayını durduran cümleleri yazıdan KODLA siler
-    (Squad kuralı: kanıtsız iddia yayınlanmaz; yazının kalanı yayına çıkar). Silinemeyen yer
-    (title, description, başlık, giriş cevabı) varsa yalnızca orası için tek düzeltme turu yapılır.
-    post'u yerinde günceller; (silinenler, hâlâ_duranlar) döner."""
+    """Yazıyı BEKLETMEDEN yayına hazır eder: [DATA NEEDED] işaretli ve yayını durduran
+    cümleleri KODLA siler (Squad kuralı: kanıtsız iddia yayınlanmaz; yazının kalanı çıkar).
+    Silinemeyen yer (title, description, başlık, giriş cevabı) varsa yalnızca orası için tek
+    düzeltme turu yapılır. post'u yerinde günceller; (silinenler, hâlâ_duranlar) döner."""
     removed, left = [], []
+
+    def code_blockers(md, lang):
+        return [i for i in SQ.deterministic_checks(md, lang, None) if i["severity"] == "blocker"]
+
     for lang in ("tr", "en"):
-        p, items = post.get(lang), reports.get(lang, {}).get("open_items", [])
-        if not items or not p or not p.get("content"):
+        p = post.get(lang)
+        if not p or not p.get("content"):
             continue
         before = SQ.word_count(p["content"])
-        md, cut, rest = SQ.cut_claims(p["content"], items)
+        md, cut = SQ.strip_marked_sentences(p["content"])
+        rest = [i for i in reports.get(lang, {}).get("open_items", []) if i.get("quote")]
+        md, c, rest = SQ.cut_claims(md, rest) if rest else (md, [], [])
+        cut += c
+        for _ in range(5):   # kod kontrolü her seferinde tek deneyim cümlesi bildirir
+            md, c, _r = SQ.cut_claims(md, [i for i in code_blockers(md, lang) if i.get("quote")])
+            if not c:
+                break
+            cut += c
         if SQ.word_count(md) < before * 0.75:
-            left += [{**i, "detail": "yazının büyük kısmı silinecekti: " + i["detail"]} for i in items]
+            left.append({"lang": lang, "code": "BOY", "severity": "blocker", "where": "", "fix": "",
+                         "detail": "sorunlu cümleler yazının dörtte birinden fazla; yeniden yazılmalı"})
             continue
-        if rest:
+        todo = rest + [i for i in code_blockers(md, lang) if i["code"] not in {r["code"] for r in rest}]
+        if todo:
             try:
-                md = _squad_fix(md, lang, rest, links.get(lang, ""))
-                rest = [i for i in rest if not i.get("quote") or SQ.locate(md, i["quote"])]
+                md = _squad_fix(md, lang, todo, links.get(lang, ""))
             except Exception as e:
                 logger.error(f"Engel düzeltme başarısız ({lang}): {e}")
+            todo = [i for i in rest if SQ.locate(md, i["quote"])] + code_blockers(md, lang)
         md = _sanitize_frontmatter(md)
         _validate_frontmatter(md, lang.upper())
         p["content"] = md
-        removed += [f"{lang.upper()}: {c}" for c in cut]
-        left += rest
-        logger.info(f"Engel silme ({lang}): {len(cut)} cümle silindi, {len(rest)} kaldı")
+        removed += [f"{lang.upper()}: {x}" for x in cut]
+        left += [{**i, "lang": lang} for i in todo]
+        if cut or todo:
+            logger.info(f"Engel silme ({lang}): {len(cut)} cümle silindi, {len(todo)} kaldı")
     return removed, left
+
+
+def settle_post(post: dict, reports: dict, links: dict) -> list[str]:
+    """Kapı raporundaki engelleri temizler, raporu sonuca göre günceller; silinenleri döner.
+    Kapı hiç çalışmadıysa (API hatası) denetimsiz yazı yayınlanmaz → HOLD kalır."""
+    langs = [l for l in ("tr", "en") if post.get(l) and post[l].get("content")]
+    if any(not reports.get(l, {}).get("gate_ran") for l in langs):
+        reports["verdict"] = "HOLD"
+        return []
+    removed, left = clear_blockers(post, reports, links)
+    for l in langs:
+        reports[l]["open_items"] = [i for i in left if i["lang"] == l]
+        reports[l]["verdict"] = "HOLD" if reports[l]["open_items"] else "READY"
+    reports["verdict"] = "HOLD" if left else "READY"
+    return removed
+
+
+def removed_text(removed: list[str]) -> str:
+    if not removed:
+        return ""
+    more = f"\n• … +{len(removed) - 8} cümle" if len(removed) > 8 else ""
+    return "\n\n✂️ Kanıtsız olduğu için çıkarılan cümleler:\n" + \
+        "\n".join(f"• {_tg_safe(r, 140)}" for r in removed[:8]) + more
 
 
 def _tg_safe(t, n: int = 160) -> str:
@@ -1778,7 +1817,9 @@ async def _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, prefix):
                                          post["tr"]["title"] or slug,
                                          post.get("en", {}).get("title") or en_slug,
                                          "", "", tr_links, en_links)
-    report_txt = squad_report_text(reports)
+    removed = await loop.run_in_executor(None, settle_post, post, reports,
+                                         {"tr": tr_links, "en": en_links})
+    report_txt = squad_report_text(reports) + removed_text(removed)
     if reports["verdict"] != "READY":
         key = hold_post(post, reports, "update", {"prefix": prefix})
         await msg.edit_text(
@@ -1816,14 +1857,16 @@ async def _gate_and_update_draft(u, msg, key, new_tr, new_en):
                                          post["tr"].get("title") or key,
                                          post.get("en", {}).get("title") or key,
                                          "", "", tr_links, en_links)
-    report_txt = squad_report_text(reports)
+    removed = await loop.run_in_executor(None, settle_post, post, reports,
+                                         {"tr": tr_links, "en": en_links})
+    report_txt = squad_report_text(reports) + removed_text(removed)
     data = _load_pending_posts()
     if reports["verdict"] != "READY":
         d["post"], d["reports"] = post, reports
         data[key] = d; _save_pending_posts(data)
         await msg.edit_text(
             f"{report_txt}\n\n📝 Taslak güncellendi, hâlâ bekliyor: `{key}`\n"
-            f"`/yayinla` → ⛔ işaretli cümleleri çıkarıp yayınlar.", parse_mode="Markdown")
+            f"`/yayinla` → yeniden dener.", parse_mode="Markdown")
         await send_draft_files(u, post)
         return
     ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, d["kind"],
@@ -1904,40 +1947,26 @@ async def cmd_yayinla(u, ctx):
     msg = await u.message.reply_text(f"🧭 `{key}` yayına hazırlanıyor...", parse_mode="Markdown")
     loop = asyncio.get_event_loop()
 
-    removed_all = []
-    for lang in ("tr", "en"):
-        if post.get(lang) and post[lang].get("content"):
-            md, removed = SQ.strip_marked_sentences(post[lang]["content"])
-            post[lang]["content"] = _sanitize_frontmatter(md)
-            removed_all += [f"{lang.upper()}: {r[:120]}" for r in removed]
-
-    # Metin değiştiyse, kapı hiç çalışmadıysa ya da rapor eski kurallarla üretildiyse yeniden
-    # DENETLE (metin yeniden yazılmaz). Sonra engelleyici cümleler silinir ve yayınlanır:
-    # ikinci bir denetim yok — her denetim yeni itiraz üretip taslağı kilitliyordu (K-06).
+    # Kapı hiç çalışmadıysa ya da rapor eski kurallarla üretildiyse yeniden DENETLE (metin
+    # yeniden yazılmaz). Sonra engelleyici cümleler silinir ve yayınlanır: ikinci bir denetim
+    # yok — her denetim yeni itiraz üretip taslağı kilitliyordu (K-06).
     reports = d["reports"]
     links = {l: await loop.run_in_executor(None, get_internal_links, l) for l in ("tr", "en")}
     langs = [l for l in ("tr", "en") if post.get(l) and post[l].get("content")]
-    if removed_all or any(not reports.get(l, {}).get("gate_ran") or
-                          reports[l].get("v") != SQ.GATE_VERSION for l in langs):
+    if any(not reports.get(l, {}).get("gate_ran") or
+           reports[l].get("v") != SQ.GATE_VERSION for l in langs):
         await msg.edit_text(f"🧭 `{key}` Squad kapısında denetleniyor _(1-2 dk)_...", parse_mode="Markdown")
         reports = await loop.run_in_executor(None, lambda: squad_gate_post(
             post, post["tr"].get("title") or key, post.get("en", {}).get("title") or key,
             "", "", links["tr"], links["en"], fix=False))
-    gate_missing = any(not reports.get(l, {}).get("gate_ran") for l in langs)
-    cut, still = [], []
-    if not gate_missing and reports["verdict"] != "READY":
-        await msg.edit_text("✂️ Kanıtsız cümleler çıkarılıyor...", parse_mode="Markdown")
-        cut, still = await loop.run_in_executor(None, clear_blockers, post, reports, links)
-    if still or gate_missing:
-        for l in langs:   # rapor artık yalnızca gerçekten kalanları göstersin
-            reports[l]["open_items"] = [i for i in reports[l]["open_items"]
-                                        if any(i.get("quote") == x.get("quote") and i["code"] == x["code"]
-                                               for x in still)]
+    removed = await loop.run_in_executor(None, settle_post, post, reports, links)
+    if reports["verdict"] != "READY":
         d["post"], d["reports"] = post, reports
         data = _load_pending_posts()
         data[key] = d; _save_pending_posts(data)
+        gate_missing = any(not reports.get(l, {}).get("gate_ran") for l in langs)
         why = ("kapı çalışmadı (API hatası), birazdan tekrar `/yayinla`" if gate_missing else
-               "aşağıdaki ⛔ cümleler otomatik çıkarılamadı")
+               "⛔ maddeler otomatik düzeltilemedi")
         num = _pending_keys(data).index(key) + 1
         await msg.edit_text(
             f"{squad_report_text(reports)}\n\n⛔ Yayınlanmadı — {why}.\n"
@@ -1953,15 +1982,10 @@ async def cmd_yayinla(u, ctx):
     if ok_tr:
         data = _load_pending_posts()
         data.pop(key, None); _save_pending_posts(data)
-    removed_all += cut
-    rem = ("\n\n✂️ Çıkarılan cümleler:\n" + "\n".join(f"• {_tg_safe(r, 140)}" for r in removed_all[:10])) \
-        if removed_all else ""
-    if len(removed_all) > 10:
-        rem += f"\n• … +{len(removed_all) - 10} cümle"
     status = "✅ Yayınlandı (senin onayınla)" if ok_tr else "⚠️ Push başarısız"
     notes = sum(len(reports.get(l, {}).get("advisory", [])) for l in langs)
     warn = f"\n📝 {notes} kalite notu vardı (engel değil)." if notes else ""
-    await msg.edit_text(f"{status}\n🇹🇷 `{post['tr']['slug']}`{warn}{rem}", parse_mode="Markdown")
+    await msg.edit_text(f"{status}\n🇹🇷 `{post['tr']['slug']}`{warn}{removed_text(removed)}", parse_mode="Markdown")
 
 
 async def cmd_revize(u, ctx):
@@ -2791,7 +2815,64 @@ async def cmd_stop(u, _):
     _cancel = True
     await u.message.reply_text("🛑 İptal sinyali gönderildi. Mevcut aşama bitince durur.")
 
-async def _run(u, topic):
+# Yarıda kalan yazı: main'e her push'ta (ve sunucu açılışında) servis yeniden başlar; o an
+# üretilen yazı sessizce kayboluyordu. Konu diske yazılır, açılışta bir kez yeniden denenir.
+_JOB_FILE = "running_job.json"
+
+
+def _job_save(chat_id, topic: str, tries: int) -> None:
+    try:
+        with open(_JOB_FILE, "w", encoding="utf-8") as f:
+            json.dump({"chat_id": chat_id, "topic": topic, "tries": tries}, f, ensure_ascii=False)
+    except Exception as e:
+        logger.error(f"running_job yazılamadı: {e}")
+
+
+def _job_clear() -> None:
+    try:
+        os.remove(_JOB_FILE)
+    except FileNotFoundError:
+        pass
+
+
+class _ChatUpdate:
+    """Yarıda kalan işi sürdürürken gerçek Update yerine geçer (yalnızca .message kullanılır)."""
+    def __init__(self, bot, chat_id):
+        self.message, self._bot, self._chat = self, bot, chat_id
+
+    async def reply_text(self, text, **kw):
+        return await self._bot.send_message(self._chat, text, **kw)
+
+    async def reply_document(self, **kw):
+        return await self._bot.send_document(self._chat, **kw)
+
+
+async def _resume_job(app) -> None:
+    try:
+        with open(_JOB_FILE, encoding="utf-8") as f:
+            job = json.load(f)
+    except Exception:
+        return
+    _job_clear()
+    up = _ChatUpdate(app.bot, job["chat_id"])
+    try:
+        if job.get("tries", 1) >= 2:
+            await up.reply_text(f"⚠️ Yazı iki kez yarıda kaldı: {job['topic']}\nTekrar denemek için /yazi ile gönder.")
+            return
+        await up.reply_text(f"🔄 Bot yeniden başladı; yarıda kalan yazıya baştan devam ediyorum: {job['topic']}")
+        await _run(up, job["topic"], tries=2)
+    except Exception:
+        logger.exception("Yarıda kalan yazı sürdürülemedi")
+
+
+async def _run(u, topic, tries: int = 1):
+    """Yazıyı üretir; kesinti (servis durması) dışında iş kaydını temizler."""
+    _job_save(getattr(u, "_chat", None) or u.effective_chat.id, topic, tries)
+    await _run_post(u, topic)
+    _job_clear()
+
+
+async def _run_post(u, topic):
     global _cancel
     _cancel = False
     msg = await u.message.reply_text(
@@ -2828,7 +2909,9 @@ async def _run(u, topic):
                             parse_mode="Markdown")
         reports = await loop.run_in_executor(None, squad_gate_post, post, topic,
                                              topic_en or topic, tr_ctx, en_ctx, tr_links, en_links)
-        report_txt = squad_report_text(reports)
+        removed = await loop.run_in_executor(None, settle_post, post, reports,
+                                             {"tr": tr_links, "en": en_links})
+        report_txt = squad_report_text(reports) + removed_text(removed)
 
         if _cancel:
             await msg.edit_text("🛑 İptal edildi (kapıdan sonra, GitHub'a yüklenmedi).")
@@ -2840,7 +2923,7 @@ async def _run(u, topic):
                 f"{report_txt}\n\n"
                 f"📝 Taslak bekletiliyor: `{key}`\n"
                 f"• Dosyaları aşağıda gönderiyorum, okuyabilirsin.\n"
-                f"• `/yayinla` → ⛔ işaretli cümleleri çıkarıp yayınlar.\n"
+                f"• `/yayinla` → yeniden dener · `/revize 1 <ne değişsin>` → düzeltir\n"
                 f"• `/taslaklar` → bekleyenler",
                 parse_mode="Markdown")
             await send_draft_files(u, post)
@@ -2850,6 +2933,7 @@ async def _run(u, topic):
             f"{report_txt}\n\n📦 GitHub'a yükleniyor...\n"
             f"🇹🇷 `{post['tr']['slug']}`\n🇬🇧 `{post['en']['slug']}`",
             parse_mode="Markdown")
+        _job_clear()   # yükleme başladı: buradan sonra yeniden başlatma yazıyı ikinci kez üretmesin
         ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, "new", "blog")
 
         if ok_tr and ok_en:
@@ -2902,7 +2986,8 @@ async def scheduler(app):
             logger.exception("Zamanlayıcı hatası")
 
 async def post_init(app):
-    pass  # Otomatik günlük yazı devre dışı
+    # Otomatik günlük yazı devre dışı. Yalnızca yarıda kalan iş sürdürülür.
+    app.bot_data["resume_task"] = asyncio.create_task(_resume_job(app))   # referans: GC silmesin
 
 def main():
     token = config.get("TELEGRAM_BOT_TOKEN","")

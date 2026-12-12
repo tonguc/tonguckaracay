@@ -34,4 +34,5 @@ tc-agent/ubersuggest_token.json.tmp
 tc-agent/pending_ideas.json
 tc-agent/idea_history.json
 tc-agent/pending_posts.json
+tc-agent/running_job.json
 tc-agent/agent.log
