@@ -1042,10 +1042,11 @@ def _call_claude(prompt: str, max_tokens: int = 8000) -> str:
 
 
 def _parse_block(raw: str, start_tag: str, end_tag: str, lang: str) -> str:
-    """Delimiter arasındaki içeriği çıkarır. Kapanış eksikse sona kadar alır."""
+    """Delimiter arasındaki içeriği çıkarır. Kapanış etiketi yoksa yanıt yarım kalmıştır
+    (token sınırı) → hata; yarım yazı asla yayınlanmaz."""
     m = re.search(rf"{re.escape(start_tag)}\s*(.*?)\s*{re.escape(end_tag)}", raw, re.DOTALL)
-    if not m:
-        m = re.search(rf"{re.escape(start_tag)}\s*(.*)", raw, re.DOTALL)
+    if not m and start_tag in raw:
+        raise ValueError(f"{lang} yazı yarım geldi (yanıt sınırında kesildi), tekrar dene.")
     if not m:
         logger.error(f"{lang} bloğu bulunamadı. Raw:\n{raw[:500]}")
         raise ValueError(f"{lang} yazı üretilemedi. Claude yanıtı: {raw[:300]}")
@@ -1287,7 +1288,7 @@ faq:
 ===TR_END==="""
 
     logger.info("TR yazı üretiliyor...")
-    tr_raw = _call_claude(tr_prompt)
+    tr_raw = _call_claude(tr_prompt, max_tokens=16000)
     logger.info(f"TR yanıt ({len(tr_raw)} karakter): {tr_raw[:300]}")
     tr_file = _parse_block(tr_raw, "===TR_START===", "===TR_END===", "TR")
     tr_slug  = fm_field(tr_file, "slug")
@@ -1352,7 +1353,7 @@ faq:
 ===EN_END==="""
 
     logger.info("EN yazı üretiliyor...")
-    en_raw = _call_claude(en_prompt)
+    en_raw = _call_claude(en_prompt, max_tokens=16000)
     logger.info(f"EN yanıt ({len(en_raw)} karakter): {en_raw[:300]}")
     en_file = _parse_block(en_raw, "===EN_START===", "===EN_END===", "EN")
     en_slug  = fm_field(en_file, "slug")
@@ -1400,11 +1401,12 @@ faq:
 #   1) kod kontrolleri (squad_rules.deterministic_checks)
 #   2) Squad denetim çağrısı (VERA + Module A/B/E/G — JSON döner)
 #   3) sorun varsa en fazla 2 düzeltme turu (yalnızca bulunan sorunlar düzeltilir)
-# Sonuç READY ise yayınlanır; değilse taslak olarak bekletilir (/taslaklar, /yayinla).
+# Yayını yalnızca 'blocker' bulgular durdurur (uydurma/kaynaksız bilgi, çelişki, kesin
+# YMYL hükmü, garanti vaadi, işaretli cümle); kalite notları raporda görünür, engellemez (K-06).
+# READY ise yayınlanır; değilse taslak olarak bekletilir (/taslaklar, /yayinla).
 # Kapı çalışmazsa (API/JSON hatası) yazı ASLA "geçti" sayılmaz → bekletilir.
 
 SQUAD_MAX_FIX_ROUNDS = 2
-EVIDENCE_CODES = {"E1", "E2", "E3", "E4", "E-EXPERIENCE", "V2", "G1", "G2"}
 
 
 # Kapının JSON şeması. Structured outputs (output_config.format) ile API her zaman bu
@@ -1421,8 +1423,10 @@ GATE_SCHEMA = {
                 "where": {"type": "string"},
                 "detail": {"type": "string"},
                 "fix": {"type": "string"},
+                "violation": {"type": "boolean"},
+                "quote": {"type": "string"},
             },
-            "required": ["code", "severity", "where", "detail", "fix"],
+            "required": ["code", "severity", "violation", "quote", "where", "detail", "fix"],
             "additionalProperties": False,
         }},
         "citable_count": {"type": "integer"},
@@ -1460,56 +1464,62 @@ def _claude_json(prompt: str, max_tokens: int = 8000) -> dict | None:
 
 def squad_review(md: str, lang: str, primary_question: str, paa: list[str],
                  competitor_ctx: str, allowed_slugs: list[str], links_txt: str,
-                 own_slug: str) -> tuple[str, dict]:
-    """Bir dil dosyasını Squad kapısından geçirir. (son_md, rapor) döner."""
+                 own_slug: str, fix: bool = True) -> tuple[str, dict]:
+    """Bir dil dosyasını Squad kapısından geçirir. (son_md, rapor) döner.
+    fix=False: yalnızca denetler, metne dokunmaz (/yayinla).
+    Kalite notları tek düzeltme turu alır; 2. tur yalnızca blocker kaldıysa çalışır.
+    Bir tur yazıyı kötüleştirirse önceki sürüm korunur."""
     rounds = 0
-    gate = None
-    issues: list[dict] = []
+    best = None   # (puan, md, issues, gate)
     while True:
-        code_issues = SQ.deterministic_checks(md, lang, allowed_slugs, own_slug)
+        if fix:
+            md = SQ.auto_repair(md, lang, allowed_slugs, own_slug)
+        code_issues = SQ.deterministic_checks(md, lang, allowed_slugs or None, own_slug)
         gate = _claude_json(SQ.gate_prompt(md, lang, primary_question, paa,
                                            competitor_ctx[:3000], code_issues))
-        llm_issues = []
-        if gate:
-            for i in gate.get("issues", []) or []:
-                if isinstance(i, dict) and i.get("severity") in ("blocker", "fix", "advisory"):
-                    llm_issues.append({"code": str(i.get("code", "?")), "severity": i["severity"],
-                                       "where": str(i.get("where", ""))[:120],
-                                       "detail": str(i.get("detail", ""))[:300],
-                                       "fix": str(i.get("fix", ""))[:300]})
-        issues = code_issues + llm_issues
-        fixable = [i for i in issues if i["severity"] in ("blocker", "fix") and i["code"] != "E-PENDING"]
-        if gate is None or not fixable or rounds >= SQUAD_MAX_FIX_ROUNDS:
+        issues = code_issues + SQ.normalize_issues((gate or {}).get("issues", []), md)
+        blockers = [i for i in issues if i["severity"] == "blocker"]
+        notes = [i for i in issues if i["severity"] == "fix"]
+        score = (gate is None, len(blockers), len(notes))
+        if best is None or score < best[0]:
+            best = (score, md, issues, gate)
+        todo = [i for i in blockers + (notes if rounds == 0 else []) if i["code"] != "E-PENDING"]
+        if not fix or gate is None or not todo or rounds >= SQUAD_MAX_FIX_ROUNDS:
             break
         rounds += 1
-        logger.info(f"Squad düzeltme turu {rounds} ({lang}): {len(fixable)} sorun")
+        logger.info(f"Squad düzeltme turu {rounds} ({lang}): {len(blockers)} engel, {len(notes)} not")
         try:
-            raw = _call_claude(SQ.fix_prompt(md, lang, fixable, links_txt), max_tokens=12000)
-            fixed = _parse_block(raw, "===FIX_START===", "===FIX_END===", lang.upper())
-            fixed = _sanitize_frontmatter(fixed)
-            _validate_frontmatter(fixed, lang.upper())
-            md = fixed
+            md = _squad_fix(md, lang, todo, links_txt)
         except Exception as e:
             logger.error(f"Squad düzeltme turu başarısız ({lang}): {e}")
             break
 
-    open_items = [i for i in issues if i["severity"] in ("blocker", "fix")]
-    verdict = "READY" if (gate is not None and not open_items) else "HOLD"
+    _, md, issues, gate = best
+    blockers = [i for i in issues if i["severity"] == "blocker"]
     report = {
-        "verdict": verdict,
+        "v": SQ.GATE_VERSION,
+        "verdict": "READY" if (gate is not None and not blockers) else "HOLD",
         "gate_ran": gate is not None,
         "rounds": rounds,
-        "open_items": open_items,
-        "advisory": [i for i in issues if i["severity"] == "advisory"],
+        "open_items": blockers,
+        "advisory": [i for i in issues if i["severity"] != "blocker"],
         "citable_count": (gate or {}).get("citable_count"),
         "information_gain": (gate or {}).get("information_gain"),
     }
     return md, report
 
 
+def _squad_fix(md: str, lang: str, items: list[dict], links_txt: str) -> str:
+    """Yalnızca verilen bulguları düzelttirir; geçerli frontmatter'lı metin döner."""
+    raw = _call_claude(SQ.fix_prompt(md, lang, items, links_txt), max_tokens=16000)
+    fixed = _sanitize_frontmatter(_parse_block(raw, "===FIX_START===", "===FIX_END===", lang.upper()))
+    _validate_frontmatter(fixed, lang.upper())
+    return fixed
+
+
 def squad_gate_post(post: dict, primary_tr: str, primary_en: str,
                     tr_ctx: str = "", en_ctx: str = "",
-                    tr_links: str = "", en_links: str = "") -> dict:
+                    tr_links: str = "", en_links: str = "", fix: bool = True) -> dict:
     """TR + EN dosyalarını kapıdan geçirir; post'u yerinde günceller, raporu döner."""
     reports = {}
     for lang, primary, ctx, links in (("tr", primary_tr, tr_ctx, tr_links),
@@ -1518,7 +1528,7 @@ def squad_gate_post(post: dict, primary_tr: str, primary_en: str,
             continue
         slugs = gh_slugs(lang)
         md, rep = squad_review(post[lang]["content"], lang, primary, extract_paa(ctx),
-                               ctx, slugs, links, post[lang]["slug"])
+                               ctx, slugs, links, post[lang]["slug"], fix)
         post[lang]["content"] = md
         reports[lang] = rep
     reports["verdict"] = "READY" if reports and all(
@@ -1526,27 +1536,40 @@ def squad_gate_post(post: dict, primary_tr: str, primary_en: str,
     return reports
 
 
-def delete_evidence_round(post: dict, reports: dict) -> list[str]:
-    """Kanıt sorunu (EVIDENCE_CODES) kalan dillerde işaretli iddiaları SİLDİRİR.
-    Düzeltme turları kaynak uyduramadığı için iddiayı yumuşatıp tekrar takılıyordu;
-    Squad kuralı gereği kaynaksız iddia yayınlanmaz → silinir, yazının kalanı kalır.
-    Değişen dillerin listesini döner."""
-    changed = []
+def clear_blockers(post: dict, reports: dict, links: dict) -> tuple[list[str], list[dict]]:
+    """/yayinla'nın sonucu garanti eden adımı: yayını durduran cümleleri yazıdan KODLA siler
+    (Squad kuralı: kanıtsız iddia yayınlanmaz; yazının kalanı yayına çıkar). Silinemeyen yer
+    (title, description, başlık, giriş cevabı) varsa yalnızca orası için tek düzeltme turu yapılır.
+    post'u yerinde günceller; (silinenler, hâlâ_duranlar) döner."""
+    removed, left = [], []
     for lang in ("tr", "en"):
-        items = [i for i in reports.get(lang, {}).get("open_items", []) if i["code"] in EVIDENCE_CODES]
-        p = post.get(lang)
+        p, items = post.get(lang), reports.get(lang, {}).get("open_items", [])
         if not items or not p or not p.get("content"):
             continue
-        try:
-            raw = _call_claude(SQ.delete_prompt(p["content"], lang, items), max_tokens=12000)
-            fixed = _sanitize_frontmatter(_parse_block(raw, "===FIX_START===", "===FIX_END===", lang.upper()))
-            _validate_frontmatter(fixed, lang.upper())
-            p["content"] = fixed
-            changed.append(lang)
-            logger.info(f"Kanıt silme turu ({lang}): {len(items)} iddia")
-        except Exception as e:
-            logger.error(f"Kanıt silme turu başarısız ({lang}): {e}")
-    return changed
+        before = SQ.word_count(p["content"])
+        md, cut, rest = SQ.cut_claims(p["content"], items)
+        if SQ.word_count(md) < before * 0.75:
+            left += [{**i, "detail": "yazının büyük kısmı silinecekti: " + i["detail"]} for i in items]
+            continue
+        if rest:
+            try:
+                md = _squad_fix(md, lang, rest, links.get(lang, ""))
+                rest = [i for i in rest if not i.get("quote") or SQ.locate(md, i["quote"])]
+            except Exception as e:
+                logger.error(f"Engel düzeltme başarısız ({lang}): {e}")
+        md = _sanitize_frontmatter(md)
+        _validate_frontmatter(md, lang.upper())
+        p["content"] = md
+        removed += [f"{lang.upper()}: {c}" for c in cut]
+        left += rest
+        logger.info(f"Engel silme ({lang}): {len(cut)} cümle silindi, {len(rest)} kaldı")
+    return removed, left
+
+
+def _tg_safe(t, n: int = 160) -> str:
+    """Model metnindeki * _ ` [ karakterleri Telegram Markdown'ını bozup mesajı düşürür."""
+    t = re.sub(r"[*_`\[\]]", "", str(t))
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
 def squad_report_text(reports: dict) -> str:
@@ -1562,11 +1585,17 @@ def squad_report_text(reports: dict) -> str:
         lines.append(f"{flag} {'✅' if r['verdict'] == 'READY' else '⏸'} "
                      f"düzeltme turu: {r['rounds']} · alıntılanabilir cümle: {r.get('citable_count', '?')}")
         if r.get("information_gain"):
-            lines.append(f"   Bilgi kazancı: {str(r['information_gain'])[:160]}")
+            lines.append(f"   Bilgi kazancı: {_tg_safe(r['information_gain'])}")
         for i in r["open_items"][:6]:
-            lines.append(f"   • [{i['code']}] {i['detail'][:160]}")
+            lines.append(f"   ⛔ {i['code']}: {_tg_safe(i['detail'])}")
+            if i.get("quote"):
+                lines.append(f"      “{_tg_safe(i['quote'], 120)}”")
         if len(r["open_items"]) > 6:
-            lines.append(f"   • … +{len(r['open_items']) - 6} madde")
+            lines.append(f"   ⛔ … +{len(r['open_items']) - 6} madde")
+        notes = r.get("advisory", [])
+        if notes:
+            lines.append("   Notlar (yayını engellemez):")
+            lines += [f"   • {i['code']}: {_tg_safe(i['detail'], 110)}" for i in notes[:4]]
     return "\n".join(lines)
 
 
@@ -1794,7 +1823,7 @@ async def _gate_and_update_draft(u, msg, key, new_tr, new_en):
         data[key] = d; _save_pending_posts(data)
         await msg.edit_text(
             f"{report_txt}\n\n📝 Taslak güncellendi, hâlâ bekliyor: `{key}`\n"
-            f"`/yayinla` → kaynaksız iddiaları silip yayınlamayı dener.", parse_mode="Markdown")
+            f"`/yayinla` → ⛔ işaretli cümleleri çıkarıp yayınlar.", parse_mode="Markdown")
         await send_draft_files(u, post)
         return
     ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, d["kind"],
@@ -1862,8 +1891,8 @@ async def cmd_taslak_sil(u, ctx):
 async def cmd_yayinla(u, ctx):
     """Bekleyen taslağı yayınlar (Tonguç'un kararı). Squad kuralları:
     - [DATA NEEDED] işaretli cümleler yayınlanmaz → çıkarılır, liste raporlanır.
-    - Kanıt sorunu (uydurma rakam/deneyim/kaynak) kabul edilemez → önce bir düzeltme
-      turu daha; hâlâ varsa yayınlanmaz."""
+    - Kanıtsız cümleler (uydurma rakam/deneyim/kaynak, garanti, kesin YMYL hükmü) silinir,
+      yazının kalanı yayınlanır. Kalite notları engellemez."""
     if not auth(u): return await deny(u)
     data = _load_pending_posts()
     # Slug yazmak zor → /yayinla (tek taslak) veya /yayinla 2 (/taslaklar numarası) yeter.
@@ -1882,67 +1911,56 @@ async def cmd_yayinla(u, ctx):
             post[lang]["content"] = _sanitize_frontmatter(md)
             removed_all += [f"{lang.upper()}: {r[:120]}" for r in removed]
 
-    def _evidence_open(reps):
-        return [i for l in ("tr", "en") for i in reps.get(l, {}).get("open_items", [])
-                if i["code"] in EVIDENCE_CODES]
-
-    def _gate_missing(reps):
-        return any(not reps.get(l, {}).get("gate_ran", False) for l in ("tr", "en") if post.get(l))
-
-    links = {}
-
-    async def _regate():
-        if not links:
-            links["tr"] = await loop.run_in_executor(None, get_internal_links, "tr")
-            links["en"] = await loop.run_in_executor(None, get_internal_links, "en")
-        await msg.edit_text(f"🧭 `{key}` Squad kapısından yeniden geçiyor _(1-3 dk)_...", parse_mode="Markdown")
-        return await loop.run_in_executor(None, squad_gate_post, post,
-                                          post["tr"].get("title") or key,
-                                          post.get("en", {}).get("title") or key,
-                                          "", "", links["tr"], links["en"])
-
+    # Metin değiştiyse, kapı hiç çalışmadıysa ya da rapor eski kurallarla üretildiyse yeniden
+    # DENETLE (metin yeniden yazılmaz). Sonra engelleyici cümleler silinir ve yayınlanır:
+    # ikinci bir denetim yok — her denetim yeni itiraz üretip taslağı kilitliyordu (K-06).
     reports = d["reports"]
-    deleted_rounds = 0
-    # Kanıt sorunu varsa: işaretli iddiaları SİL (en fazla 2 tur), sonra kapıdan yeniden geçir.
-    # Kaynaksız iddia yine yayınlanmaz (Squad kuralı) ama yazının kalanı yayına çıkabilir.
-    if removed_all or _gate_missing(reports):
-        reports = await _regate()
-    while _evidence_open(reports) and not _gate_missing(reports) and deleted_rounds < 2:
-        deleted_rounds += 1
-        await msg.edit_text(f"✂️ Kaynaksız iddialar siliniyor (tur {deleted_rounds}/2)...", parse_mode="Markdown")
-        changed = await loop.run_in_executor(None, delete_evidence_round, post, reports)
-        if not changed:
-            break
-        reports = await _regate()
-    still = _evidence_open(reports)
-    gate_missing = _gate_missing(reports)
+    links = {l: await loop.run_in_executor(None, get_internal_links, l) for l in ("tr", "en")}
+    langs = [l for l in ("tr", "en") if post.get(l) and post[l].get("content")]
+    if removed_all or any(not reports.get(l, {}).get("gate_ran") or
+                          reports[l].get("v") != SQ.GATE_VERSION for l in langs):
+        await msg.edit_text(f"🧭 `{key}` Squad kapısında denetleniyor _(1-2 dk)_...", parse_mode="Markdown")
+        reports = await loop.run_in_executor(None, lambda: squad_gate_post(
+            post, post["tr"].get("title") or key, post.get("en", {}).get("title") or key,
+            "", "", links["tr"], links["en"], fix=False))
+    gate_missing = any(not reports.get(l, {}).get("gate_ran") for l in langs)
+    cut, still = [], []
+    if not gate_missing and reports["verdict"] != "READY":
+        await msg.edit_text("✂️ Kanıtsız cümleler çıkarılıyor...", parse_mode="Markdown")
+        cut, still = await loop.run_in_executor(None, clear_blockers, post, reports, links)
     if still or gate_missing:
+        for l in langs:   # rapor artık yalnızca gerçekten kalanları göstersin
+            reports[l]["open_items"] = [i for i in reports[l]["open_items"]
+                                        if any(i.get("quote") == x.get("quote") and i["code"] == x["code"]
+                                               for x in still)]
         d["post"], d["reports"] = post, reports
+        data = _load_pending_posts()
         data[key] = d; _save_pending_posts(data)
-        why = "kapı çalışmadı" if gate_missing else "kanıt sorunları silme turlarından sonra da kaldı"
+        why = ("kapı çalışmadı (API hatası), birazdan tekrar `/yayinla`" if gate_missing else
+               "aşağıdaki ⛔ cümleler otomatik çıkarılamadı")
         num = _pending_keys(data).index(key) + 1
         await msg.edit_text(
-            f"{squad_report_text(reports)}\n\n⛔ Yayınlanmadı — {why}. "
-            f"Kanıt sorunları kabul edilemez (Squad kuralı). Taslağı düzeltmek için: "
-            f"`/revize {num} <ne değişsin>` · sonra `/yayinla`",
+            f"{squad_report_text(reports)}\n\n⛔ Yayınlanmadı — {why}.\n"
+            f"Elle düzeltmek için: `/revize {num} <ne değişsin>`",
             parse_mode="Markdown")
         await send_draft_files(u, post)
         return
-    for lang in ("tr", "en"):
-        if post.get(lang) and post[lang].get("content"):
-            _validate_frontmatter(post[lang]["content"], lang.upper())
+    for lang in langs:
+        _validate_frontmatter(post[lang]["content"], lang.upper())
 
     ok_tr, ok_en = await loop.run_in_executor(None, publish_post, post, d["kind"],
                                               d.get("meta", {}).get("prefix", "blog"))
     if ok_tr:
+        data = _load_pending_posts()
         data.pop(key, None); _save_pending_posts(data)
-    rem = ("\n\n✂️ Çıkarılan işaretli cümleler:\n" + "\n".join(f"• {r}" for r in removed_all[:10])) \
+    removed_all += cut
+    rem = ("\n\n✂️ Çıkarılan cümleler:\n" + "\n".join(f"• {_tg_safe(r, 140)}" for r in removed_all[:10])) \
         if removed_all else ""
+    if len(removed_all) > 10:
+        rem += f"\n• … +{len(removed_all) - 10} cümle"
     status = "✅ Yayınlandı (senin onayınla)" if ok_tr else "⚠️ Push başarısız"
-    open_left = sum(len(reports.get(l, {}).get("open_items", [])) for l in ("tr", "en"))
-    warn = f"\n⚠️ {open_left} kanıt dışı açık madde kabul edilerek yayınlandı." if open_left else ""
-    if deleted_rounds:
-        warn += f"\n✂️ Kaynaksız iddialar silinerek yayınlandı ({deleted_rounds} tur)."
+    notes = sum(len(reports.get(l, {}).get("advisory", [])) for l in langs)
+    warn = f"\n📝 {notes} kalite notu vardı (engel değil)." if notes else ""
     await msg.edit_text(f"{status}\n🇹🇷 `{post['tr']['slug']}`{warn}{rem}", parse_mode="Markdown")
 
 
@@ -2019,16 +2037,12 @@ Tam olarak şu formatta döndür (başka hiçbir şey ekleme):
 ===TR_END==="""
 
         tr_raw = await loop.run_in_executor(None, lambda: _claude_create(
-            model=MODEL, max_tokens=8000,
+            model=MODEL, max_tokens=16000,
             system=SYSTEM,
             messages=[{"role": "user", "content": tr_prompt}]
         ).content[0].text.strip())
 
-        tr_match = re.search(r"===TR_START===\s*(.*?)\s*===TR_END===", tr_raw, re.DOTALL) or \
-                   re.search(r"===TR_START===\s*(.*)", tr_raw, re.DOTALL)
-        if not tr_match:
-            return await msg.edit_text("❌ TR revize başarısız: Claude beklenen formatta yanıt vermedi.")
-        new_tr = _sanitize_frontmatter(tr_match.group(1).strip())
+        new_tr = _sanitize_frontmatter(_parse_block(tr_raw, "===TR_START===", "===TR_END===", "TR"))
 
         # ── 2. ÇAĞRI: EN revize (EN içerik varsa) ───────────────────────────
         new_en = None
@@ -2049,15 +2063,12 @@ Respond in exactly this format (nothing else):
 ===EN_END==="""
 
             en_raw = await loop.run_in_executor(None, lambda: _claude_create(
-                model=MODEL, max_tokens=8000,
+                model=MODEL, max_tokens=16000,
                 system=SYSTEM,
                 messages=[{"role": "user", "content": en_prompt}]
             ).content[0].text.strip())
 
-            en_match = re.search(r"===EN_START===\s*(.*?)\s*===EN_END===", en_raw, re.DOTALL) or \
-                       re.search(r"===EN_START===\s*(.*)", en_raw, re.DOTALL)
-            if en_match:
-                new_en = _sanitize_frontmatter(en_match.group(1).strip())
+            new_en = _sanitize_frontmatter(_parse_block(en_raw, "===EN_START===", "===EN_END===", "EN"))
 
         if draft_key:
             await _gate_and_update_draft(u, msg, draft_key, new_tr, new_en)
@@ -2184,11 +2195,7 @@ Tam olarak şu formatta döndür (başka hiçbir şey ekleme):
             messages=[{"role": "user", "content": tr_prompt}]
         ).content[0].text.strip())
 
-        tr_match = re.search(r"===TR_START===\s*(.*?)\s*===TR_END===", tr_raw, re.DOTALL) or \
-                   re.search(r"===TR_START===\s*(.*)", tr_raw, re.DOTALL)
-        if not tr_match:
-            return await msg.edit_text("❌ TR optimize başarısız: Claude beklenen formatta yanıt vermedi.")
-        new_tr = _sanitize_frontmatter(tr_match.group(1).strip())
+        new_tr = _sanitize_frontmatter(_parse_block(tr_raw, "===TR_START===", "===TR_END===", "TR"))
 
         new_en = None
         if en_content:
@@ -2211,10 +2218,7 @@ Respond in exactly this format (nothing else):
                 messages=[{"role": "user", "content": en_prompt}]
             ).content[0].text.strip())
 
-            en_match = re.search(r"===EN_START===\s*(.*?)\s*===EN_END===", en_raw, re.DOTALL) or \
-                       re.search(r"===EN_START===\s*(.*)", en_raw, re.DOTALL)
-            if en_match:
-                new_en = _sanitize_frontmatter(en_match.group(1).strip())
+            new_en = _sanitize_frontmatter(_parse_block(en_raw, "===EN_START===", "===EN_END===", "EN"))
 
         await _gate_and_push_update(u, msg, slug, en_slug, new_tr, new_en, "optimize")
 
@@ -2836,8 +2840,7 @@ async def _run(u, topic):
                 f"{report_txt}\n\n"
                 f"📝 Taslak bekletiliyor: `{key}`\n"
                 f"• Dosyaları aşağıda gönderiyorum, okuyabilirsin.\n"
-                f"• `/yayinla` → [DATA NEEDED] işaretli cümleleri çıkarıp yayınlar "
-                f"(kanıt sorunu kaldıysa önce bir düzeltme turu daha dener).\n"
+                f"• `/yayinla` → ⛔ işaretli cümleleri çıkarıp yayınlar.\n"
                 f"• `/taslaklar` → bekleyenler",
                 parse_mode="Markdown")
             await send_draft_files(u, post)

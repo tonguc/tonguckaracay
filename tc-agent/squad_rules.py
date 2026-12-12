@@ -20,8 +20,17 @@ dosyayı da güncelle (docs/seo/KARARLAR.md'ye not düş).
 """
 
 import re
+from difflib import SequenceMatcher
 
 SQUAD_VERSION = "AI SEO Squad v6.5 — FAST profili (bot uyarlaması)"
+
+# Kapı kuralları değişince artır: eski kurallarla üretilmiş taslak raporları /yayinla'da
+# kullanılmaz, taslak yeni kurallarla yeniden denetlenir.
+GATE_VERSION = 2
+
+# Yayını YALNIZCA bunlar durdurur (K-06): uydurma/kaynaksız bilgi, çelişki, gerçek YMYL
+# ya da garanti iddiası. B1/B2/V1/F1 gibi kalite notları gösterilir ama engellemez.
+HARD_CODES = {"E1", "E2", "E3", "E4", "V2", "G1", "G2"}
 
 # ── 1. SİSTEM TALİMATINA EKLENEN KURALLAR ────────────────────────────────────
 
@@ -99,11 +108,13 @@ STATIC_ROUTES = {
     "tr": {"/", "/iletisim", "/hakkimda", "/blog", "/projeler", "/ai-egitimi",
            "/hizmetler/seo-danismanligi", "/hizmetler/geo-optimizasyonu",
            "/hizmetler/ui-ux-tasarim", "/hizmetler/online-reklamcilik",
-           "/hizmetler/yapay-zeka-cozumleri", "/hizmetler/sosyal-medya-yonetimi"},
+           "/hizmetler/yapay-zeka-cozumleri", "/hizmetler/sosyal-medya-yonetimi",
+           "/urunler", "/urunler/auditpro", "/urunler/finance-os", "/audit", "/squad"},
     "en": {"/en", "/en/contact", "/en/about", "/en/blog", "/en/case-studies", "/en/ai-training",
            "/en/services/seo-consulting", "/en/services/geo-optimization",
            "/en/services/ui-ux-design", "/en/services/online-advertising",
-           "/en/services/ai-solutions", "/en/services/social-media-management"},
+           "/en/services/ai-solutions", "/en/services/social-media-management",
+           "/en/products", "/en/products/auditpro", "/en/products/finance-os", "/en/audit", "/en/squad"},
 }
 
 FABRICATED_EXPERIENCE = [
@@ -125,6 +136,8 @@ FILLER_TR = [r"\bgünümüzde\b", r"herkesin bildiği gibi", r"olarak bilinmekte
 
 MARKER_RE = re.compile(r"\[(DATA NEEDED|PLACEHOLDER|LINK TO VERIFY)[^\]]*\]")
 YEAR_RE = re.compile(r"\b20[12]\d\b")
+FENCE_RE = re.compile(r"^```.*?^```[^\n]*$", re.MULTILINE | re.DOTALL)
+_ABBR_RE = re.compile(r"(?:\b(?:örn|ör|vb|vs|bkz|yak|dr|no|e\.g|i\.e|etc)\.|\b\d+\.)$", re.IGNORECASE)
 
 
 def split_post(md: str) -> tuple[str, str]:
@@ -160,7 +173,8 @@ def deterministic_checks(md: str, lang: str, allowed_slugs: list[str] | None = N
     if YEAR_RE.search(title) or YEAR_RE.search(slug):
         add("A-YEAR", "fix", "title veya slug'da yıl var")
 
-    if re.search(r"^#\s+\S", body, re.MULTILINE):
+    prose = FENCE_RE.sub("", body)   # kod bloğundaki "# yorum" başlık değildir
+    if re.search(r"^#\s+\S", prose, re.MULTILINE):
         add("A-H1", "blocker", "gövdede H1 (# ) var — title zaten H1; gövdede ikinci H1 olur")
     if re.search(r"^##\s*(İçindekiler|Table of Contents)", body, re.MULTILINE | re.IGNORECASE):
         add("TOC", "fix", "manuel İçindekiler bölümü var (site otomatik üretiyor)")
@@ -182,6 +196,8 @@ def deterministic_checks(md: str, lang: str, allowed_slugs: list[str] | None = N
         m = re.search(pat, low)
         if m:
             add("E-EXPERIENCE", "blocker", f"uydurma deneyim kalıbı: '{m.group(0)}'")
+            issues[-1]["quote"] = next((x for ln in body.split("\n") for x in split_sentences(ln)
+                                        if re.search(pat, x.lower())), m.group(0))
             break
     if lang == "tr":
         for pat in FILLER_TR:
@@ -251,6 +267,191 @@ def strip_marked_sentences(md: str) -> tuple[str, list[str]]:
     return f"---\n{fm}\n---\n" + "\n".join(new_lines), removed
 
 
+# ── 2b. METİNDE YER BULMA VE SİLME ───────────────────────────────────────────
+# Engelleyici bulgu, yazıdan birebir alıntı göstermek zorunda. Alıntı sayesinde iddia
+# kodla bulunup silinir → /yayinla her zaman sonuca varır. (Aralık 2026: bulgular yalnızca
+# madde koduyla taşındığı için "Sorun yok" diyen G2 ve silinemeyen "kaynak yok" notları
+# bir taslağı 11 gün kilitledi.)
+
+def _norm(t: str) -> str:
+    t = re.sub(r"\]\([^)]*\)", "]", t).replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
+    return re.sub(r"[\W_]+", " ", t).strip()
+
+
+def split_sentences(line: str) -> list[str]:
+    """Satırı cümlelere böler; 'örn.', 'vb.', '3.' gibi kısaltmalardan sonra bölmez."""
+    out: list[str] = []
+    for part in re.split(r"(?<=[.!?])\s+", line):
+        if out and _ABBR_RE.search(out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
+
+
+def _quote_parts(quote: str) -> list[str]:
+    return [n for n in (_norm(p) for p in re.split(r"…|\.\.\.", quote or "")) if len(n) >= 15]
+
+
+def _hits(sentence: str, parts: list[str]) -> bool:
+    s = _norm(sentence)
+    return bool(s) and any(
+        p in s or (len(s) >= 15 and s in p) or SequenceMatcher(None, s, p).ratio() >= 0.85
+        for p in parts)
+
+
+def locate(md: str, quote: str) -> bool:
+    """Alıntı yazıda (gövde veya frontmatter) gerçekten geçiyor mu?"""
+    parts = _quote_parts(quote)
+    if not parts:
+        return False
+    full = _norm(md)
+    return any(p in full for p in parts) or any(
+        _hits(x, parts) for ln in md.split("\n") for x in split_sentences(ln))
+
+
+def normalize_issues(raw: list, md: str) -> list[dict]:
+    """Denetçi modelin bulgularını süzer. Şiddeti model değil KOD belirler:
+    - violation=false ("sorun yok", "değişiklik gerekmez") → atılır
+    - HARD_CODES + yazıda bulunan alıntı → blocker
+    - HARD_CODES ama alıntısı yazıda yok → not (gösterilir, engellemez)
+    - diğer kodlar → en fazla 'fix' (kalite notu)"""
+    out = []
+    for i in raw or []:
+        if not isinstance(i, dict) or i.get("violation") is not True:
+            continue
+        code = str(i.get("code", "?")).strip().upper()
+        sev = i.get("severity")
+        item = {"code": code, "where": str(i.get("where", ""))[:120],
+                "detail": str(i.get("detail", ""))[:300], "fix": str(i.get("fix", ""))[:300],
+                "quote": str(i.get("quote", ""))[:600]}
+        if code in HARD_CODES and sev != "advisory":
+            if locate(md, item["quote"]):
+                item["severity"] = "blocker"
+            else:
+                item["severity"] = "advisory"
+                item["detail"] = "(metinde yeri gösterilemedi) " + item["detail"]
+        else:
+            item["severity"] = "advisory" if sev == "advisory" else "fix"
+        out.append(item)
+    return out
+
+
+def auto_repair(md: str, lang: str, allowed_slugs: list[str] | None, own_slug: str = "") -> str:
+    """Kodla kesin düzelen şeyleri modele bırakmaz: gövdede H1 → H2, listede olmayan iç
+    link ve kendine link → düz metin. Kod bloklarına dokunmaz."""
+    fm, body = split_post(md)
+    if not fm:
+        return md
+    base = "" if lang == "tr" else "/en"
+    own = f"{base}/{fm_value(fm, 'slug') or own_slug}"
+    # Liste boşsa (GitHub okunamadı) linklere dokunma — hepsini silmeyelim.
+    allowed = ({f"{base}/{s}" for s in allowed_slugs} | STATIC_ROUTES[lang]) if allowed_slugs else None
+
+    def unlink(m):
+        h = m.group(2).split("#")[0].rstrip("/") or "/"
+        return m.group(1) if h == own or h not in allowed else m.group(0)
+
+    def prose(t):
+        t = re.sub(r"^#(\s+\S)", r"##\1", t, flags=re.MULTILINE)
+        return re.sub(r"(?<!!)\[([^\]]+)\]\((/[^)\s]*)\)", unlink, t) if allowed else t
+
+    out, pos = [], 0
+    for f in FENCE_RE.finditer(body):
+        out += [prose(body[pos:f.start()]), f.group(0)]
+        pos = f.end()
+    out.append(prose(body[pos:]))
+    return f"---\n{fm}\n---\n" + "".join(out)
+
+
+def _drop_empty_headings(body: str) -> str:
+    """Altı tamamen boşalan başlıkları kaldırır (alt başlığı olan üst başlık kalır)."""
+    blocks = body.split("\n")
+    changed = True
+    while changed:
+        changed, fenced = False, False
+        for i, ln in enumerate(blocks):
+            if ln.startswith("```"):
+                fenced = not fenced
+            m = None if fenced else re.match(r"^(#{2,6})\s+\S", ln)
+            if not m:
+                continue
+            nxt = next((x for x in blocks[i + 1:] if x.strip()), None)
+            n = re.match(r"^(#{2,6})\s", nxt) if nxt else None
+            if nxt is None or (n and len(n.group(1)) <= len(m.group(1))):
+                del blocks[i]
+                changed = True
+                break
+    return "\n".join(blocks)
+
+
+def cut_claims(md: str, issues: list[dict]) -> tuple[str, list[str], list[dict]]:
+    """Engelleyici bulguların alıntıladığı cümleleri yazıdan siler.
+    (yeni_md, silinenler, hâlâ_duranlar) döner. Title/description/başlık, tablo başlığı ve
+    giriş cevabı (ilk paragraf) silinmez → o bulgular 'hâlâ duran' olarak döner."""
+    parts = [p for i in issues for p in _quote_parts(i.get("quote", ""))]
+    fm, body = split_post(md)
+    if not parts or not fm:
+        return md, [], list(issues)
+    removed: list[str] = []
+
+    # SSS cevapları: cümleyi sil; cevap boşalırsa soru-cevap çiftini kaldır
+    out, lines, i = [], fm.split("\n"), 0
+    while i < len(lines):
+        ln = lines[i]
+        nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        a = re.match(r'^(\s*answer:\s*")(.*)("\s*)$', nxt)
+        if re.match(r"^\s*-\s*question:", ln) and a:
+            sents = split_sentences(a.group(2))
+            keep = [x for x in sents if not _hits(x, parts)]
+            removed += ["SSS: " + x for x in sents if _hits(x, parts)]
+            if keep:
+                out += [ln, a.group(1) + " ".join(keep) + a.group(3)]
+            i += 2
+            continue
+        out.append(ln)
+        i += 1
+    fm = "\n".join(out)
+    if re.search(r"^faq:\s*$", fm, re.MULTILINE) and not re.search(r"^\s*-\s*question:", fm, re.MULTILINE):
+        fm = re.sub(r"^faq:\s*$", "faq: []", fm, flags=re.MULTILINE)
+
+    new, lines, fenced = [], body.split("\n"), False
+    first = next((k for k, x in enumerate(lines) if x.strip()), -1)
+    for n, ln in enumerate(lines):
+        if n == first:
+            new.append(ln)
+            continue
+        if ln.startswith("```"):
+            fenced = not fenced
+        if fenced or ln.startswith("```") or not ln.strip() or re.match(r"^#{1,6}\s", ln):
+            new.append(ln)
+            continue
+        if ln.lstrip().startswith("|"):
+            is_head = n + 1 < len(lines) and re.match(r"^\s*\|[\s:|-]+\|?\s*$", lines[n + 1])
+            if not is_head and any(_hits(c, parts) for c in ln.strip().strip("|").split("|") + [ln]):
+                removed.append(ln.strip())
+            else:
+                new.append(ln)
+            continue
+        lead = re.match(r"^(\s*(?:[-*]|\d+\.|>)\s+)?(.*)$", ln)
+        sents = split_sentences(lead.group(2))
+        keep = [x for x in sents if not _hits(x, parts)]
+        if len(keep) == len(sents):
+            new.append(ln)
+            continue
+        removed += [x.strip() for x in sents if _hits(x, parts)]
+        # Yalnızca kalın etiket kaldıysa ("**Maliyet:**") satır anlamsızdır → komple at
+        if keep and not re.fullmatch(r"\*\*[^*]+\*\*:?", " ".join(keep).strip()):
+            new.append((lead.group(1) or "") + " ".join(keep))
+    body = re.sub(r"\n{3,}", "\n\n", _drop_empty_headings("\n".join(new)))
+    out_md = f"---\n{fm}\n---\n{body}"
+    return out_md, removed, [i for i in issues if not i.get("quote") or locate(out_md, i["quote"])]
+
+
+def word_count(md: str) -> int:
+    return len(split_post(md)[1].split())
+
+
 # ── 3. SQUAD KAPISI (ikinci Claude çağrısı) ──────────────────────────────────
 
 def gate_prompt(md: str, lang: str, primary_question: str, paa: list[str],
@@ -267,28 +468,28 @@ RAKİP BAŞLIKLARI (bilgi kazancı karşılaştırması için):
 KODUN BULDUĞU SORUNLAR:
 {ci}
 
-DENETLE:
-E1 Kaynaksız rakam: kaynağı cümlede verilmeyen her istatistik, yüzde, fiyat, süre, sayı, tarih (örnek senaryodaki açıkça varsayım olan rakamlar hariç).
-E2 Uydurma deneyim/vaka/müşteri/sonuç cümlesi.
-E3 Uydurma veya şüpheli kaynak, kurum, rapor, alıntı; var olduğundan emin olunamayan dış link.
-E4 Doğrulanamayan tarihli platform iddiası (Google güncellemesi adı/tarihi, özellik davranışı).
-A1 Gövde ilk 1–3 cümlede ana soruya doğrudan cevap veriyor mu?
-B1 Ana sorunun cevaplanmamış kritik alt soruları (fan-out boşlukları).
-B2 Alıntılanabilir cümle sayısı (tam fikir, açık özne, kaynaklı/doğrulanmış) ≥3 mü?
-B3 Bilgi kazancı: rakiplerde olmayan gerçek katkı ne? Yoksa "yok".
-V1 Tekrar: aynı cümle/iddia giriş, SSS cevapları ve sonuçta tekrar mı?
-V2 Tutarsızlık: aynı konuda bölümler arası çelişen rakam/iddia.
-F1 SSS soruları gerçek soru mu (listeden ya da doğal arama biçiminde), cevaplar gövdeyi kopyalıyor mu?
-G1 YMYL iddiası (sağlık/hukuk/finans/güvenlik) var mı; varsa kurum kaynağı ve "uzmanınız karar verir" notu var mı?
-G2 Abartılı reklam dili: "en iyi", "garanti", "kesin sonuç" gibi kanıtsız üstünlük/garanti.
+GENİŞ BAK: Yazıyı bir bütün olarak, ana soruyu soran okuyucunun gözünden değerlendir. Soru tek: "Bu yazı okuyucuya doğru ve işe yarar bir cevap veriyor mu?" Eksik aramak için eksik üretme; iyi bir yazıda issues boş olabilir. Sorun olmayan şeyi ("sorun yok", "değişiklik gerekmez", "risk düşük") LİSTELEME.
 
-SEVERITY:
-- blocker: E1, E2, E3, E4, V2, G1-eksik, G2 — yayına çıkamaz, düzeltilmeli
-- fix: A1, B1, B2<3, V1, F1 — düzeltilmeli
-- advisory: B3 yok, üslup
+YAYINI DURDURAN SORUNLAR (severity: blocker) — yalnızca yazıda somut bir cümle bunu yapıyorsa; "quote" alanına o cümleyi BİREBİR kopyala:
+E1 Kaynaksız olgusal rakam: dış dünya hakkında, kaynağı belirtilmeyen istatistik, yüzde, piyasa fiyatı, araştırma sonucu. SAYILMAZ: yazının kendi önerisi veya karar kuralı ("3 varyasyon hazırlayın", "7 gün bekleyin"), adım/madde sayıları, örnek senaryo ve şablon rakamları, matematik, herkesçe bilinen teknik tanımlar.
+E2 Yazarın/firmanın yaşanmış gibi sunduğu uydurma deneyim, müşteri, vaka veya sonuç. SAYILMAZ: varsayımsal olduğu belli örnekler.
+E3 Var olmayan ya da uydurma görünen rapor, çalışma, alıntı, kurum veya link. SAYILMAZ: resmi yardım/doküman sayfasına adıyla yönlendirme.
+E4 Yanlış olduğu bilinen ya da kaynaksız verilen TARİHLİ/ADLI platform iddiası (güncelleme adı, tarih, kesin limit). SAYILMAZ: "değişebilir, yardım sayfasından kontrol edin" diyen ihtiyatlı ifade, platformun herkesçe bilinen genel işleyişi.
+V2 Birbiriyle gerçekten çelişen iki ifade (quote: yanlış/zayıf olan).
+G1 Kişiye özel ya da kesin hüküm veren sağlık/hukuk/vergi/finans/güvenlik tavsiyesi veya iddiası ("bu gideri vergiden düşersiniz", "ilacı bırakın"). SAYILMAZ: bu alanların adının geçmesi, "uzmanınıza/mali müşavirinize danışın" yönlendirmesi, kurum linki verilmemiş genel uyarı.
+G2 Okuyucuya açıkça GARANTİ edilen sonuç ("satışlarınız kesin artar") ya da bir ürün/firma için kanıtsız "en iyi / 1 numara" iddiası. SAYILMAZ: uzman görüşü, öncelik sıralaması ve neden-sonuç açıklaması ("sonuç bütçeden çok kuruluma bağlıdır"), "garanti vermeyin" uyarısı, kötü örnek olarak gösterilen ifade, prompt/şablon içindeki yasaklı kelime listesi.
+
+KALİTE NOTLARI (severity: fix; yayını durdurmaz) — toplam en fazla 4, yalnızca okuyucuyu gerçekten etkileyen:
+A1 Gövde ilk 1–3 cümlede ana soruya doğrudan cevap vermiyor.
+B1 Ana sorunun cevabı onsuz işe yaramayacak TEMEL bir alt soru hiç cevaplanmamış. "Yüzeysel geçmiş", "PAA listesi verilmemiş", "şu da eklenebilir" B1 DEĞİLDİR; yan konular başka yazının işidir.
+B2 Tek başına anlaşılır, açık özneli cümle sayısı 3'ün altında.
+V1 Aynı cümle veya paragraf neredeyse kelimesi kelimesine tekrar ediyor. Bir konunun özet olarak yeniden anılması tekrar değildir.
+F1 SSS sorusu gerçek soru değil ya da cevabı gövdeden kopyalanmış.
+
+ALANLAR: violation = gerçekten düzeltilmesi gereken bir sorun mu (değilse maddeyi hiç yazma) · quote = yazıdan birebir cümle (blocker'da zorunlu, notlarda boş olabilir) · information_gain = rakiplerde olmayan katkı, tek satır ya da "yok" (issues'a yazma).
 
 SADECE ŞU JSON'U DÖN (başka metin yok):
-{{"issues":[{{"code":"E1","severity":"blocker","where":"bölüm/cümlenin başı","detail":"ne yanlış","fix":"nasıl düzeltilir (rakamı sil / kaynağını yaz / cümleyi kaldır)"}}],
+{{"issues":[{{"code":"E1","severity":"blocker","violation":true,"quote":"yazıdan birebir cümle","where":"bölüm","detail":"ne yanlış","fix":"nasıl düzeltilir"}}],
 "citable_count":0,"information_gain":"tek satır veya yok","ymyl":false}}
 
 YAZI:
@@ -309,6 +510,8 @@ DÜZELTME KURALLARI:
 - Listede olmayan iç linkleri kaldır (anchor metni düz metin olarak kalsın).
 - title 30–60, description 70–160 karakter.
 - Frontmatter YAML geçerli kalsın: çift tırnaklı değerlerin içinde düz " kullanma.
+- YAZIYI UZATMA: yeni bölüm açma; eksik bir cevap varsa ilgili bölüme en fazla 2–3 cümle ekle. Tekrarı, tekrar eden cümleyi silerek düzelt.
+- Yazının kendi düzeninden söz etme ("bu uyarılar burada toplanmıştır", "yukarıdaki bölüme dönün" gibi cümleler YASAK); kaynak eksikliğini "yardım sayfasından doğrulayın" cümlelerini çoğaltarak kapatma.
 
 SORUNLAR:
 {lst}
@@ -325,36 +528,7 @@ YAZI:
 {md}"""
 
 
-def delete_prompt(md: str, lang: str, issues: list[dict]) -> str:
-    """Kanıt sorunu kalan iddiaları SİLDİRİR (yumuşatma/kaynak ekleme yok).
-    /yayinla'nın son çaresi: kaynak gösterilemiyorsa iddia yayınlanmaz (Squad kuralı),
-    ama yazının geri kalanı yayına çıkabilir."""
-    lst = "\n".join(f"- [{i['code']}] {i.get('where','')}: {i['detail']}" for i in issues)
-    return f"""Aşağıdaki {lang.upper()} blog yazısında AI SEO Squad kapısı şu iddiaları kaynaksız / doğrulanamaz buldu. Squad kuralı: kaynak gösterilemeyen iddia YAYINLANMAZ. Kaynak bulmak senin görevin DEĞİL — görevin bu iddiaları yazıdan SİLMEK.
-
-SİLME KURALLARI:
-- Her işaretli iddiayı içeren cümleyi tamamen sil (gövdede ve frontmatter faq cevaplarında).
-- Cümleyi yeniden yazma, yumuşatma, 'genellikle / bazı / belirtilir' gibi ifadelerle sulandırma — SİL.
-- Yeni kaynak, link, rakam, iddia EKLEME.
-- İşaretli genel yardım merkezi / kök domain linklerini kaldır; link tek başına bir cümleyse cümleyi sil.
-- Silme sonrası anlamsız kalan paragrafı, tamamen boşalan bölümün başlığını da sil.
-- faq'ta cevabı tamamen silinen soru-cevap çiftini kaldır.
-- Başka hiçbir şeye dokunma: frontmatter alanları (slug, translationSlug, date, image, title, description, category, tags), işaretlenmemiş cümleler ve iç linkler aynen kalır.
-- Frontmatter YAML geçerli kalsın: çift tırnaklı değerlerin içinde düz " kullanma.
-
-SİLİNECEK İDDİALAR:
-{lst}
-
-Tam olarak şu formatta döndür:
-===FIX_START===
-(iddiaları silinmiş markdown, frontmatter dahil)
-===FIX_END===
-
-YAZI:
-{md}"""
-
-
 VERDICT_LABELS = {
     "READY": "✅ Yayına hazır (Squad kapısı geçti)",
-    "HOLD": "⏸ İnsan incelemesi gerekli — yayınlanmadı",
+    "HOLD": "⏸ Yayını durduran sorun var — taslak olarak bekliyor",
 }
