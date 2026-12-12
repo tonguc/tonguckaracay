@@ -161,3 +161,5 @@ Sabit bir süre geçtiği için değil, olgular değiştiğinde inceleyin. Ürü
 Tonguç Karaçay, dijital pazarlama ve analitik rehberlerini kanıt odaklı bir editoryal süreçle yayınlar. Bu sayfadaki iddialar, bağlı birincil kaynaklarla veya açıkça tarif edilen ölçüm yöntemleriyle sınırlıdır. Ayrıntılar için [Hakkımda sayfasını](/hakkimda) inceleyin.
 
 GEO çalışması, dış bir cevap sistemini kontrol etme vaadi olarak değil; disiplinli yayıncılık ve ölçüm pratiği olarak ele alındığında daha sağlamdır.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

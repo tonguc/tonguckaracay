@@ -39,3 +39,5 @@ UX tasarımında veri kullanımı önemlidir. UX Designer, veri temelli değişi
 Google Analytics verileri, A/B testleri ve kullanıcı geri bildirimleri ile birleştirildiğinde, kullanıcı deneyimini sürekli iyileştirmek için güçlü bir temel oluşturur.
 
 Detaylı bilgi için [UI-UX tasarım hizmetlerimize](/hizmetler/ui-ux-tasarim) göz atın.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

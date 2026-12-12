@@ -133,3 +133,5 @@ If your team will build the MCP workflow, [AI training](/en/ai-training)
 provides a practical starting point. For permission testing, draft and publish
 gates, integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -102,3 +102,5 @@ If your team will build the workflow, [AI training](/en/ai-training) provides a
 practical starting point. If you need process discovery, a controlled pilot,
 integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -105,3 +105,5 @@ Google's [data-driven attribution documentation](https://support.google.com/goog
 5. Record the decision, date, approver and rollback threshold.
 
 Publishable evidence is not a perfect-looking score or an undocumented anecdote. It is a reproducible experiment record tied to a verified business outcome and bounded to the account, market and dates actually observed.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

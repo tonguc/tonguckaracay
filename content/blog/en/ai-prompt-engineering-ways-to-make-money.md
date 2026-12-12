@@ -105,3 +105,5 @@ The US Federal Trade Commission explains that covered business-opportunity earni
 6. Deliver versioned instructions and a regression test.
 
 The durable asset is the combination of task knowledge, evaluation, controls and documentation. A prompt string without those elements is not a reliable business result.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -185,3 +185,5 @@ Ekibiniz maliyet ve kalite testlerini kendi yürütecekse [AI eğitimi](/ai-egit
 uygulamalı bir başlangıç sunar. Mevcut kullanımı ölçmek, aday mimariyi pilotta
 karşılaştırmak ve entegrasyonu yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

@@ -100,3 +100,5 @@ AI is most useful here not as a trend oracle, but as a way to organize dated evi
 ## From guide to implementation
 
 If your team will build the research and publishing workflow, [AI training](/en/ai-training) provides a practical starting point. To pilot dated data collection, human approval, platform integration, and measurement, review [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

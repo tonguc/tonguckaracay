@@ -101,3 +101,5 @@ If your team will build the agent workflow, [AI training](/en/ai-training)
 provides a practical starting point. For permission design, a controlled pilot,
 integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

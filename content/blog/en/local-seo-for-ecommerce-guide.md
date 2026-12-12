@@ -103,3 +103,5 @@ Use an implementation date and change log. Compare the same locations and outcom
 5. Measure verified business outcomes, not rank screenshots alone.
 
 A defensible local SEO result names the locations, dates, changes, denominator and business outcome. It does not promise a position, traffic increase or completion date.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

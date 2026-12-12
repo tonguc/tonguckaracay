@@ -91,3 +91,5 @@ Sonucu seçerken yalnız platform içi mikro dönüşüme bakmayın. Nitelikli l
 5. Kararı, tarihi, onaylayıcıyı ve geri alma eşiğini kaydedin.
 
 Kampanya optimizasyonunun yayınlanabilir kanıtı, tek bir puan veya belgesiz vaka değil; yeniden üretilebilir deney kaydı ve doğrulanmış iş sonucudur.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

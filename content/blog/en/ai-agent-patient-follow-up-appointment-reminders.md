@@ -157,3 +157,5 @@ practical starting point. For data classification, a controlled pilot,
 integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions). Healthcare
 workflows still require separate legal and security review.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -161,3 +161,5 @@ Review when the facts change, not merely because a fixed interval elapsed. Relev
 Tonguç Karaçay publishes digital marketing and analytics guidance with an evidence-first editorial process. Claims in this page are limited to the linked primary sources or explicitly described measurement methods. Learn more on the [About page](/en/about).
 
 GEO work is strongest when it is treated as disciplined publishing and measurement, not a promise to control an external answer system.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

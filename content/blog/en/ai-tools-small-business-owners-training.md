@@ -118,3 +118,5 @@ This page does not announce a training outcome in advance. The first study estab
 ## The next step after this guide
 
 Review the [AI training page](/en/ai-training) for the applied program and participation options. If the need is process discovery, a controlled pilot, integration, and maintenance rather than training, start with [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

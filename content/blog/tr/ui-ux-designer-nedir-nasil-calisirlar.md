@@ -29,3 +29,5 @@ Diğer taraftan UI Designer'ın tüm görsel öğeler arasında tutarlılık sa�
 UI Designer'lar geliştirme ekipleriyle işin mutfağında çalışır. Tasarımlarını devredilir duruma getirene kadar çalışır ve sürecin sonuna kadar ilerler. Görsel arayüz düzenleri, stillerine uygun görsel tasarımlar, yazı tipleri, renk şemaları ve düğmeleri hazırlamayı içeren iş akışlarıyla, uygulama alanlarının görsel kalitesinden sorumludur.
 
 Detaylı bilgi için [UI-UX tasarım hizmetlerimize](/hizmetler/ui-ux-tasarim) göz atın.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

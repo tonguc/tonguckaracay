@@ -102,3 +102,5 @@ Ekibiniz bu iş akışını kendi kuracaksa [AI eğitimi](/ai-egitimi) uygulamal
 bir başlangıç sunar. Süreç analizi, kontrollü pilot, entegrasyon ve bakımı
 proje olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

@@ -107,3 +107,5 @@ Değerlendirici, mümkünse model adını görmemelidir. Bir modelin ilk koşusu
 Bir model veya mimari için tasarruf iddiası yayımlamadan önce görev kümesini, tarih aralığını, model kimliklerini, fiyat kaynağını, token sayaçlarını, kabul rubriğini, insan emeğini ve hariç tutulan kalemleri açıklayın. Tek bir pilotu bütün KOBİ'lere veya sektörlere genellemeyin.
 
 Doğru karar, en düşük fiyat etiketini bulmak değil; kaynakları izlenebilir, kalitesi kabul edilmiş ve toplam maliyeti yeniden hesaplanabilir iş akışını seçmektir.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

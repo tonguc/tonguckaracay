@@ -100,3 +100,5 @@ Yapay zekanın en yararlı rolü trend ilan etmek değil, tarihli kanıtları d�
 ## Rehberden uygulamaya
 
 Ekibiniz araştırma ve yayın akışını kendi kuracaksa [AI eğitimi](/ai-egitimi) uygulamalı bir başlangıç sunar. Tarihli veri toplama, insan onayı, platform entegrasyonu ve ölçümü pilot olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri) inceleyin.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

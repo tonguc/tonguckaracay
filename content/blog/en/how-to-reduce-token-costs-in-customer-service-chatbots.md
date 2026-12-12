@@ -184,3 +184,5 @@ If your team will run the cost and quality tests, [AI training](/en/ai-training)
 provides a practical starting point. To measure current usage, compare a
 candidate architecture in a pilot, and deliver the integration, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

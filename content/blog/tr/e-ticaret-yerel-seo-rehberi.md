@@ -101,3 +101,5 @@ Uygulama tarihi ve değişiklik günlüğü tutun. Aynı konumları ve sonuç ta
 5. Tek başına sıralama ekranı yerine doğrulanmış iş sonucunu ölçün.
 
 Savunulabilir yerel SEO sonucu; konumları, tarihleri, değişiklikleri, paydayı ve iş sonucunu açıklar. Sıra, trafik artışı veya tamamlanma süresi vaat etmez.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

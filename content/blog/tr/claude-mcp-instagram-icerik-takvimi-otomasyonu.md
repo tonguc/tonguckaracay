@@ -133,3 +133,5 @@ Ekibiniz MCP tabanlı akışı kendi kuracaksa [AI eğitimi](/ai-egitimi)
 uygulamalı bir başlangıç sunar. Yetki testi, taslak/yayın kapısı,
 entegrasyon ve bakımı proje olarak yürütmek için [KOBİ'ler için AI
 otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri) inceleyin.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

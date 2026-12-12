@@ -109,3 +109,5 @@ Streaming can improve perceived latency, but it does not by itself prove a lower
 Before publishing a savings claim, disclose the task set, dates, model IDs, pricing-source snapshot, token counters, acceptance rubric, human labor and excluded charges. Report uncertainty and failed attempts. Do not generalize one pilot to every company or workload.
 
 The goal is not to crown the cheapest label. It is to choose a workflow whose sources are traceable, quality is accepted and total cost can be recalculated.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

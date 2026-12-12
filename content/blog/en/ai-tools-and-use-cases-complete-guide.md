@@ -298,3 +298,5 @@ Main risks include data privacy concerns, potential bias in AI outputs, over-rel
 
 ### How long does it take to see ROI from AI tool implementation?
 ROI timeline varies by use case and implementation complexity. Simple AI tools like chatbots or content generators show returns within one to three months. CRM and marketing automation AI typically delivers measurable ROI within three to six months. Complex enterprise AI implementations may require twelve to twenty-four months before achieving positive returns on investment.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -106,3 +106,5 @@ If your team will build the source schema and approval workflow,
 [AI training](/en/ai-training) provides a practical starting point. To pilot
 product data, drafting, human approval, and commerce-system integration, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

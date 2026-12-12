@@ -109,3 +109,5 @@ Containerization can make application packaging portable, but persistent data, s
 5. Approve only when performance, accepted-task cost and restore tests pass.
 
 Publish a hosting result only with the tested configuration, workload, dates, evaluation set and limitations. Do not generalize one environment's result to every AI agent.
+
+If you would like help applying this to your own business, [get in touch](/en/contact).

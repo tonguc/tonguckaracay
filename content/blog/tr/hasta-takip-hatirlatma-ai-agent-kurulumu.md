@@ -156,3 +156,5 @@ Ekibiniz bu iş akışını kendi kuracaksa [AI eğitimi](/ai-egitimi) uygulamal
 bir başlangıç sunar. Veri sınıflandırması, kontrollü pilot, entegrasyon ve
 bakımı proje olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin. Sağlık iş akışları ayrı hukuk ve güvenlik incelemesi gerektirir.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

@@ -103,3 +103,5 @@ Test seti yalnız kolay örneklerden oluşmamalıdır. Belirsiz, uzun, eksik ve 
 6. Geçmeyen aracı ölçeklemeyin; geçen sürüm için değişiklik kaydı tutun.
 
 Yayınlanabilir bir sonuç; araç ve sürümü, test tarihi, görev tanımı, payda, kabul kuralı, insan emeği ve sınırlamaları içerir. Bu alanlar yoksa kesin verimlilik yüzdesi yayımlamayın.
+
+Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
