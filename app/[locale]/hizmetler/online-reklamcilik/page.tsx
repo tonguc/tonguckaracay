@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Target, TrendingUp, DollarSign, Users, BarChart3, RefreshCw, Search, Play, ShoppingCart, Smartphone, Clock, AlertTriangle, Eye, Zap, Building2, Briefcase, HeartPulse, Scale, Utensils, MousePointer } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "Google Ads Uzmanı | AI Destekli Reklam Yönetimi | Tonguç Karaçay",
     description: "Google Ads, Meta ve YouTube reklam yönetimi: AI destekli hedefleme, kreatif testleri ve dönüşüm takibi. ROAS odaklı kampanyalar, her lira ölçülür.",
     type: "website",

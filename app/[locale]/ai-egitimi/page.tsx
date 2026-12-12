@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { aiProjects, findAiProject, type AiProject } from "@/lib/ai-projects";
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "Yapay Zeka Eğitimi (Bireysel & Kurumsal) | Tonguç Karaçay",
     description: "İşinize özel yapay zeka eğitimi: ChatGPT, Claude ve otomasyonla içerik, reklam ve operasyonu hızlandıran sistemler kurmayı öğrenin. Kurumsal ve bireysel.",
     url: 'https://tonguckaracay.com/ai-egitimi',

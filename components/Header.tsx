@@ -159,12 +159,9 @@ export default function Header() {
 
   return (
     <>
-      {/* Top Accent Line */}
-      <div className="fixed top-0 left-0 right-0 h-1 z-50" />
-      
-      <header className={`fixed top-1 left-0 right-0 z-50 transition-all duration-500 ${
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-surface-darker/95 border-b border-white/10 py-3"
+          ? "bg-surface-darker border-b border-white/10 py-3"
           : "bg-surface-darker border-b border-white/5 py-5"
       }`}>
       <div className="container-custom">

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import Image from "next/image";
 import { setRequestLocale } from 'next-intl/server';
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "UX Consultant | UI/UX Design & CRO | Tonguç Karaçay",
     description: "Conversion-focused UX consulting and UI/UX design, backed by Turkish Airlines and BMW work: friction-free flows, CRO and user testing that drive sales.",
     type: "website",

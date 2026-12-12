@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Bot, Brain, Zap, MessageSquare, Database, Cpu, FileText, Image, Code, Settings, AlertTriangle, Clock, TrendingUp, Users, Building2, ShoppingCart, Briefcase, HeartPulse, Lightbulb, Workflow } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "AI Automation Consultant for SMBs | Tonguç Karaçay",
     description: "AI automation consulting for SMBs: AI chatbots, content and process automation, measurable pilots and team training. Human-approved, measurable AI workflows.",
     type: "website",

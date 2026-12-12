@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Target, TrendingUp, DollarSign, Users, BarChart3, RefreshCw, Search, Play, ShoppingCart, Smartphone, Clock, AlertTriangle, Eye, Zap, Building2, Briefcase, HeartPulse, Scale, Utensils, MousePointer } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "Google Ads Management Services | AI-Powered PPC | Tonguç Karaçay",
     description: "Google Ads, Meta and YouTube ads management with AI-assisted targeting, creative testing and conversion tracking. ROAS-focused campaigns, every dollar measured.",
     type: "website",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import AiProjectDetail from "@/components/cases/AiProjectDetail";
@@ -20,7 +21,7 @@ export async function generateMetadata({params:{locale,slug}}:Props):Promise<Met
     title:p.title[loc]+" | Tonguç Karaçay",
     description,
     alternates: {canonical:locale==="tr"?tr:en,languages:{"tr":tr,"en":en,"x-default":en}},
-    openGraph:{title:p.title[loc],description}
+    openGraph:{ images: [ogImage[loc]],title:p.title[loc],description}
   };
 }
 export default function Page({params:{locale,slug}}:Props){

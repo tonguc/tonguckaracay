@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import AboutPage from "@/components/about/AboutPage";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
       "x-default": "https://tonguckaracay.com/en/about",
     },
   },
-  openGraph: { title, description, type: "profile" },
+  openGraph: { images: [ogImage.en], title, description, type: "profile" },
 };
 
 type Props = { params: { locale: string } };

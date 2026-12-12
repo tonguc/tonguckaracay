@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Share2, Users, Calendar, TrendingUp, MessageCircle, BarChart3, Instagram, Youtube, Linkedin, Twitter, Video, Image, PenTool, Target, Clock, AlertTriangle, Heart, Eye, Building2, ShoppingCart, Briefcase, Utensils, HeartPulse } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "Social Media Management Services | Tonguç Karaçay",
     description: "Social media management services: strategy, AI-assisted content, posting calendar and community management on Instagram, TikTok and LinkedIn.",
     type: "website",

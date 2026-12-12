@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Sparkles, FileSearch, Quote, ListChecks, ShieldCheck, BarChart3, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "Generative Engine Optimization (GEO) Services | Tonguç Karaçay",
     description: "GEO services to get your brand cited and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Measurable visibility in AI search.",
     type: "website",

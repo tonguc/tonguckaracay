@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import ContactLinkAnalytics from "@/components/ContactLinkAnalytics";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnFunnel from "@/components/HideOnFunnel";
+import { ogImage } from "@/lib/og-image";
 
 const GA_ID = "G-0YHTLZPKKZ";
 
@@ -16,6 +17,10 @@ type Props = {
   children: React.ReactNode;
   params: { locale: string };
 };
+
+// Yalnızca tr/en geçerli. Aksi halde /favicon.ico, /yok.png gibi middleware'in atladığı
+// adresler locale sanılıp 404 yerine 500 dönüyordu.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -46,15 +51,13 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
     openGraph: {
       type: "website",
       locale: locale === 'tr' ? "tr_TR" : "en_US",
-      url: url,
       siteName: "Tonguç Karaçay",
-      title: t.title,
-      description: t.description,
+      images: [locale === 'tr' ? ogImage.tr : ogImage.en],
     },
+    // title/description/url burada verilmez: verilirse kendi openGraph'ı olmayan her sayfa
+    // paylaşımda ana sayfa gibi görünür. Next.js boş alanları sayfanın title'ından doldurur.
     twitter: {
       card: "summary_large_image",
-      title: t.title,
-      description: t.description,
     },
     robots: {
       index: true,

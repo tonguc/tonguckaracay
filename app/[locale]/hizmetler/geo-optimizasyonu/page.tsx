@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Sparkles, FileSearch, Quote, ListChecks, ShieldCheck, BarChart3, Clock, Users, AlertTriangle, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "GEO Danışmanlığı | ChatGPT'de Görünür Olun | Tonguç Karaçay",
     description: "Markanızın ChatGPT, Gemini, Perplexity ve Google AI Overviews'da kaynak gösterilip önerilmesi için GEO danışmanlığı. Yapay zeka SEO'su ile görünürlük.",
     type: "website",

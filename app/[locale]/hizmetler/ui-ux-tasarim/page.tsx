@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import Image from "next/image";
 import { setRequestLocale } from 'next-intl/server';
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "UI/UX Tasarım ve Dönüşüm Optimizasyonu | Tonguç Karaçay",
     description: "Türk Hava Yolları ve BMW deneyimiyle dönüşüm odaklı UI/UX tasarım: sürtünmeyi kaldıran akışlar, CRO ve kullanıcı testi. Mevcut ziyaretçiden daha fazla satış.",
     type: "website",

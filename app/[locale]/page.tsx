@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import { setRequestLocale } from "next-intl/server";
 import FeaturedPost from "@/components/home/FeaturedPost";
 import ValueProposition from "@/components/home/ValueProposition";
@@ -28,8 +29,7 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
   return {
     title,
     description,
-    openGraph: { title, description },
-    twitter: { title, description },
+    openGraph: { title, description, type: "website", siteName: "Tonguç Karaçay", images: [isTr ? ogImage.tr : ogImage.en] },
   };
 }
 

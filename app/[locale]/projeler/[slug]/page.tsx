@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import CaseDetail from "@/components/cases/CaseDetail";
@@ -24,7 +25,7 @@ export function generateMetadata({ params: { locale, slug } }: Props): Metadata 
       canonical: tr,
       languages: { tr, en, "x-default": en },
     },
-    openGraph: { title, description: item.summary["tr"] },
+    openGraph: { images: [ogImage.tr], title, description: item.summary["tr"] },
   };
 }
 

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import Image from "next/image";
 import { setRequestLocale } from 'next-intl/server';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   title: "Ürünler | Tonguç Karaçay",
   description: "Geliştirdiğim dijital ürünler: kişisel finans, üretkenlik ve iş araçları.",
   openGraph: {
+    images: [ogImage.tr],
     title: "Ürünler | Tonguç Karaçay",
     description: "Geliştirdiğim dijital ürünler: kişisel finans, üretkenlik ve iş araçları.",
     type: "website",

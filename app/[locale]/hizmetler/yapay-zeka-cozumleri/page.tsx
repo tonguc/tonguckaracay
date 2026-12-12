@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Bot, Brain, Zap, MessageSquare, Database, Cpu, FileText, Image, Code, Settings, AlertTriangle, Clock, TrendingUp, Users, Building2, ShoppingCart, Briefcase, HeartPulse, Lightbulb, Workflow } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "Yapay Zeka Danışmanlığı & AI Otomasyon | Tonguç Karaçay",
     description: "KOBİ'ler için yapay zeka danışmanlığı: AI chatbot, içerik ve süreç otomasyonu, ölçümlü pilot ve ekip eğitimi. İnsan onaylı, ölçülebilir AI iş akışları.",
     type: "website",

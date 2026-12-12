@@ -121,6 +121,8 @@ Title'lar ≤~60, description'lar ≤160 karakter. Hedef anahtar kelimeler (ayl�
 - AI: "yapay zeka danışmanlığı" (170), AI eğitimi: "yapay zeka eğitimi" (2.900) / "ai automation consultant" (480)
 - UX: "ui ux tasarım" (320) / "ux consultant" (260)
 **KRİTİK:** `app/[locale]/layout.tsx` her sayfaya varsayılan olarak ANA SAYFA canonical'ı verir. Yeni sayfa eklerken kendi `alternates.canonical`'ını MUTLAKA tanımla (Eylül 2026'da /urunler ve Finance OS bu yüzden ana sayfaya canonical veriyordu — düzeltildi).
+**Paylaşım görseli:** Bir sayfa `openGraph` tanımlarsa layout'takinin tamamı ezilir → `images: [ogImage.tr|en]` (`lib/og-image.ts`) eklemeyi unutma. Kök 404 (`app/not-found.tsx`) kendi `<html>`'ini verir ve globals.css almaz; Tailwind sınıfı orada çalışmaz.
+Tasarım/kalite işleri: `docs/design/ROADMAP.md`.
 GSC erişimi: Chrome'da ana Google hesabı (u/0), URL-prefix mülkü `https://tonguckaracay.com/` (domain mülkü erişilemez).
 
 ---

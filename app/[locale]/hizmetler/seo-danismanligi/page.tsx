@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Search, Globe, Link2, BarChart3, FileText, Zap, TrendingUp, Clock, Users, Shield, Target, Layers, AlertTriangle, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.tr],
     title: "SEO Danışmanlığı | Freelance SEO Uzmanı | Tonguç Karaçay",
     description: "E-ticaret ve hizmet şirketleri için SEO danışmanlığı: teknik SEO, içerik ve GEO ile Google'da ve yapay zeka aramalarında kalıcı trafik. Ücretsiz SEO ön analizi.",
     type: "website",

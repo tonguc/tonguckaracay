@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
 import { setRequestLocale } from 'next-intl/server';
 import { aiProjects, findAiProject, type AiProject } from "@/lib/ai-projects";
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [ogImage.en],
     title: "AI Training for Teams & Individuals | Tonguç Karaçay",
     description: "Hands-on AI training for teams and individuals: learn to build ChatGPT, Claude and automation systems that speed up your content, ads and operations.",
     url: 'https://tonguckaracay.com/en/ai-training',
