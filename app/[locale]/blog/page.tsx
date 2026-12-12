@@ -163,14 +163,14 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
 
   return (
     <Link href={blogPath} className="group block mb-10">
-      <article className="relative rounded-md overflow-hidden border border-surface-border hover:border-accent-500/40 transition-all duration-300 bg-surface-card/30">
+      <article className="relative rounded-md overflow-hidden border border-surface-border hover:border-accent-500/50 transition-all duration-300 bg-surface-card/30">
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image */}
           <div className="aspect-video md:aspect-auto md:h-80 overflow-hidden">
             <BlogImage
               src={post.image}
               alt={post.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover img-zoom"
               sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 80vw"
               priority
             />
@@ -186,8 +186,8 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
                 {post.readTime}
               </span>
             </div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-accent-400 transition-colors leading-tight">
-              {post.title}
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">
+              <span className="link-draw">{post.title}</span>
             </h2>
             <p className="text-primary-300 leading-relaxed mb-6 line-clamp-3">
               {post.description}
@@ -197,7 +197,7 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
                 <Calendar className="w-3 h-3" />
                 {formattedDate}
               </span>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-400 group-hover:gap-2 transition-all">
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-400 ">
                 {t('readMore')} <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
@@ -231,10 +231,9 @@ function BlogCard({ post, index, locale, t }: {
           <BlogImage
             src={post.image}
             alt={post.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover img-zoom"
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 80vw"
           />
-          <div className="absolute inset-0 bg-accent-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
         {/* Content */}
         <div className="p-6">
@@ -246,14 +245,14 @@ function BlogCard({ post, index, locale, t }: {
               <Clock className="w-3 h-3" /> {post.readTime}
             </span>
           </div>
-          <h2 className="text-lg font-display font-semibold text-white mb-3 group-hover:text-accent-400 transition-colors line-clamp-2">
-            {post.title}
+          <h2 className="text-lg font-display font-semibold text-white mb-3 line-clamp-2">
+            <span className="link-draw">{post.title}</span>
           </h2>
           <p className="text-primary-300 text-sm leading-relaxed mb-4 line-clamp-2">
             {post.description}
           </p>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-primary-300 group-hover:text-accent-400 transition-colors">
-            {t('readMore')} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-primary-300">
+            {t('readMore')} <ArrowUpRight className="w-4 h-4" />
           </span>
         </div>
       </article>

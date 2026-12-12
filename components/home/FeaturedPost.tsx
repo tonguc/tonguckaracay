@@ -53,7 +53,7 @@ export default function FeaturedPost({ locale }: Props) {
               alt=""
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              className="object-cover img-zoom"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-surface-darker via-surface-darker/70 to-surface-darker/10" />
@@ -85,7 +85,7 @@ export default function FeaturedPost({ locale }: Props) {
             )}
             <span className="btn-secondary mt-8 inline-flex gap-2 border-white/40 bg-surface-darker/40 text-base text-white backdrop-blur-sm group-hover:border-white">
               {isTr ? "Yazıyı oku" : "Read the article"}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4" />
             </span>
           </div>
         </Link>

@@ -48,8 +48,7 @@
   
   .card {
     @apply bg-surface-card border border-surface-border/70
-           rounded-md transition-colors duration-300 ease-out
-           hover:border-primary-600;
+           rounded-md transition-colors duration-300 ease-out;
   }
   
   .card-glow {
@@ -64,17 +63,47 @@
     @apply text-lg text-primary-300 max-w-2xl;
   }
 
-  .link-underline {
-    @apply relative;
+  /* Tek hover dili (D-15): yazıda çizgi çizilir, ok kendi yönüne kayar, görsel hafif büyür.
+     Yeni link yazarken: link-draw (çizgi hover'da çizilir) ya da link-rest (dinlenirken gri çizgili). */
+  .link-draw,
+  .link-rest {
+    background-repeat: no-repeat;
+    transition: background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease-out;
   }
-  
-  .link-underline::after {
+  .link-draw {
+    background-image: linear-gradient(#db7420, #db7420);
+    background-size: 0 2px;
+    /* Yazı kutusunun içinde: satır sınırlı (line-clamp) başlıklarda kırpılmaz */
+    background-position: 100% calc(100% - 0.12em);
+  }
+  .link-rest {
+    background-image: linear-gradient(#db7420, #db7420), linear-gradient(#8a877f, #8a877f);
+    background-size: 0 2px, 100% 1px;
+    background-position: 100% 100%, 0 100%;
+    padding-bottom: 3px;
+  }
+  /* AI eğitimi akış paneli: adımlar arası çizgi sırayla iner */
+  .flow-step::before {
     content: '';
-    @apply absolute left-0 bottom-0 w-0 h-px bg-accent-400 transition-all duration-300;
+    @apply absolute left-0 top-[7px] h-2.5 w-2.5 rounded-full bg-primary-100;
   }
-  
-  .link-underline:hover::after {
-    @apply w-full;
+  .flow-step:last-child::before {
+    @apply bg-accent-500;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    @apply absolute bottom-[-3px] left-[4px] top-[21px] w-0.5 origin-top bg-primary-700;
+    animation: flow-draw 300ms ease-out both;
+    animation-delay: calc(var(--n) * 160ms);
+  }
+  @keyframes flow-draw { from { transform: scaleY(0); } }
+  .img-zoom {
+    transition: scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Ürün/proje kartı tıklanabilirse kenarı turuncuya döner; tıklanmayan .card hareket etmez. */
+  .card.group:has(a[href]):hover,
+  a:hover > .card {
+    border-color: rgb(219 116 32 / 0.5);
   }
 }
 
@@ -92,6 +121,56 @@
   .animation-delay-400 { animation-delay: 400ms; }
   .animation-delay-500 { animation-delay: 500ms; }
   .animation-delay-600 { animation-delay: 600ms; }
+}
+
+@media (hover: hover) {
+  .link-draw:hover,
+  .group:hover .link-draw {
+    background-size: 100% 2px;
+    background-position: 0 calc(100% - 0.12em);
+  }
+  .link-rest:hover {
+    background-size: 100% 2px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+  }
+  .group:hover .img-zoom {
+    scale: 1.035;
+  }
+  :is(a, button):hover :is(.lucide-arrow-right, .lucide-chevron-right) { translate: 4px 0; }
+  :is(a, button):hover :is(.lucide-arrow-left, .lucide-chevron-left) { translate: -4px 0; }
+  :is(a, button):hover :is(.lucide-arrow-up-right, .lucide-arrow-right.-rotate-45) { translate: 2px -2px; }
+}
+:is(a, button) :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right, .lucide-chevron-right, .lucide-chevron-left) {
+  transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Proje kartı ↔ proje detayı geçişi (D-16): components/ProjectTransition.tsx */
+.vt-header { view-transition-name: site-header; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 240ms; }
+::view-transition-group(proje-kapak) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(proje-kapak),
+::view-transition-new(proje-kapak) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-step::after { animation: none !important; }
+  .img-zoom,
+  .link-draw,
+  .link-rest,
+  :is(a, button) :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right, .lucide-chevron-right, .lucide-chevron-left) {
+    transition: none;
+    scale: none !important;
+    translate: none !important;
+  }
 }
 
 ::-webkit-scrollbar {

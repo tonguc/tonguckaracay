@@ -20,9 +20,10 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
   const href = caseDetailPath(locale, item.slug);
 
   return (
-    <article className="card group flex h-full min-h-[475px] flex-col overflow-hidden lg:h-[540px] lg:min-h-0">
+    <article data-vt-group className="card group flex h-full min-h-[475px] flex-col overflow-hidden lg:h-[540px] lg:min-h-0">
       <Link
         href={href}
+        data-vt={item.slug}
         className="relative block h-[185px] shrink-0 overflow-hidden bg-surface-darker"
         // Aynı hedefe giden başlık linki zaten var; görsel klavye ve ekran okuyucuda tekrar etmesin.
         tabIndex={-1}
@@ -34,7 +35,7 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
           fill
           priority={priority}
           sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top img-zoom"
         />
       </Link>
 
@@ -45,7 +46,7 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
           </span>
         </div>
         <h3 className="mt-3 line-clamp-2 font-display text-xl font-bold leading-snug text-white">
-          <Link href={href} className="transition-colors hover:text-accent-300">
+          <Link href={href} className="link-draw">
             {item.shortTitle[locale]}
           </Link>
         </h3>
@@ -62,7 +63,7 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
         </div>
         <Link
           href={href}
-          className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-sm font-semibold text-accent-400 transition-colors hover:text-accent-300"
+          className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-sm font-semibold text-accent-400"
         >
           {tr ? "Projeyi İncele" : "View Project"}
           <ArrowUpRight className="h-4 w-4" />

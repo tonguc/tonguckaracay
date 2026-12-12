@@ -29,15 +29,15 @@ export default function CaseHighlights({ locale }: { locale: string }) {
         {items.map((c, i) => {
           const href = caseDetailPath(loc, c.slug);
           return (
-            <article key={c.slug} className="grid items-center gap-8 border-t border-surface-border py-12 md:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <article key={c.slug} data-vt-group className="grid items-center gap-8 border-t border-surface-border py-12 md:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
               <Link href={href} className={`group block ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                <div className="relative aspect-[3/2] overflow-hidden rounded bg-surface-card">
+                <div data-vt={c.slug} className="relative aspect-[3/2] overflow-hidden rounded bg-surface-card">
                   <Image
                     src={c.image}
                     alt={c.title[loc]}
                     fill
                     sizes="(max-width: 1024px) 100vw, 680px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-cover img-zoom"
                   />
                 </div>
               </Link>
@@ -46,7 +46,7 @@ export default function CaseHighlights({ locale }: { locale: string }) {
                   {c.client} <span className="mx-1.5 text-primary-600">·</span> {c.sector[loc]}
                 </p>
                 <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-white md:text-[2rem]">
-                  <Link href={href} className="transition-colors hover:text-accent-300">
+                  <Link href={href} className="link-draw">
                     {c.shortTitle[loc]}
                   </Link>
                 </h3>
@@ -60,7 +60,7 @@ export default function CaseHighlights({ locale }: { locale: string }) {
                 </ul>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-primary-400">{c.responsibilitySummary[loc]}</span>
-                  <Link href={href} className="border-b border-accent-500 pb-0.5 font-semibold text-white">
+                  <Link href={href} className="link-rest font-semibold text-white">
                     {isTr ? "Projeyi incele" : "View project"}
                   </Link>
                 </div>

@@ -8,6 +8,11 @@ import { portfolio, portfolioKindLabel, type PortfolioKind } from "@/lib/portfol
 type Locale = "tr" | "en";
 type Filter = "all" | PortfolioKind;
 
+const base2 = ["col-span-2", "col-span-1"];
+const sm3 = ["sm:col-span-3", "sm:col-span-2", "sm:col-span-1"];
+const lg4 = ["lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-1"];
+const closingSpan = (n: number) => `${base2[n % 2]} ${sm3[n % 3]} ${lg4[n % 4]}`;
+
 /**
  * Behance portfolyosunun tamamı — tür filtresi + 2/3/4 sütunlu grid.
  * Kartlar Behance'teki proje sayfasına yeni sekmede gider.
@@ -67,7 +72,7 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-500/40"
+              className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:border-accent-500/50"
             >
               <div className="relative aspect-[404/316] overflow-hidden bg-surface-darker">
                 <Image
@@ -75,32 +80,34 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
                   alt={p.title[locale]}
                   fill
                   sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover img-zoom"
                 />
               </div>
               <div className="flex items-start justify-between gap-2 p-3">
                 <div className="min-w-0">
-                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-accent-300 sm:truncate">{p.title[locale]}</h3>
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white sm:truncate"><span className="link-draw">{p.title[locale]}</span></h3>
                   <p className="mt-0.5 text-[11px] text-primary-400">{portfolioKindLabel[p.kind][locale]}</p>
                 </div>
-                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-primary-500 transition-colors group-hover:text-accent-400" />
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-primary-400" />
               </div>
             </a>
           </li>
         ))}
+        {/* Kapanış kutusu: son satırda kalan sütunları doldurur, her filtrede ve her genişlikte. */}
+        <li className={closingSpan(items.length)}>
+          <a
+            href="https://www.behance.net/tonguc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex h-full min-h-[140px] flex-col justify-between gap-6 rounded-md border border-surface-border bg-surface-dark p-4 transition-colors duration-300 hover:border-accent-500/50 sm:p-6"
+          >
+            <ArrowUpRight className="h-7 w-7 self-end text-accent-400 sm:h-9 sm:w-9" strokeWidth={1.5} />
+            <span className="font-display text-base font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
+              <span className="link-draw">{isTr ? "Behance profilime göz atın" : "Visit my Behance profile"}</span>
+            </span>
+          </a>
+        </li>
       </ul>
-
-      <p className="mt-8 text-center">
-        <a
-          href="https://www.behance.net/tonguc"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-medium text-accent-400 hover:text-accent-300"
-        >
-          {isTr ? "Behance profilime göz atın" : "Visit my Behance profile"}
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
-      </p>
     </section>
   );
 }

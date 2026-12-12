@@ -146,7 +146,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         <CheckCircle2 className="w-16 h-16 text-green-400 mb-4" />
         <h3 className="text-2xl font-display font-bold text-white mb-3">{c.doneTitle}</h3>
         <p className="text-primary-300 mb-6">{c.doneText}</p>
-        <button onClick={() => setIsSubmitted(false)} className="text-accent-400 hover:text-accent-300 font-medium transition-colors">
+        <button onClick={() => setIsSubmitted(false)} className="link-draw text-accent-400 font-medium">
           {c.again}
         </button>
       </div>

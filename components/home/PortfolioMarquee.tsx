@@ -25,7 +25,7 @@ export default function PortfolioMarquee({ locale }: { locale: string }) {
             alt={hidden ? "" : p.title[loc]}
             fill
             sizes="340px"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover img-zoom"
           />
         </div>
         <p className="mt-3 truncate text-[15px] font-medium text-white">{p.title[loc]}</p>
@@ -40,7 +40,7 @@ export default function PortfolioMarquee({ locale }: { locale: string }) {
         <h2 className="section-title mb-0">{isTr ? "200+ projeden seçkiler" : "Selected from 200+ projects"}</h2>
         <Link
           href={`${casesPath(loc)}#portfolio-title`}
-          className="border-b border-primary-600 pb-0.5 font-medium text-white transition-colors hover:border-accent-400"
+          className="link-rest font-medium text-white"
         >
           {isTr ? "Tüm projeler" : "All projects"}
         </Link>

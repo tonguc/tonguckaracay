@@ -76,6 +76,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - Renk: mat siyah `surface-darker #0c0c0c`, koyu gri bant `surface-dark #121212`, açık bant `surface-paper #f2f0eb`; `primary-*` artık **nötr sıcak gri** (lacivert yok). Marka vurgusu yalnızca turuncu `accent-*`.
 - Font: **Poppins** (başlık + gövde; kullanıcı tercihi — değiştirme).
 - YASAK (AI-şablon işaretleri): başlıkta turuncu/gradient vurgulu kelime, başlık üstü küçük büyük-harf "eyebrow" etiketleri, ikon-kutulu kart grid'leri, glassmorphism/blur, glow blob'lar, ortalanmış bölüm başlıkları. `.text-gradient` geriye uyumluluk için duruyor ama artık çevre metnin rengini alır (vurgu yok). Turuncu her ekranda tek yerde (buton/tek vurgu).
+- **Hover dili (tek):** yazı linki `link-draw` (çizgi çizilir) ya da `link-rest` (gri çizgili), kart görseli `img-zoom` (üst öğe `group`), oklar lucide sınıfıyla otomatik kayar. `hover:scale-*`, `hover:-translate-y-*`, `group-hover:translate-x-*` ekleme; tıklanmayan kutuya hover verme. Proje kartı → detay geçişi: `components/ProjectTransition.tsx` (`data-vt-*` işaretleri).
 - Bölüm ritmi: siyah → koyu gri → siyah → AÇIK → siyah → koyu gri → siyah → TURUNCU. Her bölüm üst+alt eşit boşluk (`py-20 md:py-28`).
 
 ### Bölüm sırası

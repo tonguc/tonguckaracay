@@ -83,9 +83,9 @@ export default function ValueProposition({ locale }: Props) {
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link href={contactPath} className="btn-primary group gap-2 text-base">
               {isTr ? "İş birliğini konuşalım" : "Let’s talk about your project"}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="#projeler" className="border-b border-primary-600 pb-0.5 font-medium text-white transition-colors hover:border-accent-400">
+            <Link href="#projeler" className="link-rest font-medium text-white">
               {isTr ? "Projeleri incele" : "See the work"}
             </Link>
           </div>

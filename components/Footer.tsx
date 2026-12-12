@@ -74,7 +74,7 @@ export default function Footer() {
             <ul className="md:space-y-3">
               {services.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{service.name}</Link>
+                  <Link href={service.href} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">{service.name}</Link>
                 </li>
               ))}
             </ul>
@@ -84,7 +84,7 @@ export default function Footer() {
             <ul className="md:space-y-3">
               {labLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{l.name}</Link>
+                  <Link href={l.href} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">{l.name}</Link>
                 </li>
               ))}
             </ul>
@@ -93,14 +93,14 @@ export default function Footer() {
             <h3 className="font-display font-semibold text-white mb-4">{t('contact')}</h3>
             <ul className="md:space-y-3">
               <li>
-                <a href="mailto:tonguckaracay@gmail.com" className="flex min-h-[44px] items-center gap-2 text-primary-400 md:min-h-0 hover:text-accent-500 transition-colors">
+                <a href="mailto:tonguckaracay@gmail.com" className="flex min-h-[44px] items-center gap-2 link-draw md:w-fit text-primary-400 md:min-h-0 hover:text-white">
                   <Mail className="w-4 h-4" />tonguckaracay@gmail.com
                 </a>
               </li>
-              <li><Link href={navLinks.cases} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{locale === 'tr' ? 'Projeler' : 'Case Studies'}</Link></li>
-              <li><Link href={navLinks.blog} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">Blog</Link></li>
-              <li><Link href={navLinks.about} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{locale === 'tr' ? 'Hakkımda' : 'About'}</Link></li>
-              <li><Link href={navLinks.contact} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{t('contactForm')}</Link></li>
+              <li><Link href={navLinks.cases} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">{locale === 'tr' ? 'Projeler' : 'Case Studies'}</Link></li>
+              <li><Link href={navLinks.blog} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">Blog</Link></li>
+              <li><Link href={navLinks.about} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">{locale === 'tr' ? 'Hakkımda' : 'About'}</Link></li>
+              <li><Link href={navLinks.contact} className="inline-flex min-h-[44px] items-center link-draw text-primary-400 hover:text-white md:min-h-0">{t('contactForm')}</Link></li>
             </ul>
           </div>
         </div>
@@ -110,8 +110,8 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-500">
             <p>© {new Date().getFullYear()} Tonguç Karaçay. {t('copyright')}</p>
             <div className="flex items-center gap-6">
-              <Link href={navLinks.privacy} className="inline-flex min-h-[44px] items-center hover:text-primary-300 transition-colors md:min-h-0">{t('privacy')}</Link>
-              <Link href={navLinks.terms} className="inline-flex min-h-[44px] items-center hover:text-primary-300 transition-colors md:min-h-0">{t('terms')}</Link>
+              <Link href={navLinks.privacy} className="inline-flex min-h-[44px] link-draw items-center hover:text-primary-300 md:min-h-0">{t('privacy')}</Link>
+              <Link href={navLinks.terms} className="inline-flex min-h-[44px] link-draw items-center hover:text-primary-300 md:min-h-0">{t('terms')}</Link>
             </div>
           </div>
         </div>

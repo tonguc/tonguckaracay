@@ -62,11 +62,11 @@ export default function Offers({ locale }: { locale: string }) {
               <div>
                 <p className="text-[17px] leading-relaxed text-primary-300">{featured.value[loc]}</p>
                 <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-                  <Link href={featured.href[loc]} className="inline-flex items-center gap-1.5 border-b border-accent-500 pb-0.5 font-semibold text-white">
+                  <Link href={featured.href[loc]} className="link-rest inline-flex items-center gap-1.5 font-semibold text-white">
                     {isTr ? "AI otomasyon detayı" : "AI automation details"}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href={trainingHref} className="pb-0.5 font-medium text-primary-300 transition-colors hover:text-white">
+                  <Link href={trainingHref} className="link-draw font-medium text-primary-300">
                     {isTr ? "Ekibiniz için AI eğitimi" : "AI training for your team"}
                   </Link>
                 </div>
@@ -82,8 +82,8 @@ export default function Offers({ locale }: { locale: string }) {
               <span className="pt-1 text-sm text-primary-600">{String(i + 2).padStart(2, "0")}</span>
               <div>
                 <h3 className="font-display text-2xl font-semibold tracking-tight">
-                  <Link href={o.href[loc]} className="after:absolute after:inset-0 group-hover:text-accent-700">
-                    {o.name[loc]}
+                  <Link href={o.href[loc]} className="after:absolute after:inset-0">
+                    <span className="link-draw">{o.name[loc]}</span>
                   </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-primary-600">{tags[o.key][loc]}</p>
@@ -91,13 +91,13 @@ export default function Offers({ locale }: { locale: string }) {
               <div>
                 <p className="text-base leading-relaxed text-primary-700">{o.value[loc]}</p>
                 {o.key === "seo-geo" && (
-                  <Link href={geoHref} className="relative z-10 mt-3 inline-block text-sm font-medium text-primary-950 underline underline-offset-4 hover:text-accent-700">
+                  <Link href={geoHref} className="relative z-10 mt-3 inline-block text-sm font-medium link-rest text-primary-950">
                     {isTr ? "GEO optimizasyonu detayı" : "GEO optimization details"}
                   </Link>
                 )}
               </div>
               <div className="relative hidden aspect-[640/501] overflow-hidden rounded lg:block">
-                <Image src={thumbs[o.key]} alt="" fill sizes="132px" className="object-cover" />
+                <Image src={thumbs[o.key]} alt="" fill sizes="132px" className="object-cover img-zoom" />
               </div>
             </div>
           ))}

@@ -206,7 +206,7 @@ export default function OnlineReklamcilikPage({ params: { locale } }: Props) {
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link href="/iletisim" className="btn-primary group text-lg">
                   Ücretsiz Reklam Analizi
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
                 <Link href="#süreç" className="btn-secondary text-lg">
                   Çalışma Sürecim
@@ -347,7 +347,7 @@ export default function OnlineReklamcilikPage({ params: { locale } }: Props) {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, i) => (
-              <div key={i} className="card p-6 hover:border-accent-500/30 transition-colors">
+              <div key={i} className="card p-6">
                 <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
                   <service.icon className="w-7 h-7 text-accent-400" />
                 </div>
@@ -373,7 +373,7 @@ export default function OnlineReklamcilikPage({ params: { locale } }: Props) {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {process.map((step, i) => (
-              <div key={i} className="card p-6 relative group hover:border-accent-500/30 transition-colors">
+              <div key={i} className="card p-6 relative group">
                 <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
                 <p className="text-primary-300">{step.description}</p>
               </div>
@@ -569,7 +569,7 @@ export default function OnlineReklamcilikPage({ params: { locale } }: Props) {
           <div className="flex flex-col sm:flex-row justify-start gap-4">
             <Link href="/iletisim" className="btn-primary group text-lg">
               Ücretsiz Reklam Analizi
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 w-5 h-5" />
             </Link>
             <a href="mailto:info@tonguckaracay.com" className="btn-secondary text-lg">
               E-posta Gönder

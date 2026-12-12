@@ -55,7 +55,7 @@ export default function IletisimPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-medium mb-1">E-posta</h3>
-                    <a href="mailto:tonguckaracay@gmail.com" className="text-primary-300 hover:text-accent-400 transition-colors">
+                    <a href="mailto:tonguckaracay@gmail.com" className="link-draw text-primary-300 hover:text-white">
                       tonguckaracay@gmail.com
                     </a>
                   </div>

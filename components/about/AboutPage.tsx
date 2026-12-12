@@ -145,7 +145,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               <div className="flex flex-wrap gap-3">
                 <Link href={projectPath} className="btn-primary group">
                   {isTr ? "Projelerimi İncele" : "Explore Projects"}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
                 <a href="https://www.linkedin.com/in/tongu%C3%A7-kara%C3%A7ay-36311040/" target="_blank" rel="noopener noreferrer" className="btn-secondary">
                   <Linkedin className="mr-2 h-4 w-4" />
@@ -240,7 +240,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 <span className="text-gradient">{isTr ? "Proje Deneyimi" : "Projects"}</span>
               </h2>
             </div>
-            <Link href={projectPath} className="inline-flex items-center gap-2 font-semibold text-accent-400 hover:text-accent-300">
+            <Link href={projectPath} className="inline-flex items-center gap-2 link-draw font-semibold text-accent-400">
               {isTr ? "Tüm projeler" : "Explore all projects"}
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -253,7 +253,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-500/40"
+                  className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:border-accent-500/50"
                 >
                   <div className="relative aspect-[404/316] overflow-hidden bg-surface-darker">
                     <Image
@@ -261,11 +261,11 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                       alt={`${brand} — ${item.title[locale]}`}
                       fill
                       sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover img-zoom"
                     />
                   </div>
                   <div className="p-3">
-                    <h3 className="font-display text-sm font-bold text-white group-hover:text-accent-300 md:text-base">{brand}</h3>
+                    <h3 className="font-display text-sm font-bold text-white md:text-base"><span className="link-draw">{brand}</span></h3>
                     <p className="mt-0.5 line-clamp-1 text-[11px] text-primary-400 md:text-xs">{item.title[locale]}</p>
                   </div>
                 </a>

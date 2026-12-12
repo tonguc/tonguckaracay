@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
+import TrainingFlow from "@/components/TrainingFlow";
 import { setRequestLocale } from 'next-intl/server';
 import { aiProjects, findAiProject, type AiProject } from "@/lib/ai-projects";
 import {
@@ -173,6 +174,16 @@ const showcase = aiProjects.filter(
 const hastaOnay = findAiProject("hastaonay");
 const HASTAONAY_IMAGE = "/showcase/hastaonay-dashboard.png";
 
+// Hero paneli: sectorDetails.how zinciri adımlara bölünür (tek kaynak)
+const flowSectors = sectorDetails.map((d) => ({
+  name: d.name,
+  steps: d.how
+    .replace(/\.$/, "")
+    .split(" → ")
+    .map((x) => x.charAt(0).toLocaleUpperCase("en") + x.slice(1)),
+  outputs: d.produce,
+}));
+
 const keyFacts = [
   "4 weeks · 12 hours total",
   "Online or in person",
@@ -269,7 +280,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
 
-        <div className="container-custom relative z-10">
+        <div className="container-custom relative z-10 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_440px] xl:gap-16">
           <div className="max-w-4xl">
             <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
               <Link href="/en" className="hover:text-white transition-colors">Home</Link>
@@ -278,7 +289,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
             </nav>
 
 
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.1]">
+            <h1 className="font-display text-4xl md:text-6xl lg:text-[2.5rem] xl:text-[2.875rem] font-bold text-white mb-6 leading-[1.1]">
               Grow your business with AI.{" "}
               <span className="block md:inline">Speed up your content, ads, and operations.</span>
             </h1>
@@ -299,7 +310,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
               ))}
             </ul>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-start">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-start">
               <a
                 href={waLink("Hi, I'd like to know more about the AI Training program.")}
                 target="_blank"
@@ -324,6 +335,14 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 For my company
               </Link>
             </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <TrainingFlow
+              title="The workflow you'll build"
+              outputsLabel="What it produces"
+              sectors={flowSectors}
+            />
           </div>
         </div>
       </section>
@@ -492,7 +511,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top img-zoom"
                   />
                 </a>
 
@@ -865,7 +884,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
               >
                 <summary className="cursor-pointer px-6 py-4 flex items-center justify-between gap-4 text-white font-medium hover:bg-surface-border/30 transition-colors">
                   <span>{item.q}</span>
-                  <ArrowRight className="w-5 h-5 text-primary-300 flex-shrink-0 transition-transform group-open:rotate-90" />
+                  <ArrowRight className="w-5 h-5 text-primary-300 flex-shrink-0 group-open:rotate-90" />
                 </summary>
                 <div className="px-6 pb-5 text-primary-300 leading-relaxed">{item.a}</div>
               </details>

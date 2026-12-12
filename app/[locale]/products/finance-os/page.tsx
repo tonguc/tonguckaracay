@@ -112,7 +112,7 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <a href={FINANCE_OS_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-primary group text-lg">
                   Try the Free Demo
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="ml-2 w-5 h-5" />
                 </a>
                 {FINANCE_OS_ETSY_URL ? (
                   <a href={FINANCE_OS_ETSY_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary text-lg">
@@ -180,7 +180,7 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f, i) => (
-              <div key={i} className="card p-6 hover:border-accent-500/30 transition-colors">
+              <div key={i} className="card p-6">
                 <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
                   <f.icon className="w-7 h-7 text-accent-400" />
                 </div>
@@ -200,7 +200,7 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((s, i) => (
-              <div key={i} className="card p-6 relative group hover:border-accent-500/30 transition-colors">
+              <div key={i} className="card p-6 relative group">
                 <h3 className="text-xl font-semibold text-white mb-3">{s.title}</h3>
                 <p className="text-primary-300">{s.description}</p>
               </div>
@@ -245,7 +245,7 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
           <div className="flex flex-col sm:flex-row justify-start gap-4">
             <a href={FINANCE_OS_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-primary group text-lg">
               Try the Free Demo
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 w-5 h-5" />
             </a>
           </div>
         </div>

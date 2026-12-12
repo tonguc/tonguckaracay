@@ -205,7 +205,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
       }) }} />
 
       <div className="container-custom">
-        <Link href={blogPath} className="inline-flex items-center gap-2 text-primary-400 hover:text-accent-500 transition-colors mb-8">
+        <Link href={blogPath} className="inline-flex items-center link-draw gap-2 text-primary-400 hover:text-white mb-8">
           <ArrowLeft className="w-4 h-4" />
           {t('allPosts')}
         </Link>
@@ -286,20 +286,20 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                 <Link
                   key={relatedPost.slug}
                   href={locale === 'tr' ? `/${relatedPost.slug}` : `/en/${relatedPost.slug}`}
-                  className="group bg-surface-card/50 border border-surface-border rounded-md overflow-hidden hover:border-accent-500/30 transition-all"
+                  className="group bg-surface-card/50 border border-surface-border rounded-md overflow-hidden hover:border-accent-500/50 transition-colors"
                 >
                   <div className="aspect-video overflow-hidden">
                     <BlogImage
                       src={relatedPost.image}
                       alt={relatedPost.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover img-zoom"
                       sizes="(min-width: 1024px) 330px, (min-width: 768px) 33vw, 100vw"
                     />
                   </div>
                   <div className="p-4">
                     <span className="text-xs text-accent-500 uppercase tracking-wider">{relatedPost.category}</span>
-                    <h3 className="font-display font-semibold text-white mt-2 group-hover:text-accent-500 transition-colors line-clamp-2">
-                      {relatedPost.title}
+                    <h3 className="font-display font-semibold text-white mt-2 line-clamp-2">
+                      <span className="link-draw">{relatedPost.title}</span>
                     </h3>
                   </div>
                 </Link>

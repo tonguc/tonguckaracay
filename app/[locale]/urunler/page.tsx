@@ -67,22 +67,22 @@ export default function ProductsPage({ params: { locale } }: Props) {
               <Link
                 key={product.slug}
                 href={`/urunler/${product.slug}`}
-                className="card overflow-hidden hover:border-accent-500/30 transition-colors group"
+                className="card overflow-hidden group"
               >
-                <div className="relative aspect-video bg-surface-border">
+                <div className="relative aspect-video overflow-hidden bg-surface-border">
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-cover object-top"
+                    className="object-cover object-top img-zoom"
                   />
                 </div>
                 <div className="p-6">
-                  <h2 className="text-xl font-semibold text-white mb-2">{product.name}</h2>
+                  <h2 className="text-xl font-semibold text-white mb-2"><span className="link-draw">{product.name}</span></h2>
                   <p className="text-primary-300 mb-4">{product.tagline}</p>
                   <span className="inline-flex items-center text-accent-400 font-medium">
                     İncele
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="ml-2 w-4 h-4" />
                   </span>
                 </div>
               </Link>

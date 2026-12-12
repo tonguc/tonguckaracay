@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import ContactLinkAnalytics from "@/components/ContactLinkAnalytics";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnFunnel from "@/components/HideOnFunnel";
+import ProjectTransition from "@/components/ProjectTransition";
 import { ogImage } from "@/lib/og-image";
 import { poppins } from "@/lib/fonts";
 
@@ -164,6 +165,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
       </head>
       <body className="min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
+          <ProjectTransition />
           <HideOnFunnel>
             <a
               href="#icerik"

@@ -8,7 +8,7 @@ export default function CaseDetail({ item, locale }: { item: CaseStudy; locale: 
   const back = casesPath(locale);
   return (
     <div className="container-custom pb-20 pt-28 md:pt-36">
-      <Link href={back} className="inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-accent-300">
+      <Link href={back} data-vt-back className="link-draw inline-flex items-center gap-2 text-sm font-semibold text-accent-400">
         <ArrowLeft className="h-4 w-4" /> {tr ? "Projelere Dön" : "Back to Projects"}
       </Link>
       <div className="mt-8 max-w-4xl">
@@ -20,7 +20,7 @@ export default function CaseDetail({ item, locale }: { item: CaseStudy; locale: 
         </p>
       </div>
 
-      <div className="relative mt-9 aspect-[16/9] w-full max-w-5xl overflow-hidden rounded-md border border-surface-border bg-surface-darker">
+      <div data-vt={item.slug} data-vt-cover className="relative mt-9 aspect-[16/9] w-full max-w-5xl overflow-hidden rounded-md border border-surface-border bg-surface-darker">
         <Image
           src={item.image}
           alt={item.title[locale] + " — " + item.client}
@@ -82,7 +82,7 @@ export default function CaseDetail({ item, locale }: { item: CaseStudy; locale: 
               href={item.behanceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-accent-300"
+              className="link-draw mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent-400"
             >
               {tr ? "Orijinal Portfolyo Kaynağı" : "Original Portfolio Source"}
               <ArrowUpRight className="h-4 w-4" />

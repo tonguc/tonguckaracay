@@ -21,7 +21,7 @@ export default function Insights({ locale }: Props) {
       <div className="container-custom">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <h2 className="section-title mb-0">{isTr ? "Son yazılar" : "Latest writing"}</h2>
-          <Link href={blogPath} className="border-b border-primary-600 pb-0.5 font-medium text-white transition-colors hover:border-accent-400">
+          <Link href={blogPath} className="link-rest font-medium text-white">
             {isTr ? "Tüm yazılar" : "All articles"}
           </Link>
         </div>
@@ -32,8 +32,8 @@ export default function Insights({ locale }: Props) {
                 href={isTr ? `/${post.slug}` : `/en/${post.slug}`}
                 className="group grid gap-1.5 py-6 md:grid-cols-[1fr_200px_70px] md:items-baseline md:gap-8"
               >
-                <span className="text-lg font-medium leading-snug text-white transition-colors group-hover:text-accent-300 md:text-xl">
-                  {post.title}
+                <span className="text-lg font-medium leading-snug text-white md:text-xl">
+                  <span className="link-draw">{post.title}</span>
                 </span>
                 <span className="text-sm text-primary-400">
                   {post.category ? `${post.category} · ` : ""}

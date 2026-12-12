@@ -10,7 +10,7 @@ export default function AiProjectDetail({ locale, slug }: { locale: ProjectLocal
   const back = isTr?"/projeler#ai-projects":"/en/case-studies#ai-projects";
   return (
     <div className="container-custom pb-20 pt-28 md:pt-36">
-      <Link href={back} className="inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-accent-300">
+      <Link href={back} data-vt-back className="link-draw inline-flex items-center gap-2 text-sm font-semibold text-accent-400">
         <ArrowLeft className="h-4 w-4" />{isTr?"Tüm Projelere Dön":"Back to Projects"}
       </Link>
       <header className="mt-8 max-w-4xl">
@@ -19,7 +19,7 @@ export default function AiProjectDetail({ locale, slug }: { locale: ProjectLocal
         <p className="mt-5 text-lg leading-relaxed text-primary-300">{p.summary[locale]}</p>
       </header>
 
-      <div className="relative mt-8 aspect-[16/9] max-w-5xl overflow-hidden rounded-md border border-surface-border bg-surface-darker">
+      <div data-vt={p.slug} data-vt-cover className="relative mt-8 aspect-[16/9] max-w-5xl overflow-hidden rounded-md border border-surface-border bg-surface-darker">
         <ProjectCover item={p} locale={locale} sizes="(min-width: 1024px) 1100px, 100vw" />
       </div>
       <p className="mt-2 max-w-5xl text-xs text-primary-400">
@@ -68,7 +68,7 @@ export default function AiProjectDetail({ locale, slug }: { locale: ProjectLocal
             </p>
           </div>
           {p.externalUrl && (
-            <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-accent-300">
+            <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex items-center gap-2 text-sm font-semibold text-accent-400">
               {p.source==="etsy" ? (isTr?"Etsy'de Ürünü Gör":"View Product on Etsy") : (isTr?"Proje Kaynağını Gör":"View Project Source")} <ArrowUpRight className="h-4 w-4"/>
             </a>
           )}

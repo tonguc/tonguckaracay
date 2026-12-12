@@ -38,10 +38,19 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
   const isTr = locale === "tr";
   const etsyProducts = aiProjects.filter(p=>p.source==="etsy");
   const other = aiProjects.filter(p=>p.source!=="etsy");
-  const card = (p: AiProject) => (
-    <li key={p.slug} className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-accent-500/40">
-      <Link href={aiProjectHref(locale,p.slug)} className="block" tabIndex={-1} aria-hidden="true">
-        <div className="relative aspect-[4/3] overflow-hidden bg-surface-darker">
+  // Son satır eksik kalırsa son kart yatay açılıp satırı tamamlar (2 sütunda tek kart, 3 sütunda 1 ya da 2 kart).
+  const fill = (i: number, n: number) => {
+    if (i !== n - 1) return { li: "", media: "" };
+    const md = n % 2 === 1, r = n % 3;
+    return {
+      li: `${md ? "md:col-span-2 md:flex-row" : ""} ${r === 1 ? "xl:col-span-3 xl:flex-row" : r === 2 ? "xl:col-span-2 xl:flex-row" : "xl:col-span-1 xl:flex-col"}`,
+      media: `${md ? "md:w-1/2" : ""} ${r === 1 ? "xl:w-1/3" : r === 2 ? "xl:w-1/2" : "xl:w-auto"}`,
+    };
+  };
+  const card = (p: AiProject, i: number, all: AiProject[]) => (
+    <li key={p.slug} data-vt-group className={`card group flex h-full flex-col overflow-hidden ${fill(i, all.length).li}`}>
+      <Link href={aiProjectHref(locale,p.slug)} className={`block shrink-0 ${fill(i, all.length).media}`} tabIndex={-1} aria-hidden="true">
+        <div data-vt={p.slug} className="relative aspect-[4/3] overflow-hidden bg-surface-darker">
           <ProjectCover item={p} locale={locale} />
           <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-surface-darker/90 px-3 py-1 text-xs font-semibold text-accent-200">
             {p.status==="ai-product" ? (isTr?"Yapay Zeka / Ajan Sistemi":"AI / Agent Product") : (isTr?"Yapay Zeka ile Geliştirildi":"AI-Assisted Build")}
@@ -51,16 +60,16 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
       <div className="flex flex-1 flex-col px-5 py-5">
         <span className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-400">{p.name}</span>
         <h3 className="font-display text-lg font-bold leading-snug text-white">
-          <Link href={aiProjectHref(locale,p.slug)} className="hover:text-accent-300">{p.title[locale]}</Link>
+          <Link href={aiProjectHref(locale,p.slug)} className="link-draw">{p.title[locale]}</Link>
         </h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-primary-300">{p.summary[locale]}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href={aiProjectHref(locale,p.slug)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400">
+          <Link href={aiProjectHref(locale,p.slug)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400 link-draw">
             {isTr?"Proje Detayı":"Project Details"} <ArrowUpRight className="h-4 w-4" />
           </Link>
           {p.source==="etsy" && p.externalUrl && (
             <a href={p.externalUrl} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-accent-300">
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white link-draw">
               {isTr?"Etsy'de Ürünü Gör":"View on Etsy"} <ArrowUpRight className="h-4 w-4" />
             </a>
           )}

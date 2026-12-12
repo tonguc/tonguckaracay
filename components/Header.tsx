@@ -159,7 +159,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      <header className={`vt-header fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
           ? "bg-surface-darker border-b border-white/10 py-3"
           : "bg-surface-darker border-b border-white/5 py-5"
@@ -178,7 +178,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6">
-            <Link href={navLinks.cases} className="text-primary-200 hover:text-white transition-colors font-medium">
+            <Link href={navLinks.cases} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
               {casesLabel}
             </Link>
 
@@ -188,7 +188,7 @@ export default function Header() {
                 onClick={() => setIsServicesOpen((v) => !v)}
                 aria-expanded={isServicesOpen}
                 aria-haspopup="true"
-                className="flex cursor-pointer items-center gap-1.5 font-medium text-primary-200 transition-colors hover:text-white"
+                className="link-draw py-1 flex cursor-pointer items-center gap-1.5 font-medium text-primary-200 hover:text-white"
               >
                 {servicesLabel}<ChevronDown className={`h-4 w-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -202,12 +202,12 @@ export default function Header() {
                 </div>
               )}
             </div>
-            <Link href={navLinks.training} className="whitespace-nowrap font-medium text-primary-200 transition-colors hover:text-white">{trainingLabel}</Link>
-            <Link href={navLinks.blog} className="text-primary-200 hover:text-white transition-colors font-medium">
+            <Link href={navLinks.training} className="link-draw py-1 whitespace-nowrap font-medium text-primary-200 hover:text-white">{trainingLabel}</Link>
+            <Link href={navLinks.blog} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
               {t('blog')}
             </Link>
 
-            <Link href={navLinks.about} className="text-primary-200 hover:text-white transition-colors font-medium">
+            <Link href={navLinks.about} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
               {t('about')}
             </Link>
 
@@ -219,7 +219,7 @@ export default function Header() {
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'tr'
                     ? 'bg-accent-500 text-primary-950'
-                    : 'text-primary-300 hover:bg-surface-border'
+                    : 'text-primary-300 hover:text-white'
                 }`}
               >
                 TR
@@ -230,7 +230,7 @@ export default function Header() {
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'en'
                     ? 'bg-accent-500 text-primary-950'
-                    : 'text-primary-300 hover:bg-surface-border'
+                    : 'text-primary-300 hover:text-white'
                 }`}
               >
                 EN
