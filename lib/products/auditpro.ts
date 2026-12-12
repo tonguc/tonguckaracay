@@ -95,6 +95,13 @@ const en = {
       'The proposal is written from the audit for you',
     ],
   },
+  demo: {
+    eyebrow: 'See it in action',
+    h2: 'A full audit in 50 seconds',
+    lead: 'The real AuditPro screen, narrated: checklist, scores, branded PDF, presentation and proposal.',
+    sound: 'Watch with sound',
+    label: 'AuditPro demo: entering a client site, marking checks, the score dashboard, white-label PDF, client presentation and proposal',
+  },
   steps: {
     eyebrow: 'How it works',
     h2: 'From first look to proposal in 3 steps',
@@ -262,6 +269,13 @@ const tr: AuditProCopy = {
       'Etkisine göre sıralanmış sorunlar ve her birinin yanında çözümü',
       'Teklif, analizden otomatik olarak yazılır',
     ],
+  },
+  demo: {
+    eyebrow: 'Nasıl kullanılıyor',
+    h2: '50 saniyede baştan sona bir analiz',
+    lead: 'AuditPro’nun gerçek ekranı, sesli anlatımla: kontrol listesi, skorlar, markalı PDF, sunum ve teklif.',
+    sound: 'Sesli izle',
+    label: 'AuditPro demosu: müşteri sitesini girme, kontrolleri işaretleme, skor paneli, markalı PDF, müşteri sunumu ve teklif',
   },
   steps: {
     eyebrow: 'Nasıl çalışır',

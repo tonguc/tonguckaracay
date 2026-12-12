@@ -137,6 +137,37 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
     root.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
 
+    // Demo video: load and play only while on screen (saves mobile data), track the first play
+    const demo = root.querySelector<HTMLVideoElement>("video[data-demo]");
+    if (demo) {
+      let started = false;
+      const vo = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) {
+          demo.play().then(() => { if (!started) { started = true; try { window.fbq?.("trackCustom", "ViewDemo"); } catch {} try { window.gtag?.("event", "video_start", { video_title: "auditpro_demo" }); } catch {} } }).catch(() => {});
+        } else demo.pause();
+      }, { threshold: 0.35 });
+      vo.observe(demo);
+      // Browsers only autoplay muted. A tap turns the narration on: restart from the top,
+      // stop looping, show the controls and, on phones, go fullscreen (iOS needs webkitEnterFullscreen).
+      const box = demo.parentElement;
+      const withSound = () => {
+        if (!demo.muted) return;
+        demo.muted = false; demo.loop = false; demo.controls = true; demo.currentTime = 0;
+        box?.classList.add("sound");
+        demo.play().catch(() => {});
+        if (window.matchMedia("(max-width: 820px)").matches) {
+          const v = demo as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+          if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else v.webkitEnterFullscreen?.();
+        }
+        try { window.fbq?.("trackCustom", "ViewDemoSound"); } catch {}
+        try { window.gtag?.("event", "video_sound_on", { video_title: "auditpro_demo" }); } catch {}
+      };
+      on(demo, "click", withSound);
+      const soundBtn = root.querySelector("[data-demo-sound]");
+      if (soundBtn) on(soundBtn, "click", withSound);
+      cleanups.push(() => vo.disconnect());
+    }
+
     // Mobile sticky buy bar: visible after the hero CTA, hidden over the offer card
     const bar = root.querySelector<HTMLElement>("[data-mbar]");
     const heroCta = root.querySelector("[data-hero-cta]");

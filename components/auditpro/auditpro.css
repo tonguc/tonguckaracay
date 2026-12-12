@@ -78,6 +78,12 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 @media (max-width:560px) { .ap .paper { width:42%; right:-4px; } .ap .chip { left:4px; bottom:8px; font-size:12px; } }
 
 /* proof strip */
+.ap .demo-screen { max-width:1040px; margin:32px auto 0; position:relative; }
+.ap .demo-sound { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:10px; padding:14px 24px; border:0; border-radius:999px; background:rgba(15,23,42,.88); color:#fff; font:700 17px/1 inherit; font-family:inherit; cursor:pointer; box-shadow:0 12px 30px rgba(15,23,42,.35); transition:transform .15s,background .15s; }
+.ap .demo-sound:hover { background:#0369a1; transform:translate(-50%,-50%) scale(1.04); }
+.ap .demo-sound span { font-size:20px; }
+.ap .demo-screen.sound .demo-sound { display:none; }
+.ap .demo-screen video { display:block; width:100%; height:auto; aspect-ratio:1280/800; background:#f1f5f9; cursor:pointer; }
 .ap .strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; background:#fff; }
 .ap .strip .wrap { display:flex; justify-content:space-between; gap:14px 28px; flex-wrap:wrap; }
 .ap .strip div > div { display:flex; gap:10px; align-items:center; font-size:15px; font-weight:600; color:var(--ink); }

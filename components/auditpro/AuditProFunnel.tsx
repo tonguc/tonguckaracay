@@ -81,6 +81,22 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
         </div>
       </div>
 
+      {/* 1b. Product demo — narrated screen recording of the real tool; plays muted when in view, tap for sound */}
+      <section id="demo" className="demo">
+        <div className="wrap center">
+          <span className="eyebrow">{c.demo.eyebrow}</span>
+          <h2>{c.demo.h2}</h2>
+          <p className="lead">{c.demo.lead}</p>
+          <div className="screen demo-screen">
+            <div className="screen-bar"><i /><i /><i /></div>
+            <video data-demo muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}.jpg`} width={1280} height={800} aria-label={c.demo.label}>
+              <source src={`${IMG}/demo-${locale}.mp4`} type="video/mp4" />
+            </video>
+            <button type="button" className="demo-sound" data-demo-sound><span aria-hidden="true">🔊</span> {c.demo.sound}</button>
+          </div>
+        </div>
+      </section>
+
       {/* 2. What the client receives */}
       <section id="deliverables">
         <div className="wrap center">
