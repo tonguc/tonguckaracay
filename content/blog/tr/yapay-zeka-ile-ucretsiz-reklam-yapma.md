@@ -204,3 +204,5 @@ Yapay zekanın dijital pazarlamadaki rolünü daha geniş çerçevede görmek i�
 **İleri seviyedeyseniz:** Yapay zekayı varyasyon üretmek için, ölçümü ise kendi analitik verinizle yapın. Kazanan mesajları ücretli kanallarda ölçeklendirin; bu aşamada [Google Analytics ile site optimizasyonu](/google-analytics-ile-site-optimizasyonu) bilginiz ölçümü sağlamlaştırır.
 
 Yapay zeka reklam üretiminin süresini kısaltır ama stratejinin yerini tutmaz; hedefi net koyan, çıktıyı doğrulayan ve sonucu ölçen işletme, ücretsiz araçlardan en iyi verimi alır.
+
+Yapay zekayla hazırladığınız reklamı gerçek müşteriye dönüştürecek bir kampanya kurmak isterseniz [benimle iletişime geçin](/iletisim); teklifinizi, hedef kitlenizi ve mevcut reklam hesabınızı birlikte gözden geçirelim.
