@@ -1572,7 +1572,7 @@ def clear_blockers(post: dict, reports: dict, links: dict) -> tuple[list[str], l
             except Exception as e:
                 logger.error(f"Engel düzeltme başarısız ({lang}): {e}")
             todo = [i for i in rest if SQ.locate(md, i["quote"])] + code_blockers(md, lang)
-        md = _sanitize_frontmatter(md)
+        md = SQ.ensure_cta(_sanitize_frontmatter(md), lang)
         _validate_frontmatter(md, lang.upper())
         p["content"] = md
         removed += [f"{lang.upper()}: {x}" for x in cut]

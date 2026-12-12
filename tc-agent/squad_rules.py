@@ -454,6 +454,24 @@ def word_count(md: str) -> int:
     return len(split_post(md)[1].split())
 
 
+CTA_RE = {
+    "tr": re.compile(r"\]\((?:https?://(?:www\.)?tonguckaracay\.com)?/iletisim[/)?#\s]"),
+    "en": re.compile(r"\]\((?:https?://(?:www\.)?tonguckaracay\.com)?/en/contact[/)?#\s]"),
+}
+CTA_TEXT = {
+    "tr": "Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).",
+    "en": "If you would like help applying this to your own business, [get in touch](/en/contact).",
+}
+
+
+def ensure_cta(md: str, lang: str) -> str:
+    """Gövdede iletişim bağlantısı yoksa sona bir çağrı ekler (model bunu bazen atlıyor)."""
+    fm, body = split_post(md)
+    if not fm or CTA_RE[lang].search(FENCE_RE.sub("", body)):
+        return md
+    return md.rstrip() + "\n\n" + CTA_TEXT[lang] + "\n"
+
+
 # ── 3. SQUAD KAPISI (ikinci Claude çağrısı) ──────────────────────────────────
 
 def gate_prompt(md: str, lang: str, primary_question: str, paa: list[str],

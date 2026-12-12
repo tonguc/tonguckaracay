@@ -135,6 +135,24 @@ class Settle(unittest.TestCase):
     def test_unaudited_post_is_never_published(self):
         self.assertEqual(self.settle(LONG, ran=False)[1]["verdict"], "HOLD")
 
+class Cta(unittest.TestCase):
+    def test_missing_cta_is_added_once(self):
+        md = LONG.replace(" ve [iletişim](/iletisim)", "")
+        for lang, url in (("tr", "](/iletisim)"), ("en", "](/en/contact)")):
+            out = SQ.ensure_cta(md, lang)
+            self.assertEqual(out.count(url), 1); self.assertEqual(SQ.ensure_cta(out, lang), out)
+    def test_existing_cta_is_kept(self):
+        for link in ("/iletisim", "/iletisim?konu=on-analiz", "https://tonguckaracay.com/iletisim"):
+            md = LONG.replace("(/iletisim)", f"({link})"); self.assertEqual(SQ.ensure_cta(md, "tr"), md)
+    def test_link_in_code_block_does_not_count(self):
+        md = LONG.replace(" ve [iletişim](/iletisim)", "").replace("# yorum satırı", "[x](/iletisim)")
+        self.assertNotEqual(SQ.ensure_cta(md, "tr"), md)
+    def test_settle_adds_it_before_publish(self):
+        post = {"tr": {"slug": "x", "content": LONG.replace(" ve [iletişim](/iletisim)", "")}}
+        reps = {"tr": rep_(), "verdict": "HOLD"}
+        A.settle_post(post, reps, {})
+        self.assertEqual(reps["verdict"], "READY"); self.assertTrue(post["tr"]["content"].endswith(SQ.CTA_TEXT["tr"] + "\n"))
+
 class Resume(unittest.TestCase):
     def test_interrupted_job_runs_once_more(self):
         import asyncio
