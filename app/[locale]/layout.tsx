@@ -142,15 +142,6 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
           }}
         />
 
-        {/* Reklam çerezleri kapalı (Google Ads kullanılmıyor); Analytics ölçümü açık kalır.
-            Ayrı script: aşağıdaki GA kodu Search Console doğrulaması için değişmeden durmalı.
-            Google Ads'e geçilirse bu blok kaldırılır. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];(function(){dataLayer.push(arguments)})('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});`,
-          }}
-        />
-
         {/* Google Analytics - must be in head for Search Console verification.
             fetchPriority low: yazı tipi ve ana görsel önce insin. */}
         <script
