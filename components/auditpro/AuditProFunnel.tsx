@@ -87,10 +87,18 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
           <span className="eyebrow">{c.demo.eyebrow}</span>
           <h2>{c.demo.h2}</h2>
           <p className="lead">{c.demo.lead}</p>
-          <div className="screen demo-screen">
+          {/* Phones get a vertical (9:16) recording of the mobile layout; wider screens the desktop one.
+              Only the visible one ever loads: the hidden video never intersects, and preload is none. */}
+          <div className="screen demo-screen demo-wide">
             <div className="screen-bar"><i /><i /><i /></div>
-            <video data-demo muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}.jpg`} width={1280} height={800} aria-label={c.demo.label}>
+            <video data-demo="wide" muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}.jpg`} width={1280} height={800} aria-label={c.demo.label}>
               <source src={`${IMG}/demo-${locale}.mp4`} type="video/mp4" />
+            </video>
+            <button type="button" className="demo-sound" data-demo-sound><span aria-hidden="true">🔊</span> {c.demo.sound}</button>
+          </div>
+          <div className="demo-screen demo-tall">
+            <video data-demo="tall" muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}-v.jpg`} width={720} height={1280} aria-label={c.demo.label}>
+              <source src={`${IMG}/demo-${locale}-v.mp4`} type="video/mp4" />
             </video>
             <button type="button" className="demo-sound" data-demo-sound><span aria-hidden="true">🔊</span> {c.demo.sound}</button>
           </div>

@@ -83,6 +83,9 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 .ap .demo-sound:hover { background:#0369a1; transform:translate(-50%,-50%) scale(1.04); }
 .ap .demo-sound span { font-size:20px; }
 .ap .demo-screen.sound .demo-sound { display:none; }
+.ap .demo-tall { display:none; width:min(100%, 380px, calc(76svh * 9 / 16)); border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 60px -24px rgba(15,23,42,.35); background:#fff; }
+.ap .demo-screen.demo-tall video { display:block; width:100%; height:auto; aspect-ratio:720/1280; background:#f1f5f9; cursor:pointer; }
+@media (max-width:760px) { .ap .demo-wide { display:none; } .ap .demo-tall { display:block; } }
 .ap .demo-screen video { display:block; width:100%; height:auto; aspect-ratio:1280/800; background:#f1f5f9; cursor:pointer; }
 .ap .strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; background:#fff; }
 .ap .strip .wrap { display:flex; justify-content:space-between; gap:14px 28px; flex-wrap:wrap; }

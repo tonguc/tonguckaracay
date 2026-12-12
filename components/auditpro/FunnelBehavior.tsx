@@ -138,8 +138,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
     cleanups.push(() => io.disconnect());
 
     // Demo video: load and play only while on screen (saves mobile data), track the first play
-    const demo = root.querySelector<HTMLVideoElement>("video[data-demo]");
-    if (demo) {
+    root.querySelectorAll<HTMLVideoElement>("video[data-demo]").forEach((demo) => {
       let started = false;
       const vo = new IntersectionObserver((es) => {
         if (es[0].isIntersecting) {
@@ -155,7 +154,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
         demo.muted = false; demo.loop = false; demo.controls = true; demo.currentTime = 0;
         box?.classList.add("sound");
         demo.play().catch(() => {});
-        if (window.matchMedia("(max-width: 820px)").matches) {
+        if (demo.dataset.demo === "wide" && window.matchMedia("(max-width: 820px)").matches) {
           const v = demo as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
           if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else v.webkitEnterFullscreen?.();
         }
@@ -163,10 +162,10 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
         try { window.gtag?.("event", "video_sound_on", { video_title: "auditpro_demo" }); } catch {}
       };
       on(demo, "click", withSound);
-      const soundBtn = root.querySelector("[data-demo-sound]");
+      const soundBtn = box?.querySelector("[data-demo-sound]");
       if (soundBtn) on(soundBtn, "click", withSound);
       cleanups.push(() => vo.disconnect());
-    }
+    });
 
     // Mobile sticky buy bar: visible after the hero CTA, hidden over the offer card
     const bar = root.querySelector<HTMLElement>("[data-mbar]");
