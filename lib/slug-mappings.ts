@@ -45,6 +45,7 @@ export const slugMappingTrToEn: Record<string, string> = {
   "claude-mcp-token-maliyeti-olcum": "claude-mcp-integration-token-cost-comparison-chart",
   "yapay-zeka-seo-uygulama-rehberi": "ai-seo-strategy-implementation-guide",
   "yapay-zeka-kullanici-arastirmasi-otomasyonu": "ai-user-research-automation-tools",
+  "yapay-zeka-ile-ucretsiz-reklam-yapma": "free-ai-advertising-tools",
 };
 export const slugMappingEnToTr: Record<string, string> = Object.fromEntries(
   Object.entries(slugMappingTrToEn).map(([tr, en]) => [en, tr])
