@@ -53,10 +53,10 @@ Hedef: Creativity (5) ve Animations (4) puanları. Faz 1–2 yayına çıkmadan 
 
 | ID | İş | Efor | Not | Durum |
 |---|---|---|---|---|
-| D-15 | Tek hover dili: link altı çizgisi çizilir, ok kayar, görsel hafif büyür; filtre, carousel ve dil düğmeleri dahil | M | `link-underline` sınıfı zaten var | önizlemede (2026-12-12). Kurallar `globals.css`: `link-draw`, `link-rest`, `img-zoom`; oklar otomatik. Tıklanmayan kutulardaki hover kaldırıldı |
-| D-16 | Sayfa geçişi: proje kartı görseli → detay sayfası kapak görseli (View Transitions), diğerlerinde kısa cross-fade | L | `prefers-reduced-motion`'da kapalı; desteklemeyen tarayıcıda normal geçiş | önizlemede (2026-12-12), kapsam daraltıldı: yalnızca proje kartı ↔ detay (`ProjectTransition.tsx`). Menü geçişlerine cross-fade eklenmedi (gezinmeyi yavaşlatmasın). Tarayıcının geri tuşunda animasyon yok |
+| D-15 | Tek hover dili: link altı çizgisi çizilir, ok kayar, görsel hafif büyür; filtre, carousel ve dil düğmeleri dahil | M | `link-underline` sınıfı zaten var | yayında (2026-12-12). Kurallar `globals.css`: `link-draw`, `link-rest`, `img-zoom`; oklar otomatik. Tıklanmayan kutulardaki hover kaldırıldı |
+| D-16 | Sayfa geçişi: proje kartı görseli → detay sayfası kapak görseli (View Transitions), diğerlerinde kısa cross-fade | L | `prefers-reduced-motion`'da kapalı; desteklemeyen tarayıcıda normal geçiş | yayında (2026-12-12), kapsam daraltıldı: yalnızca proje kartı ↔ detay (`ProjectTransition.tsx`). Menü geçişlerine cross-fade eklenmedi (gezinmeyi yavaşlatmasın). Tarayıcının geri tuşunda animasyon yok |
 | D-17 | Siteye tek bir akılda kalan fikir. Öneri: 26 yılın işlerini zaman içinde gezdiren etkileşimli arşiv; eldeki portfolyo görselleriyle yapılabilir | L | Önce eskiz, sonra kod. Proje yılları Tonguç'tan doğrulanmalı | karar bekliyor |
-| D-18 | /ai-egitimi hero'sunun boş sağ yarısı ve /projeler son satırdaki yalnız kart | M | | önizlemede (2026-12-12). /ai-egitimi: `TrainingFlow` paneli (metin `sectorDetails`ten); /projeler: son satırı dolduran Behance kutusu ve yatay son kart |
+| D-18 | /ai-egitimi hero'sunun boş sağ yarısı ve /projeler son satırdaki yalnız kart | M | | yayında (2026-12-12). /ai-egitimi: `TrainingFlow` paneli (metin `sectorDetails`ten); /projeler: son satırı dolduran Behance kutusu ve yatay son kart |
 
 ## Faz 4: İçerik derinliği
 
