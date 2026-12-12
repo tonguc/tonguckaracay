@@ -9,7 +9,7 @@ export default function AiProjectDetail({ locale, slug }: { locale: ProjectLocal
   const isTr = locale === "tr";
   const back = isTr?"/projeler#ai-projects":"/en/case-studies#ai-projects";
   return (
-    <main className="container-custom pb-20 pt-28 md:pt-36">
+    <div className="container-custom pb-20 pt-28 md:pt-36">
       <Link href={back} className="inline-flex items-center gap-2 text-sm font-semibold text-accent-400 hover:text-accent-300">
         <ArrowLeft className="h-4 w-4" />{isTr?"Tüm Projelere Dön":"Back to Projects"}
       </Link>
@@ -78,6 +78,6 @@ export default function AiProjectDetail({ locale, slug }: { locale: ProjectLocal
       <div className="mt-12 max-w-5xl border-t border-surface-border pt-8">
         <Link href={back} className="inline-flex items-center gap-2 font-semibold text-accent-400"><ArrowLeft className="h-4 w-4"/>{isTr?"Projelere Dön":"Back to Projects"}</Link>
       </div>
-    </main>
+    </div>
   );
 }

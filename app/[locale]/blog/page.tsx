@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowUpRight, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
 import { getAllPosts, isLabPost, BlogPost } from '@/lib/blog-utils';
+import BlogImage from '@/components/BlogImage';
 
 type Locale = 'tr' | 'en';
 
@@ -166,12 +167,12 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image */}
           <div className="aspect-video md:aspect-auto md:h-80 overflow-hidden">
-            <img
+            <BlogImage
               src={post.image}
               alt={post.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              width={1200}
-              height={675}
+              sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+              priority
             />
           </div>
           {/* Content */}
@@ -227,12 +228,11 @@ function BlogCard({ post, index, locale, t }: {
       >
         {/* Image */}
         <div className="aspect-video bg-gradient-to-br from-surface-border to-surface-dark relative overflow-hidden">
-          <img
+          <BlogImage
             src={post.image}
             alt={post.title}
             className="w-full h-full object-cover"
-            width={1200}
-            height={675}
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
           />
           <div className="absolute inset-0 bg-accent-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>

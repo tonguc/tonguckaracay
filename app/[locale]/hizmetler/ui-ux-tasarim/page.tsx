@@ -181,13 +181,13 @@ export default function UIUXTasarimPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
   
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav className="flex items-center gap-2 text-sm text-primary-400 mb-6">
+          <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
             <span>/</span>
             <span className="text-white">UI/UX Tasarım Hizmeti</span>
@@ -399,7 +399,7 @@ export default function UIUXTasarimPage({ params: { locale } }: Props) {
                       <industry.icon className="w-5 h-5 text-accent-500" />
                     </div>
                     <div>
-                      <h4 className="font-medium text-white">{industry.name}</h4>
+                      <h3 className="font-medium text-white">{industry.name}</h3>
                       <p className="text-sm text-primary-400">{industry.desc}</p>
                     </div>
                   </div>
@@ -450,7 +450,7 @@ export default function UIUXTasarimPage({ params: { locale } }: Props) {
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-white mb-2">SEO ile Entegre Çalışma</h3>
                 <p className="text-primary-300">
-                  UI/UX tasarımı ve <Link href="/hizmetler/seo-danismanligi" className="text-accent-400 hover:underline">SEO danışmanlığı</Link> hizmetlerimi birlikte sunuyorum. Google'ın Core Web Vitals güncellemesiyle kullanıcı deneyimi artık doğrudan sıralama faktörü. İyi tasarlanmış bir site hem kullanıcıları hem arama motorlarını memnun eder.
+                  UI/UX tasarımı ve <Link href="/hizmetler/seo-danismanligi" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">SEO danışmanlığı</Link> hizmetlerimi birlikte sunuyorum. Google'ın Core Web Vitals güncellemesiyle kullanıcı deneyimi artık doğrudan sıralama faktörü. İyi tasarlanmış bir site hem kullanıcıları hem arama motorlarını memnun eder.
                 </p>
               </div>
               <Link href="/hizmetler/seo-danismanligi" className="btn-secondary flex-shrink-0">
@@ -549,6 +549,6 @@ export default function UIUXTasarimPage({ params: { locale } }: Props) {
           })
         }}
       />
-    </main>
+    </div>
   );
 }

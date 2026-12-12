@@ -40,7 +40,7 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
   const other = aiProjects.filter(p=>p.source!=="etsy");
   const card = (p: AiProject) => (
     <li key={p.slug} className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-accent-500/40">
-      <Link href={aiProjectHref(locale,p.slug)} className="block" aria-label={p.title[locale]}>
+      <Link href={aiProjectHref(locale,p.slug)} className="block" tabIndex={-1} aria-hidden="true">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface-darker">
           <ProjectCover item={p} locale={locale} />
           <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-surface-darker/90 px-3 py-1 text-xs font-semibold text-accent-200">

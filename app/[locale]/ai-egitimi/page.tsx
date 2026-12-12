@@ -254,7 +254,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
   };
 
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -271,7 +271,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl">
-            <nav className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
+            <nav aria-label="Sayfa yolu" className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
               <Link href="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
               <span>/</span>
               <span className="text-white">AI Eğitimi</span>
@@ -307,7 +307,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                 href={waLink("Merhaba, AI Eğitimi hakkında bilgi almak istiyorum.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp'tan bilgi al
@@ -614,7 +614,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                 href={waLink("Merhaba, Bireysel AI Eğitimi için yer ayırtmak istiyorum.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp'tan yerini ayırt
@@ -648,7 +648,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                 href={waLink("Merhaba, şirketim için Kurumsal AI Eğitimi teklifi almak istiyorum.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp'tan teklif al
@@ -818,7 +818,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                     href={waLink("Merhaba Tonguç, AI Eğitimi hakkında bir sorum var.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all text-sm flex-shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-surface-border hover:border-primary-400 text-white font-semibold rounded-md transition-all text-sm flex-shrink-0"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     Yaz
@@ -920,7 +920,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
               href={waLink("Merhaba, AI Eğitimi'ne katılmak istiyorum. Yer ayırtmak için yazıyorum.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md text-lg transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md text-lg transition-all"
             >
               <WhatsAppIcon className="w-5 h-5" />
               WhatsApp'tan yaz ve yerini ayırt
@@ -928,6 +928,6 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

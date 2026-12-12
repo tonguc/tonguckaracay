@@ -86,13 +86,13 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       {/* Hero */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav className="flex items-center gap-2 text-sm text-primary-400 mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
             <Link href="/en" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <Link href="/en/products" className="hover:text-white transition-colors">Products</Link>
@@ -282,6 +282,6 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
           })
         }}
       />
-    </main>
+    </div>
   );
 }

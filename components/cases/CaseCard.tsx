@@ -7,13 +7,15 @@ interface Props {
   item: CaseStudy;
   locale: Locale;
   variant?: "compact" | "full";
+  /** İlk ekrandaki ilk kart: görseli öncelikli yüklenir (LCP). */
+  priority?: boolean;
 }
 
 /**
  * Ana sayfa ve projeler listesindeki kompakt proje kartı.
  * Hedefler, tüm sorumluluklar, teknolojiler ve Behance kaynağı ayrı detay sayfasında.
  */
-export default function CaseCard({ item, locale }: Props) {
+export default function CaseCard({ item, locale, priority = false }: Props) {
   const tr = locale === "tr";
   const href = caseDetailPath(locale, item.slug);
 
@@ -22,13 +24,16 @@ export default function CaseCard({ item, locale }: Props) {
       <Link
         href={href}
         className="relative block h-[185px] shrink-0 overflow-hidden bg-surface-darker"
-        aria-label={item.shortTitle[locale]}
+        // Aynı hedefe giden başlık linki zaten var; görsel klavye ve ekran okuyucuda tekrar etmesin.
+        tabIndex={-1}
+        aria-hidden="true"
       >
         <Image
           src={item.image}
           alt={item.title[locale] + " — " + item.client}
           fill
-          sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+          priority={priority}
+          sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       </Link>

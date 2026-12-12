@@ -43,7 +43,7 @@ export default function TableOfContents({ headings, locale, variant }: Props) {
   const label = locale === 'tr' ? 'İçindekiler' : 'Contents';
 
   const NavLinks = () => (
-    <nav className="space-y-1 border-l border-surface-border mt-3">
+    <nav aria-label={locale === "tr" ? "İçindekiler" : "Table of contents"} className="space-y-1 border-l border-surface-border mt-3">
       {headings.map((h) => (
         <a
           key={h.id}

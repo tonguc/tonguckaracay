@@ -26,7 +26,7 @@ export default function CaseStudiesPage({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
 
   return (
-    <main className="pt-28 pb-20 md:pt-36">
+    <div className="pt-28 pb-20 md:pt-36">
       <div className="container-custom">
         <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
           <h1 className="font-display text-3xl font-bold leading-tight text-white md:text-5xl">
@@ -40,6 +40,7 @@ export default function CaseStudiesPage({ locale }: { locale: Locale }) {
           </p>
         </header>
 
+        <h2 className="sr-only">{isTr ? "Öne çıkan projeler" : "Featured projects"}</h2>
         <div className="-mx-2 md:-mx-3">
           <CaseCarousel items={cases} locale={locale} variant="compact" />
         </div>
@@ -49,6 +50,6 @@ export default function CaseStudiesPage({ locale }: { locale: Locale }) {
 
 
       </div>
-    </main>
+    </div>
   );
 }

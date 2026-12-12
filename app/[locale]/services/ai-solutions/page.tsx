@@ -199,13 +199,13 @@ export default function AISolutionsPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
   
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav className="flex items-center gap-2 text-sm text-primary-400 mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
             <Link href="/en" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white">AI Automation Consulting</span>
@@ -379,7 +379,7 @@ export default function AISolutionsPage({ params: { locale } }: Props) {
                       <useCase.icon className="w-5 h-5 text-accent-500" />
                     </div>
                     <div>
-                      <h4 className="font-medium text-white">{useCase.name}</h4>
+                      <h3 className="font-medium text-white">{useCase.name}</h3>
                       <p className="text-sm text-primary-400">{useCase.desc}</p>
                     </div>
                   </div>
@@ -513,7 +513,7 @@ export default function AISolutionsPage({ params: { locale } }: Props) {
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-white mb-2">Digital Marketing + AI Integration</h3>
                 <p className="text-primary-300">
-                  I combine my <Link href="/en/services/seo-consulting" className="text-accent-400 hover:underline">SEO</Link> and <Link href="/en/services/online-advertising" className="text-accent-400 hover:underline">digital advertising</Link> expertise with AI tools. AI-powered content creation, automated reporting, and marketing automation for comprehensive digital solutions.
+                  I combine my <Link href="/en/services/seo-consulting" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">SEO</Link> and <Link href="/en/services/online-advertising" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">digital advertising</Link> expertise with AI tools. AI-powered content creation, automated reporting, and marketing automation for comprehensive digital solutions.
                 </p>
               </div>
               <Link href="/en/services/seo-consulting" className="btn-secondary flex-shrink-0">
@@ -633,6 +633,6 @@ export default function AISolutionsPage({ params: { locale } }: Props) {
           })
         }}
       />
-    </main>
+    </div>
   );
 }

@@ -68,8 +68,10 @@ export default function CaseCarousel({ items, locale, variant = "compact", maxPe
               className="flex shrink-0 px-2 md:px-3"
               style={{ width: `${100 / perView}%` }}
               aria-hidden={i < current || i >= current + perView}
+              // Ekran dışındaki kartlar Tab sırasına girmesin. React 18 `inert`i tanımaz; "" ile HTML'e yazılır.
+              {...(i < current || i >= current + perView ? ({ inert: "" } as object) : {})}
             >
-              <CaseCard item={c} locale={locale} variant={variant} />
+              <CaseCard item={c} locale={locale} variant={variant} priority={i === 0} />
             </li>
           ))}
         </ul>
@@ -81,11 +83,11 @@ export default function CaseCarousel({ items, locale, variant = "compact", maxPe
             type="button"
             onClick={() => go(current - 1)}
             aria-label={isTr ? "Önceki proje" : "Previous project"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <div className="flex gap-1.5">
+          <div className="flex">
             {Array.from({ length: positions }).map((_, i) => (
               <button
                 key={i}
@@ -93,15 +95,17 @@ export default function CaseCarousel({ items, locale, variant = "compact", maxPe
                 onClick={() => go(i)}
                 aria-label={`${i + 1} / ${positions}`}
                 aria-current={i === current}
-                className={`h-2 rounded-full transition-all ${i === current ? "w-6 bg-accent-400" : "w-2 bg-surface-border hover:bg-primary-400"}`}
-              />
+                className="group/dot flex h-11 min-w-6 items-center justify-center px-1"
+              >
+                <span className={`h-2 rounded-full transition-all ${i === current ? "w-6 bg-accent-400" : "w-2 bg-primary-600 group-hover/dot:bg-primary-400"}`} />
+              </button>
             ))}
           </div>
           <button
             type="button"
             onClick={() => go(current + 1)}
             aria-label={isTr ? "Sonraki proje" : "Next project"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

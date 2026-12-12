@@ -90,7 +90,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
     .filter((w): w is { brand: string; item: (typeof portfolio)[number] } => Boolean(w.item));
 
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       {/* Kariyer ve liderlik odaklı giriş */}
       <section className="relative overflow-hidden py-16 md:py-24">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -98,7 +98,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         <div className="container-custom relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <nav className="mb-6 flex items-center gap-2 text-sm text-primary-400">
+              <nav aria-label={locale === "tr" ? "Sayfa yolu" : "Breadcrumb"} className="mb-6 flex items-center gap-2 text-sm text-primary-400">
                 <Link href={homePath} className="transition-colors hover:text-white">{isTr ? "Ana Sayfa" : "Home"}</Link>
                 <span>/</span>
                 <span className="text-white">{isTr ? "Hakkımda" : "About"}</span>
@@ -305,6 +305,6 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

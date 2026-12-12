@@ -17,14 +17,14 @@ const InstagramIcon = () => (
 
 export default function ContactPage() {
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <section className="relative py-12 md:py-28 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl">
-            <nav className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
+            <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
               <Link href="/en" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
               <span className="text-white">Contact</span>
@@ -97,6 +97,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

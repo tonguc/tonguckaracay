@@ -10,6 +10,7 @@ import ContactLinkAnalytics from "@/components/ContactLinkAnalytics";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnFunnel from "@/components/HideOnFunnel";
 import { ogImage } from "@/lib/og-image";
+import { poppins } from "@/lib/fonts";
 
 const GA_ID = "G-0YHTLZPKKZ";
 
@@ -76,7 +77,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={poppins.variable} suppressHydrationWarning>
       <head>
         {/* Person Schema — E-E-A-T + AIO authorship signals */}
         <script
@@ -141,9 +142,11 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
           }}
         />
 
-        {/* Google Analytics - must be in head for Search Console verification */}
+        {/* Google Analytics - must be in head for Search Console verification.
+            fetchPriority low: yazı tipi ve ana görsel önce insin. */}
         <script
           async
+          {...({ fetchpriority: "low" } as object)}
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         />
         <script
@@ -161,12 +164,20 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
       </head>
       <body className="min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          <HideOnFunnel><Header /></HideOnFunnel>
-          <main className="flex-1">
+          <HideOnFunnel>
+            <a
+              href="#icerik"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-surface-paper focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-950"
+            >
+              {locale === 'tr' ? 'İçeriğe geç' : 'Skip to content'}
+            </a>
+            <Header />
+          </HideOnFunnel>
+          <main id="icerik" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
           <HideOnFunnel><Footer /></HideOnFunnel>
-          <HideOnFunnel><WhatsAppFloat locale={locale} /></HideOnFunnel>
+          <HideOnFunnel><aside aria-label="WhatsApp"><WhatsAppFloat locale={locale} /></aside></HideOnFunnel>
           <ContactLinkAnalytics locale={locale as Locale} />
         </NextIntlClientProvider>
       </body>

@@ -34,7 +34,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         ),
         h4: ({ children }) => <h4 className="text-lg font-display font-semibold text-white mt-6 mb-3">{children}</h4>,
         p: ({ children }) => <p className="text-primary-300 leading-relaxed mb-6">{children}</p>,
-        a: ({ href, children }) => <a href={href} className="text-accent-500 hover:text-accent-400 hover:underline transition-colors">{children}</a>,
+        a: ({ href, children }) => <a href={href} className="text-accent-500 hover:text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current transition-colors">{children}</a>,
         strong: ({ children }) => <strong className="text-white font-semibold">{children}</strong>,
         em: ({ children }) => <em className="text-primary-200 italic">{children}</em>,
         ul: ({ children }) => <ul className="list-disc list-inside space-y-2 mb-6 text-primary-300">{children}</ul>,
@@ -50,7 +50,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           if (isInline) return <code className="bg-surface-card text-accent-500 px-1.5 py-0.5 rounded text-sm">{children}</code>;
           return <code className={className}>{children}</code>;
         },
-        pre: ({ children }) => <pre className="bg-surface-darker border border-surface-border rounded-md p-4 overflow-x-auto mb-6">{children}</pre>,
+        pre: ({ children }) => <pre tabIndex={0} className="bg-surface-darker border border-surface-border rounded-md p-4 overflow-x-auto mb-6">{children}</pre>,
         table: ({ children }) => <div className="overflow-x-auto mb-6"><table className="w-full border-collapse">{children}</table></div>,
         thead: ({ children }) => <thead className="bg-surface-card">{children}</thead>,
         th: ({ children }) => <th className="text-white border-surface-border font-semibold p-3 text-left border">{children}</th>,

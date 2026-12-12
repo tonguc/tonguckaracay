@@ -165,7 +165,7 @@ export default function Header() {
           : "bg-surface-darker border-b border-white/5 py-5"
       }`}>
       <div className="container-custom">
-        <nav className="flex items-center justify-between">
+        <nav aria-label={locale === 'tr' ? 'Ana menü' : 'Main menu'} className="flex items-center justify-between">
           {/* Logo */}
           <Link href={navLinks.home} className="flex items-center hover:opacity-80 transition-opacity">
             <Image
@@ -215,10 +215,10 @@ export default function Header() {
             <div className="flex items-center gap-1 bg-surface-card rounded-full px-1 py-1">
               <button
                 onClick={() => switchLocale('tr')}
-                aria-label="Türkçe"
+                aria-label="TR: Türkçe"
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'tr'
-                    ? 'bg-accent-500 text-white'
+                    ? 'bg-accent-500 text-primary-950'
                     : 'text-primary-300 hover:bg-surface-border'
                 }`}
               >
@@ -226,10 +226,10 @@ export default function Header() {
               </button>
               <button
                 onClick={() => switchLocale('en')}
-                aria-label="English"
+                aria-label="EN: English"
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'en'
-                    ? 'bg-accent-500 text-white'
+                    ? 'bg-accent-500 text-primary-950'
                     : 'text-primary-300 hover:bg-surface-border'
                 }`}
               >
@@ -244,12 +244,11 @@ export default function Header() {
 
           {/* Mobile */}
           <div className="flex lg:hidden items-center gap-2">
-            <Link href={navLinks.blog} className="text-sm font-medium text-primary-200 hover:text-white transition-colors px-2 py-1">{t('blog')}</Link>
             <Link href={navLinks.contact} className="btn-primary text-sm px-3 py-1.5">{t('contact')}</Link>
             <button
-              className="text-white p-2"
+              className="text-white p-2.5 -mr-2.5"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+              aria-label={locale === 'tr' ? (isMobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç') : (isMobileMenuOpen ? 'Close menu' : 'Open menu')}
               aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -276,8 +275,8 @@ export default function Header() {
                 <div className="flex items-center gap-2 px-2 py-2">
                   <span className="text-primary-400 text-sm">{locale === 'tr' ? 'Dil:' : 'Lang:'}</span>
                   <div className="flex items-center gap-1 bg-surface-border/30 rounded-full px-1 py-1">
-                    <button onClick={() => { switchLocale('tr'); setIsMobileMenuOpen(false); }} aria-label="Türkçe" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'tr' ? 'bg-accent-500 text-white' : 'text-primary-300'}`}>TR</button>
-                    <button onClick={() => { switchLocale('en'); setIsMobileMenuOpen(false); }} aria-label="English" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'en' ? 'bg-accent-500 text-white' : 'text-primary-300'}`}>EN</button>
+                    <button onClick={() => { switchLocale('tr'); setIsMobileMenuOpen(false); }} aria-label="TR: Türkçe" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'tr' ? 'bg-accent-500 text-primary-950' : 'text-primary-300'}`}>TR</button>
+                    <button onClick={() => { switchLocale('en'); setIsMobileMenuOpen(false); }} aria-label="EN: English" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'en' ? 'bg-accent-500 text-primary-950' : 'text-primary-300'}`}>EN</button>
                   </div>
                 </div>
                 

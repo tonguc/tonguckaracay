@@ -1,14 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   /* Marka fontu Poppins (site + Instagram) — kullanıcı tercihi, değiştirme. */
-  --font-display: 'Poppins', system-ui, sans-serif;
-  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
 }
 
 @layer base {
@@ -34,10 +31,6 @@
      Sınıf geriye dönük uyumluluk için duruyor ama artık çevredeki metin rengini alır — vurgu YOK. */
   .text-gradient {
     color: inherit;
-  }
-  
-  .logo-text {
-    font-family: 'Pacifico', cursive;
   }
   
   .btn-primary {
@@ -114,6 +107,18 @@
   @apply bg-surface-border rounded-full hover:bg-primary-600;
 }
 
+/* Klavye odağı: outline kart kenarında kırpılmaz; scroll-margin sabit header altında kalmasını önler. */
 *:focus-visible {
-  @apply outline-none ring-2 ring-accent-500/50 ring-offset-2 ring-offset-surface-darker;
+  outline: 2px solid #ec8f3f;
+  outline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible {
+  scroll-margin-block: 6rem;
+}
+.bg-surface-paper :focus-visible {
+  outline-color: #944813;
+}
+.bg-accent-500 :focus-visible {
+  outline-color: #0c0c0c;
 }

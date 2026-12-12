@@ -254,7 +254,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
   };
 
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -271,7 +271,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl">
-            <nav className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
+            <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
               <Link href="/en" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
               <span className="text-white">AI Training</span>
@@ -280,9 +280,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
 
             <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.1]">
               Grow your business with AI.{" "}
-              
-                Speed up your content, ads, and operations.
-              
+              <span className="block md:inline">Speed up your content, ads, and operations.</span>
             </h1>
 
             <p className="text-xl text-primary-300 mb-8 leading-relaxed max-w-2xl">
@@ -306,7 +304,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 href={waLink("Hi, I'd like to know more about the AI Training program.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 Message on WhatsApp
@@ -613,7 +611,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 href={waLink("Hi, I'd like to reserve a spot in the individual AI Training cohort.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 Reserve your seat on WhatsApp
@@ -647,7 +645,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 href={waLink("Hi, I'd like a quote for corporate AI Training for my company.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 Request a quote on WhatsApp
@@ -817,7 +815,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                     href={waLink("Hi Tonguç, I have a question about the AI Training.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition-all text-sm flex-shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-surface-border hover:border-primary-400 text-white font-semibold rounded-md transition-all text-sm flex-shrink-0"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     Message
@@ -920,7 +918,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
               href={waLink("Hi, I want to join the AI Training. Writing to reserve a seat.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md text-lg transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md text-lg transition-all"
             >
               <WhatsAppIcon className="w-5 h-5" />
               Message on WhatsApp & reserve your seat
@@ -928,6 +926,6 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

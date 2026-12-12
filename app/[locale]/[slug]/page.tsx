@@ -1,3 +1,4 @@
+import BlogImage from '@/components/BlogImage';
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -226,12 +227,12 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
 
         <div className="max-w-4xl mx-auto mb-12">
           <div className="aspect-video rounded-md overflow-hidden border border-surface-border">
-            <img
+            <BlogImage
               src={post.image}
               alt={post.title}
               className="w-full h-full object-cover"
-              width={1200}
-              height={675}
+              sizes="(min-width: 960px) 896px, calc(100vw - 2rem)"
+              priority
             />
           </div>
         </div>
@@ -288,12 +289,11 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                   className="group bg-surface-card/50 border border-surface-border rounded-md overflow-hidden hover:border-accent-500/30 transition-all"
                 >
                   <div className="aspect-video overflow-hidden">
-                    <img
+                    <BlogImage
                       src={relatedPost.image}
                       alt={relatedPost.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      width={1200}
-                      height={675}
+                      sizes="(min-width: 1024px) 330px, (min-width: 768px) 33vw, 100vw"
                     />
                   </div>
                   <div className="p-4">

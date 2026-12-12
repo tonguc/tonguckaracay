@@ -89,11 +89,11 @@ export default function ValueProposition({ locale }: Props) {
               {isTr ? "Projeleri incele" : "See the work"}
             </Link>
           </div>
-          <p className="mt-12 border-t border-surface-border pt-5 text-[15px] leading-loose text-primary-400">
+          <p className="mt-12 flex flex-wrap border-t border-surface-border pt-5 text-[15px] leading-loose text-primary-400">
             {facts.map((f, i) => (
               <span key={f.l}>
-                {i > 0 && <span className="mx-2.5 text-primary-600">·</span>}
-                <span className="font-semibold text-white">{f.v}</span> {f.l}
+                <span className="whitespace-nowrap"><span className="font-semibold text-white">{f.v}</span> {f.l}</span>
+                {i < facts.length - 1 && <span className="mx-2.5 text-primary-600">·</span>}
               </span>
             ))}
           </p>

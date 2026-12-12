@@ -62,7 +62,7 @@ export default function Footer() {
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
-                  <a key={social.name} href={social.href} aria-label={social.name} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-surface-card border border-surface-border text-primary-400 flex items-center justify-center hover:text-accent-500 hover:border-accent-500/50 transition-all">
+                  <a key={social.name} href={social.href} aria-label={social.name} target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-lg bg-surface-card border border-surface-border text-primary-400 flex items-center justify-center hover:text-accent-500 hover:border-accent-500/50 transition-all">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </a>
                 );
@@ -71,47 +71,47 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="font-display font-semibold text-white mb-4">{locale === 'tr' ? 'Uzmanlık Alanları' : 'Areas of Expertise'}</h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               {services.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="text-primary-400 hover:text-accent-500 transition-colors">{service.name}</Link>
+                  <Link href={service.href} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{service.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <h3 className="font-display font-semibold text-white mb-4">Lab</h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               {labLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-primary-400 hover:text-accent-500 transition-colors">{l.name}</Link>
+                  <Link href={l.href} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{l.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <h3 className="font-display font-semibold text-white mb-4">{t('contact')}</h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               <li>
-                <a href="mailto:tonguckaracay@gmail.com" className="flex items-center gap-2 text-primary-400 hover:text-accent-500 transition-colors">
+                <a href="mailto:tonguckaracay@gmail.com" className="flex min-h-[44px] items-center gap-2 text-primary-400 md:min-h-0 hover:text-accent-500 transition-colors">
                   <Mail className="w-4 h-4" />tonguckaracay@gmail.com
                 </a>
               </li>
-              <li><Link href={navLinks.cases} className="text-primary-400 hover:text-accent-500 transition-colors">{locale === 'tr' ? 'Projeler' : 'Case Studies'}</Link></li>
-              <li><Link href={navLinks.blog} className="text-primary-400 hover:text-accent-500 transition-colors">Blog</Link></li>
-              <li><Link href={navLinks.about} className="text-primary-400 hover:text-accent-500 transition-colors">{locale === 'tr' ? 'Hakkımda' : 'About'}</Link></li>
-              <li><Link href={navLinks.contact} className="text-primary-400 hover:text-accent-500 transition-colors">{t('contactForm')}</Link></li>
+              <li><Link href={navLinks.cases} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{locale === 'tr' ? 'Projeler' : 'Case Studies'}</Link></li>
+              <li><Link href={navLinks.blog} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">Blog</Link></li>
+              <li><Link href={navLinks.about} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{locale === 'tr' ? 'Hakkımda' : 'About'}</Link></li>
+              <li><Link href={navLinks.contact} className="inline-flex min-h-[44px] items-center text-primary-400 hover:text-accent-500 transition-colors md:min-h-0">{t('contactForm')}</Link></li>
             </ul>
           </div>
         </div>
       </div>
       <div className="border-t border-surface-border">
-        <div className="container-custom py-6">
+        <div className="container-custom pb-24 pt-6 md:pb-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-500">
             <p>© {new Date().getFullYear()} Tonguç Karaçay. {t('copyright')}</p>
             <div className="flex items-center gap-6">
-              <Link href={navLinks.privacy} className="hover:text-primary-300 transition-colors">{t('privacy')}</Link>
-              <Link href={navLinks.terms} className="hover:text-primary-300 transition-colors">{t('terms')}</Link>
+              <Link href={navLinks.privacy} className="inline-flex min-h-[44px] items-center hover:text-primary-300 transition-colors md:min-h-0">{t('privacy')}</Link>
+              <Link href={navLinks.terms} className="inline-flex min-h-[44px] items-center hover:text-primary-300 transition-colors md:min-h-0">{t('terms')}</Link>
             </div>
           </div>
         </div>

@@ -33,10 +33,10 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
   const isEN = locale === 'en';
 
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <section className="py-20">
         <div className="container-custom max-w-3xl">
-          <nav className="flex items-center gap-2 text-sm text-primary-400 mb-8">
+          <nav aria-label={locale === "tr" ? "Sayfa yolu" : "Breadcrumb"} className="flex items-center gap-2 text-sm text-primary-400 mb-8">
             <Link href={isEN ? '/en' : '/'} className="hover:text-white transition-colors">
               {isEN ? 'Home' : 'Ana Sayfa'}
             </Link>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
               <>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">1. Data Controller</h2>
-                  <p>This website is operated by Tonguç Karaçay, an independent digital consultant based in Istanbul, Turkey. Contact: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 hover:underline">tkaracay@gmail.com</a></p>
+                  <p>This website is operated by Tonguç Karaçay, an independent digital consultant based in Istanbul, Turkey. Contact: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">tkaracay@gmail.com</a></p>
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">2. Data Collected</h2>
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">6. Your Rights</h2>
-                  <p>Under GDPR and applicable Turkish law (KVKK), you have the right to access, correct, or request deletion of your personal data. To exercise these rights, contact: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 hover:underline">tkaracay@gmail.com</a></p>
+                  <p>Under GDPR and applicable Turkish law (KVKK), you have the right to access, correct, or request deletion of your personal data. To exercise these rights, contact: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">tkaracay@gmail.com</a></p>
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">7. Changes to This Policy</h2>
@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
               <>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">1. Veri Sorumlusu</h2>
-                  <p>Bu web sitesi İstanbul, Türkiye merkezli bağımsız dijital danışman Tonguç Karaçay tarafından işletilmektedir. İletişim: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 hover:underline">tkaracay@gmail.com</a></p>
+                  <p>Bu web sitesi İstanbul, Türkiye merkezli bağımsız dijital danışman Tonguç Karaçay tarafından işletilmektedir. İletişim: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">tkaracay@gmail.com</a></p>
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">2. Toplanan Veriler</h2>
@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">6. Haklarınız</h2>
-                  <p>GDPR ve geçerli Türk hukuku (KVKK) kapsamında kişisel verilerinize erişim, düzeltme veya silinmesini talep etme hakkına sahipsiniz. Bu hakları kullanmak için iletişime geçin: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 hover:underline">tkaracay@gmail.com</a></p>
+                  <p>GDPR ve geçerli Türk hukuku (KVKK) kapsamında kişisel verilerinize erişim, düzeltme veya silinmesini talep etme hakkına sahipsiniz. Bu hakları kullanmak için iletişime geçin: <a href="mailto:tkaracay@gmail.com" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">tkaracay@gmail.com</a></p>
                 </section>
                 <section>
                   <h2 className="text-xl font-semibold text-white mb-3">7. Politika Değişiklikleri</h2>
@@ -122,13 +122,13 @@ export default function PrivacyPolicyPage({ params: { locale } }: Props) {
           <div className="mt-12 pt-8 border-t border-surface-border">
             <Link
               href={isEN ? '/en/contact' : '/iletisim'}
-              className="text-accent-400 hover:underline"
+              className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current"
             >
               {isEN ? '← Back to Contact' : '← İletişime Dön'}
             </Link>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
                                                                                                                                            }

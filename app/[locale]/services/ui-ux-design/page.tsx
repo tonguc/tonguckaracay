@@ -182,13 +182,13 @@ export default function UIUXDesignPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
   
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav className="flex items-center gap-2 text-sm text-primary-400 mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
             <Link href="/en" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white">UI/UX Design Services</span>
@@ -400,7 +400,7 @@ export default function UIUXDesignPage({ params: { locale } }: Props) {
                       <industry.icon className="w-5 h-5 text-accent-500" />
                     </div>
                     <div>
-                      <h4 className="font-medium text-white">{industry.name}</h4>
+                      <h3 className="font-medium text-white">{industry.name}</h3>
                       <p className="text-sm text-primary-400">{industry.desc}</p>
                     </div>
                   </div>
@@ -451,7 +451,7 @@ export default function UIUXDesignPage({ params: { locale } }: Props) {
               <div className="flex-1">
                 <h3 className="text-xl font-semibold text-white mb-2">Integrated SEO Approach</h3>
                 <p className="text-primary-300">
-                  I offer UI/UX design combined with <Link href="/en/services/seo-consulting" className="text-accent-400 hover:underline">SEO consulting</Link> services. With Google's Core Web Vitals update, user experience is now a direct ranking factor. A well-designed site satisfies both users and search engines.
+                  I offer UI/UX design combined with <Link href="/en/services/seo-consulting" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">SEO consulting</Link> services. With Google's Core Web Vitals update, user experience is now a direct ranking factor. A well-designed site satisfies both users and search engines.
                 </p>
               </div>
               <Link href="/en/services/seo-consulting" className="btn-secondary flex-shrink-0">
@@ -550,6 +550,6 @@ export default function UIUXDesignPage({ params: { locale } }: Props) {
           })
         }}
       />
-    </main>
+    </div>
   );
 }
