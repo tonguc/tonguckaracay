@@ -5,8 +5,9 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 
 .ap {
   --bg:#ffffff; --soft:#f4f7fb; --soft2:#eaf3fb; --line:#e3e9f1;
-  --ink:#0b1b2e; --text:#334155; --muted:#64748b;
-  --brand:#0284c7; --brand-d:#0369a1; --brand-l:#e0f2fe; --ok:#059669; --bad:#dc2626;
+  --ink:#0b1b2e; --text:#334155; --muted:#536275;
+  /* Text colours: at least 4.5:1 on white, --soft and the tinted cards. Check before lightening. */
+  --brand:#0369a1; --brand-d:#075985; --brand-l:#e0f2fe; --ok:#047857; --bad:#c81e1e;
   --r:18px; --max:1120px;
   --shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px -12px rgba(15,23,42,.18);
   background:var(--bg); color:var(--text); line-height:1.6; font-size:17px;
@@ -33,11 +34,12 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 
 /* buttons */
 .ap .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; font-size:18px; padding:17px 30px; border-radius:14px; text-decoration:none; cursor:pointer; border:1.5px solid transparent; transition:transform .15s, box-shadow .15s, background .15s; -webkit-tap-highlight-color:transparent; }
-.ap .btn-primary { background:var(--brand); color:#fff; box-shadow:0 10px 24px -10px rgba(2,132,199,.8); }
+.ap .btn-primary { background:var(--brand); color:#fff; box-shadow:0 10px 24px -10px rgba(3,105,161,.8); }
 .ap .btn-primary:hover { background:var(--brand-d); transform:translateY(-1px); }
 .ap .btn-ghost { background:#fff; border-color:var(--line); color:var(--ink); }
 .ap .btn-ghost:hover { border-color:#cbd5e1; }
-.ap .btn:focus-visible { outline:3px solid #7dd3fc; outline-offset:3px; }
+.ap :focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+.ap .final :focus-visible, .ap .lb :focus-visible { outline-color:#7dd3fc; }
 .ap .btn-block { width:100%; }
 .ap .note { font-size:14px; color:var(--muted); margin-top:14px; }
 .ap .note b { color:var(--ink); font-weight:600; }
@@ -80,7 +82,7 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 /* proof strip */
 .ap .demo-screen { max-width:1040px; margin:32px auto 0; position:relative; }
 .ap .demo-sound { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:10px; padding:14px 24px; border:0; border-radius:999px; background:rgba(15,23,42,.88); color:#fff; font:700 17px/1 inherit; font-family:inherit; cursor:pointer; box-shadow:0 12px 30px rgba(15,23,42,.35); transition:transform .15s,background .15s; }
-.ap .demo-sound:hover { background:#0369a1; transform:translate(-50%,-50%) scale(1.04); }
+.ap .demo-sound:hover { background:var(--brand); transform:translate(-50%,-50%) scale(1.04); }
 .ap .demo-sound span { font-size:20px; }
 .ap .demo-screen.sound .demo-sound { display:none; }
 .ap .demo-tall { display:none; width:min(100%, 380px, calc(76svh * 9 / 16)); border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 60px -24px rgba(15,23,42,.35); background:#fff; }
@@ -206,7 +208,10 @@ html:has(.ap), body:has(.ap) { background: #ffffff; }
 /* final */
 .ap .final { background:var(--ink); text-align:center; }
 .ap .final h2 { color:#fff; }
-.ap .final .lead { color:#94a3b8; margin:0 auto 28px; }
+.ap .final .lead { color:#b6c2d1; margin:0 auto 28px; }
+/* On the navy band the deep blue button would sink, so it flips: light blue, dark text. */
+.ap .final .btn-primary { background:#38bdf8; color:var(--ink); }
+.ap .final .btn-primary:hover { background:#7dd3fc; }
 .ap .ap-footer { padding:28px 0 120px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
 .ap .ap-footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .ap .ap-footer a { text-decoration:none; font-weight:600; color:var(--ink); }

@@ -109,9 +109,9 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
       <section id="deliverables">
         <div className="wrap center">
           <span className="eyebrow">{c.deliver.eyebrow}</span>
-          <h2>{c.deliver.h2}</h2>
+          <h2 id="deliverables-title">{c.deliver.h2}</h2>
           <p className="lead">{c.deliver.lead}</p>
-          <div className="rail left" data-rail>
+          <div className="rail left" data-rail role="region" aria-labelledby="deliverables-title">
             {c.deliver.slides.map((s) => (
               <article className="slide" key={s.num}>
                 <div className={`pic${s.doc ? " doc" : ""}`}>
@@ -273,7 +273,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
         <a className="btn btn-primary" href={buyHref} {...buyProps}>{c.nav.buy}</a>
       </div>
 
-      <div className="lb" data-lightbox role="dialog" aria-modal="true">
+      <div className="lb" data-lightbox role="dialog" aria-modal="true" aria-label={c.lightboxLabel}>
         <button type="button" aria-label={c.lightboxClose}>×</button>
         <img src={`${IMG}/dashboard.jpg`} alt="" />
       </div>

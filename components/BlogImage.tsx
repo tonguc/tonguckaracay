@@ -8,7 +8,7 @@ interface Props {
   priority?: boolean;
 }
 
-const WIDTHS = [480, 640, 720, 828, 1080, 1200, 1600];
+const WIDTHS = [480, 640, 828, 1200, 1600];
 
 /**
  * Blog görselleri. Boyutlandırmayı ve AVIF/WebP'yi Unsplash'in kendi CDN'i yapar.
@@ -20,13 +20,13 @@ export default function BlogImage({ src, alt, sizes, className, priority = false
     const url = new URL(src);
     url.searchParams.set("w", String(w));
     url.searchParams.set("auto", "format");
-    url.searchParams.set("q", "60");
+    url.searchParams.set("q", "50");
     return url.toString();
   };
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={isUnsplash ? at(1080) : src}
+      src={isUnsplash ? at(1200) : src}
       srcSet={isUnsplash ? WIDTHS.map((w) => `${at(w)} ${w}w`).join(", ") : undefined}
       sizes={isUnsplash ? sizes : undefined}
       alt={alt}

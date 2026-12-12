@@ -189,6 +189,7 @@ const en = {
   mbar: 'One-time · instant download',
   footer: 'A product by Tonguç Karaçay',
   lightboxClose: 'Close',
+  lightboxLabel: 'Enlarged image',
   thanks: {
     metaTitle: 'Thank you — AuditPro',
     h1: 'You’re in. Welcome to AuditPro.',
@@ -366,6 +367,7 @@ const tr: AuditProCopy = {
   mbar: 'Tek seferlik · anında indirme',
   footer: 'Tonguç Karaçay’ın bir ürünüdür',
   lightboxClose: 'Kapat',
+  lightboxLabel: 'Büyütülmüş görsel',
   thanks: {
     metaTitle: 'Teşekkürler — AuditPro',
     h1: 'Hoş geldiniz, AuditPro artık sizin.',

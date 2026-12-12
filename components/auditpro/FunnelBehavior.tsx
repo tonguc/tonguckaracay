@@ -119,15 +119,53 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
       }, { passive: true });
     }
 
-    // Lightbox
+    // The rail only scrolls on narrow screens; make it a keyboard stop only then
+    if (rail) {
+      const syncRail = () => {
+        if (rail.scrollWidth > rail.clientWidth + 1) rail.tabIndex = 0;
+        else rail.removeAttribute("tabindex");
+      };
+      syncRail();
+      on(window, "resize", syncRail, { passive: true });
+    }
+
+    // Lightbox: mouse, touch and keyboard
     const lb = root.querySelector<HTMLElement>("[data-lightbox]");
     const lbImg = lb?.querySelector("img");
     if (lb && lbImg) {
-      root.querySelectorAll<HTMLImageElement>("img[data-zoom]").forEach((img) =>
-        on(img, "click", () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); })
-      );
-      on(lb, "click", () => lb.classList.remove("open"));
-      on(document, "keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") lb.classList.remove("open"); });
+      const lbClose = lb.querySelector("button");
+      let opener: HTMLElement | null = null;
+      const open = (img: HTMLImageElement) => {
+        opener = img;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add("open");
+        lbClose?.focus({ preventScroll: true });
+      };
+      const close = () => {
+        if (!lb.classList.contains("open")) return;
+        lb.classList.remove("open");
+        opener?.focus({ preventScroll: true });
+        opener = null;
+      };
+      root.querySelectorAll<HTMLImageElement>("img[data-zoom]").forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-haspopup", "dialog");
+        on(img, "click", () => open(img));
+        on(img, "keydown", (e) => {
+          const key = (e as KeyboardEvent).key;
+          if (key === "Enter" || key === " ") { e.preventDefault(); open(img); }
+        });
+      });
+      on(lb, "click", close);
+      on(document, "keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        const key = (e as KeyboardEvent).key;
+        if (key === "Escape") close();
+        // The close button is the only control inside, so focus stays on it
+        if (key === "Tab") { e.preventDefault(); lbClose?.focus(); }
+      });
     }
 
     // Reveal on scroll

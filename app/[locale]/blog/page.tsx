@@ -171,7 +171,7 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
               src={post.image}
               alt={post.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+              sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 80vw"
               priority
             />
           </div>
@@ -232,7 +232,7 @@ function BlogCard({ post, index, locale, t }: {
             src={post.image}
             alt={post.title}
             className="w-full h-full object-cover"
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 80vw"
           />
           <div className="absolute inset-0 bg-accent-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
