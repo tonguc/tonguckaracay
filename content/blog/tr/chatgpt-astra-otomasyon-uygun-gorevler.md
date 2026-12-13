@@ -1,7 +1,7 @@
 ---
 title: "ChatGPT Astra ile Otomasyon: Hangi Görevler Uygun?"
 slug: "chatgpt-astra-otomasyon-uygun-gorevler"
-description: "ChatGPT Astra ile hangi iş süreçlerini otomatikleştirmelisiniz? Uygun görevler, hazır promptlar, şablonlar ve gerçek örneklerle adım adım rehber."
+description: "Astra tipi AI agent ile hangi iş süreçlerini otomatikleştirmelisiniz? Uygun görevler, riskli alanlar, hazır promptlar ve şablonlarla adım adım rehber."
 date: "2026-09-23"
 category: "Yapay Zeka"
 tags: ["chatgpt astra", "otomasyon", "yapay zeka", "iş süreçleri", "dijital pazarlama"]
@@ -11,46 +11,39 @@ image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&auto
 translationSlug: "ai-business-process-automation-tasks-worth-automating"
 faq:
   - question: "ChatGPT Astra ile hangi görevleri otomatikleştirebilirim?"
-    answer: "ChatGPT Astra, tekrarlayan veri işleme görevlerini, müşteri iletişimini, içerik taslağı hazırlama süreçlerini, araştırma ve raporlama işlemlerini, e-posta takiplerini ve sosyal medya paylaşım planlamasını otomatikleştirir. Özellikle kurallı süreçler (CRM güncellemeleri, sipariş takibi, temel müşteri soruları) ve veri tabanlı işlemler (raporlama, kategorizasyon) için idealdir. Yaratıcı karar gerektiren, hukuki onay isteyen veya derin empati gerektiren görevler otomasyona uygun değildir."
+    answer: "Tekrarlayan veri işleme, standart müşteri iletişimi, içerik taslağı hazırlama, raporlama ve e-posta takibi gibi kurallı görevler otomasyona uygundur. Stratejik karar, hukuki onay ve empati gerektiren görevlerde yapay zeka yalnızca yardımcı olmalı, karar insanda kalmalıdır."
   - question: "ChatGPT Astra normal ChatGPT'den fark nedir?"
-    answer: "ChatGPT Astra, dış araçlara ve API'lere bağlanabilen, proaktif görev yürütebilen ve belirli zaman aralıklarında otomatik aksiyon alabilen yapay zeka agent sistemidir. Normal ChatGPT sadece sohbet tabanlı yanıt verirken, Astra CRM sistemlerinize, takvime, e-posta platformlarına ve diğer iş yazılımlarına bağlanır, tetikleyici olaylara göre (yeni form girişi, belirli saat) otomatik işlem başlatır. Örneğin, form dolduran müşteriye otomatik takip maili gönderebilir veya her hafta rapor hazırlayıp e-posta atabilir."
+    answer: "Agent yaklaşımı, sohbet tabanlı yanıtın ötesine geçerek dış araçlara bağlanır ve tetikleyicilere (yeni form girişi, belirli saat) göre otomatik işlem başlatır. Normal sohbet ise yalnızca sizin yazdığınız soruya yanıt verir. Bir aracın güncel yeteneklerini resmi dokümanından kontrol etmeniz gerekir."
   - question: "Otomasyon için hangi süreçler uygun değildir?"
-    answer: "Stratejik karar gerektiren (bütçe dağılımı, kampanya stratejisi), yaratıcı ve özgün olması gereken (marka hikayesi, özel tasarım), hassas hukuki/mali konular (sözleşme imzalama, vergi danışmanlığı), kriz yönetimi ve empati gerektiren (şikayet çözümü, özel durum müşteri hizmetleri) görevler otomasyon için uygun değildir. Bu alanlarda yapay zeka yardımcı olabilir ama karar insan tarafından verilmelidir. Ayrıca her müşteriye özel, bağlama duyarlı ve marka tonunu tam yansıtması gereken iletişim otomasyonu risk taşır."
+    answer: "Bütçe dağılımı ve kampanya stratejisi gibi stratejik kararlar, marka hikayesi gibi özgün yaratıcı işler, sözleşme ve vergi gibi hassas hukuki ve mali konular ile şikayet çözümü gibi empati gerektiren süreçler otomasyona uygun değildir. Bu alanlarda yapay zeka destek olabilir ama son karar insanındır."
   - question: "ChatGPT Astra kurulumu ne kadar sürer?"
-    answer: "Temel bir Astra agent kurulumu (örneğin form → e-posta otomasyonu) 1-3 saat sürer: hesap açma ve API anahtarı alma (15-30 dk), iş sürecini haritalama ve tetikleyicileri belirleme (30-60 dk), prompt yazma ve yanıt şablonu oluşturma (30-45 dk), entegrasyonları bağlama ve test etme (30-60 dk). Karmaşık çok adımlı süreçler (CRM + takvim + raporlama) 1-2 gün gerektirebilir. Müşterilerimizde en uzun süren kısım, iş sürecini netleştirmek ve mevcut sistemlerle uyumluluğu sağlamak oluyor—teknik kurulum genellikle hızlı."
+    answer: "Süre, sürecin karmaşıklığına göre değişir. Form → e-posta gibi tek adımlı bir otomasyon kısa sürede kurulabilir; CRM, takvim ve raporlamayı birleştiren çok adımlı süreçler daha uzun sürer. En çok zaman genellikle iş sürecini netleştirmeye ve mevcut sistemlerle uyumu sağlamaya gider."
   - question: "Astra otomasyonu ne kadar güvenilir?"
-    answer: "ChatGPT Astra, kurallı ve yapılandırılmış görevlerde %90+ doğruluk oranı sunar. API bağlantıları stabil olduğunda tekrarlayan işlemlerde (veri girişi, e-posta gönderimi, rapor oluşturma) neredeyse hiç hata yapmaz. Ancak belirsiz girdi alanlarda (karmaşık müşteri soruları, bağlam dışı talepler) başarı oranı %70-85 seviyelerine düşebilir. Bu yüzden kritik süreçlerde 'insan onaylama' adımı eklenmeli. Danışmanlık projelerinde gözlemlediğimiz: otomasyonun ilk 2 haftasında günlük kontrol gerekir, sonrasında haftalık gözden geçirme yeterli oluyor."
+    answer: "Kurallı ve yapılandırılmış görevlerde otomasyon istikrarlı çalışır; belirsiz girdilerde ve bağlam dışı taleplerde hata riski artar. Bu yüzden kritik süreçlere insan onay adımı ekleyin. İlk haftalarda çıktıları sık kontrol edip, süreç oturdukça gözden geçirme sıklığını azaltmak mantıklıdır."
   - question: "Otomasyon için ne kadar teknik bilgi gerekir?"
-    answer: "Temel Astra kurulumu için orta düzey dijital beceri yeterlidir: API anahtarı almayı, JSON formatı okumayı, basit 'if-then' mantığını anlıyorsanız başlayabilirsiniz. Zapier veya Make gibi no-code otomasyon araçları kullandıysanız, Astra'yı da öğrenebilirsiniz. Ancak özel entegrasyonlar, karmaşık veri dönüşümleri veya CRM/ERP bağlantıları için geliştiric desteği önerilir. Müşterilerimize önerdiğimiz: basit bir süreçle (form → e-posta) başlayın, öğrenin, sonra genişletin—kod bilmeye gerek yok ama mantıksal düşünme şart."
+    answer: "Temel kurulum için API anahtarı almayı ve basit \"eğer … ise … yap\" mantığını anlamak yeterlidir; Zapier veya Make gibi no-code araçlarla çalışmış olmak avantaj sağlar. Özel entegrasyonlar ve CRM/ERP bağlantıları için geliştirici desteği gerekebilir. Basit bir süreçle başlayıp kademeli genişletmek en güvenli yoldur."
   - question: "ChatGPT Astra maliyeti nedir?"
-    answer: "ChatGPT Astra kullanımı API bazlı ücretlendirilir: GPT-4 kullanıyorsanız 1000 token başına $0.03 (input) ve $0.06 (output), GPT-4o mini ile 10 kat daha ucuzdur. Orta ölçekli bir KOBİ için aylık maliyet genellikle $50-200 arasındadır (günde 100-500 işlem için). Buna ek olarak entegrasyon araçları (Zapier Pro, Make vb.) gerekiyorsa aylık $20-50 ekstra bütçe ayırın. Danışmanlık projelerinde gördüğümüz: doğru optimize edilmiş bir Astra agent, manuel işgücü maliyetinden 5-10 kat daha ucuza çalışır. İlk ay test bütçesi olarak $100 ayırmanız yeterlidir."
+    answer: "Maliyet; seçtiğiniz modele, işlem hacmine ve kullandığınız entegrasyon araçlarına göre değişir. Fiyatlar sık güncellendiği için güncel değerleri OpenAI'ın ve entegrasyon aracınızın resmi fiyat sayfalarından kontrol edin. Küçük bir deneme bütçesiyle başlayıp gerçek kullanımı ölçmek, planlamanın en sağlam yoludur."
   - question: "Astra otomasyonu eski sistemlerle çalışır mı?"
-    answer: "ChatGPT Astra, modern API'si olan her sistemle uyumludur. CRM (HubSpot, Pipedrive, Salesforce), e-posta platformları (Gmail, Outlook), takvim (Google Calendar), e-ticaret (Shopify, WooCommerce, Trendyol API) ve form sistemleri (Typeform, Google Forms) ile direkt entegre olur. Eski veya API'si olmayan sistemlerle çalışmak için Zapier veya Make gibi köprü araçlar kullanılabilir. Excel tabanlı süreçler Google Sheets'e taşınarak otomasyona dahil edilir. Müşterilerimizde karşılaştığımız durum: %80 işletme mevcut araçlarıyla Astra'yı entegre edebiliyor, %20'si ara katman (Zapier) kullanıyor."
+    answer: "API'si olan modern sistemlerle (CRM, e-posta, takvim, e-ticaret ve form araçları) doğrudan entegrasyon mümkündür. API'si olmayan sistemlerde Zapier veya Make gibi köprü araçlar kullanılabilir. Excel tabanlı süreçleri Google Sheets'e taşımak da otomasyona dahil etmenin pratik bir yoludur."
 ---
+ChatGPT Astra gibi AI agent yaklaşımı, tekrarlayan, kurallı ve yapılandırılmış veriyle çalışan düşük riskli görevler için uygundur; strateji, hukuk, kriz ve empati gerektiren işler için uygun değildir. Bu görevlerde agent, tetikleyiciye göre kendi başına çalışır; kritik işlemlerde ise son onay insanda kalmalıdır.
 
-## ChatGPT Astra ile Otomatikleştirmenin 5 Temel Kuralı
+Normal sohbet yalnızca sorduğunuza yanıt verir. Agent ise belirli olaylara (yeni form, belirli saat) göre otomatik hareket eder: e-posta gönderir, rapor hazırlar, CRM'i günceller. Hangi sürecin otomasyona uygun olduğunu bilmek, hem hata riskini hem de marka itibarı kaybını azaltır. Agent kavramını temelden görmek için [AI agent nedir ve dijital pazarlamada nasıl kullanılır](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısına bakabilirsiniz.
 
-ChatGPT Astra, iş süreçlerinizi otomatikleştirmek için tasarlanmış yapay zeka agent sistemidir ve her görevi otomatikleştirmeye uygun değildir. Başarılı otomasyon için şu 5 kritik kurala uyun:
+> **Not:** Araçların adı, özellikleri ve fiyatları hızla değişir. Bu yazıdaki prompt ve şablonlar araçtan bağımsız çalışacak şekilde yazılmıştır; kullandığınız ürünün güncel özelliklerini resmi dokümanından kontrol edin.
 
-1. **Tekrarlayan ve kurallı görevleri seçin** — Her gün veya hafta aynı adımları izleyen, belirli tetikleyicilere (form girişi, saat) bağlı işlemler idealdir. Örnek: Yeni müşteri kaydında hoş geldin e-postası göndermek, her pazartesi haftalık rapor hazırlamak.
+## Otomatikleştirmenin 5 Temel Kuralı
 
-2. **Girdinin yapılandırılmış olduğundan emin olun** — Astra, form verileri, CRM alanları, takvim etkinlikleri gibi yapılandırılmış veriyle mükemmel çalışır. Serbest metin, belirsiz talimatlar veya bağlam gerektiren görevlerde başarı düşer. Örnek: "Müşteri formu doldurdu" → uygun, "Müşteri bir şeyler sordu" → belirsiz.
-
-3. **Çıktının ölçülebilir olmasını sağlayın** — Otomasyonun başarısını nasıl ölçeceğinizi önceden belirleyin: kaç e-posta gönderildi, kaç form işlendi, kaç hata oluştu. Danışmanlık projelerinde gözlemlediğimiz: ölçüm yapılmayan otomasyonlar 3 ay içinde terk ediliyor.
-
-4. **İnsan onaylama adımını atlama** — Kritik işlemlerde (para transferi, sözleşme, müşteri vaatleri) Astra'nın önerisi insan tarafından onaylanmalıdır. Tam otomasyon sadece düşük riskli görevler için uygulanır.
-
-5. **Küçük başlayın, ölçün, genişletin** — İlk otomasyonunuzu basit bir süreçle test edin (örneğin: yeni kayıtta e-posta gönder). 2-4 hafta çalıştırın, sonuçları analiz edin, sonra diğer süreçlere genişletin. Müşterilerimizde ilk başta 5 süreci otomatikleştirmeye çalışanlar genellikle başarısız oluyor—tek süreç, iyi test edin.
-
----
-
-ChatGPT Astra, OpenAI'nin yapay zeka modellerini dış araçlarla birleştirerek proaktif görev yürütebilen agent sistemidir. Normal ChatGPT sadece sorduğunuz soruya yanıt verirken, Astra belirli olaylara (tetikleyici) göre otomatik hareket eder: yeni bir form doldurulduğunda e-posta gönderir, her hafta rapor hazırlar, CRM'de güncelleme yapar veya takvimde randevu oluşturur. Ancak **her iş süreci otomasyon için uygun değildir**—bazı görevler yapay zeka ile otomatikleştirildiğinde hatalara, marka itibarı kaybına veya müşteri memnuniyetsizliğine yol açar.
-
-Bu rehber, ChatGPT Astra ile hangi görevleri otomatikleştirebileceğinizi, hangi süreçlerin riskli olduğunu ve otomasyon kurulumunu adım adım nasıl yapacağınızı açıklar. Hazır promptlar, doldurulabilir şablonlar ve gerçek kullanım örnekleriyle iş süreçlerinizi hemen bugün optimize edebilirsiniz.
+1. **Tekrarlayan ve kurallı görevleri seçin.** Her gün veya hafta aynı adımları izleyen, belirli tetikleyicilere bağlı işler idealdir. Örnek: yeni müşteri kaydında hoş geldin e-postası, her pazartesi haftalık rapor.
+2. **Girdinin yapılandırılmış olduğundan emin olun.** Form verileri, CRM alanları ve takvim etkinlikleri agent için uygun girdidir. "Müşteri formu doldurdu" net bir tetikleyicidir; "Müşteri bir şeyler sordu" ise belirsizdir.
+3. **Çıktıyı ölçülebilir kılın.** Kaç e-posta gitti, kaç form işlendi, kaç hata oluştu gibi metrikleri baştan belirleyin. Ölçülmeyen otomasyon sahipsiz kalır ve zamanla terk edilir.
+4. **İnsan onay adımını atlamayın.** Para, sözleşme ve müşteriye verilen taahhütler gibi kritik işlemlerde agent öneri üretsin, insan onaylasın. Tam otomasyon yalnızca düşük riskli görevlere uygulanmalıdır.
+5. **Küçük başlayın, ölçün, genişletin.** İlk otomasyon olarak tek bir basit süreci seçin, birkaç hafta çalıştırıp sonuçlara bakın, sonra diğer süreçlere geçin. Aynı anda çok sayıda süreci otomatikleştirmeye çalışmak çoğu zaman başarısızlıkla biter.
 
 ## Hazır Şablonlar: Çıktı ve Prompt
 
-Aşağıdaki şablonları kopyalayıp kendi bilgilerinizi yazarak kullanabilirsiniz.
+Aşağıdaki şablonları kopyalayıp kendi bilgilerinizle doldurabilirsiniz.
 
 ### Çıktı Şablonu (Otomasyonun Ürettiği Sonuç)
 
@@ -59,7 +52,7 @@ Konu: [İşlem türü] — [Müşteri/süreç adı]
 
 Merhaba [Alıcı adı],
 
-[Ana mesaj — neden yazıyorsun?]
+[Ana mesaj — neden yazıyorsunuz?]
 
 [Aksiyon maddesi 1]
 [Aksiyon maddesi 2]
@@ -70,7 +63,7 @@ Merhaba [Alıcı adı],
 [Sistem/agent adı]
 ```
 
-### Prompt Şablonu (ChatGPT Astra'ya Gönderilecek Talimat)
+### Prompt Şablonu (Agent'a Verilecek Talimat)
 
 ```
 Sen [şirket adı] için çalışan bir [görev tanımı] agentısın.
@@ -91,10 +84,12 @@ KURAL:
 ÇIKTI:
 [Ne üretmeli? E-posta mı, rapor mu, veri güncellemesi mi?]
 
-ÖRNEKLERİ: [1-2 gerçek örnek göster]
+ÖRNEK:
+[1-2 örnek çıktı]
 ```
 
 **Örnek (E-ticaret):**
+
 ```
 Sen "ModaShop" için çalışan bir müşteri iletişim agentısın.
 
@@ -133,9 +128,9 @@ Kargonuz hazırlanınca takip numaranızı SMS ile göndereceğiz.
 ModaShop Müşteri Hizmetleri
 ```
 
-## Hazır Promptlar: ChatGPT Astra İçin
+## Hazır Promptlar
 
-### 1. SEO Odaklı: Blog Taslağı Oluşturma
+### 1. SEO: Blog Başlığı Önerisi
 
 ```
 Sen bir SEO içerik asistanısın.
@@ -147,18 +142,18 @@ KURAL:
 - Her başlık 50-60 karakter
 - Anahtar kelime: [hedef kelime]
 - Soru veya listeleme formatı kullan
-- Türkiye pazarına uygun örnekler
+- Türkiye pazarına uygun örnekler ver
 - Yıl kullanma (evergreen olmalı)
 
 ÇIKTI:
 5 başlık + her biri için kısa açıklama (20 kelime)
 
 ÖRNEK:
-Başlık: "Google Ads Bütçesi Nasıl Optimize Edilir? 7 Adım"
-Açıklama: KOBİ'lerin sınırlı bütçeyle maksimum dönüşüm alması için adım adım Google Ads optimizasyon rehberi.
+Başlık: "Google Ads Bütçesi Nasıl Optimize Edilir?"
+Açıklama: KOBİ'lerin sınırlı bütçeyle daha verimli sonuç alması için adım adım Google Ads optimizasyon rehberi.
 ```
 
-### 2. Satış Odaklı: Takip E-postası Gönderme
+### 2. Satış: Takip E-postası
 
 ```
 Sen bir satış takip asistanısın.
@@ -174,9 +169,9 @@ GİRDİ:
 
 KURAL:
 - Samimi ama profesyonel ton
-- Demo fırsatını tekrar hatırlatma — sadece yardım teklifi
-- CTA: Takvim linki veya soru sorma
-- Uzun olma (max 80 kelime)
+- Baskı kurma; yalnızca yardım teklif et
+- CTA: takvim linki veya soru sorma
+- Kısa tut (en fazla 80 kelime)
 
 ÇIKTI:
 E-posta metni (konu dahil)
@@ -188,19 +183,19 @@ Merhaba [Ad],
 
 Geçen hafta [Demo konusu] hakkında bilgi almak istediğinizi belirtmiştiniz. Sürecinizde size nasıl yardımcı olabiliriz?
 
-Uygun bir zaman dilimi için takviminize bakabilir veya sorularınızı buradan yanıtlayabilirim.
+Uygun bir zaman için takvimime bakabilir veya sorularınızı buradan yanıtlayabilirim.
 
 İyi günler,
 [Adınız]
 ```
 
-### 3. E-ticaret: Ürün Açıklama Güncellemesi
+### 3. E-ticaret: Meta Açıklama
 
 ```
 Sen bir e-ticaret içerik asistanısın.
 
 GÖREV:
-Yeni eklenen ürünler için kısa açıklama (meta description) yaz.
+Yeni eklenen ürünler için meta açıklama yaz.
 
 GİRDİ:
 - Ürün adı: [e-ticaret platformu]
@@ -209,17 +204,20 @@ GİRDİ:
 
 KURAL:
 - 150-160 karakter
-- Anahtar kelime: [ürün kategorisi + "satın al"]
-- Fayda odaklı yaz (özellik listeleme değil)
-- Türkçe dil bilgisi hatası yapma
+- Anahtar kelime: [ürün kategorisi]
+- Özellik listelemek yerine fayda odaklı yaz
+- Yazım ve dil bilgisi hatası yapma
+- Doğrulanmamış vaat (garanti, "en iyi") kullanma
 
 ÇIKTI:
 Meta açıklama metni
 
 ÖRNEK:
 Ürün: Kadın Deri Çanta — Siyah
-Meta: Kadın deri çanta modelleri uygun fiyatla. Şık ve dayanıklı, günlük kullanım için ideal. Ücretsiz kargo ile hemen satın alın!
+Meta: Siyah kadın deri çanta; günlük kullanıma uygun, şık ve pratik tasarım. Özellikleri inceleyin ve size uygun modeli seçin.
 ```
+
+Ürün metinlerini ölçekli üretmek için [ChatGPT ile e-ticaret ürün açıklaması yazma](/chatgpt-ile-e-ticaret-urun-aciklamasi-yazma) rehberine de göz atın.
 
 ### 4. Hizmet Sektörü: Randevu Hatırlatma
 
@@ -235,8 +233,8 @@ GİRDİ:
 - Hizmet türü: [takvim notları]
 
 KURAL:
-- SMS: max 160 karakter
-- Samimi ton, aciliyet yaratma
+- SMS en fazla 160 karakter
+- Samimi ton, baskı yaratma
 - İptal/erteleme linki ekle
 
 ÇIKTI:
@@ -246,13 +244,13 @@ SMS metni
 Merhaba [Ad], yarın saat [saat]'te [hizmet] randevunuz var. Ertelemek için: [link]. Görüşmek üzere!
 ```
 
-### 5. B2B: Aylık Rapor Hazırlama
+### 5. B2B: Aylık Rapor
 
 ```
 Sen bir raporlama asistanısın.
 
 GÖREV:
-Her ayın son günü, [platform adı] verilerinden özet rapor oluştur.
+Her ayın son günü, bağlı platformlardan özet rapor oluştur.
 
 GİRDİ:
 - Google Analytics: trafik, dönüşüm
@@ -260,83 +258,123 @@ GİRDİ:
 - Google Ads: harcama, ROAS
 
 KURAL:
-- Tablo formatı: ay, metrik, değer, geçen aya göre %
-- Sadece sayı ver, yorum yapma
-- 5 satır yeterli (önemli metrikleri seç)
+- Tablo formatı: metrik, bu ay, geçen ay, değişim
+- Yalnızca bağlı kaynaklardan gelen sayıları ver; olmayan veriyi tahmin etme
+- En önemli 5 metriği seç
 
 ÇIKTI:
 Markdown tablosu
 
-ÖRNEK:
-| Metrik | Değer | Geçen Ay | Değişim |
+ÖRNEK (rakamlar yalnızca biçimi göstermek içindir):
+| Metrik | Bu Ay | Geçen Ay | Değişim |
 |--------|-------|----------|---------|
-| Trafik | 12.500 | 10.200 | +22% |
-| Lead | 340 | 280 | +21% |
-| ROAS | 4.2 | 3.8 | +10% |
+| Trafik | [değer] | [değer] | [%] |
+| Lead | [değer] | [değer] | [%] |
+| ROAS | [değer] | [değer] | [%] |
 ```
 
-## Önce/Sonra Karşılaştırması: Otomasyon Etkisi
+Raporun dayandığı verileri doğru okumak için [Google Analytics ile site optimizasyonu](/google-analytics-ile-site-optimizasyonu) yazısı faydalı olur.
 
-Aşağıdaki tablo, Astra otomasyonu öncesi ve sonrası gerçek süreç karşılaştırmalarını gösteriyor.
+## Önce/Sonra: Otomasyonun Etkisi
+
+Aşağıdaki tablo, süreçlerin otomasyon öncesi ve sonrasındaki genel işleyişini gösterir. Süre ve oranlar işletmeye göre değiştiği için sayısal iddia içermez.
 
 | Görev | Otomasyon Öncesi | Otomasyon Sonrası |
 |-------|------------------|-------------------|
-| **Yeni müşteri hoş geldin e-postası** | Manuel gönderim: CRM'de kontrol, e-posta yazma, gönderme (15 dk/müşteri). Bazen unutuluyor, ton tutarsız. | Otomatik tetikleme: form doldurulunca 30 saniye içinde standart e-posta gönderilir. Hiç unutulma yok, ton tutarlı. |
-| **Haftalık performans raporu** | Analist her pazartesi 2 saat harcar: Google Analytics, CRM, Ads verilerini manuel çeker, Excel'de tablo yapar, e-posta gönderir. | Agent her pazartesi 09:00'da otomatik rapor hazırlar, markdown tablo oluşturur, ilgili kişilere e-posta atar. Analist sadece yorumlama yapar. |
-| **Demo talebi takip** | Satış ekibi manuel kontrol: CRM'de "3 gün yanıt yok" filtresi, tek tek e-posta yazma. Bazen müşteri kayboluyor. | Agent 3 gün sonra otomatik takip e-postası gönderir. Satış ekibi sadece yanıt verenlere odaklanır—takip oranı %40'tan %68'e çıktı. |
-| **Ürün açıklama yazma** | İçerik ekibi her ürün için açıklama yazar (10 dk/ürün). 50 ürün = 8 saat. Kalite değişken. | Agent ürün adı + kategori + özelliklerden otomatik açıklama üretir. 50 ürün = 10 dakika. İnsan düzenleyici sadece markaya uygunluk kontrol eder. |
-| **Sosyal medya paylaşım takvimi** | Pazarlama müdürü her ay 3-4 saat harcar: trend araştırma, başlık yazma, tarih planlama. | Agent trend verilerinden haftalık 10 paylaşım önerisi hazırlar. Müdür sadece seçim yapar ve onaylar—hazırlık süresi %70 azaldı. |
+| **Hoş geldin e-postası** | CRM'de kontrol, e-posta yazma ve manuel gönderim. Bazen unutulur, ton tutarsız kalır. | Form doldurulunca tetiklenen standart e-posta gider. Unutulma riski azalır, ton tutarlı olur. |
+| **Haftalık performans raporu** | Analist verileri farklı kaynaklardan elle çeker, tabloya döker, e-postayla gönderir. | Agent raporu zamanlanmış olarak hazırlar ve iletir. Analist yalnızca yorumlamaya odaklanır. |
+| **Demo talebi takibi** | Satış ekibi "yanıt vermeyenler" listesini elle tarar, tek tek yazar. Bazı müşteriler gözden kaçar. | Belirlenen süre sonunda otomatik takip e-postası gider. Ekip yanıt verenlerle ilgilenir. |
+| **Ürün açıklaması** | İçerik ekibi her ürün için sıfırdan yazar; kalite değişkendir. | Agent ürün bilgilerinden taslak üretir. İnsan editör markaya uygunluğu kontrol eder. |
+| **Sosyal medya planı** | Pazarlama sorumlusu trend araştırır, başlık yazar, tarih planlar. | Agent haftalık öneri listesi hazırlar. Sorumlu seçer ve onaylar. |
 
-**Danışmanlık projelerinde gözlemlediğimiz:** Orta ölçekli bir e-ticaret işletmesi, müşteri iletişim otomasyonu sonrası haftada 12 saat tasarruf etti ve bu süreyi ürün geliştirmeye ayırdı. Ancak ilk 2 hafta prompt ayarlamaları ve test için ekstra zaman harcadı—bu normal.
+Otomasyonun ilk haftalarında prompt ayarı ve test için ekstra zaman ayırmanız gerekir; bu normaldir.
 
 ## Otomasyona Uygun Görevler: 4 Ana Kategori
 
-ChatGPT Astra ile otomatikleştirilebilecek görevler şu özelliklere sahiptir: **tekrarlayan, kurallı, yapılandırılmış veri içeren ve düşük riskli**. Aşağıda kategori bazında uygun görevleri bulacaksınız.
+Uygun görevler **tekrarlayan, kurallı, yapılandırılmış veri içeren ve düşük riskli** olanlardır.
 
 ### 1. Veri İşleme ve Raporlama
 
-**Neden uygun?** Veri çekme, dönüştürme ve raporlama tamamen kurallıdır—aynı adımları her seferinde tekrarlar. Astra, API'lerden veri çekebilir, istediğiniz formatta (tablo, grafik, özet) sunabilir ve belirli zamanlarda otomatik gönderebilir.
+Veri çekme, dönüştürme ve raporlama kurallıdır; aynı adımlar her seferinde tekrar eder.
 
-**Uygun görevler:**
-- Haftalık/aylık Google Analytics raporu hazırlama ve e-posta ile gönderme
-- CRM'den yeni lead verilerini çekip özet tablo oluşturma
-- Google Ads veya Meta Ads harcama/ROAS verilerini günlük özet halinde Slack'e gönderme
-- Müşteri geri bildirimlerini kategorizasyon (olumlu/olumsuz/nötr)
-- Envanter seviyesi düştüğünde uyarı e-postası gönderme (e-ticaret)
+- Haftalık veya aylık analitik raporu hazırlayıp e-postayla göndermek
+- CRM'deki yeni lead verilerinden özet tablo oluşturmak
+- Reklam harcaması ve getiri verilerini günlük özet olarak ekibe iletmek
+- Müşteri geri bildirimlerini olumlu/olumsuz/nötr diye sınıflandırmak
+- Stok seviyesi düştüğünde uyarı göndermek (e-ticaret)
 
-**Gerçek örnek (KOBİ):** Bir dijital ajans, her hafta 8 farklı müşteri için Google Ads raporunu manuel hazırlıyordu (toplam 6 saat). Astra agent kurulumundan sonra her pazartesi sabahı 09:00'da raporlar otomatik hazırlanıp müşterilere gönderiliyor—analist sadece 1 saat yorum ekliyor.
+**Örnek senaryo:** Birden çok müşteriye raporlama yapan bir ajans, her hafta aynı raporu elle hazırlıyor. Agent verileri çekip raporu zamanlanmış olarak hazırlarsa analistin işi yorum eklemeye iner.
 
-**Kullanılacak entegrasyonlar:** Google Analytics API, Google Ads API, HubSpot/Pipedrive CRM API, Slack Webhook, Google Sheets
+**Tipik entegrasyonlar:** Google Analytics, Google Ads, CRM (HubSpot, Pipedrive), Slack, Google Sheets.
 
 ### 2. Müşteri İletişimi (Temel Seviye)
 
-**Neden uygun?** Standart müşteri iletişimleri (hoş geldin mesajları, sipariş onayları, hatırlatmalar) her müşteri için aynı formatı takip eder. Astra, kişiselleştirilmiş mesaj oluşturabilir ve doğru zamanda gönderebilir.
+Hoş geldin mesajı, sipariş onayı ve hatırlatma gibi standart iletişimler her müşteri için aynı kalıbı izler.
 
-**Uygun görevler:**
-- Yeni kayıt olan müşteriye hoş geldin e-postası gönderme
-- Sipariş onayı ve kargo takip bilgisi e-postası
-- Randevu hatırlatma SMS'i (hizmet sektörü)
-- Demo talebi sonrası takip e-postası (3-7 gün sonra)
-- Abonelik yenileme hatırlatması (30 gün önceden)
-- Formu yarım bırakan müşteriye tamamlama hatırlatması (e-ticaret)
+- Yeni kayıt olan müşteriye hoş geldin e-postası
+- Sipariş onayı ve kargo takip bilgisi
+- Randevu hatırlatma SMS'i
+- Demo talebi sonrası takip e-postası
+- Abonelik yenileme hatırlatması
+- Formu yarım bırakan müşteriye tamamlama hatırlatması
 
-**Gerçek örnek (e-ticaret):** Bir Shopify mağazası, sipariş sonrası manuel e-posta gönderiyordu—bazen unutuluyor, bazen geç gidiyordu. Astra kurulumu sonrası, sipariş verildiği anda müşteriye kişiselleştirilmiş (ad, sipariş no, ürünler) onay e-postası gidiyor. Müşteri memnuniyeti %15 arttı.
+**Örnek senaryo:** Siparişlere elle e-posta gönderen bir mağazada bazı mesajlar unutulabilir veya geç gider. Sipariş anında tetiklenen otomatik onay e-postası bu tutarsızlığı giderir.
 
-**DİKKAT:** Karmaşık müşteri sorularına yanıt verme, şikayet çözme veya özel durumlarla ilgilenmek otomasyona uygun **değildir**—bunlar empati ve bağlam gerektirir.
+**Dikkat:** Karmaşık müşteri sorularına yanıt vermek, şikayet çözmek veya özel durumları yönetmek otomasyona uygun **değildir**; bunlar empati ve bağlam gerektirir. Müşteri hizmetlerinde otomasyonun sınırları için [AI agent ile müşteri hizmetleri otomasyonu](/ai-agent-musteri-hizmetleri-otomasyonu) yazısına bakın.
 
-**Kullanılacak entegrasyonlar:** Gmail API, Outlook API, Twilio (SMS), Shopify/WooCommerce Webhook, Typeform/Google Forms
+**Tipik entegrasyonlar:** Gmail veya Outlook, SMS servisi, Shopify/WooCommerce, form araçları.
 
 ### 3. İçerik Hazırlama (Taslak Seviye)
 
-**Neden uygun?** Astra, belirli kurallara göre içerik taslağı hazırlayabilir—blog başlıkları, sosyal medya gönderi önerileri, ürün açıklamaları. İnsan düzenleyici son kontrol ve markaya uygunluk kontrolü yapar, böylece süreç %60-70 hızlanır.
+Agent, belirli kurallara göre içerik taslağı hazırlayabilir; insan editör son kontrolü ve marka uyumunu üstlenir.
 
-**Uygun görevler:**
-- Haftalık blog başlık önerileri hazırlama (SEO araç verilerinden)
-- Sosyal medya paylaşım takvimi oluşturma (trend analizi + marka tonu)
-- Yeni ürünler için meta açıklama yazma (e-ticaret)
-- E-posta kampanyası konu satırı önerileri (A/B test için)
-- Google Ads/Meta Ads reklam metni varyasyonları üretme
+- Haftalık blog başlığı önerileri
+- Sosyal medya paylaşım takvimi taslağı
+- Yeni ürünler için meta açıklama
+- E-posta kampanyası konu satırı alternatifleri (A/B test için)
+- Reklam metni varyasyonları
 
-**Gerçek örnek (KOBİ):** Bir dijital pazarlama ajansı, müşterileri için aylık sosyal medya takvimi hazırlıyordu (her müşteri için 2-3 saat). Astra agent, müşteri sektöründeki trendleri analiz edip 20 gönderi önerisi hazırlıyor—ajans sadece seçim yapıp görselleri ekliyor. Hazırlık süresi %65 azaldı.
+**Örnek senaryo:** Bir ajans her müşteri için aylık paylaşım takvimini sıfırdan kuruyor. Agent sektör trendlerinden bir öneri listesi çıkarırsa ekip yalnızca seçim yapıp görselleri ekler.
 
-**DİKKAT:** Marka hikayesi, özgün düşünce yazıları, yaratıcı kampanya konseptleri otomasyon için uygun **değildir**—bunlar stratej
+**Dikkat:** Marka hikâyesi, özgün düşünce yazıları ve yaratıcı kampanya konseptleri otomasyona uygun **değildir**; bunlar stratejik ve yaratıcı karar gerektirir. İçerik kalitesinin neden önemli olduğunu [kaliteli ve özgün içeriğin SEO için önemi](/kaliteli-ve-ozgun-icerigin-seo-icin-onemi) yazısında okuyabilirsiniz.
+
+**Tipik entegrasyonlar:** SEO araçları, takvim araçları, e-ticaret platformu, reklam hesapları.
+
+### 4. Araştırma ve Ön Analiz
+
+Agent, dağınık bilgiyi toplayıp özetleyerek karar vericiye hazır bir girdi sunabilir.
+
+- Rakip sitelerin kamuya açık sayfalarından değişiklik özeti çıkarmak
+- Anahtar kelime listelerini niyet gruplarına ayırmak
+- Gelen talepleri konuya göre etiketlemek ve ilgili kişiye yönlendirmek
+
+**Dikkat:** Agent'ın ürettiği özet ve sınıflandırmalar kaynakla karşılaştırılarak doğrulanmalıdır; tek başına karar dayanağı yapılmamalıdır. Bu alanda [anahtar kelime analizi yapan SEO araçları](/anahtar-kelime-analizi-yapan-seo-araclari) yardımcı olur.
+
+## Otomasyona Uygun Olmayan Görevler
+
+Aşağıdaki işlerde yapay zeka yalnızca yardımcı olmalı, karar insanda kalmalıdır:
+
+- **Stratejik kararlar:** bütçe dağılımı, kampanya stratejisi, fiyatlandırma
+- **Özgün yaratıcı işler:** marka hikâyesi, özel tasarım, kampanya konsepti
+- **Hukuki ve mali konular:** sözleşme onayı, vergi ve muhasebe kararları
+- **Empati gerektiren iletişim:** şikayet çözümü, kriz yönetimi, özel durum müşterileri
+- **Bağlama duyarlı, her müşteriye özel mesajlar:** marka tonunu tam yansıtması gereken iletişim
+
+## Kurulum: Adım Adım
+
+1. **Süreci haritalayın.** Tetikleyiciyi, girdileri ve beklenen çıktıyı yazıya dökün.
+2. **Riski sınıflandırın.** Hata yapıldığında etkisi düşükse otomatikleştirin, yüksekse insan onayı ekleyin.
+3. **Promptu yazın.** Yukarıdaki şablonu kullanın; kuralları ve örnek çıktıyı net verin.
+4. **Entegrasyonları bağlayın.** Gerekli API anahtarlarını alıp araçları bağlayın; API'si olmayan sistemler için köprü araçları değerlendirin.
+5. **Önce kontrollü test edin.** Birkaç gerçek örnekle çıktıyı inceleyin, e-postaları önce kendinize gönderin.
+6. **Canlıya alın ve izleyin.** İlk dönemde çıktıları sık kontrol edin; süreç oturdukça gözden geçirme sıklığını azaltın.
+
+## Maliyet ve Güvenilirlik
+
+Maliyet; kullandığınız modele, işlem hacmine ve entegrasyon araçlarına göre değişir. Fiyat, kota ve limitler sık güncellendiği için güncel değerleri ilgili sağlayıcıların resmi fiyat sayfalarından kontrol edin. Model bazlı maliyet farkları için [Claude ve GPT-4 token maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) yazısı karşılaştırma mantığını gösterir. Örnek bir hesap yaparken rakamları kendi varsayımlarınızla değiştirin: günde 200 işlem ve işlem başına varsayımsal 0,02 birim maliyetle günlük maliyet 4 birimdir; 30 günde 120 birim eder. Gerçek rakamlar sağlayıcıya ve modele göre farklı olacaktır.
+
+Güvenilirlik için temel ilke şudur: kurallı görevlerde istikrar yüksektir, belirsiz girdide hata riski artar. Bu yüzden belirsiz durumlarda agent'ın işlemi durdurup bir insana devretmesini prompta yazın.
+
+## Sonuç ve Sonraki Adım
+
+Tekrarlayan, kurallı ve düşük riskli işleri otomatikleştirip stratejik ve empati gerektiren işleri insanda bırakmak en sağlıklı dengedir. Önce tek bir süreci seçin, ölçün, sonra genişletin. Kendi iş süreçlerinize uygun bir otomasyon planı çıkarmak isterseniz [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.

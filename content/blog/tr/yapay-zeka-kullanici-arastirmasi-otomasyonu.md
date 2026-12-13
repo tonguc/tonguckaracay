@@ -11,36 +11,35 @@ image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto
 translationSlug: "ai-user-research-automation-tools"
 faq:
   - question: "Yapay zeka ile kullanıcı araştırması manuel analizden ne kadar daha hızlıdır?"
-    answer: "Danışmanlık projelerinde gözlemlediğimiz sonuçlara göre, 100-200 cevaplık bir anket veya geri bildirim setinin analizi manuel yöntemlerle 8-12 saat alırken, yapay zeka destekli otomasyon ile aynı iş 15-30 dakikaya düşmektedir. ChatGPT veya Claude kullanılarak yapılan tema çıkarma, duygu analizi ve öncelik sıralama işlemleri, insan analizcinin yorumlama süresi gerektirmediği için zaman kazancı özellikle yüksek hacimli veri setlerinde belirginleşir. Ancak nihai yorumlama ve stratejik karar aşamasında uzman denetimi kritik olmaya devam eder."
+    answer: "Hız kazancı veri hacmine ve prompt kalitesine bağlıdır. Yüzlerce açık uç yanıtı tek tek okumak saatler sürerken, dil modeli aynı veriden tema, duygu ve öncelik taslağını dakikalar içinde çıkarabilir. Yine de modelin çıktısını doğrulamak ve yorumlamak için uzman zamanı ayırmak gerekir."
   - question: "Hangi araştırma türleri yapay zeka otomasyonuna en uygun?"
-    answer: "Yapay zeka otomasyonu, yapılandırılmış veya yarı yapılandırılmış verilerle en iyi sonucu verir. Anket açık uç cevapları, müşteri destek kayıtları, sosyal medya yorumları, ürün incelemeleri, kullanıcı geri bildirimleri ve NPS açıklamaları gibi metin tabanlı veri setleri ideal adaylardır. Sayısal veri analizi (tıklama oranları, heatmap verileri) ve nitel derinlemesine mülakatlar ise yapay zekanın güçlü olduğu alanlar değildir. Uygulamada en yaygın kullanım alanları: e-ticaret ürün yorumları, SaaS kullanıcı geri bildirimleri ve mobil uygulama mağaza yorumlarıdır."
+    answer: "Yapay zeka otomasyonu, metin tabanlı yapılandırılmış veya yarı yapılandırılmış verilerde en iyi sonucu verir: anket açık uç cevapları, destek kayıtları, ürün yorumları, sosyal medya yorumları ve NPS açıklamaları. Tıklama oranı veya heatmap gibi sayısal veriler için analitik araçlar, derin mülakatlar için insan analizci daha uygundur."
   - question: "Yapay zeka araştırma çıktıları insan analizcinin yerini alabilir mi?"
-    answer: "Hayır, yapay zeka kullanıcı araştırmasında hızlandırıcı ve destek aracıdır; nihai karar verici değildir. Müşterilerimizde test ettiğimizde, yapay zekanın en büyük değeri ham veriyi okunabilir temalar, kategoriler ve öncelikler haline getirmesidir. Ancak stratejik yorumlama, iş hedefleriyle uyumlandırma ve kültürel bağlam analizi hâlâ insan uzmanlığı gerektirir. İdeal yaklaşım: yapay zeka veriyi işler, uzman yorumlar ve aksiyon planı oluşturur. Tek başına yapay zeka çıktısına güvenmek eksik veya yanlış önceliklendirmeye yol açabilir."
+    answer: "Hayır, yapay zeka ham veriyi temalara ve öncelik taslağına dönüştüren bir hızlandırıcıdır. Stratejik yorumlama, iş hedefleriyle eşleştirme ve kültürel bağlam değerlendirmesi insan uzmanlığı gerektirir. Çıktıya körü körüne güvenmek eksik veya yanlış önceliklendirmeye yol açabilir."
   - question: "Prompt kalitesi araştırma sonucunu nasıl etkiler?"
-    answer: "Prompt kalitesi, kullanıcı araştırması otomasyonunda doğrudan sonuç kalitesini belirler. Genel bir 'özetle' komutu yerine, 'şu kriterlere göre tema çıkar', 'her temayı alıntılarla destekle', 'öncelik sırasına göre sırala' gibi yapılandırılmış talimatlar çok daha kullanılabilir sonuçlar üretir. Danışmanlık projelerinde gözlemlediğimiz en yaygın hata, modele araştırma hedefini ve beklenen çıktı formatını açıkça tanımlamamaktır. Etkili bir prompt: amacı, analiz kriterlerini, çıktı formatını ve örnek yapıyı içerir. Hazır şablonlar kullanmak bu riski en aza indirir."
+    answer: "Prompt kalitesi sonucun kullanılabilirliğini doğrudan belirler. Genel bir 'özetle' komutu yüzeysel çıktı verirken; amacı, analiz kriterlerini ve çıktı formatını tanımlayan bir prompt kullanılabilir temalar üretir. Bu rehberdeki hazır şablonlar bu eksikliği kapatmak için hazırlanmıştır."
   - question: "Hangi yapay zeka modeli kullanıcı araştırması için daha uygun?"
-    answer: "Kullanıcı araştırması otomasyonu için ChatGPT-4, Claude 3.5 Sonnet ve Google Gemini 1.5 Pro en yaygın tercihlerdir. ChatGPT-4 geniş bağlam penceresi (128K token) ve güçlü tema çıkarma yeteneğiyle öne çıkar. Claude 3.5 Sonnet daha uzun metinlerde (200K token) daha tutarlı kalır ve duygu analizi konusunda daha nüanslı sonuçlar verir. Gemini 1.5 Pro ise çok dilli veri setlerinde avantajlıdır. Uygulamada en iyi sonuç, aynı veri setini iki farklı modelle analiz edip çıktıları karşılaştırmakla alınır. [Claude-GPT-4 maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) doğru modeli seçmek için detaylı bir kılavuz sunar."
+    answer: "ChatGPT, Claude ve Gemini gibi büyük dil modellerinin üçü de tema çıkarma ve duygu analizi için kullanılabilir. Bağlam penceresi, Türkçe performansı ve fiyatlar sürümle değiştiği için güncel değerleri sağlayıcıların resmi dokümanlarından kontrol edin. Aynı veri setini iki modelle analiz edip çıktıları karşılaştırmak güvenilirliği artırır."
   - question: "Yapay zeka kullanıcı araştırması KVKK veya GDPR uyumlu mu?"
-    answer: "Yapay zeka araçlarına yüklenen kullanıcı verileri, kişisel bilgi içeriyorsa KVKK ve GDPR kapsamında değerlendirilmelidir. ChatGPT, Claude ve Gemini'nin ticari planları (Team/Enterprise) eğitim amaçlı veri kullanımı yapmama garantisi sunar, ancak veri yine de platform sunucularına yüklenir. Uygulamada en güvenli yöntem: kişisel tanımlayıcıları (isim, e-posta, telefon) analiz öncesi manuel veya otomatik olarak anonimleştirmek veya şifrelemektir. Hassas verilerle çalışıyorsanız, yerel olarak çalışan açık kaynak modeller (Llama, Mistral) veya özel bulut ortamı tercih edilmelidir. KVKK uyumu için veri işleme sürecini belgelemek zorunludur."
+    answer: "Araçlara yüklenen veri kişisel bilgi içeriyorsa KVKK ve GDPR kapsamında değerlendirilmelidir. En güvenli yöntem, isim, e-posta ve telefon gibi tanımlayıcıları analizden önce anonimleştirmektir. Sağlayıcının veri kullanım politikasını resmi sayfasından kontrol edin; hassas veri için yerel çalışan modeller veya özel bulut ortamı değerlendirilebilir."
   - question: "Yapay zeka araştırması hangi durumlarda başarısız olur?"
-    answer: "Yapay zeka kullanıcı araştırması, belirsiz veya çelişkili verilerle, küçük örneklem büyüklüklerinde (30'dan az yanıt) ve derin bağlam gerektiren nitel araştırmalarda zayıf kalır. Ayrıca kültürel referanslar, yerel deyimler, argo ve ironik ifadeler yanlış yorumlanabilir. Müşterilerimizde karşılaştığımız en yaygın başarısızlık senaryosu: yeterli talimat verilmeden genel bir 'analiz et' komutu vermek ve modelin alakasız veya yüzeysel temalar üretmesidir. Başarı için kritik: net prompt tasarımı, yeterli veri hacmi (en az 50-100 yanıt), ön temizlik (spam, alakasız yanıtlar) ve uzman denetimi."
+    answer: "Küçük örneklemlerde, çelişkili verilerde ve derin bağlam gerektiren nitel araştırmalarda zayıf kalır. Yerel deyimler, argo ve ironi yanlış yorumlanabilir. En yaygın hata, araştırma hedefi ve çıktı formatı belirtilmeden genel bir 'analiz et' komutu vermektir."
   - question: "Yapay zeka ile araştırma otomasyonunun maliyeti nasıl hesaplanır?"
-    answer: "Maliyet, kullanılan model, veri hacmi ve işlem sıklığına bağlıdır. ChatGPT-4 için ortalama maliyet 100.000 token başına 0,03-0,06 USD (giriş tokenleri daha ucuz, çıkış daha pahalı). 500 açık uç cevap (ortalama 150 kelime/cevap) yaklaşık 100.000 token civarındadır; bu bir analiz için 0,03-0,10 USD arası demektir. Aylık düzenli araştırma yapan bir işletme için aylık maliyet 10-50 USD aralığında kalır. Claude 3.5 Sonnet benzer, Gemini 1.5 Pro ise ilk 1 milyon token/gün ücretsizdir. Manuel analistle kıyaslandığında maliyet avantajı belirgindir; 8 saatlik analizcinin maliyeti yerine 0,10 USD. [Token maliyet ölçümü](/claude-mcp-token-maliyeti-olcum) detaylı hesaplama yöntemleri sunar."
+    answer: "Maliyet; kullanılan model, veri hacmi ve analiz sıklığına bağlıdır. API kullanımında ücret giriş ve çıkış token'larına göre hesaplanır, güncel birim fiyatlar sağlayıcıların resmi fiyat sayfalarında yer alır. Hesabı yapmak için verinizi token'a çevirip güncel fiyatla çarpmanız yeterlidir; ayrıntılı yöntem için [token maliyet ölçümü](/claude-mcp-token-maliyeti-olcum) yazısına bakabilirsiniz."
 ---
-
-Yapay zeka kullanıcı araştırması otomasyonu, anket cevaplarını, müşteri geri bildirimlerini ve ürün yorumlarını manuel olarak okuyup analiz etmek yerine ChatGPT, Claude veya Gemini gibi dil modellerini kullanarak hızlı tema çıkarma, duygu analizi ve öncelik belirleme sağlar. 200 cevaplık bir veri setinin analizi manuel yöntemlerle 8-12 saat alırken, yapay zeka otomasyonu aynı işi 15-30 dakikaya düşürür. **Kullanıcı araştırması otomasyonu, ham metinleri okunabilir insight'lara dönüştürerek ürün yöneticilerinin, pazarlama ekiplerinin ve UX araştırmacılarının karar verme süresini kısaltır.** Bu rehber, yapay zeka ile kullanıcı araştırmasının nasıl yapıldığını adım adım açıklar, hazır promptlar sunar ve gerçek senaryolarda hangi tekniklerin işe yaradığını gösterir.
+Yapay zeka kullanıcı araştırması otomasyonu, anket cevaplarını, müşteri geri bildirimlerini ve ürün yorumlarını elle okumak yerine ChatGPT, Claude veya Gemini gibi dil modelleriyle analiz etmektir. Model, ham metinden tema, duygu dağılımı ve öncelik taslağı çıkarır; siz de bu taslağı doğrulayıp iş hedeflerinize göre yorumlarsınız. **Kullanıcı araştırması otomasyonu, ham metinleri okunabilir insight'lara dönüştürerek karar sürecini kısaltır.** Bu rehber adım adım yöntemi, hazır promptları ve şablonları içerir.
 
 ## Yapay Zeka Kullanıcı Araştırması: 5 Kritik Adım
 
-1. **Veri toplama ve ön temizlik** — Anket platformundan (Google Forms, Typeform) veya CRM'den (HubSpot, Intercom) veriyi CSV/Excel formatında çıkar, spam ve boş yanıtları filtrele
-2. **Prompt tasarımı** — Hangi soruların yanıtlanmasını istediğini, hangi temalar veya kategoriler beklediğini açıkça tanımla; "özetle" yerine "şu 3 kritere göre analiz et" daha güçlüdür
-3. **Model seçimi** — ChatGPT-4 (128K token bağlam) genel araştırmalarda, Claude 3.5 Sonnet (200K token) uzun metinlerde, Gemini 1.5 Pro çok dilli veri setlerinde tercih edilir
-4. **Toplu işleme (batch processing)** — 500+ yanıt varsa veriyi 50-100'lük bloklara böl, her bloğu ayrı analiz et, sonuçları birleştir; tek seferde büyük veri yüklemek tutarsızlığa yol açar
-5. **Uzman denetimi ve aksiyon planı** — Yapay zekanın çıkardığı temaları iş hedefleriyle eşleştir, kültürel bağlam ekle, öncelikleri netleştir; otomatik çıktı tek başına stratejik karar için yeterli değildir
+1. **Veri toplama ve ön temizlik**: Anket platformundan (Google Forms, Typeform) veya CRM'den (HubSpot, Intercom) veriyi CSV/Excel olarak çıkarın, spam ve boş yanıtları filtreleyin.
+2. **Prompt tasarımı**: Hangi soruların yanıtlanmasını istediğinizi, hangi temaları beklediğinizi açıkça tanımlayın. "Özetle" yerine "şu 3 kritere göre analiz et" daha güçlüdür.
+3. **Model seçimi**: Bağlam penceresi, Türkçe performansı ve fiyat sürümle değişir; güncel değerleri sağlayıcıların resmi dokümanlarından kontrol edin.
+4. **Toplu işleme (batch processing)**: Veri çok büyükse yanıtları bloklara bölün, her bloğu ayrı analiz edin, sonuçları birleştirin. Tek seferde dev veri yüklemek tutarsızlığa yol açabilir.
+5. **Uzman denetimi ve aksiyon planı**: Çıkan temaları iş hedefleriyle eşleştirin, kültürel bağlam ekleyin, öncelikleri netleştirin. Otomatik çıktı tek başına stratejik karar için yeterli değildir.
 
 ## Hazır Şablonlar
 
-### Çıktı Şablonu — Yapay Zeka Bu Formatta Sonuç Üretecek
+### Çıktı Şablonu: Yapay Zeka Bu Formatta Sonuç Üretecek
 
 ```
 # Kullanıcı Araştırması Analiz Raporu
@@ -69,7 +68,7 @@ Yapay zeka kullanıcı araştırması otomasyonu, anket cevaplarını, müşteri
 
 ```
 Araştırma hedefi: [Örnek: e-ticaret mobil uygulaması kullanıcı deneyimi iyileştirme]
-Veri kaynağı: [Örnek: NPS açık uç cevapları, 180 yanıt]
+Veri kaynağı: [Örnek: NPS açık uç cevapları]
 Beklenen çıktı: [Örnek: 3 ana tema + öncelik sıralaması + her tema için 2 örnek alıntı]
 Analiz kriterleri: [Örnek: sıklık, aciliyet, iş etkisi]
 ```
@@ -193,50 +192,94 @@ GÖREV:
 
 | Manuel Analiz (Önce) | Yapay Zeka Otomasyonu (Sonra) |
 |----------------------|-------------------------------|
-| 180 anket yanıtını Excel'de teker teker okuma — 4-6 saat | 180 yanıtı ChatGPT'ye yükleyip 5 dakikada tema çıkarma |
-| "Ürün kalitesi iyi", "kaliteli ürün" gibi benzer ifadeleri elle birleştirme — tutarsız kategorileme riski | "Ürün kalitesi" temasında 47 bahsetme otomatik tespit edilip örnek alıntılarla listelenir |
-| Her temayı ayrı Excel sayfasına kopyala-yapıştır yaparak manuel gruplama — 2-3 saat | Tüm temalar frekans sırasına göre otomatik sıralanır, her biri için 2-3 örnek alıntı verilir |
-| Alıntı seçimi subjektif — analiz yapanın yorumu baskın | Alıntılar temayı en iyi temsil eden örneklerden seçilir, analiz tekrarlanabilir |
-| Duygu analizi (pozitif/negatif/nötr) elle etiketleme — hata payı yüksek | Duygu dağılımı yüzdelik olarak otomatik hesaplanır, tutarlılık artar |
+| Anket yanıtlarını Excel'de tek tek okuma | Yanıtları modele yükleyip dakikalar içinde tema taslağı çıkarma |
+| "Ürün kalitesi iyi", "kaliteli ürün" gibi benzer ifadeleri elle birleştirme, tutarsız kategorileme riski | Benzer ifadeler otomatik gruplanır, her tema örnek alıntılarla listelenir |
+| Her temayı ayrı sayfaya kopyala-yapıştır yaparak manuel gruplama | Temalar frekans sırasına göre sıralanır, her biri için örnek alıntı verilir |
+| Alıntı seçimi subjektif, analiz yapanın yorumu baskın | Alıntılar temayı temsil eden örneklerden seçilir, analiz tekrarlanabilir |
+| Duygu analizini elle etiketleme, hata payı yüksek | Duygu dağılımı otomatik hesaplanır, tutarlılık artar |
 
 ## Yapay Zeka ile Kullanıcı Araştırması Neden Kritik?
 
-Geleneksel kullanıcı araştırması yöntemleri — manuel okuma, Excel'de filtreleme, subjektif tema çıkarma — küçük veri setlerinde (20-30 yanıt) yönetilebilir, ancak 100+ yanıtta hem zaman hem de tutarlılık açısından sorunludur. **Yapay zeka kullanıcı araştırması otomasyonu, ham metinleri yapılandırılmış insight'lara dönüştürür ve insan analizcinin yorumlama zamanını %80-90 azaltır.** Müşterilerimizde test ettiğimizde, en büyük değerin "hızlı karar verme" olduğunu gözlemledik; ürün yöneticileri anket sonuçlarını haftalar yerine saatler içinde değerlendirebiliyor ve aksiyon alabiliyorlar.
+Geleneksel yöntemler (elle okuma, Excel'de filtreleme, subjektif tema çıkarma) küçük veri setlerinde yönetilebilir, ancak yanıt sayısı arttıkça hem zaman hem tutarlılık sorunu büyür. **Yapay zeka destekli analiz, ham metinleri yapılandırılmış insight'lara dönüştürerek insan analizcinin yorumlamaya ayırdığı zamanı artırır.** Ürün yöneticileri anket sonuçlarını haftalar yerine çok daha kısa sürede değerlendirip aksiyon alabilir.
 
-Yapay zeka, özellikle açık uç anket cevapları, müşteri destek e-postaları, sosyal medya yorumları ve ürün incelemeleri gibi yapılandırılmamış metin verilerinde güçlüdür. **ChatGPT-4, Claude 3.5 Sonnet ve Gemini 1.5 Pro gibi dil modelleri, 100.000+ token (yaklaşık 75.000 kelime) bağlam penceresiyle binlerce kullanıcı yanıtını tek seferde analiz edebilir, benzer ifadeleri otomatik gruplama yapabilir ve frekans bazlı önceliklendirme sunabilir.** Bu, manuel analizde saatler süren tema çıkarma işlemini dakikalara düşürür.
+Yapay zeka özellikle açık uç anket cevapları, müşteri destek e-postaları, sosyal medya yorumları ve ürün incelemeleri gibi yapılandırılmamış metinlerde güçlüdür. **Güncel dil modelleri geniş bağlam pencereleriyle yüzlerce yanıtı tek seferde işleyebilir, benzer ifadeleri gruplayabilir ve frekansa göre önceliklendirebilir.** Bağlam penceresinin güncel boyutunu ilgili modelin resmi dokümanından kontrol edin.
 
-Ancak yapay zeka kullanıcı araştırmasının başarısı, prompt kalitesine doğrudan bağlıdır. "Bu verileri özetle" gibi genel bir talep, yüzeysel ve kullanışsız sonuçlar üretir. **Etkili bir prompt, araştırma hedefini, analiz kriterlerini (sıklık, aciliyet, duygu), beklenen çıktı formatını ve örnek yapıyı açıkça tanımlar.** Danışmanlık projelerinde karşılaştığımız en yaygın hata, modele yeterli bağlam verilmemesi ve sonuç formatının belirtilmemesidir. Bu rehberde sunulan hazır promptlar, bu riski en aza indirir ve tekrarlanabilir sonuçlar sağlar.
+Başarı büyük ölçüde prompt kalitesine bağlıdır. "Bu verileri özetle" gibi genel bir talep yüzeysel sonuç üretir. **Etkili bir prompt araştırma hedefini, analiz kriterlerini (sıklık, aciliyet, duygu), beklenen çıktı formatını ve örnek yapıyı açıkça tanımlar.** Sık görülen hata, modele yeterli bağlam vermemek ve çıktı formatını belirtmemektir. Yukarıdaki hazır promptlar bu riski azaltır.
 
 ### Hangi Araştırma Türleri Otomasyona Uygun?
 
-Yapay zeka otomasyonu, her araştırma türü için eşit derecede etkili değildir. **En yüksek değer, yüksek hacimli, yapılandırılmış veya yarı yapılandırılmış metin verilerinde ortaya çıkar:**
+**En yüksek değer, yüksek hacimli, yapılandırılmış veya yarı yapılandırılmış metin verilerinde ortaya çıkar:**
 
-- **NPS açık uç cevapları** — "Bu puanı neden verdiniz?" sorusuna verilen yüzlerce yanıttan tema çıkarma
-- **Anket açık uç soruları** — "Ürünümüzde neyi iyileştirmemizi istersiniz?" gibi serbest metin alanları
-- **Müşteri destek kayıtları** — E-posta, canlı destek veya ticket sistemindeki kullanıcı talepleri
-- **Ürün yorumları** — Trendyol, n11, Amazon veya kendi sitenizden toplanan incelemeler
-- **Sosyal medya yorumları** — Instagram, Twitter/X, LinkedIn'de marka veya ürün bahsetmeleri
-- **Uygulama mağazası yorumları** — Google Play ve App Store kullanıcı geri bildirimleri
+- **NPS açık uç cevapları**: "Bu puanı neden verdiniz?" sorusuna verilen yanıtlardan tema çıkarma
+- **Anket açık uç soruları**: "Ürünümüzde neyi iyileştirmemizi istersiniz?" gibi serbest metin alanları
+- **Müşteri destek kayıtları**: E-posta, canlı destek veya ticket sistemindeki talepler
+- **Ürün yorumları**: Trendyol, n11, Amazon veya kendi sitenizdeki incelemeler
+- **Sosyal medya yorumları**: Instagram, X, LinkedIn'de marka veya ürün bahsetmeleri
+- **Uygulama mağazası yorumları**: Google Play ve App Store geri bildirimleri
 
-**Sayısal veri analizi (tıklama oranları, dönüşüm hunisi, heatmap) veya derin nitel araştırma (kullanıcı mülakatları, etnografik gözlem) yapay zekanın güçlü olduğu alanlar değildir.** Sayısal veri için Google Analytics veya Hotjar, nitel derinlemesine araştırma için insan analizcinin bağlam ve empati yeteneği gereklidir. Yapay zeka, bu süreçlerde yardımcı olabilir (mülakat transkript özetleme gibi), ancak tek başına yeterli değildir.
+**Sayısal veri analizi (tıklama oranları, dönüşüm hunisi, heatmap) ve derin nitel araştırma (mülakat, gözlem) yapay zekanın güçlü olduğu alanlar değildir.** Sayısal veri için [Google Analytics](/google-analytics-ile-site-optimizasyonu) gibi araçlar, derin nitel araştırma için insan analizcinin bağlam ve empati yeteneği gerekir. Yapay zeka mülakat transkriptlerini özetleme gibi destek görevlerinde işe yarar, ancak tek başına yeterli değildir.
 
 ## Adım Adım: Yapay Zeka ile Kullanıcı Araştırması Nasıl Yapılır?
 
 ### 1. Veri Toplama ve Ön Temizlik
 
-Araştırma verisi genellikle Google Forms, Typeform, SurveyMonkey gibi anket platformlarından veya HubSpot, Intercom, Zendesk gibi CRM/destek sistemlerinden gelir. **İlk adım, veriyi CSV veya Excel formatında çıkarmak ve ön temizlik yapmaktır:**
+Veri genellikle Google Forms, Typeform, SurveyMonkey gibi anket platformlarından veya HubSpot, Intercom, Zendesk gibi CRM ve destek sistemlerinden gelir. **İlk adım, veriyi CSV veya Excel olarak çıkarıp ön temizlik yapmaktır:**
 
-- **Spam ve alakasız yanıtları filtrele** — "Test", "asdasd", "ok" gibi geçersiz cevaplar sonucu bozar
-- **Boş yanıtları kaldır** — Hiçbir bilgi içermeyen satırlar token israfıdır
-- **Kişisel tanımlayıcıları anonimleştir** — KVKK/GDPR uyumu için isim, e-posta, telefon gibi alanları kaldır veya şifrele
-- **Veri formatını kontrol et** — Tarih, saat, puan gibi alanlar tutarlı formatta olmalı
+- **Spam ve alakasız yanıtları filtreleyin**: "Test", "asdasd", "ok" gibi geçersiz cevaplar sonucu bozar.
+- **Boş yanıtları kaldırın**: Bilgi içermeyen satırlar gereksiz token tüketir.
+- **Kişisel tanımlayıcıları anonimleştirin**: KVKK/GDPR uyumu için isim, e-posta ve telefon alanlarını kaldırın veya maskeleyin.
+- **Veri formatını kontrol edin**: Tarih, saat ve puan alanları tutarlı biçimde olmalı.
 
-Uygulamada gözlemlediğimiz: 300 yanıtlık bir veri setinde %15-20 oranında spam veya boş yanıt olabiliyor. Ön temizlik yapılmadan yapay zekaya gönderilen veri, hem maliyet (gereksiz token kullanımı) hem de kalite açısından sorunludur.
+Ön temizlik yapılmadan modele gönderilen veri hem maliyeti artırır hem de çıktı kalitesini düşürür.
 
 ### 2. Doğru Modeli Seçme
 
-Kullanıcı araştırması otomasyonu için üç ana yapay zeka modeli öne çıkar:
+Üç ana model öne çıkar; her birinin güçlü yönü farklıdır, ancak bağlam penceresi, fiyat ve yetenekler sık değiştiği için güncel bilgiyi resmi sayfalardan doğrulayın:
 
-- **ChatGPT-4** — 128K token bağlam penceresi, güçlü tema çıkarma, Türkçe'de en iyi performans. Aylık abonelik: 20 USD (ChatGPT Plus) veya 25 USD/kullanıcı (ChatGPT Team). API kullanımı: giriş token başına 0,01 USD, çıkış token başına 0,03 USD.
-- **Claude 3.5 Sonnet** — 200K token bağlam penceresi, uzun metinlerde daha tutarlı, duygu analizi konusunda daha nüanslı. Aylık abonelik: 20 USD (Claude Pro). API: giriş 0,003 USD/1K token, çıkış 0,015 USD/1K token.
-- **Gemini
+- **ChatGPT**: Tema çıkarma ve yapılandırılmış çıktı üretmede yaygın tercihtir. Güncel plan ve API fiyatları OpenAI'ın resmi fiyat sayfasında yer alır.
+- **Claude**: Uzun metinlerde tutarlılığıyla ve duygu analizindeki nüanslı çıktılarıyla tercih edilir. Güncel plan ve API fiyatları Anthropic'in resmi fiyat sayfasındadır.
+- **Gemini**: Çok dilli veri setlerinde değerlendirilebilir. Güncel kota ve fiyatlar Google'ın resmi dokümanlarında bulunur.
+
+Model karşılaştırması için [Claude ve GPT-4 token maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) yazısına bakabilirsiniz. Aynı veri setini iki farklı modelle analiz edip çıktıları karşılaştırmak, tek model yanlılığını azaltmanın pratik yoludur.
+
+### 3. Maliyeti Hesaplama
+
+API ücreti giriş ve çıkış token'larına göre hesaplanır. Hesaplama mantığı basittir: toplam token sayısını bin token başına güncel fiyatla çarpın. Rakamlar **yalnızca örnek varsayımdır**; gerçek fiyatı resmi fiyat sayfasından alın.
+
+Örnek varsayım: Veri setiniz 100.000 giriş token'ı, modelin ürettiği rapor ise 5.000 çıkış token'ı olsun. Giriş için 1.000 token başına 0,002 USD, çıkış için 1.000 token başına 0,010 USD olduğunu varsayalım:
+
+- Giriş: 100 × 0,002 = 0,20 USD
+- Çıkış: 5 × 0,010 = 0,05 USD
+- Toplam: 0,25 USD
+
+Aynı hesabı kendi veri hacminiz ve güncel fiyatlarla tekrarlayın. Ayrıntılı yöntem için [token maliyeti ölçüm rehberine](/claude-mcp-token-maliyeti-olcum) göz atın.
+
+### 4. Toplu İşleme ve Doğrulama
+
+Veri tek seferde sığmayacak kadar büyükse yanıtları 50-100'lük bloklara bölün ve her bloğu aynı promptla analiz edin. Sonra blok çıktılarını ikinci bir promptla birleştirip tekrarlayan temaları tek çatı altında toplayın.
+
+Çıktıyı doğrulamak için şu kontrolleri yapın:
+
+- Rastgele seçtiğiniz birkaç temayı ham veride aramayla kontrol edin.
+- Modelin verdiği alıntıların gerçekten veri setinde geçtiğinden emin olun; modeller zaman zaman alıntıyı kendi cümleleriyle değiştirebilir.
+- Frekans sayılarını stratejik karar için kullanmadan önce örnek bir bölümde elle sayın.
+
+### 5. Yorumlama ve Aksiyon Planı
+
+Modelin temalarını iş hedeflerinizle eşleştirin. Her tema için "ne yapacağız, kim sorumlu, ne zaman" sorusunu yanıtlayan kısa bir aksiyon listesi oluşturun. İçerik ve SEO kararlarında bulguları [içerik pazarlaması](/icerik-pazarlamasi-ve-seo-optimizasyonu) stratejinize bağlayın; müşteri iletişimi tarafında ise [AI agent ile müşteri hizmetleri otomasyonu](/ai-agent-musteri-hizmetleri-otomasyonu) yazısındaki yaklaşımdan faydalanabilirsiniz.
+
+## Gizlilik ve Veri Güvenliği
+
+Araçlara yüklenen veri kişisel bilgi içeriyorsa KVKK ve GDPR kapsamında değerlendirilmelidir. Sağlayıcıların kurumsal planları genellikle verinin model eğitiminde kullanılmamasına dair taahhüt sunar, ancak veri yine de sağlayıcının sunucularına iletilir; güncel veri politikasını resmi sayfalarından kontrol edin. Pratik kurallar:
+
+- Analizden önce kişisel tanımlayıcıları kaldırın.
+- Hassas verilerde yerel çalışan açık kaynak modelleri veya özel bulut ortamını değerlendirin.
+- Veri işleme sürecinizi belgeleyin.
+
+## Yapay Zeka Araştırması Ne Zaman Yetersiz Kalır?
+
+Küçük örneklemlerde, çelişkili verilerde ve derin bağlam gerektiren nitel çalışmalarda model çıktısı zayıflar. Yerel deyimler, argo ve ironi yanlış yorumlanabilir. Başarı için net prompt, yeterli veri hacmi, ön temizlik ve uzman denetimi birlikte gerekir.
+
+## Sonuç
+
+Kullanıcı araştırmasını otomatikleştirmek, doğru veri temizliği, iyi tasarlanmış promptlar ve uzman denetimiyle hem hızlı hem tekrarlanabilir hale gelir. Yukarıdaki şablonlarla başlayıp kendi veri setinizde deneyebilirsiniz. Kendi araştırma süreciniz için otomasyon kurmak veya mevcut analizlerinizi birlikte gözden geçirmek isterseniz [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.

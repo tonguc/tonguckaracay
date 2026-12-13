@@ -1,7 +1,7 @@
 ---
 title: "Prompt Mühendisliği ile Para Kazanma: Kapsamlı Rehber"
 slug: "prompt-muhendisligi-ile-para-kazanma"
-description: "Yapay zeka prompt mühendisliği nedir, nasıl para kazanılır? Freelance, danışmanlık, eğitim ve ürün geliştirme yollarıyla gelir elde etme stratejileri."
+description: "Prompt mühendisliğiyle freelance iş, danışmanlık, eğitim ve şablon satışı üzerinden nasıl gelir elde edilir? Yöntemler, teknikler ve ilk müşteri planı."
 date: "2026-04-11"
 category: "Yapay Zeka"
 tags: ["prompt mühendisliği", "yapay zeka", "para kazanma", "freelance"]
@@ -10,223 +10,229 @@ image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto
 translationSlug: "ai-prompt-engineering-ways-to-make-money"
 faq:
   - question: "Prompt mühendisliği ile ayda ne kadar kazanılır?"
-    answer: "Prompt mühendisliği gelir potansiyeli deneyim ve hizmet türüne göre değişir. Freelance platformlarda başlangıç seviyesi proje başına 500-2.000 TL arası kazanç sağlanabilir. Orta seviye uzmanlar aylık 15.000-40.000 TL, kurumsal danışmanlar ise 50.000 TL üzeri gelir elde edebilir. Online kurs satışı yapanlar pasif gelir modeli ile aylık 5.000-25.000 TL arası kazanç sağlayabilir. Gelir, portföy kalitesi, müşteri ağı ve uzmanlık alanına göre değişkenlik gösterir."
+    answer: "Gelir; deneyime, seçilen hizmet türüne, portföy kalitesine ve müşteri ağına göre ciddi biçimde değişir. Sabit ya da garanti bir rakam vermek mümkün değildir. Gerçekçi bir beklenti için kendi niş alanınızdaki benzer hizmetlerin güncel fiyatlarını freelance platformlarda ve rakip tekliflerde inceleyin."
   - question: "Prompt mühendisi olmak için hangi beceriler gerekli?"
-    answer: "Prompt mühendisliği için teknik kodlama bilgisi gerekmez ancak belirli yetkinlikler şarttır. Dil işleme mantığını anlama, net ve yapılandırılmış yazma becerisi, problem çözme yeteneği temel gereksinimlerdir. Farklı yapay zeka modellerinin (ChatGPT, Claude, Gemini) çalışma mantığını bilmek kritiktir. Ayrıca hedef kitle analizi, SEO bilgisi, içerik stratejisi ve iteratif test yapabilme becerisi önemlidir. Sektör bilgisi (pazarlama, e-ticaret, eğitim) rekabet avantajı sağlar. Sürekli öğrenme ve deney yapma alışkanlığı bu alanda başarının temelidir."
+    answer: "Kodlama bilgisi şart değildir; net ve yapılandırılmış yazma, problem çözme ve sistematik deneme yapma becerisi temel gereksinimlerdir. ChatGPT, Claude ve Gemini gibi modellerin farklı davranışlarını bilmek avantaj sağlar. Pazarlama, e-ticaret veya eğitim gibi bir sektör bilgisi de sizi rakiplerden ayırır."
   - question: "Prompt mühendisliği için hangi platformlarda iş bulunur?"
-    answer: "Türkiye'de Bionluk, Armut ve Freelancer Türkiye gibi platformlar prompt yazımı hizmetleri için kullanılabilir. Global ölçekte Upwork, Fiverr ve Freelancer büyük iş havuzları sunar. LinkedIn üzerinden direkt müşteri bağlantısı kurmak ve portföy paylaşmak etkili bir yöntemdir. Kendi web siteniz veya blog'unuz üzerinden organik müşteri çekmek uzun vadeli stratejidir. Özellikle GPT Store ve benzer yapay zeka pazaryerleri prompt şablonları ve araçları satmak için yeni fırsatlar sunmaktadır. Networking etkinlikleri ve dijital pazarlama toplulukları da müşteri bulma kanallarıdır."
+    answer: "Türkiye'de Bionluk gibi freelance platformlar, global ölçekte Upwork ve Fiverr kullanılabilir. LinkedIn üzerinden doğrudan müşteri bağlantısı kurmak ve çalışmalarınızı paylaşmak etkili bir yoldur. Kendi blogunuz veya siteniz üzerinden organik müşteri çekmek ise uzun vadeli bir stratejidir."
   - question: "Prompt şablonları satarak gelir elde edilebilir mi?"
-    answer: "Evet, prompt şablonları satışı karlı bir gelir modelidir. Gumroad, Etsy ve kendi e-ticaret siteniz üzerinden hazır prompt paketleri satabilirsiniz. Sektöre özel (e-ticaret, içerik üretimi, pazarlama) şablon setleri 50-500 TL arası fiyatlandırılabilir. Abonelik modeli ile aylık yeni şablon paketi sunarak tekrarlayan gelir oluşturabilirsiniz. Başarılı satıcılar ayda 200-1.000 adet şablon satarak 10.000-50.000 TL gelir elde edebilir. Şablon kalitesi, niş seçimi ve pazarlama stratejisi başarıyı belirler. Ücretsiz örnek sunarak güven oluşturmak dönüşüm oranını artırır."
+    answer: "Evet, Gumroad, Etsy veya kendi e-ticaret siteniz üzerinden sektöre özel prompt paketleri satılabilir. Başarı; niş seçimine, şablon kalitesine ve pazarlamaya bağlıdır. Ücretsiz bir örnek paket sunmak güven oluşturmanın pratik bir yoludur."
   - question: "Kurumsal prompt mühendisliği danışmanlığı nasıl verilir?"
-    answer: "Kurumsal danışmanlık, prompt mühendisliğinin en yüksek gelir potansiyelli alanıdır. Şirketlerin yapay zeka entegrasyonu, çalışan eğitimi ve özel prompt sistemleri geliştirme ihtiyacını karşılarsınız. İlk adım niş belirleme: e-ticaret, finans, eğitim gibi sektörlere odaklanın. Vaka çalışmaları ve ROI hesaplamaları içeren satış sunumları hazırlayın. LinkedIn'de düzenli içerik paylaşarak otorite oluşturun. Paket hizmetler sunun: durum analizi, özel prompt kütüphanesi, ekip eğitimi, süreç optimizasyonu. Proje başına 25.000-150.000 TL arası fiyatlandırma yapılabilir. Uzun dönemli danışmanlık sözleşmeleri istikrarlı gelir sağlar."
+    answer: "Önce bir sektöre odaklanın, ardından durum analizi, özel prompt kütüphanesi, ekip eğitimi ve süreç entegrasyonu gibi net paketler tanımlayın. LinkedIn'de düzenli içerik paylaşmak ve işe yarayan örnek çalışmalar göstermek güven kazandırır. Fiyatlandırmayı işin kapsamına ve müşterinin elde edeceği zaman tasarrufuna göre yapın."
   - question: "Prompt mühendisliği eğitimleri karlı mı?"
-    answer: "Eğitim içeriği oluşturma ve satma, ölçeklenebilir bir gelir modelidir. Udemy, Domestika ve Udacity gibi platformlarda kurslar yayınlayabilir veya kendi sitenizden satabilirsiniz. İyi pazarlanmış bir kurs 300-2.000 TL arası fiyatlandırılır. Ortalama bir kurs ayda 50-500 satış yapabilir, bu da 15.000-100.000 TL aylık gelir demektir. Canlı workshop'lar kişi başı 500-3.000 TL arasında fiyatlandırılabilir. Kurumsal grup eğitimleri daha yüksek gelir sağlar: gün başı 10.000-40.000 TL. İçerik kalitesi, sertifika sunumu ve pratik örnekler satış başarısını belirler. E-posta listesi oluşturmak tekrarlayan satış yaratır."
+    answer: "Kurs ve workshop satışı ölçeklenebilir bir model olabilir; ancak kazanç, içerik kalitesine, niş seçimine ve pazarlama çabasına bağlıdır. Udemy gibi platformlar geniş kitleye erişim sağlarken komisyon alır, kendi siteniz ise daha fazla kontrol sunar. Güncel komisyon oranlarını ilgili platformun resmi sayfasından kontrol edin."
   - question: "Prompt mühendisliği geleceği var mı, kalıcı bir meslek mi?"
-    answer: "Prompt mühendisliği yapay zeka ekosisteminde kritik ve gelişen bir beceridir. McKinsey raporlarına göre yapay zeka entegrasyonu arttıkça kaliteli talimat yazımı ihtiyacı da artmaktadır. Ancak tek başına 'prompt yazma' uzun vadede yeterli olmayabilir. Geleceğin prompt mühendisleri, sektör uzmanlığı, veri analizi ve strateji danışmanlığını birleştirecek hibrit profesyoneller olacaktır. No-code araçların gelişmesi basit promptları otomatikleştirebilir, ancak karmaşık sistemler, sektöre özel çözümler ve iteratif optimizasyon insan uzmanlığı gerektirecektir. Bu nedenle sürekli öğrenme ve uzmanlık alanı genişletme kritiktir. Mesleğin evrileceği kesin ama kaybolmayacağı görülüyor."
+    answer: "Yapay zeka kullanımı yaygınlaştıkça kaliteli talimat yazma becerisine ihtiyaç sürüyor, ancak tek başına prompt yazmak uzun vadede yeterli olmayabilir. Sektör uzmanlığı, veri analizi ve strateji danışmanlığıyla birleşen hibrit profiller daha dayanıklı görünüyor. Bu yüzden sürekli öğrenmek ve uzmanlık alanınızı genişletmek önemlidir."
   - question: "Yapay zeka araçları arasındaki farklar prompt yazımını nasıl etkiler?"
-    answer: "Her yapay zeka modeli farklı mimari ve eğitim verisiyle geliştirilmiştir, bu da prompt stratejilerini etkiler. ChatGPT yaratıcı içerik ve sohbet tabanlı işlerde güçlüdür ancak uzun dokümanlarda odağı kaybedebilir. Claude uzun metin analizi ve talimat takibinde üstündür, kurumsal raporlar için idealdir. Gemini Google ekosistemiyle entegrasyon ve güncel bilgi erişiminde avantajlıdır. Midjourney ve DALL-E gibi görsel araçlar deskriptif ve stil odaklı promptlar gerektirir. Başarılı prompt mühendisleri her aracın güçlü ve zayıf yönlerini bilir, işe göre doğru aracı seçer ve prompt stratejisini ona göre optimize eder."
+    answer: "Her model farklı güçlü yönlere sahiptir; bu yüzden aynı prompt her araçta aynı sonucu vermez. Görsel araçlar betimleyici ve stil odaklı promptlar isterken, metin modelleri rol, bağlam ve kısıtlama içeren talimatlarla daha iyi çalışır. Güncel model özelliklerini resmi dokümanlardan takip edin ve promptu araca göre uyarlayın."
 ---
+Prompt mühendisliği; ChatGPT, Claude ve Gemini gibi dil modellerine verilen talimatları sistematik olarak tasarlayıp test ederek istenen çıktıyı almaktır. Bu beceri freelance prompt yazımı, kurumsal danışmanlık, eğitim satışı, şablon pazarlama ve araç geliştirme yoluyla gelire dönüştürülebilir. Üstelik başlamak için kodlama bilgisi gerekmez.
 
-Yapay zeka prompt mühendisliği, ChatGPT, Claude ve Gemini gibi dil modellerine verilen talimatları optimize ederek istenen sonuçları almanın sistematik yoludur ve bu beceriyle freelance hizmet, danışmanlık, eğitim satışı, şablon pazarlama ve ürün geliştirme yoluyla ayda 5.000-50.000 TL arası gelir elde edilebilir. **Prompt mühendisliği ile para kazanma**, teknik kodlama bilgisi gerektirmeden dijital ekonomide yer almanın en erişilebilir yollarından biridir.
+Kazanç tutarı kişiden kişiye çok değiştiğinden bu rehberde garanti edilen rakamlar yerine yöntemleri, fiyatlandırma mantığını ve uygulanabilir adımları bulacaksınız. Aracı doğru seçip niş bir alana yerleşmek, bu pazardaki konumunuzu belirleyen en önemli iki karardır. [Yapay zeka araçları](/yapay-zeka-araclari-ve-kullanim-alanlari) ekosistemini tanımak da bu sürecin temelidir.
 
-Nisan 2026 itibarıyla global yapay zeka pazarının 184 milyar dolara ulaştığı ve Türkiye'de işletmelerin %47'sinin yapay zeka araçlarını kullandığı bir dönemde, kaliteli prompt yazımı kritik bir hizmet haline gelmiştir. PwC'nin raporuna göre, 2030'a kadar yapay zeka dünya ekonomisine 15,7 trilyon dolar katacak ve bu süreçte prompt mühendisliği gibi yardımcı beceriler temel yetkinliklere dönüşecektir.
+## Prompt Mühendisliği Nedir ve Neden Para Kazanma Aracı Olabilir?
 
-Bu rehberde, prompt mühendisliği ile para kazanmanın kanıtlanmış yollarını, gerçek fiyatlandırma stratejilerini, başarılı profesyonellerin kullandığı teknikleri ve ilk müşterinize ulaşma yöntemlerini bulacaksınız. [Yapay zeka araçları](/yapay-zeka-araclari-ve-kullanim-alanlari) ekosistemindeki konumunuzu güçlendirerek, bu büyüyen pazarda kendinize yer açabilirsiniz.
+**Prompt mühendisliği**, yapay zeka modellerine verilen talimatların stratejik olarak yazılması, test edilmesi ve iyileştirilmesidir. "Blog yazısı yaz" talimatıyla şu talimat arasındaki fark, bu işin özüdür:
 
-## Prompt Mühendisliği Nedir ve Neden Para Kazanma Aracı Olarak Önemlidir?
+> "Sen e-ticaret deneyimi olan bir içerik stratejistisin. Hedef kitle 28-45 yaş arası kadın girişimciler. Ürün kategorisi organik cilt bakımı. Ton samimi ama profesyonel. İlk paragrafta müşterinin ağrı noktasına değin, 1.200 kelime yaz."
 
-**Prompt mühendisliği**, yapay zeka modellerine verilen talimatların stratejik olarak tasarlanması, test edilmesi ve optimize edilmesi sürecidir. Basit bir "blog yazısı yaz" talimatı ile "Sen 10 yıllık e-ticaret tecrübesi olan bir içerik stratejistisin. Hedef kitle 28-45 yaş arası kadın girişimciler. Ürün kategorisi: organik cilt bakımı. Ton: samimi ama profesyonel. 1.200 kelime. İlk paragrafta müşteri ağrı noktasına değin, üçüncü paragrafta sosyal kanıt kullan" talimatı arasındaki fark, prompt mühendisliğinin özüdür.
+Bu beceri birkaç nedenle gelire dönüşebilir:
 
-Bu beceri para kazanma aracı olarak önemlidir çünkü:
+- **Verimlilik ihtiyacı:** Birçok işletme yapay zeka araçlarını kullanıyor, ancak istediği kalitede çıktı almakta zorlanıyor. Bu boşluğu dolduran biri değer üretir.
+- **Sektörler arası kullanım:** E-ticaret ürün açıklamalarından reklam metinlerine, ders içeriklerinden doküman özetlemeye kadar birçok alanda iyi yazılmış promptlara ihtiyaç var.
+- **Düşük giriş engeli:** Başlamak için uzun bir teknik eğitim gerekmez; ama sonucu iyileştirme disiplini gerekir.
+- **Ölçeklenebilirlik:** Bir kez hazırladığınız şablon, kurs veya araç tekrar tekrar satılabilir. Bu, [dijital pazarlama stratejileri](/dijital-pazarlama-stratejileri-ve-araclari) içinde pasif gelir modeli kurmanın bir yoludur.
 
-**İşletme verimliliği talebi artıyor**: LinkedIn 2026 İş Trendleri Raporu'na göre, kurumsal şirketlerin %73'ü yapay zeka entegrasyonu için dış danışmanlık alıyor. Ancak çoğu şirketin çalışanları yapay zeka araçlarını etkili kullanamıyor—IDC araştırması, çalışanların %68'inin "doğru sonuç alamadıklarını" bildiriyor.
-
-**Sektörler arası talep**: E-ticaret işletmeleri ürün açıklamaları için, dijital ajanslar reklam metinleri için, eğitim kurumları ders içerikleri için, avukatlık firmaları döküman analizi için prompt uzmanlarına ihtiyaç duyuyor.
-
-**Düşük giriş engeli, yüksek değer**: Web geliştirme veya veri bilimi gibi alanlara kıyasla prompt mühendisliği için yıllarca eğitim gerekmez. Ancak iyi bir prompt mühendisi, müşterisinin 40 saatlik işini 4 saate indirebildiği için yüksek ücret talep edebilir.
-
-**Ölçeklenebilir gelir modelleri**: Bir kez oluşturulan prompt şablonları, kurslar veya araçlar sürekli gelir sağlayabilir. Bu, [dijital pazarlama stratejileri](/dijital-pazarlama-stratejileri-ve-araclari) içinde pasif gelir modeli oluşturmanın modern yoludur.
-
-## Prompt Mühendisliği ile Para Kazanmanın 6 Kanıtlanmış Yolu
+## Prompt Mühendisliği ile Para Kazanmanın 6 Yolu
 
 ### 1. Freelance Prompt Yazımı ve Optimizasyonu
 
-Freelance platformlarda (Bionluk, Upwork, Fiverr) prompt yazımı hizmeti sunmak en hızlı başlama yöntemidir. Müşteriler genellikle şu türde işler için prompt uzmanı ararlar:
+Bionluk, Upwork ve Fiverr gibi platformlarda prompt yazımı hizmeti sunmak en hızlı başlangıç yöntemidir. Müşteriler genellikle şu işler için uzman arar:
 
-- **İçerik üretimi promptları**: Blog yazıları, sosyal medya içeriği, e-posta kampanyaları
-- **E-ticaret promptları**: Ürün açıklamaları, kategori metinleri, SEO optimizasyonu
-- **Müşteri hizmetleri promptları**: Chatbot senaryoları, otomatik yanıt sistemleri
-- **Veri analizi promptları**: Rapor özetleme, müşteri geri bildirimi analizi
+- **İçerik üretimi:** Blog yazıları, sosyal medya içeriği, e-posta kampanyaları
+- **E-ticaret:** Ürün açıklamaları, kategori metinleri, SEO uyumlu içerik (bkz. [ChatGPT ile e-ticaret ürün açıklaması yazma](/chatgpt-ile-e-ticaret-urun-aciklamasi-yazma))
+- **Müşteri hizmetleri:** Chatbot senaryoları, otomatik yanıt akışları
+- **Veri analizi:** Rapor özetleme, müşteri geri bildirimi sınıflandırma
 
-**Fiyatlandırma stratejisi**: 
-- Başlangıç seviyesi: Proje başı 500-1.500 TL (basit prompt setleri)
-- Orta seviye: Proje başı 2.000-5.000 TL (sektöre özel, test edilmiş promptlar)
-- Uzman seviye: Proje başı 7.500-25.000 TL (kapsamlı sistem, A/B test, optimizasyon)
+**Fiyatlandırma mantığı:** Fiyatı saat başına değil, teslim ettiğiniz sonuca ve müşterinin kazandığı zamana göre belirleyin. Basit prompt setleri ile test edilmiş, sektöre özel sistemler farklı fiyat bantlarında olmalıdır. Güncel piyasa fiyatını görmek için seçtiğiniz platformda benzer ilanlara bakın.
 
-**Gerçek örnek**: İstanbul merkezli bir freelancer, Bionluk'ta e-ticaret işletmeleri için ürün açıklama prompt paketleri sunarak ayda ortalama 18 proje tamamlıyor ve 22.000 TL gelir elde ediyor. Her paket 10-20 farklı ürün kategorisi için özelleştirilmiş promptlar içeriyor ve müşteri testleri sonrası revize ediliyor.
+### 2. Kurumsal Danışmanlık ve Eğitim
 
-### 2. Kurumsal Danışmanlık ve Eğitim Hizmetleri
+Şirketler yapay zeka araçlarını ekip çapında kullanmak için düzenli rehberliğe ihtiyaç duyabilir. Kurumsal hizmet paketleri şunları içerebilir:
 
-Orta ve büyük ölçekli şirketler, yapay zeka araçlarını ekip çapında kullanmak için sistematik rehberlik arıyor. Kurumsal danışmanlık şunları içerir:
+- **Durum analizi:** Mevcut iş süreçlerini inceleyip yapay zekanın hangi adımlarda işe yarayacağını belirleme
+- **Özel prompt kütüphanesi:** Marka sesine ve departman ihtiyaçlarına uygun prompt setleri
+- **Ekip eğitimi:** Çalışanlara prompt yazma, test etme ve iyileştirme becerisi kazandırma
+- **Süreç entegrasyonu:** Promptları CRM, e-posta veya içerik yönetimi gibi mevcut iş akışlarına bağlama
 
-- **Durum analizi**: Şirketin mevcut süreçlerini inceleyip hangi alanlarda yapay zeka kullanılabileceğini belirleme
-- **Özel prompt kütüphanesi**: Şirkete özgü, marka sesine uygun, departman bazlı prompt setleri oluşturma
-- **Ekip eğitimi**: Çalışanlara prompt yazma, test etme ve optimizasyon becerilerini kazandırma
-- **Süreç entegrasyonu**: Promptları mevcut iş akışlarına (CRM, e-posta, içerik yönetimi) entegre etme
-
-**Fiyatlandırma**: 
-- Tek günlük workshop: 8.000-20.000 TL
-- Aylık danışmanlık paketi: 25.000-80.000 TL
-- Kapsamlı entegrasyon projesi: 100.000-500.000 TL (3-6 ay)
-
-**Gerçek örnek**: Ankara'da bir dijital pazarlama ajansı, e-ticaret müşterileri için "AI İçerik Üretim Sistemi" danışmanlığı sunuyor. 3 aylık bir proje kapsamında müşterinin tüm ürün kategorileri için prompt kütüphanesi oluşturup içerik ekibini eğitiyor ve 120.000 TL gelir elde ediyor. [Dijital pazarlama yöntemleri](/en-etkili-dijital-pazarlama-yontemleri) ile bu hizmeti paketlemek müşteri kazanımını kolaylaştırıyor.
+Danışmanlıkta fiyatı iş kapsamı, süre ve müşterinin elde edeceği verimlilik belirler. Teklifinizi tek seferlik workshop, aylık danışmanlık ve proje bazlı entegrasyon olarak katmanlara ayırmak karar vermeyi kolaylaştırır. Bu hizmeti [en etkili dijital pazarlama yöntemleri](/en-etkili-dijital-pazarlama-yontemleri) içinde konumlandırmak, pazarlama ekiplerine ulaşmayı kolaylaştırır.
 
 ### 3. Online Kurs ve Eğitim İçeriği Satışı
 
-Bilginizi paketleyip kurs olarak satmak, ölçeklenebilir pasif gelir yaratır. Platform seçenekleri:
+Bilginizi kursa dönüştürmek ölçeklenebilir bir gelir modelidir. Platform seçenekleri:
 
-- **Udemy, Domestika**: Geniş kitleye erişim, platform komisyonu %30-50
-- **Teachable, Thinkific**: Kendi markanız altında, komisyon yok ama pazarlama sizin sorumluluğunuzda
-- **Kendi web siteniz**: Tam kontrol, %100 gelir, ancak trafik çekme gerekiyor
+- **Udemy, Domestika:** Geniş kitleye erişim sağlar, karşılığında komisyon keser
+- **Teachable, Thinkific:** Kendi markanız altında satış yapmanızı sağlar, pazarlama sizin sorumluluğunuzdadır
+- **Kendi web siteniz:** Tam kontrol sunar, ancak trafiği kendiniz çekmeniz gerekir
 
-**Kurs içeriği önerileri**:
-- "Başlangıçtan İleri Seviyeye Prompt Mühendisliği" (genel)
-- "E-Ticaret İşletmeleri İçin ChatGPT Prompt Stratejileri" (niş)
-- "Pazarlama Profesyonelleri için AI İçerik Üretimi" (sektöre özel)
+Komisyon oranları ve ücretler değişebildiği için karar vermeden önce platformların güncel koşullarını resmi sayfalarından kontrol edin.
 
-**Fiyatlandırma ve gelir potansiyeli**:
-- Kurs fiyatı: 400-2.500 TL
-- Ortalama aylık satış (iyi pazarlanan kurs): 50-300 kayıt
-- Aylık gelir potansiyeli: 20.000-150.000 TL
+**Kurs fikirleri:**
+- Başlangıçtan ileri seviyeye prompt mühendisliği (genel)
+- E-ticaret işletmeleri için ChatGPT prompt stratejileri (niş)
+- Pazarlama profesyonelleri için yapay zeka destekli içerik üretimi (sektöre özel)
 
-**Gerçek örnek**: İzmir'de bir dijital pazarlama uzmanı, Udemy'de "E-Ticaret için ChatGPT Mastery" kursu oluşturdu. Kurs 1.200 TL, 6 ayda 847 öğrenci kaydoldu ve toplam 580.000 TL gelir elde etti (%50 Udemy komisyonu sonrası 290.000 TL net).
+Kurs satışında başarıyı çoğunlukla niş seçimi, içeriğin pratikliği ve pazarlama çalışması belirler. Bir e-posta listesi oluşturmak, kurs sonrasında tekrar satış yapmanızı kolaylaştırır.
 
 ### 4. Prompt Şablonları ve Araç Satışı
 
-Hazır prompt şablonları satmak, tekrarlayan gelir modeli oluşturmanın en hızlı yoludur. Satış kanalları:
+Hazır şablon satışı, tekrarlayan gelir kurmanın en düşük riskli yollarından biridir. Satış kanalları:
 
-- **Gumroad**: Dijital ürün satışı için popüler, %10 komisyon
-- **Etsy**: Dijital download kategorisi, yaratıcı topluluk
-- **Kendi sitesi**: WooCommerce veya Shopify ile tam kontrol
-- **GPT Store**: OpenAI'nin resmi pazarı (GPT-4 kullanıcılarına özel)
+- **Gumroad:** Dijital ürün satışı için yaygın bir platform
+- **Etsy:** Dijital indirme kategorisi
+- **Kendi siteniz:** WooCommerce veya Shopify ile tam kontrol
+- **GPT mağazaları:** Özel GPT'lerin yayınlandığı pazaryerleri; koşulları ve gelir paylaşımını resmi dokümanlardan kontrol edin
 
-**Ürün türleri**:
-- **Niş prompt paketleri**: "50 E-Ticaret Ürün Açıklama Promptu" - 150-400 TL
-- **Sektör spesifik setler**: "Gayrimenkul Danışmanları İçin AI Araç Kiti" - 300-800 TL
-- **Abonelik modeli**: Aylık yeni prompt paketi - 50-200 TL/ay
-- **Custom GPT'ler**: Özel amaçlı yapay zeka asistanları - 100-1.000 TL
+**Ürün fikirleri:**
+- Niş prompt paketleri (ör. e-ticaret ürün açıklamaları için bir şablon seti)
+- Sektöre özel araç kitleri (ör. gayrimenkul danışmanları için)
+- Aylık yeni şablonlar sunan abonelik modeli
+- Özel amaçlı GPT asistanları
 
-**Gerçek örnek**: İstanbul'da bir içerik stratejisti, Gumroad'da "150 Sosyal Medya İçerik Promptu" paketini 250 TL'ye satıyor. Aylık ortalama 180 satış yaparak 45.000 TL gelir elde ediyor. Ücretsiz 10 promptluk örnek paket sunarak dönüşüm oranını %12'ye çıkarmış.
+Ücretsiz bir örnek paket (ör. 10 promptluk mini set) sunmak güven oluşturur ve satışa giden yolu kısaltır.
 
 ### 5. Yapay Zeka Ürün ve Araç Geliştirme
 
-Teknik bilginiz varsa veya bir geliştiriciyle ortaklık kurarsanız, kendi yapay zeka araçlarınızı oluşturabilirsiniz:
+Teknik bilginiz varsa ya da bir geliştiriciyle ortaklık kurarsanız kendi araçlarınızı üretebilirsiniz:
 
-- **SaaS araçlar**: Prompt yönetim platformları, A/B test araçları
-- **Browser extensions**: ChatGPT için prompt kütüphanesi eklentileri
-- **API tabanlı servisler**: Otomatik prompt optimizasyonu servisleri
-- **No-code araçlar**: Zapier veya Make.com entegrasyonları
+- **SaaS araçlar:** Prompt yönetimi ve A/B test platformları
+- **Tarayıcı eklentileri:** Prompt kütüphanesi eklentileri
+- **API tabanlı servisler:** Otomatik prompt optimizasyonu
+- **No-code entegrasyonlar:** Zapier veya Make.com akışları
 
-**Gelir modelleri**:
-- Freemium: Temel özellikler ücretsiz, premium 30-200 TL/ay
-- Tek seferlik satın alma: 500-5.000 TL
-- Kurumsal lisanslama: 5.000-50.000 TL/yıl
+**Gelir modelleri:** Ücretsiz temel sürüm ve ücretli gelişmiş sürüm (freemium), tek seferlik satın alma veya kurumsal lisanslama.
 
-**Gerçek örnek**: Üç kişilik bir ekip, "PromptPerfect" isimli prompt optimizasyon aracı geliştirdi. Chrome extension olarak sunulan araç, freemium modelde çalışıyor: temel sürüm ücretsiz, premium 89 TL/ay. 6 ayda 3.200 ücretli kullanıcı kazanarak aylık 284.800 TL gelir elde ediyorlar.
+Ürün geliştirme zaman ve emek ister; önce küçük bir sorunu çözen basit bir sürümle başlayıp talebi test etmek riski azaltır. Otomasyon tarafında ilgilenenler için [AI agent nedir ve dijital pazarlamada nasıl kullanılır](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısı iyi bir başlangıçtır.
 
-### 6. Affilate Pazarlama ve Sponsorluklar
+### 6. Affiliate Pazarlama ve Sponsorluklar
 
-Prompt mühendisliği alanında otorite kazandıkça, blog, YouTube veya sosyal medya üzerinden pasif gelir kanalları açabilirsiniz:
+Alanınızda otorite oluşturdukça blog, YouTube veya sosyal medya üzerinden ek gelir kanalları açabilirsiniz:
 
-- **Yapay zeka araçlarının affiliate programları**: Jasper, Copy.ai, Writesonic gibi araçların %20-40 komisyonu
-- **Kurs platformları**: Udemy, Coursera affiliate programları
-- **Sponsorlu içerikler**: Araç incelemeleri, YouTube videoları için sponsorluklar
-- **Newsletter sponsorlukları**: E-posta listenize özel içerik yerleştirmeler
+- **Yapay zeka araçlarının affiliate programları:** Bazı araçlar yönlendirdiğiniz ücretli kullanıcılar için komisyon öder
+- **Kurs platformu ortaklık programları:** Eğitim platformlarının yönlendirme programları
+- **Sponsorlu içerik:** Araç incelemeleri ve videolar için sponsorluklar
+- **Newsletter sponsorlukları:** E-posta listenizdeki içerik alanları
 
-**Gerçek örnek**: LinkedIn'de 25.000 takipçisi olan bir prompt mühendisi, haftalık newsletter'ında araç incelemeleri ve ipuçları paylaşıyor. Jasper.ai affiliate programı üzerinden ayda ortalama 42 kayıt sağlayarak (aylık abonelik $49, %30 komisyon) yaklaşık 8.500 TL pasif gelir elde ediyor.
+Komisyon oranları ve program koşulları sık değişir; bir araca yönlendirme yapmadan önce güncel koşulları ilgili şirketin resmi sayfasından kontrol edin. Tavsiye ettiğiniz araçları gerçekten kullanmış olmanız ve çıkar ilişkisini açıkça belirtmeniz güveni korur.
 
 ## Başarılı Prompt Mühendislerinin Kullandığı 5 Teknik
 
 ### Teknik 1: Rol-Bağlam-Görev Çerçevesi
 
-En etkili promptlar üç katmanlı yapıdadır:
+Etkili promptlar üç katmandan oluşur. Aşağıdaki şablonu doğrudan kullanabilirsiniz:
 
-**Rol**: "Sen 15 yıllık deneyime sahip bir e-ticaret SEO uzmanısın. Amazon, Trendyol ve Hepsiburada'da binlerce ürünü optimize ettin."
+```
+ROL: Sen [uzmanlık alanı] konusunda deneyimli bir [meslek] olarak çalışıyorsun.
 
-**Bağlam**: "Müşterim organik kozmetik ürünleri satan bir KOBİ. Hedef kitle 25-40 yaş arası, doğal ürünlere önem veren kadınlar. Rekabet yoğun, Google'da ilk sayfada çıkmak kritik."
+BAĞLAM: Müşterim [işletme türü]. Hedef kitle [yaş, ihtiyaç, davranış].
+Rekabet ortamı: [kısa açıklama]. Marka sesi: [ton].
 
-**Görev**: "Argan yağlı saç bakım serumu için 300 kelimelik ürün açıklaması yaz. İlk 2 cümle ürünün temel faydasını vurgula. Anahtar kelimeleri doğal yerleştir: 'argan yağı', 'organik saç bakımı', 'paraben içermeyen'. Ton: güvenilir ama sıcak."
+GÖREV: [Ürün/konu] için [kelime sayısı] kelimelik [içerik türü] yaz.
+İlk iki cümlede ürünün temel faydasını vurgula.
+Şu anahtar kelimeleri doğal biçimde kullan: [kelime 1], [kelime 2], [kelime 3].
+```
 
-Bu yapı yapay zekaya net bağlam verir ve daha isabetli çıktılar üretir. [SEO ile organik trafik artırma](/seo-ile-organik-trafigi-artirmanin-yontemleri) stratejilerini prompt yazımına entegre etmek, müşterilerin arama motoru performansını doğrudan etkiler.
+Bu yapı modele net bir çerçeve verir ve çıktıyı daha isabetli hale getirir. [SEO ile organik trafik artırma](/seo-ile-organik-trafigi-artirmanin-yontemleri) bilginizi bu şablona anahtar kelime talimatı olarak entegre etmek, müşterinin arama performansına katkı sağlar.
 
 ### Teknik 2: Kısıtlamalar ve Yasaklar
 
-Yapay zekaya "ne yapmaması gerektiğini" söylemek, ne yapması gerektiğinden daha etkili olabilir:
+Modele ne yapmaması gerektiğini söylemek, çoğu zaman ne yapması gerektiğini söylemek kadar etkilidir:
 
-- "Klişe açılış cümleleri kullanma ('Günümüzde...', 'Herkes biliyor ki...')"
+- "Klişe açılış cümleleri kullanma ('Günümüzde...', 'Herkesin bildiği gibi...')"
 - "Pasif çatı yerine aktif çatı tercih et"
 - "Emoji kullanma"
-- "300 kelimeyi geçme"
-- "Rakip markaları isimlendirme, genel kıyaslama yap"
+- "Belirtilen kelime sınırını aşma"
+- "Rakip markaları isimlendirme"
 
-**Örnek karşılaştırma**:
-- Kısıtsız prompt: "Blog yazısı yaz" → Jenerik, 1.500 kelimelik, emoji dolu metin
-- Kısıtlı prompt: "500 kelime, emoji yok, liste formatı, pasif çatı kullanma" → Net, kullanılabilir çıktı
+Kısıtsız bir "blog yazısı yaz" talimatı genellikle jenerik bir metin üretir. Kelime sayısı, format ve yasakların eklendiği bir talimat ise daha net ve kullanılabilir çıktı verir.
 
 ### Teknik 3: İteratif İyileştirme ve A/B Test
 
-İlk denemenizde mükemmel sonuç beklemek gerçekçi değildir. Başarılı prompt mühendisleri şu döngüyü kullanır:
+İlk denemede mükemmel sonuç beklemek gerçekçi değildir. Düzenli bir döngü kurun:
 
-1. **İlk prompt**: Temel yapıyı oluştur, çalıştır
-2. **Çıktı analizi**: Neyi doğru yaptı, neyi hatalı?
-3. **İkinci versiyon**: Kısıtlamalar ekle, bağlam güçlendir
-4. **A/B test**: İki farklı prompt versiyonunu aynı görev için test et
-5. **Kazanan versiyon**: En iyi sonucu veren promptu standartlaştır
+1. **İlk prompt:** Temel yapıyı yazın ve çalıştırın.
+2. **Çıktı analizi:** Neyin işe yaradığını, neyin eksik kaldığını not edin.
+3. **Revizyon:** Kısıtlama ekleyin, bağlamı güçlendirin.
+4. **A/B test:** İki prompt versiyonunu aynı görevde karşılaştırın.
+5. **Standartlaştırma:** En iyi sonucu vereni şablon olarak kaydedin.
 
-**Gerçek örnek**: E-ticaret müşterisi için ürün açıklaması yazarken, ilk prompt 3 deneme sonunda %60 müşteri onayı aldı. Dördüncü versiyonda "ilk cümlede fayda vurgusu yap, ikinci paragrafta sosyal kanıt ekle" kısıtlaması eklendi ve onay oranı %87'ye çıktı.
+Müşteriye teslim ederken hangi versiyonun neden seçildiğini kısaca belgelemek, hizmetinizin profesyonel görünmesini sağlar.
 
-### Teknik 4: Chain-of-Thought (Düşünce Zinciri) Promptları
+### Teknik 4: Düşünce Zinciri (Chain-of-Thought) Promptları
 
-Karmaşık görevlerde yapay zekaya "adım adım düşünme" talimatı vermek sonuçları iyileştirir:
+Karmaşık görevlerde modele adım adım ilerlemesini söylemek sonuçları iyileştirebilir:
 
-"Bu görevi şu adımlarla yap:
-1. Önce hedef kitleyi tanımla (yaş, cinsiyet, ihtiyaçlar)
-2. Ana mesajı belirle (tek cümle)
-3. Destekleyici argümanları listele (3-5 madde)
-4. Her argüman için örnek olay veya istatistik ekle
-5. Güçlü bir CTA ile bitir
+```
+Bu görevi şu adımlarla yap:
+1. Hedef kitleyi tanımla (yaş, ihtiyaçlar, itirazlar).
+2. Ana mesajı tek cümleyle yaz.
+3. Ana mesajı destekleyen 3-5 argüman listele.
+4. Her argüman için somut bir örnek öner.
+5. Güçlü bir harekete geçirici çağrıyla bitir.
 
-Her adımın çıktısını göster, sonra final metni oluştur."
+Her adımın çıktısını ayrı göster, ardından final metni oluştur.
+```
 
-Bu yöntem, [içerik pazarlaması ve SEO optimizasyonu](/icerik-pazarlamasi-ve-seo-optimizasyonu) gibi çok katmanlı süreçlerde özellikle etkilidir.
+Bu yöntem, [içerik pazarlaması ve SEO optimizasyonu](/icerik-pazarlamasi-ve-seo-optimizasyonu) gibi çok katmanlı işlerde özellikle işe yarar.
 
 ### Teknik 5: Model-Spesifik Optimizasyon
 
-Her yapay zeka aracının güçlü ve zayıf yönleri farklıdır:
+Her model farklı davranır; modeller sık güncellendiği için aşağıdaki yönergeleri genel eğilim olarak okuyun ve güncel yeteneklerini resmi dokümanlardan kontrol edin:
 
-**ChatGPT (GPT-4)**:
-- Güçlü: Yaratıcı yazım, sohbet, beyin fırtınası
-- Zayıf: Çok uzun dokümanlarda odak kaybı
-- Prompt stratejisi: Net ton belirleme, örnekler verme
+| Araç Türü | Genel Eğilim | Prompt Stratejisi |
+|-----------|--------------|-------------------|
+| Sohbet tabanlı modeller (ör. ChatGPT) | Yaratıcı yazım, beyin fırtınası | Net ton belirtin, örnek verin |
+| Uzun bağlamlı modeller (ör. Claude) | Uzun metin analizi, talimat takibi | Ayrıntılı bağlam ve numaralı görev listesi kullanın |
+| Arama entegreli modeller (ör. Gemini) | Güncel bilgiye erişim | Kaynak isteyin, doğrulama adımı ekleyin |
+| Görsel modeller (ör. Midjourney, DALL-E) | Betimleyici girdiye yanıt | Stil, renk ve atmosfer detayı verin |
 
-**Claude (Anthropic)**:
-- Güçlü: Uzun metin analizi, talimat takibi, nuance
-- Zayıf: Bazen aşırı temkinli (güvenlik filtreleri)
-- Prompt stratejisi: Çok detaylı bağlam, uzun görev listeleri
+Token maliyeti ve model seçimi iş modelinizin kârlılığını etkiler; bu konuda [Claude ve GPT-4 token maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) yazısına bakabilirsiniz.
 
-**Gemini (Google)**:
-- Güçlü: Güncel bilgi erişimi, Google entegrasyonu
-- Zayıf: Bazen faktörleri aşırı sentetik sunma
-- Prompt stratejisi: Kaynak isteme, doğrulama talimatı
+## Before / After: Aynı Görev, İki Farklı Prompt
 
-**Midjourney/DALL-E (görsel)**:
-- Güçlü: Detaylı deskripsiyon, stil kontrol
-- Zayıf: Metinden görsel yorumlama tutarlılığı
-- Prompt stratejisi: Stil referansları, renk/atmosfer detayı
+| Önce (zayıf) | Sonra (güçlü) |
+|--------------|---------------|
+| "Saç serumu için ürün açıklaması yaz." | "Sen e-ticaret SEO deneyimi olan bir metin yazarısın. Argan yağlı saç serumu için 250 kelimelik ürün açıklaması yaz. Hedef kitle: doğal ürünleri tercih eden 25-40 yaş kadınlar. İlk cümlede temel faydayı ver. 'argan yağı' ve 'paraben içermeyen' ifadelerini doğal yerleştir. Emoji ve klişe açılış kullanma." |
+| "Instagram için içerik fikri ver." | "Butik bir kahve dükkanı için 10 Instagram Reels fikri üret. Her fikir için tek cümlelik konsept, 5 saniyelik açılış kancası ve önerilen çağrı metni yaz." |
 
 ## İlk Müşterinize Ulaşma: 4 Adımlı Eylem Planı
 
 ### Adım 1: Niş ve Hedef Kitle Belirleme (Hafta 1)
 
-Geniş "prompt yazarım" yerine dar bir niş seçin:
-- E-tic
+"Prompt yazarım" gibi geniş bir vaat yerine dar bir niş seçin. Örneğin "e-ticaret ürün açıklamaları", "diş kliniği hasta iletişimi" veya "emlak ilanı metinleri". Dar niş, hem teklifinizi netleştirir hem de rakiplerden ayrışmanızı kolaylaştırır. Sağlık gibi hassas alanlarda hizmet verecekseniz, örneğin [hasta takip ve hatırlatma için AI agent kurulumu](/hasta-takip-hatirlatma-ai-agent-kurulumu) gibi sektöre özgü kullanım senaryolarını inceleyin.
+
+### Adım 2: Küçük Bir Portföy Oluşturma (Hafta 2)
+
+Gerçek müşteri olmadan da portföy yapabilirsiniz. Seçtiğiniz niş için 3-5 örnek çalışma hazırlayın ve her birinde önce/sonra karşılaştırmasını gösterin. Örnek çalışmalarınızı "örnek senaryo" olarak açıkça etiketleyin; gerçek müşteri sonucu gibi sunmayın.
+
+### Adım 3: Görünürlük ve Güven (Hafta 3)
+
+- LinkedIn'de haftada birkaç kez kısa, öğretici prompt ipuçları paylaşın.
+- Bir freelance platformunda profil açın ve hizmetinizi net bir paket olarak tanımlayın.
+- Ücretsiz bir mini prompt seti sunarak e-posta listesi oluşturmaya başlayın.
+
+### Adım 4: İlk Teklifler ve Geri Bildirim (Hafta 4)
+
+Niş alanınızdaki küçük işletmelere kısa ve kişiselleştirilmiş teklifler gönderin. İlk müşterilerden gelen geri bildirimleri hizmet paketinizi ve fiyatınızı iyileştirmek için kullanın. İlk birkaç işte düşük fiyat yerine net kapsam ve iyi bir referans hedeflemek daha sürdürülebilirdir.
+
+## Uygulamaya Geçmek İçin Kontrol Listesi
+
+- [ ] Tek bir niş ve hizmet paketi belirledim
+- [ ] Rol-Bağlam-Görev şablonunu kendi nişim için uyarladım
+- [ ] 3-5 önce/sonra örnek çalışması hazırladım
+- [ ] Bir platformda profil açtım veya LinkedIn paylaşımlarına başladım
+- [ ] Platformların güncel komisyon ve fiyat koşullarını resmi sayfalarından kontrol ettim
+
+## Sonuç
+
+Prompt mühendisliği ile gelir elde etmek; doğru niş seçimi, sistematik test disiplini ve sabırlı bir güven inşasıyla mümkündür. Hızlı kazanç vaat eden yaklaşımlardan kaçının; küçük başlayın, çıktılarınızı belgeleyin ve hizmetinizi her müşteriyle birlikte iyileştirin. Yapay zeka destekli bir dijital pazarlama stratejisi kurmak ya da bu becerileri işletmenizin süreçlerine entegre etmek için [iletişim](/iletisim) sayfasından benimle iletişime geçebilirsiniz.

@@ -1,7 +1,7 @@
 ---
 title: "Yapay Zeka ve SEO: Uygulanabilir Stratejiler ve Araçlar"
 slug: "yapay-zeka-seo-uygulama-rehberi"
-description: "Yapay zeka ile SEO nasıl yapılır? ChatGPT, Gemini ve Perplexity için içerik optimizasyonu, hazır promptlar, şablonlar ve kanıtlanmış stratejiler."
+description: "Yapay zeka ile SEO nasıl yapılır? ChatGPT, Gemini ve Perplexity için içerik optimizasyonu, hazır promptlar, şablonlar ve uygulanabilir stratejiler."
 date: "2026-10-01T18:23:23Z"
 category: "SEO"
 readTime: "11 dk"
@@ -11,257 +11,234 @@ translationSlug: "ai-seo-strategy-implementation-guide"
 tags: ["Yapay Zeka", "SEO", "ChatGPT", "GEO", "İçerik Optimizasyonu"]
 faq:
   - question: "Yapay zeka destekli SEO geleneksel SEO'dan nasıl farklıdır?"
-    answer: "Yapay zeka destekli SEO, ChatGPT, Gemini ve Perplexity gibi AI platformlarında görünürlüğü hedeflerken geleneksel SEO yalnızca Google SERP'ine odaklanır. AI SEO, doğal dil işleme optimizasyonu, vektör embedding uyumlu içerik ve semantic search prensiplerini içerir. Müşterilerimizde yaptığımız testlerde, klasik SEO için optimize edilmiş içeriklerin ChatGPT'de %40 daha az alıntılandığını gözlemledik. Her iki yaklaşım da E-E-A-T prensipleri ve kullanıcı deneyimi gibi temel değerleri paylaşır."
+    answer: "Yapay zeka destekli SEO, ChatGPT, Gemini ve Perplexity gibi AI platformlarında kaynak olarak görünmeyi de hedefler; geleneksel SEO ise esas olarak arama sonuç sayfalarına odaklanır. Fark, içeriğin bağımsız okunabilen, net ve alıntılanabilir bölümlerle kurulmasında ortaya çıkar. İki yaklaşım da E-E-A-T ilkeleri ve kullanıcı deneyimi gibi ortak temelleri paylaşır."
   - question: "ChatGPT için içerik optimizasyonu nasıl yapılır?"
-    answer: "ChatGPT için içerik optimizasyonu üç temel adımdan oluşur: önce alıntılanabilir cümleler yaz (her paragrafta en az bir tane), sonra entity netliği sağla (tam markalar, ürün isimleri kullan), son olarak yapısal veri ekle (tablo, liste, başlık hiyerarşisi). Danışmanlık projelerinde en etkili yöntemin her H2 bölümünün bağımsız bir soru-cevap bloğu olarak tasarlanması olduğunu gördük. Cümleler 25 kelimeyi geçmemeli ve önceki cümleye referans vermeden anlam taşımalı."
+    answer: "Üç temel adım izlenir: her bölümün ilk cümlesinde kendi başına anlaşılan bir cevap vermek, entity netliği sağlamak (tam marka ve ürün adları kullanmak) ve içeriği tablo, liste ve başlık hiyerarşisiyle yapılandırmak. Her H2 bölümünü bağımsız bir soru-cevap bloğu olarak kurmak bu yapıyı güçlendirir. Cümleleri kısa tutun ve önceki cümleye referans vermeden anlam taşıyacak şekilde yazın."
   - question: "Yapay zeka SEO araçları hangileri ve nasıl seçilir?"
-    answer: "Yapay zeka SEO araçları dört kategoriye ayrılır: içerik optimizasyon (Surfer SEO, Clearscope), anahtar kelime araştırması (Semrush AI, Ahrefs), teknik SEO (Screaming Frog AI, DeepCrawl) ve GEO/AIO araçları (ChatGPT, Claude, Perplexity API). Seçim yaparken önce ihtiyacınızı belirleyin: KOBİ'ler için SurferSEO + ChatGPT kombinasyonu maliyet-etkin, kurumsal projeler için Semrush AI + özel embedding modeli daha uygun. Uygulamada gördüğümüz en yaygın hata, araçları birleşik strateji olmadan kullanmaktır."
+    answer: "Araçlar genel olarak içerik optimizasyonu (Surfer SEO, Clearscope), anahtar kelime araştırması (Semrush, Ahrefs), teknik SEO (Screaming Frog) ve AI asistanları (ChatGPT, Claude, Perplexity) olarak gruplanır. Seçimi önce ihtiyaca ve bütçeye göre yapın; güncel fiyatlar için her aracın resmi fiyat sayfasına bakın. En yaygın hata, araçları bütünleşik bir strateji olmadan kullanmaktır."
   - question: "GEO (Generative Engine Optimization) nedir ve neden önemlidir?"
-    answer: "GEO, ChatGPT, Gemini ve Perplexity gibi generative AI platformlarında içeriğinizin kaynak olarak gösterilmesini hedefleyen optimizasyon disiplinidir. Google Search'ün aksine bu platformlar doğrudan yanıt verdiği için, içeriğinizin alıntılanabilir ve bağlamsız anlaşılabilir olması kritiktir. Türkiye'deki e-ticaret müşterilerimizde yaptığımız testlerde, GEO optimize içeriklerin yapay zeka platformlarında %73 daha fazla referans edildiğini ölçtük. GEO stratejileri için detaylı rehberimize göz atabilirsiniz: /geo-nedir-nasil-yapilir."
+    answer: "GEO, içeriğinizin ChatGPT, Gemini ve Perplexity gibi üretken yapay zeka platformlarında kaynak olarak kullanılma olasılığını artırmayı hedefleyen optimizasyon yaklaşımıdır. Bu platformlar kullanıcıya doğrudan yanıt verdiği için içeriğin alıntılanabilir ve bağlamdan bağımsız anlaşılır olması önem kazanır. Ayrıntılar için [GEO nedir ve nasıl yapılır](/geo-nedir-nasil-yapilir) yazımıza bakabilirsiniz."
   - question: "Yapay zeka ile anahtar kelime araştırması nasıl yapılır?"
-    answer: "Yapay zeka ile anahtar kelime araştırması üç aşamalıdır: ChatGPT'ye seed keyword + hedef kitle + niyet bilgisi verin, cluster'lar oluşturmasını isteyin; ardından Semrush veya Ahrefs'te arama hacmi ve rekabet verilerini doğrulayın; son olarak ChatGPT'ye long-tail varyasyonlar ürettirin. Uygulamada en iyi sonucu veren prompt: 'Sen SEO uzmanısın. [ürün/hizmet] satan [hedef kitle] için informational, commercial ve transactional intent'li anahtar kelime kümeleri oluştur.' Bu yöntemle müşterilerimiz manuel araştırmaya göre %60 zaman tasarrufu sağladı."
+    answer: "Önce ChatGPT'ye ana anahtar kelime, hedef kitle ve arama niyeti bilgisini verip kümeler oluşturmasını isteyin. Ardından Semrush veya Ahrefs gibi bir araçta arama hacmi ve rekabet verilerini doğrulayın. Son adımda uzun kuyruklu varyasyonları üretip niyetine göre gruplayın."
   - question: "Yapay zeka içerikleri Google tarafından cezalandırılır mı?"
-    answer: "Hayır, Google içeriğin nasıl üretildiğinden çok kalitesine ve kullanıcıya değer katıp katmadığına bakar. Google'ın 'Helpful Content' güncellemesine göre, AI ile yazılmış içerik E-E-A-T prensiplerini karşılıyorsa sorun olmaz. Ancak danışmanlık projelerinde gördüğümüz risk: düzenlenmeyen, fact-check yapılmayan AI içerikleri 'thin content' olarak işaretlenebilir. Çözüm: AI içeriği bir taslak olarak kullanın, birinci el deneyim ekleyin, gerçek istatistiklerle destekleyin ve mutlaka insan editöründen geçirin."
+    answer: "Google, içeriğin nasıl üretildiğinden çok kalitesine ve kullanıcıya değer katıp katmadığına bakar; bunu Search Central dokümanlarındaki içerik yönergelerinde belirtir. Düzenlenmeden, doğrulanmadan yayımlanan AI içerikleri düşük kaliteli sayılma riski taşır. AI çıktısını taslak olarak kullanın, gerçek deneyim ve doğrulanmış bilgiyle zenginleştirin, yayından önce bir editörden geçirin."
   - question: "AI SEO için en etkili içerik formatı nedir?"
-    answer: "AI SEO için en etkili içerik formatı soru-cevap bloklarıdır: her H2 başlığı bir soru, ilk paragraf direkt cevap (40-60 kelime), sonraki paragraflar bağlam ve detay içerir. Yapısal olarak markdown tablo, numaralı liste ve bold vurgular eklenmeli. Müşterilerimizde test ettiğimizde, bu formatın ChatGPT'de %85, Perplexity'de %78 alıntılanma oranına ulaştığını gördük. Ayrıca her kritik iddia bağımsız bir cümle olarak çıkarılabilmeli — 'bu yöntem etkilidir çünkü' yerine '[Yöntem], [sonuç] sağlar' formatı kullanın."
+    answer: "Soru-cevap bloklarına dayalı yapı en kullanışlı formatlardan biridir: soru biçiminde H2 başlıkları, ilk paragrafta doğrudan cevap, devamında bağlam ve detay. Tablo, numaralı liste ve kalın vurgular içeriği taranabilir kılar. Her kritik iddiayı tek başına çıkarılabilecek bağımsız bir cümleyle yazın."
   - question: "Yapay zeka SEO stratejisi nasıl ölçülür ve izlenir?"
-    answer: "Yapay zeka SEO başarısı dört metrikle ölçülür: ChatGPT/Perplexity'de alıntılanma sayısı (manuel kontrol veya BrandWatch gibi araçlarla), AI Overview'da görünme oranı (Google Search Console'da 'AI Snapshot' filtresi), semantic search CTR artışı (uzun kuyruk kelimelerden gelen organik trafik) ve dwell time/scroll depth iyileşmesi (GA4'te). Danışmanlık projelerinde en anlamlı KPI'ın 'AI kaynak olma oranı' olduğunu gözlemledik — bunu aylık test sorguları ile manuel takip ediyoruz. Otomasyon için ChatGPT API + Google Sheets kombinasyonu kullanabilirsiniz."
+    answer: "Ölçüm için sabit bir sorgu listesiyle düzenli aralıklarla ChatGPT, Gemini ve Perplexity'de markanızın kaynak olarak anılıp anılmadığını kaydedin. Google Search Console'dan organik gösterim, tıklama ve sorgu çeşitliliğini, GA4'ten etkileşim metriklerini izleyin. Bu verileri aylık bir tabloda karşılaştırarak hangi içeriklerin işe yaradığını görebilirsiniz."
 ---
+Yapay zeka destekli SEO, içeriğinizi hem Google gibi geleneksel arama motorlarında hem de ChatGPT, Gemini ve Perplexity gibi üretken yapay zeka platformlarında kaynak olarak kullanılabilir hale getirme çalışmasıdır. Pratikte bu; kısa ve net cevaplar, tam entity isimleri, yapılandırılmış bölümler ve doğrulanabilir bilgi anlamına gelir.
 
 ## Yapay Zeka SEO Stratejisi: 5 Kritik Uygulama Adımı
 
-Yapay zeka destekli SEO, ChatGPT, Gemini ve Perplexity gibi generative AI platformlarında içeriğinizin kaynak olarak gösterilmesini sağlarken geleneksel arama motorlarında da performansı korur. İşte uygulanabilir stratejiler:
-
-1. **Alıntılanabilir Cümle Yapısı** — Her paragrafta bir kritik iddia bağımsız cümle olarak yazın: "[Araç], [sonuç]'u [koşul] altında sağlar" formatı
-2. **Entity Netliği ve Tam İsimler** — "Platform" yerine "Google Search Console", "araç" yerine "Semrush Keyword Magic Tool" kullanın
-3. **Yapısal Veri Katmanı** — Her yazıda en az bir markdown tablo, bir numaralı adım listesi ve FAQ bloğu ekleyin
-4. **Soru-Cevap Mimarisi** — H2 başlıkları soru formatında yazın, ilk paragraf 40-60 kelime direkt cevap içersin
-5. **Çoklu Platform Optimizasyonu** — Aynı içerik hem Google SERP hem ChatGPT hem Perplexity için optimize edilmelidir (GEO + SEO hibrit yaklaşım)
+1. **Alıntılanabilir cümle yapısı** — Her bölümde kritik bir iddiayı bağımsız bir cümle olarak yazın: "[Araç], [sonuç]'u [koşul] altında sağlar."
+2. **Entity netliği** — "Platform" yerine "Google Search Console", "araç" yerine "Semrush Keyword Magic Tool" yazın.
+3. **Yapısal katman** — Her yazıya en az bir tablo, bir numaralı adım listesi ve frontmatter'da SSS alanı ekleyin.
+4. **Soru-cevap mimarisi** — H2 başlıklarını insanların gerçekten sorduğu biçimde kurun, her bölümün ilk cümlesinde cevabı verin.
+5. **Çoklu platform bakışı** — Aynı içeriği hem Google hem AI asistanları için okunabilir tutun; bu iki hedef büyük ölçüde örtüşür.
 
 ## Hazır ChatGPT Promptları: SEO İçin 3 Kullanım Senaryosu
 
-### 1. SEO Odaklı Anahtar Kelime Cluster Promptu
+### 1. Anahtar Kelime Kümesi Promptu
 
 ```
-Sen kıdemli bir SEO stratejistisin. Görevin: [ürün/hizmet adı] için anahtar kelime cluster'ları oluşturmak.
+Sen kıdemli bir SEO stratejistisin. Görevin: [ürün/hizmet adı] için anahtar kelime kümeleri oluşturmak.
 
-Hedef kitle: [örn: Türkiye'deki KOBİ sahipleri, 30-50 yaş, pazarlama bütçesi 5.000-15.000 TL/ay]
+Hedef kitle: [örn: Türkiye'deki KOBİ sahipleri]
 Ürün/hizmet: [örn: E-ticaret SEO danışmanlığı]
 Coğrafya: Türkiye
 
-Lütfen şu formatta çıktı ver:
-- **Pillar Keyword**: [ana anahtar kelime]
-- **Intent**: [informational / commercial / transactional]
-- **Supporting Keywords**: [10 long-tail varyasyon, search intent ile eşleşen]
-- **Content Angle**: [rakiplerden farklılaşacak benzersiz açı önerisi]
+Her küme için şu formatta çıktı ver:
+- Ana anahtar kelime
+- Arama niyeti: informational / commercial / transactional
+- 10 uzun kuyruklu destek kelimesi
+- Rakiplerden ayrışacak içerik açısı
 
-Toplam 5 cluster oluştur. Her cluster için arama hacmi tahmini ve rekabet seviyesi (düşük/orta/yüksek) ekle.
+Toplam 5 küme oluştur. Arama hacmi vermeye çalışma; hacim ve rekabeti ben bir araçta doğrulayacağım.
 ```
 
-### 2. GEO Optimize İçerik Taslağı Promptu
+### 2. GEO Uyumlu İçerik Taslağı Promptu
 
 ```
-Sen GEO (Generative Engine Optimization) uzmanısın. ChatGPT, Gemini ve Perplexity'de alıntılanabilir bir blog yazısı taslağı hazırlayacaksın.
+Sen içerik stratejistisin. ChatGPT, Gemini ve Perplexity gibi platformlarda alıntılanmaya uygun bir blog yazısı taslağı hazırla.
 
-Konu: [örn: "Google Ads kampanya optimizasyonu"]
-Hedef kelime: [örn: "Google Ads ROAS artırma"]
+Konu: [örn: Google Ads kampanya optimizasyonu]
+Hedef kelime: [örn: Google Ads ROAS artırma]
 Dil: Türkçe
-Kelime sayısı: 1500
+Uzunluk: 1500 kelime
 
-Taslak şu özellikleri içermeli:
-1. Her H2 başlığı soru formatında (Nasıl? Nedir? Neden?)
-2. Her bölümün ilk cümlesi alıntılanabilir (beyan edici, bağımsız anlam taşıyan)
-3. En az 2 markdown tablo (karşılaştırma veya adım listesi)
-4. Her kritik iddia için kaynak önerisi ([kaynak türü] — örn: Google resmi duyuru, Statista verisi)
-5. 6 FAQ sorusu ve cevabı (her cevap 60-80 kelime)
+Taslak şunları içermeli:
+1. Soru biçiminde H2 başlıkları
+2. Her bölümün ilk cümlesinde kendi başına anlaşılan bir cevap
+3. En az 2 markdown tablo
+4. Her iddia için hangi tür kaynağın gerektiğini belirten not (rakam uydurma)
+5. 6 soru-cevap (cevaplar kısa ve rakamsız)
 
-Önemli: Cümleler 25 kelimeyi geçmemeli. "Bu", "bunlar", "yukarıda" gibi referans ifadeleri kullanma — her cümle bağımsız okunabilmeli.
+Cümleler 25 kelimeyi geçmesin. "Bu", "yukarıda" gibi önceki metne gönderme yapan ifadeler kullanma.
 ```
 
-### 3. E-Ticaret Ürün Kategorisi İçin AI SEO Promptu
+### 3. E-Ticaret Kategori Sayfası Promptu
 
 ```
-Sen e-ticaret SEO uzmanısın. [kategori adı] kategorisi için hem Google hem ChatGPT'de üst sıralarda çıkacak bir kategori sayfası metni yaz.
+Sen e-ticaret SEO uzmanısın. [kategori adı] kategorisi için hem Google hem AI asistanları için okunabilir bir kategori sayfası metni yaz.
 
-Kategori: [örn: "Kadın Spor Ayakkabı"]
-Marka: [örn: Trendyol satıcısı]
-Hedef kitle: 25-40 yaş kadın, fitness ve koşu ilgisi
+Kategori: [örn: Kadın Spor Ayakkabı]
+Platform: [örn: kendi mağazam / Trendyol]
+Hedef kitle: [örn: koşu ve fitness ilgisi olan kadınlar]
 Ton: Samimi, bilgilendirici, satış baskısı yok
 
-Metin yapısı:
-- **Giriş** (80 kelime): Kategori tanımı + ana fayda
-- **Nasıl Seçilir?** (150 kelime): 5 maddelik alıcı rehberi
-- **Hangi Durum İçin Hangisi?** (120 kelime): Koşu / antrenman / günlük kullanım senaryo tablosu
-- **Sıkça Sorulan Sorular** (200 kelime): 4 soru-cevap, featured snippet için optimize
+Yapı:
+- Giriş (80 kelime): kategori tanımı ve ana fayda
+- Nasıl seçilir? (150 kelime): 5 maddelik rehber
+- Hangi durum için hangisi? (120 kelime): koşu / antrenman / günlük kullanım tablosu
+- Kısa soru-cevap bölümü (4 soru)
 
-Her paragrafta en az bir somut bilgi ekle (örn: "Koşu ayakkabılarında topuk-ayak parmağı farkı 8-12 mm arası olmalıdır"). Entity netliği koru: "Nike Air Zoom Pegasus", "Adidas Ultraboost" gibi tam model isimleri kullan.
+Tam model adları kullan; doğrulayamayacağın teknik değer veya rakam yazma.
 ```
 
-## Yapay Zeka İçerik Optimizasyonu: Önce / Sonra Karşılaştırması
+## Optimizasyon Öncesi ve Sonrası
 
-| **Optimizasyon Öncesi (Kötü Örnek)** | **AI SEO Optimizasyonu Sonrası (İyi Örnek)** |
-|--------------------------------------|---------------------------------------------|
-| "Google Ads'te başarılı olmak için birkaç şeye dikkat etmelisiniz. Bunlar kampanya yapınızı etkiler." | "Google Ads ROAS'ı artırmak için üç metrik izlenmelidir: dönüşüm oranı (hedef: %3+), tıklama başına maliyet (sektör ortalamasının %20 altı) ve kalite skoru (minimum 7/10)." |
-| "SEO için iyi içerik yazmak önemlidir." | "SEO içeriği, Google'ın E-E-A-T kriterlerini karşılayan, birinci el deneyim içeren ve ortalama 1800+ kelime uzunluğundaki yazıları ifade eder." |
-| "ChatGPT içeriklerinizi optimize edebilir." | "ChatGPT-4, içerik optimizasyonunda üç aşamada kullanılır: anahtar kelime cluster oluşturma (5 dk), taslak metin üretimi (10 dk), meta açıklama ve başlık varyasyonları (3 dk)." |
-| "Backlink almak için farklı yöntemler vardır." | "Kaliteli backlink elde etmenin en etkili yöntemi guest posting'dir: Domain Authority 40+ sitelerden bağlantı, organik trafiği %35-50 artırır (Ahrefs verisine göre)." |
+| Öncesi (zayıf) | Sonrası (güçlü) |
+|---|---|
+| "Google Ads'te başarılı olmak için birkaç şeye dikkat etmelisiniz." | "Google Ads performansını değerlendirmek için dönüşüm oranı, tıklama başına maliyet ve kalite puanı birlikte izlenmelidir." |
+| "SEO için iyi içerik yazmak önemlidir." | "SEO içeriği, arama niyetini doğrudan cevaplayan, doğrulanabilir bilgi içeren ve okuyucuya uygulanabilir bir adım veren yazıdır." |
+| "ChatGPT içeriklerinizi optimize edebilir." | "ChatGPT; anahtar kelime kümeleme, taslak üretme ve meta açıklama varyasyonu çıkarma gibi işlerde editör kontrolüyle kullanılabilir." |
+| "Backlink almak için farklı yöntemler vardır." | "Kaliteli backlink; konuyla ilgili, güvenilir sitelerde, gerçek değer sunan içerikle ilişkilendirilen bağlantılardır." |
 
-## Yapay Zeka ve SEO Entegrasyonu: Temel Prensiplerden Uygulamaya
+## Yapay Zeka Arama Sistemleri İçeriği Nasıl Okur?
 
-Yapay zeka destekli SEO, makine öğrenimi algoritmalarının içeriği nasıl anladığını kavrayarak optimizasyon stratejilerini şekillendirme sürecidir. Google'ın RankBrain ve BERT güncellemeleri, arama sorgularının %15'inin daha önce hiç görülmemiş olduğunu gösterdi — yapay zeka bu belirsizliği semantic search ile çözer.
+Arama ve yanıt sistemleri metni kelime eşleşmesinden çok anlam üzerinden değerlendirir. Bu yüzden "Google Ads" ile "AdWords" gibi ilişkili ifadeler aynı konunun parçası olarak anlaşılabilir. Pratik sonuç: konuyu anahtar kelime tekrarıyla değil, kavramları ve ilişkilerini açıklayarak kurun.
 
-### Doğal Dil İşleme (NLP) ve Vektör Embedding'in SEO'daki Rolü
+Yanıt üreten sistemler içeriği genellikle parçalara bölerek işler. Bu nedenle her bölümün kendi başına anlam taşıması gerekir. "Yukarıda bahsettiğimiz gibi" ifadeleri, okuyucu veya sistem doğrudan o bölüme geldiğinde anlam kaybettirir.
 
-Modern arama motorları, metinleri kelime bazında değil anlam bazında değerlendirir. **Vektör embedding**, her kelimeyi çok boyutlu matematiksel uzayda bir nokta olarak temsil eder — "Google Ads" ile "AdWords" farklı kelimeler olsa da vektör uzayında birbirine yakındır.
+**Pratik uygulama:**
+- Her H2 bölümünü bağımsız bir soru-cevap bloğu olarak tasarlayın.
+- Kritik bilgiyi paragrafın ilk cümlesine koyun.
+- Entity netliği sağlayın: "Google Search Console", "Semrush Keyword Magic Tool" gibi tam adlar kullanın.
 
-Danışmanlık projelerinde gözlemlediğimiz en kritik bulgu: ChatGPT ve Gemini, içeriği chunk'lara (150-300 kelimelik bölümler) ayırarak vektörize eder. Bu nedenle her bölümün **bağımsız anlamlı** olması gerekir. "Yukarıda bahsettiğimiz gibi..." ifadeleri AI sistemler için işe yaramaz — okuyucu o bölüme direkt atladığında anlam kaybı yaşar.
+### E-E-A-T ve Yapay Zeka İçeriği
 
-**Pratik Uygulama:**
-- Her H2 bölümünü bağımsız bir soru-cevap bloğu olarak tasarlayın
-- Kritik bilgiyi her paragrafın ilk cümlesine yerleştirin
-- Entity netliği sağlayın: "platform" yerine "Google Search Console", "araç" yerine "Semrush Keyword Magic Tool"
+Google, içerik kalitesini değerlendirirken deneyim, uzmanlık, otorite ve güvenilirlik (E-E-A-T) kavramlarını kullanır. AI ile üretilen metinlerin en büyük zayıflığı genellikle deneyim eksikliğidir: genel doğrular vardır ama gerçek bir uygulamadan gelen ayrıntı yoktur.
 
-### E-E-A-T Prensipleri ve Yapay Zeka İçeriği
+Bunu telafi etmenin yolu, kendi gerçek verilerinizi, ekran görüntülerinizi, süreç notlarınızı ve ürünle ilgili somut gözlemlerinizi taslağa eklemektir. Yalnızca "deneyimli görünen" kalıplar eklemek işe yaramaz; deneyim gerçekten sizden gelmelidir. Okuyucuya kanıtlanabilir bir şey sunmak, yöntemi şeffaf anlatmak ve sınırları belirtmek güveni artırır.
 
-Google'ın Aralık 2025 Core Update'i, E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) kriterlerini daha sıkı uygulamaya başladı. Yapay zeka ile üretilen içeriklerin en büyük zayıflığı **deneyim (experience)** eksikliğidir.
-
-Müşterilerimizde test ettiğimizde, birinci el deneyim ifadeleri içeren AI yazıların organik trafiği %40 daha fazla aldığını gördük. İşte kanıtlanmış kalıplar:
-
-- "Uygulamada gördüğümüz en yaygın hata..."
-- "Danışmanlık projelerinde test ettiğimizde..."
-- "Türkiye'deki e-ticaret müşterilerimizde ölçtüğümüz sonuçlara göre..."
-
-Bu ifadeler hem Google'a hem yapay zeka platformlarına içeriğin **özgün ve deneyime dayalı** olduğunu sinyaller.
-
-## Yapay Zeka SEO Araçları: Kategori Bazlı Kullanım Rehberi
+## Yapay Zeka SEO Araçları: Kategori Bazlı Rehber
 
 ### 1. İçerik Optimizasyon Araçları
 
-**Surfer SEO**, SERP'teki ilk 10 sonucu analiz ederek içeriğinize anahtar kelime yoğunluğu, başlık yapısı ve kelime sayısı önerileri sunar. Türkiye pazarında özellikle e-ticaret kategori sayfaları için etkilidir.
+**Surfer SEO**, arama sonuçlarındaki rakip sayfaları analiz ederek başlık yapısı, terim kullanımı ve içerik uzunluğu önerileri sunar. **Clearscope** ise konuyla ilişkili terimleri ve içerik kapsamını değerlendirmeye yardımcı olur. İkisi de içerik ekipleri için taslak sonrası kontrol aracı olarak işe yarar.
 
-**Clearscope**, semantic ilişkili terimleri (LSI keywords) vurgular. Uygulamada gördüğümüz: "Google Ads" ana kelimesi için "tıklama başına maliyet", "kalite skoru", "dönüşüm izleme" gibi ilgili terimleri önermesi, içerik derinliğini artırır.
+Fiyatlar ve paket limitleri sık değiştiği için güncel bilgiyi her aracın resmi fiyat sayfasından kontrol edin. Bütçesi sınırlı işletmeler için pratik bir başlangıç, bir AI asistanı ile [anahtar kelime analizi araçlarını](/anahtar-kelime-analizi-yapan-seo-araclari) birleştirmek, ihtiyaç büyüdükçe özel bir içerik optimizasyon aracı eklemektir.
 
-**Fiyat Karşılaştırması (Türkiye):**
-- Surfer SEO: ~$89/ay (yaklaşık 2.600 TL) — 30 makale analizi
-- Clearscope: ~$170/ay (yaklaşık 5.000 TL) — sınırsız rapor
-- ChatGPT Plus: $20/ay (yaklaşık 600 TL) — manuel optimizasyon için yeterli
+### 2. Anahtar Kelime Araştırması
 
-KOBİ'ler için önerimiz: İlk 3-6 ay ChatGPT Plus + [anahtar kelime analizi araçları](/anahtar-kelime-analizi-yapan-seo-araclari) kombinasyonu, bütçe büyüdükçe Surfer SEO eklenmesi.
+**Semrush** ve **Ahrefs**, arama hacmi, rekabet ve ilgili sorgu verisi sağlar. Ahrefs'teki "Parent Topic" yaklaşımı, bir sayfanın birden fazla ilişkili sorgu için hedeflenebileceğini görmenize yardım eder.
 
-### 2. Anahtar Kelime Araştırması için AI Araçları
+**ChatGPT ile hızlı başlangıç:** Yukarıdaki kümeleme promptunu kullanın, çıkan listeyi Semrush veya Ahrefs'te doğrulayın. AI asistanı hacim verisi için güvenilir bir kaynak değildir; rakamları her zaman araçtan alın.
 
-**Semrush AI Keyword Research**, Türkiye'deki arama hacmi verilerini GPT-4 ile analiz ederek intent clustering yapar. Örnek çıktı: "Google Ads bütçesi" kelimesi için 3 intent kümesi — informational ("Google Ads bütçe hesaplama"), commercial ("Google Ads bütçe önerileri"), transactional ("Google Ads ajans fiyatları").
+### 3. GEO Takibi
 
-**Ahrefs Keywords Explorer**, "Parent Topic" özelliği ile bir sayfanın birden fazla kelime için sıralanabileceğini gösterir. Danışmanlık projelerinde bu özellik sayesinde 1 içerikle 5-8 farklı kelimeden trafik aldık.
+AI platformlarında görünürlüğü izlemek için standart bir ölçüm yoktur; çoğu ekip sabit bir sorgu listesini belirli aralıklarla ChatGPT, Gemini ve Perplexity'de sorup sonuçları bir tabloya kaydeder. Marka izleme araçlarının AI platformu desteği ve fiyatı hızla değiştiği için güncel kapsamı üreticinin sayfasından doğrulayın.
 
-**ChatGPT ile Manuel Araştırma:**
-Yukarıdaki prompt'u kullanarak ChatGPT'den cluster oluşturmasını isteyin, ardından Semrush veya Ahrefs'te arama hacmi doğrulaması yapın. Bu yöntem ücretli araçların %70 maliyetini azaltır.
+[ChatGPT ile GEO nasıl yapılır](/chatgpt-geo-nasil-yapilir) ve [GEO kontrol listesi](/geo-checklist-turkce-icerik-optimizasyonu) yazılarımızda daha fazla uygulama bulabilirsiniz.
 
-### 3. GEO (Generative Engine Optimization) Araçları
+## Yapay Zeka ile Teknik SEO
 
-**ChatGPT API** + **Python Script**: Markanızın ChatGPT'de ne sıklıkla alıntılandığını ölçmek için otomatik sorgulama scripti. Örnek: Ayda 100 farklı soru sorarak içeriğinizin kaç kez kaynak gösterildiğini takip edin.
+### Site Hızı ve Core Web Vitals
 
-**BrandWatch** veya **Talkwalker**: AI platformlarında marka bahis izleme. Ücretli (aylık ~$800-2.000), kurumsal müşteriler için.
+PageSpeed Insights raporundaki bulguları ChatGPT'ye yapıştırıp "en kritik 3 sorunu önceliklendir ve çözüm öner" diyerek hızlı bir yol haritası çıkarabilirsiniz. Sık görülen sorunlar: render-blocking JavaScript, optimize edilmemiş büyük görseller ve kullanılmayan CSS.
 
-**Perplexity API** (beta): İçeriğinizin Perplexity'de görünme oranını test etme. Şu an sınırlı erişim, 2026 sonunda genel kullanıma açılması bekleniyor.
+Google'ın Core Web Vitals için yayımladığı "iyi" eşikleri şunlardır:
+- **LCP (Largest Contentful Paint):** 2,5 saniye veya altı
+- **INP (Interaction to Next Paint):** 200 milisaniye veya altı
+- **CLS (Cumulative Layout Shift):** 0,1 veya altı
 
-[ChatGPT GEO stratejileri](/chatgpt-geo-nasil-yapilir) ve [GEO kontrol listesi](/geo-checklist-turkce-icerik-optimizasyonu) yazılarımızda detaylı uygulamalar bulabilirsiniz.
+Güncel eşikleri doğrulamak için Google'ın web.dev dokümanlarına bakın.
 
-## Yapay Zeka ile Teknik SEO: Otomasyon ve Analiz
+### İç Link Optimizasyonu
 
-### Site Hızı ve Core Web Vitals Optimizasyonu
+1. Screaming Frog ile siteyi tarayın.
+2. Hiç iç link almayan sayfaların listesini CSV olarak dışa aktarın.
+3. Listeyi ChatGPT'ye verip her sayfa için ilişkili sayfalardan anchor text önerileri isteyin, sonra önerileri elle kontrol edin.
 
-**ChatGPT + PageSpeed Insights** kombinasyonu: PageSpeed raporunuzu ChatGPT'ye yükleyin, "Bu rapordaki en kritik 3 sorunu önceliklendirip çözüm öner" diye sorun. Müşterilerimizde en sık çıkan sorunlar: render-blocking JavaScript, büyük görseller (AVIF formatına geç), kullanılmayan CSS.
+Anchor text'i hedef konuyu anlatan, doğal bir ifadeyle yazın: "buraya tıklayın" yerine [Google Ads kampanya optimizasyonu rehberi](/google-ads-kampanya-optimizasyonu-rehberi) gibi.
 
-**Ölçülebilir Hedefler:**
-- **LCP (Largest Contentful Paint)**: 2.5 saniye altı
-- **CLS (Cumulative Layout Shift)**: 0.1 altı
-- **INP (Interaction to Next Paint)**: 200 ms altı
+### Schema Markup
 
-Danışmanlık projelerinde gördük: Core Web Vitals'ı bu hedeflere ulaştıran siteler, %15-25 organik trafik artışı yaşadı (Google Search Console verisine göre).
+Yapılandırılmış veri, sayfanın ne olduğunu makinelere açıkça söyler. Sık kullanılan tipler: Article, FAQPage, HowTo ve Product. ChatGPT'den örnek JSON-LD taslağı isteyebilirsiniz; ancak yayına almadan önce Google'ın [Rich Results Test](https://search.google.com/test/rich-results) aracıyla doğrulayın. Google'ın bazı zengin sonuç türlerini zamanla değiştirdiğini unutmayın; güncel durum için Search Central dokümanlarına bakın.
 
-### Otomatik İç Link Optimizasyonu
+## İçerik Mimarisi: Katman Katman Strateji
 
-**Screaming Frog + ChatGPT Entegrasyonu:**
-1. Screaming Frog ile tüm sayfalarınızı tarayın
-2. "Orphan pages" (hiç iç link almayan sayfalar) listesini CSV olarak çıkarın
-3. ChatGPT'ye yükleyip "Bu sayfalar için alakalı anchor text'lerle iç link önerileri oluştur" isteyin
+### Katman 1: Pillar İçerik
 
-Uygulamada en etkili anchor text yapısı: [hedef kelime + bağlam]. Örnek: "Google Ads kampanya optimizasyonu için detaylı rehber" yerine "[Google Ads kampanya optimizasyonu rehberi](/google-ads-kampanya-optimizasyonu-rehberi)" formatı CTR'yi %12 artırdı.
+- Geniş bir ana konuyu kapsar (ör. dijital pazarlama stratejileri).
+- Alt konulara bölünmüş çok sayıda H2 bölümü içerir.
+- Cluster içeriklerine iç link verir.
 
-### Schema Markup ve Yapısal Veri
+Örnek olarak [Dijital Pazarlama Stratejileri ve Araçları](/dijital-pazarlama-stratejileri-ve-araclari) yazısı, SEO, Google Ads ve sosyal medya gibi alt konulara yönlendiren merkez içeriktir.
 
-Yapay zeka platformları, schema.org veri yapılarını anlamada insan editörlerden daha başarılıdır. **Zorunlu schema tipleri:**
+### Katman 2: Cluster İçerik
 
-- **Article Schema**: Her blog yazısında
-- **FAQ Schema**: Soru-cevap bölümlerinde (ChatGPT'nin en çok alıntıladığı yapı)
-- **How-To Schema**: Adım adım rehberlerde
-- **Product Schema**: E-ticaret ürün sayfalarında
+- Tek bir alt konuyu derinlemesine işler (ör. Google Ads kampanya optimizasyonu).
+- Pratik uygulama adımları içerir.
+- Pillar içeriğe geri link verir.
 
-ChatGPT'ye "Bu içerik için FAQ schema JSON-LD formatında oluştur" diyerek otomatik schema üretebilirsiniz. Kontrol için Google'ın [Rich Results Test](https://search.google.com/test/rich-results) aracını kullanın.
+Cluster fikirleri için kullanılabilecek prompt:
 
-## Yapay Zeka SEO İçin İçerik Mimarisi: Katman Katman Strateji
-
-### Katman 1: Pillar Content (Ana Sütun İçerikler)
-
-**Özellikleri:**
-- 2500-4000 kelime
-- Geniş hedef kelime ("dijital pazarlama stratejileri")
-- 8-12 H2 bölümü, her biri alt konuları kapsayan
-- Minimum 6 iç link (cluster içeriklerine)
-
-**Örnek:** "[Dijital Pazarlama Stratejileri ve Araçları](/dijital-pazarlama-stratejileri-ve-araclari)" yazımız, 11 farklı alt konuya (SEO, Google Ads, sosyal medya) link vererek topic cluster merkezi görevi görür.
-
-### Katman 2: Cluster Content (Detay İçerikler)
-
-**Özellikleri:**
-- 1200-1800 kelime
-- Spesifik hedef kelime ("Google Ads kampanya optimizasyonu")
-- 5-7 H2 bölümü, pratik uygulamalar
-- Pillar content'e geri link
-
-**ChatGPT Cluster Üretim Promptu:**
 ```
-Pillar keyword: [dijital pazarlama]
-10 cluster konu öner. Her biri:
-- Spesifik bir alt konu
-- Aylık 500-2000 arama hacmi
-- Commercial veya transactional intent
-- Türkiye pazarına uygun
+Ana konu: [dijital pazarlama]
+Bu konu için 10 cluster yazı fikri öner. Her biri:
+- Tek bir alt konuya odaklı olsun
+- Commercial veya transactional niyet taşısın
+- Türkiye pazarına uygun olsun
 ```
 
-### Katman 3: Micro Content (FAQ ve Kısa Rehberler)
+### Katman 3: Kısa Rehberler
 
-**Özellikleri:**
-- 600-900 kelime
-- Uzun kuyruk kelime ("Google Ads günlük bütçe nasıl ayarlanır")
-- 3-4 H2 bölümü, direkt cevaplar
-- Featured snippet için optimize
+- Uzun kuyruklu, tek soruya cevap veren kısa içerikler (ör. "Google Ads günlük bütçe nasıl ayarlanır").
+- Doğrudan cevapla başlar, gerekirse ilgili cluster yazısına yönlendirir.
 
-Müşterilerimizde test ettiğimizde, 3 katmanlı içerik mimarisinin tek içerikli yaklaşıma göre %68 daha fazla organik trafik getirdiğini ölçtük.
+Bu yapı, konu otoritesini tek bir uzun yazıya yüklemek yerine birbirine bağlı içerik ağına yaymanızı sağlar.
 
-## Yapay Zeka İçin Yazım Teknikleri: Alıntılanabilir Cümle Kalıpları
+## Alıntılanabilir Cümle Kalıpları
 
-ChatGPT ve Perplexity, içeriği alıntılarken **beyan edici, bağımsız cümleler** tercih eder. İşte kanıtlanmış kalıplar:
+Yanıt üreten sistemler, genellikle beyan edici ve kendi başına anlaşılan cümleleri daha kolay kullanır. Aşağıdaki kalıplar yazıya yapı kazandırır:
 
-### Kalıp 1: [Araç/Yöntem], [Sonuç]'u [Koşul] altında sağlar
+### Kalıp 1: [Araç/Yöntem], [sonuç]'u [koşul] altında sağlar
 
-**Örnek:**
-- "Google Ads Smart Bidding, dönüşüm oranını ortalama %23 artırır — yeterli veri (300+ dönüşüm) olduğunda."
-- "Semrush Keyword Magic Tool, bir seed keyword'den 5 dakikada 200+ long-tail varyasyon üretir."
+- "Google Ads Smart Bidding, yeterli dönüşüm verisi biriktiğinde teklifleri otomatik olarak ayarlayarak hedef maliyete yaklaşmayı kolaylaştırır."
+- "Semrush Keyword Magic Tool, tek bir ana kelimeden çok sayıda uzun kuyruklu varyasyon çıkarmanıza yardım eder."
 
-### Kalıp 2: [İstatistik]'e göre, [Bulgu] — bu [Sonuç] anlamına gelir
+### Kalıp 2: [Kaynak]'a göre, [bulgu] — bu [sonuç] anlamına gelir
 
-**Örnek:**
-- "HubSpot'un 2025 raporuna göre, içeriğinde video kullanan blog yazıları %83 daha fazla backlink alıyor — bu multimedya entegrasyonunun otorite sinyali olduğu anlamına gelir."
-- "Google'ın resmi duyurusuna göre, AI Overview'lar ABD aramalarının %35'inde gösteriliyor — bu oranın 2026'da %60'a çıkması bekleniyor."
+Bu kalıbı yalnızca kaynağı gerçekten doğruladığınız ve cümlede belirtebildiğiniz iddialar için kullanın. Örnek yapı: "Google Search Central belgelerinde AI özellikleri için sayfanın dizine eklenebilir ve snippet'e uygun olması gerektiği belirtilir; güncel metni resmi dokümandan doğrulayın."
 
-### Kalıp 3: [Kategori]'nin en etkili yaklaşımı [Yöntem]'dir, çünkü [Neden]
+### Kalıp 3: [Kategori]'nin en iyi yaklaşımı [yöntem]'dir, çünkü [neden]
 
-**Örnek:**
-- "E-ticaret SEO'nun en etkili yaklaşımı kategori sayfası optimizasyonudur, çünkü organik trafiğin %40-60'ı kategori sayfalarından gelir (Ahrefs verisine göre)."
-- "Yerel işletmeler için en etkili dijital pazarlama yöntemi Google Business Profile optimizasyonudur, çünkü 'yakınımdaki' aramalarının %76'sı 24 saat içinde mağaza ziyaretine dönüşür."
+- "Yerel işletmeler için Google Business Profile bilgilerini eksiksiz ve güncel tutmak temel bir adımdır, çünkü yerel aramalarda görünürlüğü doğrudan etkiler."
 
 [İçerik pazarlaması ve SEO optimizasyonu](/icerik-pazarlamasi-ve-seo-optimizasyonu) rehberimizde daha fazla yazım tekniği bulabilirsiniz.
 
-## Hangi Dur
+## Hangi Durumda Hangi Yaklaşım?
+
+| Durum | Önerilen yaklaşım |
+|---|---|
+| Küçük işletme, sınırlı bütçe | AI asistanı + anahtar kelime aracı ile elle optimizasyon |
+| E-ticaret sitesi | Kategori sayfalarını ve ürün açıklamalarını yapılandırılmış hale getirmek ([ürün açıklaması rehberi](/chatgpt-ile-e-ticaret-urun-aciklamasi-yazma)) |
+| Yerel hizmet işletmesi | Google Business Profile ve [yerel SEO](/e-ticaret-yerel-seo-rehberi) odağı |
+| İçerik ekibi olan şirket | Pillar–cluster yapısı + editör onaylı AI taslakları |
+
+## Uygulama Kontrol Listesi
+
+İlk hafta için önceliklendirme: en çok organik trafik alan 5 sayfayı seçin ve bunları yeniden yapılandırın (cevabı ilk paragrafa taşıyın, H2'leri soru biçimine getirin, tam entity adlarını ekleyin). Ardından aynı düzeni, arama niyeti en net olan yeni içeriklere uygulayın ve her adımı aşağıdaki sırayla ilerletin.
+
+1. Hedef sorguları ve arama niyetlerini kümeleyin.
+2. Her yazıda cevabı ilk paragrafta verin.
+3. H2 başlıklarını gerçek soru biçimiyle kurun.
+4. Entity'leri tam adıyla yazın.
+5. En az bir tablo ve bir adım listesi ekleyin.
+6. Her rakam ve iddiayı kaynakla doğrulayın; doğrulayamıyorsanız yazmayın.
+7. Yayından önce bir insan editörden geçirin.
+8. Sabit bir sorgu listesiyle AI platformlarında görünürlüğü düzenli kaydedin.
+
+Yapay zeka SEO'su, klasik SEO'nun yerine geçmez; onu netlik, yapı ve doğrulanabilirlik açısından bir adım ileri taşır. Kendi sitenizde bu yapıyı kurmak veya içerik stratejinizi gözden geçirmek isterseniz [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.

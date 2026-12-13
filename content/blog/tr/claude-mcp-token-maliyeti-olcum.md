@@ -1,7 +1,7 @@
 ---
 title: "Claude MCP Token Maliyeti: Gerçek Ölçüm ve Optimizasyon"
 slug: "claude-mcp-token-maliyeti-olcum"
-description: "Claude MCP entegrasyonunda token tüketimi nasıl hesaplanır? Gerçek projelerden maliyet ölçümleri, optimizasyon teknikleri ve bütçe yönetimi rehberi."
+description: "Claude MCP entegrasyonunda token maliyeti hangi katmanlardan oluşur, nasıl ölçülür ve nasıl düşürülür? Hesaplama şablonları ve optimizasyon teknikleri."
 date: "2026-10-01"
 category: "Yapay Zeka"
 tags: ["claude", "mcp", "token maliyeti", "ai optimizasyon"]
@@ -11,323 +11,249 @@ image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1200&auto=fo
 translationSlug: "claude-mcp-integration-token-cost-comparison-chart"
 faq:
   - question: "Claude MCP entegrasyonunda token maliyeti nasıl hesaplanır?"
-    answer: "MCP entegrasyonunda token maliyeti üç katmandan oluşur: sistem promptu (sabit ~200-500 token), bağlam penceresi (her istekte gönderilen veriler, 1000-5000 token), çıktı tokenleri (model yanıtı, 500-2000 token). Claude API fiyatlandırması input için $3/1M token, output için $15/1M token (Sonnet 3.5 baz alındığında). Örnek: 3000 token input + 1000 token output = $0.024 maliyet/istek. Günlük 500 istek = $12/gün = ~$360/ay."
+    answer: "Maliyet; sistem promptu, bağlam verisi, MCP sunucu yanıtları ve model çıktısı olmak üzere dört kalemin toplam token sayısının, kullandığınız modelin input ve output birim fiyatıyla çarpılmasıyla bulunur. Birim fiyatlar sık değiştiği için hesap yapmadan önce Anthropic'in resmi fiyat sayfasını kontrol edin."
   - question: "MCP kullanırken token tüketimini nasıl optimize edebilirim?"
-    answer: "Token optimizasyonu dört teknikle sağlanır: Bağlam filtreleme — sadece ilgili verileri gönder (örn: son 10 mesaj yerine son 3 mesaj = %70 tasarruf). Prompt sıkıştırma — gereksiz kelimeleri çıkar ('lütfen', 'rica etsem' gibi nezaket ifadeleri %15-20 token arttırır). Yanıt limitlemesi — max_tokens parametresini kullan (örn: 500 token yerine 300 token limiti = %40 output tasarrufu). Önbellekleme — tekrar eden verileri cache'le (Claude'un prompt caching özelliği %90 token tasarrufu sağlar)."
+    answer: "En etkili yöntemler bağlamı filtrelemek, MCP sunucusundan yalnızca gerekli alanları döndürmek, yanıt uzunluğunu max_tokens ile sınırlamak ve tekrar eden statik içerikte prompt caching kullanmaktır. Tasarruf miktarı kurulumunuza göre değişir, bu yüzden değişiklikten önce ve sonra kendi token kayıtlarınızı karşılaştırın."
   - question: "Hangi Claude modeli MCP için en uygun maliyete sahip?"
-    answer: "Claude Haiku 3.5, MCP entegrasyonları için en maliyet-verimli seçimdir: $0.80/1M input, $4/1M output token. Sonnet 3.5'e göre %73 daha ucuz. Basit görevlerde (müşteri soruları, veri çıkarma, formatlama) Haiku yeterlidir. Opus 3.5 ($15/1M input, $75/1M output) sadece karmaşık analiz, kod üretimi veya çoklu adım planlamada kullanılmalı. Uygulamada gördüğümüz: E-ticaret chatbot projelerinde Haiku kullanarak aylık maliyeti $450'dan $120'ye düşürdük (%73 tasarruf)."
+    answer: "Genel kural olarak küçük model basit ve yüksek hacimli işlerde, orta ve büyük modeller ise karmaşık analiz ve çok adımlı planlamada tercih edilir. Model seçimini sabit bir listeyle değil, görevin zorluğu ve kabul edilebilir hata oranıyla yapın; güncel model adları ve fiyatlar için resmi Anthropic dokümanlarına bakın."
   - question: "MCP sunucu yanıtları token maliyetine nasıl etki eder?"
-    answer: "MCP sunucu yanıtları input token'larının %30-60'ını oluşturur. Örnek: Veritabanı sorgusu 2500 satır döndüğünde JSON formatı ~8000 token tüketir. Optimizasyon: Sunucu tarafında filtreleme — sadece gerekli alanları döndür (tüm ürün verisi yerine sadece ad, fiyat, stok = %65 azalma). Sayfalama — tek istekte tüm sonuçlar yerine 10'ar 10'ar getir. Önişleme — ham veriyi sunucuda özetle, Claude'a özet gönder (örn: 100 müşteri yorumu → 5 cümle özet = %90 tasarruf)."
+    answer: "Veritabanı sorgusu veya API çağrısı ham haliyle döndüğünde, JSON içindeki gereksiz alanlar input token sayısını hızla şişirir. Sunucu tarafında alanları filtrelemek, sonuçları sayfalamak ve uzun veriyi önceden özetlemek bu yükü belirgin biçimde azaltır."
   - question: "Günlük kaç istekte Claude MCP maliyeti kabul edilebilir olur?"
-    answer: "Kabul edilebilir maliyet iş modeline bağlıdır. KOBİ e-ticaret chatbot: Günlük 200-500 istek (aylık $100-250) kabul edilebilir, müşteri başına gelir $50+ ise ROI pozitif. Kurumsal otomasyon: Günlük 2000-5000 istek (aylık $800-2000) normal, çalışan saati tasarrufu bunu karşılar. Ücretsiz/freemium servis: Günlük 50-100 istek (aylık $20-40) maksimum, aksi halde sürdürülemez. Danışmanlık projelerinde gözlemlediğimiz: 500+ istek/gün geçildiğinde önbellekleme ve model seçimi kritik hale geliyor."
+    answer: "Kabul edilebilir seviye, istek başına maliyeti ve o istekten elde ettiğiniz değeri karşılaştırmanıza bağlıdır; evrensel bir eşik yoktur. Kendi istek başı maliyetinizi ölçüp müşteri başına gelir veya çalışan saati tasarrufuyla kıyaslamak en doğru yöntemdir."
   - question: "Claude MCP token maliyetini gerçek zamanlı nasıl izlerim?"
-    answer: "Token takibi üç yöntemle yapılır: Claude API yanıt header'ları — her istekte 'anthropic-usage' header'ı input/output token sayısını döndürür, bu değerleri logla. MCP sunucu log middleware'i — tüm istekleri timestamp, kullanıcı, token sayısı ile kaydet (SQLite veya PostgreSQL). Dashboard kurulumu — Grafana/Metabase ile günlük/haftalık maliyet grafiği oluştur. Uyarı sistemi — günlük $50 eşiği aşıldığında Slack/e-posta bildirimi. Müşterilerimizde test ettiğimizde bu yapı sayesinde anomali tespiti %85 hızlandı (örn: sonsuz döngü prompt hatası 1 saat yerine 5 dakikada fark edildi)."
+    answer: "Her API yanıtındaki usage alanından input ve output token sayılarını okuyup bir veritabanına kaydedebilir, bu kayıtlardan günlük maliyet özeti çıkarabilirsiniz. Bir panelle görselleştirip belirlediğiniz eşik aşıldığında Slack veya e-posta uyarısı göndermek, sonsuz döngü gibi hataları erken yakalamanızı sağlar."
   - question: "MCP entegrasyonunda hangi hatalar token israfına neden olur?"
-    answer: "En yaygın 5 token israfı hatası: Gereksiz bağlam gönderme — her istekte tüm geçmiş mesajları gönderme (son 5 mesaj yeterli = %50-70 tasarruf). Prompt tekrarı — her istekte aynı sistem talimatını yeniden yazma (prompt caching kullan). Model cascading yapmama — basit görev için Opus kullanma (Haiku yeterli). Maksimum yanıt limiti koymama — model gereksiz detay üretiyor (max_tokens=500 belirle). JSON parsing hataları — hatalı format tekrar istek atılmasına neden oluyor (%30 ekstra maliyet). Danışmanlık projelerinde karşılaştığımız en maliyetli hata: Önbellekleme yapmadan günlük 10.000 token sistem promptunu tekrar göndermek (aylık +$450 gereksiz harcama)."
+    answer: "En yaygın hatalar tüm konuşma geçmişini her istekte göndermek, aynı sistem talimatını önbelleğe almadan tekrarlamak, basit işler için gereksiz büyük model kullanmak, çıktı limiti koymamak ve hatalı format yüzünden istekleri tekrar etmektir. Bunların hepsi kayıt altına alınan token verisiyle kolayca tespit edilir."
   - question: "Claude MCP ile GPT-4 API maliyeti nasıl karşılaştırılır?"
-    answer: "Claude Sonnet 3.5: $3 input, $15 output. GPT-4 Turbo: $10 input, $30 output. GPT-4o: $5 input, $15 output. Aynı görev için (örn: 2000 input + 800 output token): Claude Sonnet = $0.018, GPT-4 Turbo = $0.044, GPT-4o = $0.022. Claude %59 daha ucuz (GPT-4 Turbo'ya göre), GPT-4o ile yakın. Ancak performans farkı var: Kod üretiminde GPT-4 Turbo %15 daha başarılı, uzun metin analizinde Claude %20 daha iyi. Detaylı karşılaştırma için [Claude vs GPT-4 token maliyet rehberine](/claude-gpt-4-token-maliyet-karsilastirmasi) bakabilirsiniz."
+    answer: "Aynı görev için ortalama input ve output token sayınızı ölçüp her iki sağlayıcının güncel birim fiyatlarıyla çarpmak adil bir kıyas verir. Fiyatlar sık güncellendiği için resmi sayfalara bakın; ayrıntılı bir kıyas için [Claude ve GPT-4 token maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) yazımıza göz atabilirsiniz."
 ---
+Claude MCP entegrasyonunda token maliyeti dört kalemden oluşur: sistem promptu, bağlam verisi, MCP sunucu yanıtları ve model çıktısı. Bu kalemlerin toplam token sayısı, kullandığınız modelin input ve output birim fiyatıyla çarpılarak istek başına maliyeti verir; en büyük tasarruf genellikle sunucu yanıtlarını ve bağlamı küçültmekten gelir.
 
-Claude Model Context Protocol (MCP) entegrasyonu, **yapay zeka asistanlarını harici verilerle birleştirerek otomasyon gücünü 10 kat artırır** — ancak token maliyeti kontrolsüz büyüdüğünde aylık bütçe $100'dan $2000'e çıkabilir. Bu rehberde, gerçek projelerden ölçülmüş token tüketim verileri, optimizasyon teknikleri ve hangi senaryoda hangi Claude modelinin kullanılacağını bulacaksınız.
+## Claude MCP Token Maliyeti Hangi Katmanlardan Oluşur?
 
-## Claude MCP Token Maliyeti Nasıl Hesaplanır: 5 Kritik Katman
+1. **Sistem promptu:** Her istekte gönderilen temel talimat, MCP araç tanımları ve kullanılabilir araçların listesi. Bu bölüm sabittir ve önbelleğe alınabilir.
 
-1. **Sistem Promptu Sabit Maliyeti** — Her istekte gönderilen temel talimat metni, MCP sunucu tanımları ve kullanılabilir araçların listesi. Ortalama 200-800 token, iyi yapılandırılmış bir MCP kurulumunda 300-400 token arası.
+2. **Bağlam verisi:** Geçmiş mesajlar, kullanıcı profili veya ürün özeti gibi her istekte değişen veriler. Gereksiz geçmişi göndermek en sık yapılan hatadır.
 
-2. **Bağlam Penceresi Verisi** — Her istekte Claude'a gönderilen geçmiş mesajlar, kullanıcı profili, ürün kataloğu özeti gibi dinamik veriler. E-ticaret chatbot örneğinde ortalama 1500-3000 token, kurumsal CRM entegrasyonunda 3000-8000 token.
+3. **MCP sunucu yanıtı:** Veritabanı sorgusu, API çağrısı veya dosya okumasından dönen ham veri. Filtrelenmediğinde input token sayısının en büyük kalemi olur.
 
-3. **MCP Sunucu Yanıt Boyutu** — Veritabanı sorgusu, API çağrısı veya dosya okuma işlemlerinden dönen ham veri. JSON formatında 500-5000 token arası değişir, optimizasyon yapmadan 10.000+ token'a ulaşabilir.
+4. **Model çıktısı:** Claude'un ürettiği yanıt. Output tokenleri genellikle input tokenlerinden daha pahalıdır, bu yüzden yanıt uzunluğunu kontrol etmek önemlidir.
 
-4. **Model Çıktı Tokenleri** — Claude'un ürettiği yanıt metni. Müşteri sorusu cevabı 150-500 token, kod üretimi 800-2000 token, detaylı analiz raporu 2000-4000 token.
-
-5. **Hata ve Tekrar Denemeleri** — API timeout, format hatası veya model hallusinasyonu durumunda tekrar edilen istekler. İyi hata yönetimi olmadan toplam maliyetin %20-40'ını oluşturabilir.
+5. **Hata ve tekrar denemeleri:** Zaman aşımı, format hatası veya yanlış çıktı yüzünden tekrarlanan istekler görünmeyen bir maliyet yaratır. İyi hata yönetimi bu kalemi küçültür.
 
 ## Hazır Token Hesaplama Şablonları
 
-### Temel Maliyet Hesaplama Formülü
+### Temel Maliyet Formülü
 
 ```
-Tek İstek Maliyeti = 
-  (Input Token × Model Input Fiyatı) + 
-  (Output Token × Model Output Fiyatı)
+Tek İstek Maliyeti =
+  (Input Token × Input Birim Fiyatı) +
+  (Output Token × Output Birim Fiyatı)
 
-Input Token = 
-  Sistem Promptu + Bağlam Penceresi + MCP Sunucu Yanıtı
+Input Token =
+  Sistem Promptu + Bağlam Verisi + MCP Sunucu Yanıtı
 
-Aylık Maliyet = 
+Aylık Maliyet =
   Tek İstek Maliyeti × Günlük İstek Sayısı × 30
 ```
 
-### Şablon: E-Ticaret Chatbot Token Bütçesi
+Birim fiyatlar sık güncellendiği için formüle girmeden önce Anthropic'in resmi fiyat sayfasından güncel değerleri alın.
+
+### Örnek Hesap: Müşteri Destek Botu
+
+Aşağıdaki rakamlar yalnızca hesabın nasıl yapıldığını göstermek için seçilmiş **örnek varsayımlardır**; gerçek değerler değildir.
 
 ```
-Senaryo: Shopify entegrasyonlu müşteri destek botu
-Model: Claude Sonnet 3.5 ($3/1M input, $15/1M output)
+Varsayımlar:
+- Input birim fiyatı: 1.000.000 tokenda 3 USD (örnek)
+- Output birim fiyatı: 1.000.000 tokenda 15 USD (örnek)
+- Sistem promptu: 400 token
+- Bağlam (son birkaç mesaj): 800 token
+- MCP sunucu yanıtı (ürün verisi): 1.200 token
+- Model yanıtı: 600 token
+- Günlük istek: 300
 
-Sistem promptu: 350 token
-Bağlam (son 5 mesaj): 800 token
-MCP sunucu yanıtı (ürün verisi): 1200 token
-Total input: 2350 token → $0.00705
-
-Model yanıtı: 600 token → $0.009
-
-Tek istek toplam: $0.01605
-Günlük 300 istek: $4.815
-Aylık maliyet: ~$144
-
-Optimizasyon sonrası (Haiku + önbellekleme):
-Model: Claude Haiku 3.5 ($0.80/1M input, $4/1M output)
-Prompt caching: %90 tasarruf (sistem promptu + statik veri)
-Yeni aylık maliyet: ~$38 (%74 tasarruf)
+Hesap:
+Input = 400 + 800 + 1.200 = 2.400 token
+Input maliyeti  = 2.400 × 3 / 1.000.000  = 0,0072 USD
+Output maliyeti = 600 × 15 / 1.000.000   = 0,0090 USD
+İstek başı      = 0,0162 USD
+Günlük          = 0,0162 × 300           = 4,86 USD
+Aylık           = 4,86 × 30              = 145,80 USD
 ```
 
-### Şablon: İçerik Üretim Otomasyonu
-
-```
-Senaryo: Blog yazısı outline + SEO meta oluşturma
-Model: Claude Sonnet 3.5
-
-Sistem promptu: 420 token
-Anahtar kelime araştırması (MCP): 2100 token
-Rakip analizi (MCP): 1800 token
-Total input: 4320 token → $0.01296
-
-Model çıktısı (outline + meta): 1200 token → $0.018
-
-Tek istek: $0.03096
-Günlük 50 içerik: $1.548
-Aylık maliyet: ~$46
-
-Opus kullanımı (karmaşık SEO analizi gerekirse):
-Model: Claude Opus 3.5 ($15/1M input, $75/1M output)
-Aynı senaryo: $0.0648 + $0.09 = $0.1548/istek
-Aylık: ~$232 (5x daha pahalı, ama %30 daha kaliteli output)
-```
+Aynı şablona kendi ölçtüğünüz token sayılarını ve güncel fiyatları yazarak kendi bütçenizi çıkarabilirsiniz. Optimizasyonun etkisini görmek için bağlamı ve sunucu yanıtını küçülttüğünüzde aynı hesabı yeniden yapın.
 
 ## Hazır Token Optimizasyon Promptları
 
-### Genel Kullanım: Minimum Token Tüketimi
+### Genel Kullanım: Kısa ve Odaklı Yanıt
 
 ```
 Sen bir e-ticaret müşteri destek asistanısın. Kurallar:
-- Yanıtını 3 cümleyle sınırla (150 token max)
-- Gereksiz nezaket ifadeleri kullanma
-- Sadece sorulan soruya cevap ver, ek bilgi verme
-- Ürün önerisi istenmediği sürece katalog aramaya gitme
+- Yanıtını en fazla 3 cümleyle sınırla
+- Sadece sorulan soruya cevap ver, ek bilgi ekleme
+- Ürün önerisi istenmediği sürece katalog aramasına gitme
 
 Müşteri sorusu: {kullanici_mesaji}
 ```
 
-**Token tasarrufu:** Uzun açıklamalı promptlara göre %40-50 daha az output token
-
-### SEO Profesyoneli: Yapılandırılmış Çıktı
+### SEO İçin: Yapılandırılmış Çıktı
 
 ```
 Anahtar kelime: {anahtar_kelime}
 Rakip URL'ler: {rakip_listesi}
 
-Çıktı formatı (JSON, fazla açıklama yapma):
+Çıktı formatı (yalnızca JSON, açıklama ekleme):
 {
   "meta_title": "50-60 karakter",
   "meta_description": "150-160 karakter",
   "h2_basliklar": ["başlık1", "başlık2", "başlık3"],
   "ana_noktalar": ["nokta1", "nokta2", "nokta3"]
 }
-
-Sadece JSON döndür, açıklama ekleme.
 ```
 
-**Token tasarrufu:** Yapılandırılmış format sayesinde %60 daha az token (düz metin yanıta göre)
+Yapılandırılmış format, serbest metin yanıta göre gereksiz giriş ve kapanış cümlelerini ortadan kaldırarak output token sayısını azaltır.
 
-### E-Ticaret: Ürün Açıklaması Toplu Üretim
+### E-Ticaret İçin: Toplu Ürün Açıklaması
 
 ```
 Ürün listesi (CSV):
 {urun_adi},{kategori},{ozellikler}
 
 Her ürün için 2 cümle yaz:
-1. Cümle: Ana faydası (20 kelime max)
-2. Cümle: Teknik özellik (15 kelime max)
+1. Cümle: Ana faydası (en fazla 20 kelime)
+2. Cümle: Teknik özellik (en fazla 15 kelime)
 
 Format: [Ürün Adı]: [Cümle 1] [Cümle 2]
-
-Örnek: "iPhone 15 Pro: 48MP kamera sistemi ile profesyonel fotoğrafçılık deneyimi. A17 Pro çip, %20 daha hızlı işlem gücü."
-
-5 ürünü bu formatta yaz, ek açıklama yapma.
+Her ürünü bu formatta yaz, ek açıklama yapma.
 ```
 
-**Token tasarrufu:** Tek ürün detaylı açıklama yerine toplu işlem = %70 tasarruf
+Birden fazla ürünü tek istekte işlemek, her ürün için sistem promptunu yeniden göndermekten daha ucuzdur. Ürün açıklaması üretimi için [ChatGPT ile e-ticaret ürün açıklaması yazma](/chatgpt-ile-e-ticaret-urun-aciklamasi-yazma) yazımıza da bakabilirsiniz.
 
-## Gerçek Proje Ölçümleri: Önce/Sonra Token Tüketimi
+## Model Seçimi ve Maliyet İlişkisi
 
-| Senaryo | Önce (Optimize Edilmemiş) | Sonra (Optimize Edilmiş) | Tasarruf |
-|---------|---------------------------|--------------------------|----------|
-| **E-ticaret Chatbot** | 4200 input + 900 output token/istek, Sonnet 3.5 → $0.026/istek, 400 istek/gün = $312/ay | 1800 input + 450 output token/istek, Haiku 3.5 + caching → $0.0032/istek, 400 istek/gün = $38/ay | **%88** |
-| **SEO İçerik Üretimi** | 6500 input + 2200 output token/istek, Opus 3.5 → $0.2625/istek, 30 istek/gün = $236/ay | 3100 input + 1100 token/istek, Sonnet 3.5 + filtrelenmiş MCP → $0.026/istek, 30 istek/gün = $23/ay | **%90** |
-| **CRM Veri Analizi** | 9200 input + 1500 output token/istek, Sonnet 3.5 → $0.05/istek, 150 istek/gün = $225/ay | 4800 input + 800 token/istek, Sonnet 3.5 + sunucu-tarafı filtreleme → $0.026/istek, 150 istek/gün = $117/ay | **%48** |
-| **Çoklu Platform Sosyal Medya** | 5100 input + 1800 output token/istek, Sonnet 3.5 → $0.042/istek, 200 istek/gün = $252/ay | 2400 input + 900 token/istek, Haiku 3.5 + şablon önbellekleme → $0.0055/istek, 200 istek/gün = $33/ay | **%87** |
+Anthropic modelleri genel olarak üç sınıfa ayrılır: hızlı ve ucuz küçük modeller, dengeli orta modeller ve pahalı büyük modeller. Model adları ve fiyatları sık değiştiği için güncel listeyi ve birim fiyatları resmi dokümandan kontrol edin.
 
-**Gerçek vaka:** Trendyol entegrasyonlu müşteri destek chatbot projesi — başlangıçta tüm ürün kataloğunu (120.000 ürün) her istekte JSON olarak gönderiyorduk, tek istek 18.000+ token tüketiyordu. MCP sunucusuna filtreleme ekledik (sadece stokta olan + ilgili kategorideki ürünler), token tüketimi %92 düştü. Aylık API maliyeti $1850'dan $148'e indi.
-
-## Claude Model Seçimi: Token Maliyet Karşılaştırması
-
-| Model | Input ($/1M token) | Output ($/1M token) | Kullanım Senaryosu | Ortalama İstek Maliyeti |
-|-------|-------------------|---------------------|---------------------|------------------------|
-| **Haiku 3.5** | $0.80 | $4 | Basit sorular, veri çıkarma, hızlı yanıt | $0.003-0.008 |
-| **Sonnet 3.5** | $3 | $15 | Genel amaçlı, kod üretimi, orta karmaşıklık | $0.015-0.035 |
-| **Opus 3.5** | $15 | $75 | Karmaşık analiz, çoklu adım planlama, kritik kararlar | $0.08-0.25 |
+| Model Sınıfı | Tipik Kullanım | Maliyet Eğilimi |
+|--------------|----------------|-----------------|
+| Küçük ve hızlı | Basit sorular, veri çıkarma, formatlama, kategorileme | En düşük |
+| Orta, dengeli | İçerik üretimi, kod yazımı, çok aşamalı sohbet | Orta |
+| Büyük, güçlü | Karmaşık analiz, çok adımlı planlama, yüksek doğruluk gerektiren işler | En yüksek |
 
 ### Hangi Model Ne Zaman Kullanılmalı?
 
-**Haiku 3.5 — Günlük 500+ İstek Beklenen Projeler:**
-- Müşteri soruları (SSS, sipariş durumu, basit sorun giderme)
-- Formatlama (JSON dönüşümü, CSV işleme, metin temizleme)
-- Kategorileme (ürün etiketleme, duygu analizi, spam tespiti)
-- Veri çıkarma (HTML'den bilgi çekme, log parsing)
+**Küçük model, yüksek hacimli basit işlerde:**
+- Sık sorulan sorulara ve sipariş durumu sorgularına yanıt
+- JSON veya CSV dönüşümü, metin temizleme
+- Ürün etiketleme, duygu analizi, spam tespiti
+- HTML'den bilgi çekme ve log ayrıştırma
 
-**Sonnet 3.5 — Standart Otomasyon İşleri:**
-- İçerik üretimi (blog yazıları, ürün açıklamaları, sosyal medya)
-- Kod üretimi ve debug (Python, JavaScript, SQL sorguları)
-- Orta seviye analiz (rakip içerik incelemesi, performans raporu)
-- Chatbot konuşmaları (bağlam takibi gerekli, çok aşamalı diyalog)
+**Orta model, standart otomasyonlarda:**
+- Blog taslağı, ürün açıklaması, sosyal medya metni
+- Kod üretimi ve hata ayıklama
+- Rakip içerik incelemesi ve performans özeti
+- Bağlam takibi gereken çok aşamalı sohbetler
 
-**Opus 3.5 — Kritik Karar ve Karmaşık İşler:**
-- Stratejik planlama (pazarlama kampanyası tasarımı, SEO stratejisi)
-- Çoklu veri kaynağı entegrasyonu (CRM + Analytics + CMS analizi)
-- Kod refactoring (büyük kod tabanı optimizasyonu, mimari kararlar)
-- Yasal/tıbbi içerik (yüksek doğruluk gereksinimi, sorumluluk riski)
+**Büyük model, kritik ve karmaşık işlerde:**
+- Pazarlama veya SEO stratejisi tasarımı
+- Birden fazla veri kaynağını birleştiren analiz
+- Büyük kod tabanı üzerinde mimari kararlar
+- Hata maliyetinin yüksek olduğu içerikler
 
-**Uygulamada gördüğümüz**: E-ticaret projesinde Haiku ile başladık (%80 isteklerde yeterli), karmaşık iade/değişim sorularında otomatik Sonnet'e yönlendirme ekledik (%15 isteklerde devreye giriyor), kritik şikayet yönetimi için Opus kullanıyoruz (%5 isteklerde). Ortalama maliyet $0.009/istek — tam Sonnet kullanımına göre %65 tasarruf.
+Pratik bir yöntem model cascading'dir: istekleri önce küçük modele verin, yalnızca düşük güven skoru veya karmaşık sınıflandırma çıkan istekleri daha büyük modele yönlendirin. Bu yaklaşım, her isteği büyük modelle işlemeye göre maliyeti düşürür; gerçek etkiyi kendi trafiğinizde ölçmeniz gerekir. Bu konuda [Claude ve GPT-4 token maliyet karşılaştırması](/claude-gpt-4-token-maliyet-karsilastirmasi) yazısı da yardımcı olur.
 
 ## MCP Sunucu Yanıtlarını Optimize Etme
 
-MCP entegrasyonunun en büyük token tüketicisi, harici veri kaynaklarından dönen yanıtlardır. Veritabanı sorgusu 1000 satır döndüğünde, JSON formatında bu 15.000-25.000 token'a ulaşabilir.
+MCP entegrasyonunda en büyük token tüketicisi genellikle harici veri kaynaklarından dönen yanıtlardır. Yüzlerce satırlık bir sorgu sonucu JSON olarak gönderildiğinde input token sayısı hızla büyür.
 
-### Sunucu-Tarafı Filtreleme (En Etkili Yöntem)
+### Sunucu Tarafında Filtreleme
 
-**Kötü Yaklaşım:**
+Kötü yaklaşım, tüm alanları ve tüm satırları olduğu gibi döndürmektir:
+
 ```python
-# MCP sunucusu tüm ürünleri döndürüyor
-@server.call_tool()
-async def get_products(category: str):
-    products = await db.query("SELECT * FROM products WHERE category = ?", category)
-    return products  # 500 ürün × 20 alan = 10.000+ token
-```
-
-**İyi Yaklaşım:**
-```python
-# Sadece gerekli alanlar + sınırlı sonuç
 @server.call_tool()
 async def get_products(category: str):
     products = await db.query(
-        "SELECT id, name, price, stock FROM products WHERE category = ? AND stock > 0 LIMIT 20",
-        category
+        "SELECT * FROM products WHERE category = ?", category
     )
-    return products  # 20 ürün × 4 alan = ~400 token (%96 tasarruf)
+    return products  # tüm alanlar, tüm satırlar
 ```
 
-### Önbellekleme Stratejisi
-
-Claude'un **Prompt Caching** özelliği, tekrar eden input bloklarını cache'leyerek token maliyetini %90 azaltır. Sistem promptu, MCP araç tanımları ve statik veriler önbelleğe alınmalı.
+İyi yaklaşım, yalnızca gerekli alanları ve sınırlı sayıda sonucu döndürmektir. Depo konumu, tedarikçi kimliği ve iç notlar gibi alanlar modelin yanıtı için gerekli değilse her istekte token harcatmanın anlamı yoktur:
 
 ```python
-# Anthropic Python SDK ile önbellekleme
+@server.call_tool()
+async def get_products(category: str):
+    products = await db.query(
+        "SELECT id, name, price, stock FROM products "
+        "WHERE category = ? AND stock > 0 LIMIT 20",
+        category,
+    )
+    return products  # yalnızca gerekli alanlar, sınırlı satır
+```
+
+### Prompt Caching
+
+Anthropic'in prompt caching özelliği, sık tekrarlanan input bloklarını önbelleğe alarak bu bölümlerin maliyetini düşürür. Sistem promptu, MCP araç tanımları ve değişmeyen statik veri önbelleğe alınmaya en uygun adaylardır. Önbellek fiyatlandırması ve minimum token koşulları değişebildiği için resmi dokümana bakın.
+
+```python
 response = client.messages.create(
-    model="claude-sonnet-3-5-20241022",
+    model="MODEL_ADI",  # güncel model adını resmi dokümandan alın
     max_tokens=1024,
     system=[
         {
             "type": "text",
-            "text": "Sen bir e-ticaret asistanısın...",  # Statik prompt
-            "cache_control": {"type": "ephemeral"}  # Cache'le
+            "text": "Sen bir e-ticaret asistanısın...",
+            "cache_control": {"type": "ephemeral"},
         }
     ],
-    messages=[...]
+    messages=[...],
 )
-```
-
-**Danışmanlık projelerinde karşılaştığımız:** Önbellekleme aktif olmadan günlük 800 isteklik bir proje 350 token sistem promptunu her seferde yeniden gönderiyordu (800 × 350 = 280.000 token/gün = $0.84/gün × 30 = $25/ay gereksiz harcama). Cache aktif ettikten sonra ilk istekten sonraki tüm isteklerde bu maliyet %90 düştü.
-
-### JSON Şeması Optimizasyonu
-
-MCP yanıtlarını Claude'a göndermeden önce gereksiz alanları çıkar:
-
-```python
-# Kötü: Ham JSON tüm metadatayla
-{
-    "id": 12345,
-    "created_at": "2025-11-15T10:30:00Z",
-    "updated_at": "2026-09-20T14:22:10Z",
-    "product_name": "iPhone 15 Pro",
-    "description": "...",  # 500 kelime
-    "price": 45999,
-    "currency": "TRY",
-    "stock": 25,
-    "warehouse_location": "IST-W3",
-    "supplier_id": 8821,
-    "internal_notes": "..."
-}
-# ~800 token
-
-# İyi: Sadece gerekli alanlar
-{
-    "name": "iPhone 15 Pro",
-    "price": 45999,
-    "stock": 25
-}
-# ~40 token (%95 tasarruf)
 ```
 
 ## Bağlam Penceresi Yönetimi
 
-Her istekte Claude'a gönderilen geçmiş mesajlar ve kullanıcı verisi, token tüketiminin %30-50'sini oluşturur. 
+Geçmiş mesajlar ve kullanıcı verisi, input token sayısının önemli bir bölümünü oluşturabilir.
 
-### Rolling Window Stratejisi
+### Kayan Pencere Stratejisi
 
 ```python
-# Kötü: Tüm konuşma geçmişi
-conversation_history = [
-    {"role": "user", "content": "İlk mesaj (1 saat önce)"},
-    {"role": "assistant", "content": "..."},
-    # ... 50 mesaj
-]  # ~5000 token
+# Kötü: tüm konuşma geçmişi
+conversation_history = [...]  # onlarca mesaj
 
-# İyi: Son 5 mesaj + özet
-recent_messages = conversation_history[-10:]  # Son 5 mesaj çifti
-summary = "Önceki konuşma: Kullanıcı ürün karşılaştırması sordu, iPhone 15 Pro önerildi."
-# ~800 token (%84 tasarruf)
+# İyi: son mesajlar + kısa özet
+recent_messages = conversation_history[-10:]
+summary = "Önceki konuşma: Kullanıcı ürün karşılaştırması sordu, bir ürün önerildi."
 ```
 
-### Akıllı Bağlam Seçimi
+Eski mesajları tamamen göndermek yerine kısa bir özetle değiştirmek, hem token sayısını hem de modelin dikkatini dağıtan gürültüyü azaltır.
 
-Tüm kullanıcı profilini göndermek yerine, ilgili bölümleri seç:
+### Bağlama Göre Veri Seçimi
 
 ```python
-# Kötü: Tam kullanıcı profili
+# Kötü: tüm kullanıcı profili
 user_profile = {
     "id": 98234,
-    "email": "...",
-    "registration_date": "...",
-    "all_orders": [...],  # 50 sipariş
-    "all_reviews": [...],  # 30 yorum
-    "browsing_history": [...]  # 200 ürün
-}  # ~12.000 token
+    "all_orders": [...],
+    "all_reviews": [...],
+    "browsing_history": [...],
+}
 
-# İyi: Bağlama göre filtrele
+# İyi: isteğe uygun parçalar
 relevant_context = {
-    "recent_orders": user_profile["all_orders"][-3:],  # Son 3 sipariş
-    "preferences": extract_preferences(user_profile),  # Kategori tercihleri
-    "last_viewed": user_profile["browsing_history"][-5:]  # Son 5 ürün
-}  # ~600 token (%95 tasarruf)
+    "recent_orders": user_profile["all_orders"][-3:],
+    "preferences": extract_preferences(user_profile),
+    "last_viewed": user_profile["browsing_history"][-5:],
+}
 ```
 
-**Müşterilerimizde test ettiğimizde**: Instagram içerik takvimi otomasyonu projesinde başlangıçta kullanıcının son 90 gün tüm postlarını (ortalama 45 post × 200 token = 9000 token) gönderiyorduk. Sadece son 7 gün + en çok etkileşim alan 3 post'a indirdiğimizde (toplam ~1200 token), performans %18 arttı (çünkü model daha az noise ile çalıştı) ve token maliyeti %87 düştü.
+Aynı ilke içerik üretiminde de geçerlidir. Örneğin sosyal medya içerik takvimi otomasyonunda modele tüm geçmiş paylaşımları vermek yerine yalnızca yakın dönemi ve en iyi performans gösterenleri vermek hem maliyeti hem gürültüyü düşürür. Konunun uygulamalı örneği için [Claude MCP ile Instagram içerik takvimi otomasyonu](/claude-mcp-instagram-icerik-takvimi-otomasyonu) yazısına bakabilirsiniz.
 
 ## Gerçek Zamanlı Token Takip Sistemi
 
-Token maliyetini kontrol altında tutmanın tek yolu, gerçek zamanlı izleme ve uyarı sistemidir.
+Token maliyetini kontrol altında tutmanın tek yolu ölçmektir. Üç adımda basit bir takip sistemi kurabilirsiniz.
 
-### 1. API Yanıt Header'larını Logla
+### 1. API Yanıtındaki Kullanım Bilgisini Kaydedin
 
 ```python
 import anthropic
@@ -335,53 +261,76 @@ import anthropic
 client = anthropic.Anthropic(api_key="...")
 
 response = client.messages.create(
-    model="claude-sonnet-3-5-20241022",
+    model="MODEL_ADI",
     max_tokens=1024,
-    messages=[...]
+    messages=[...],
 )
 
-# Token kullanımını yakala
 usage = response.usage
 print(f"Input tokens: {usage.input_tokens}")
 print(f"Output tokens: {usage.output_tokens}")
 
-# Veritabanına kaydet
+# Birim fiyatları resmi fiyat sayfasından alıp yapılandırma dosyasında tutun
+cost = (
+    usage.input_tokens * INPUT_PRICE_PER_TOKEN
+    + usage.output_tokens * OUTPUT_PRICE_PER_TOKEN
+)
+
 await db.execute(
-    "INSERT INTO token_usage (timestamp, user_id, input_tokens, output_tokens, model, cost) VALUES (?, ?, ?, ?, ?, ?)",
-    datetime.now(), user_id, usage.input_tokens, usage.output_tokens, "sonnet-3.5", 
-    (usage.input_tokens * 0.000003) + (usage.output_tokens * 0.000015)
+    "INSERT INTO token_usage "
+    "(timestamp, user_id, input_tokens, output_tokens, model, cost) "
+    "VALUES (?, ?, ?, ?, ?, ?)",
+    datetime.now(), user_id, usage.input_tokens,
+    usage.output_tokens, "model-adi", cost,
 )
 ```
 
-### 2. Günlük Maliyet Dashboard'u
-
-SQL sorgusuyla günlük özet:
+### 2. Günlük Özet Sorgusu
 
 ```sql
-SELECT 
-    DATE(timestamp) as date,
-    COUNT(*) as total_requests,
-    SUM(input_tokens) as total_input,
-    SUM(output_tokens) as total_output,
-    SUM(cost) as daily_cost,
-    AVG(cost) as avg_cost_per_request
+SELECT
+    DATE(timestamp) AS date,
+    COUNT(*) AS total_requests,
+    SUM(input_tokens) AS total_input,
+    SUM(output_tokens) AS total_output,
+    SUM(cost) AS daily_cost,
+    AVG(cost) AS avg_cost_per_request
 FROM token_usage
 WHERE timestamp >= DATE('now', '-7 days')
 GROUP BY DATE(timestamp)
 ORDER BY date DESC;
 ```
 
-Grafana veya Metabase ile görselleştir — günlük maliyet çizgisi, saat bazında istek dağılımı, kullanıcı başına ortalama token tüketimi.
+Bu çıktıyı Grafana veya Metabase gibi bir araçla görselleştirerek günlük maliyet çizgisini, saat bazında istek dağılımını ve kullanıcı başına ortalama token tüketimini izleyebilirsiniz.
 
-### 3. Uyarı Sistemi
+### 3. Eşik Uyarısı
 
 ```python
-# Her saat token maliyetini kontrol et
 async def check_hourly_cost():
     last_hour_cost = await db.query(
-        "SELECT SUM(cost) FROM token_usage WHERE timestamp >= DATETIME('now', '-1 hour')"
+        "SELECT SUM(cost) FROM token_usage "
+        "WHERE timestamp >= DATETIME('now', '-1 hour')"
     )
-    
-    if last_hour_cost > 5:  # $5/saat eşiği
+
+    if last_hour_cost > HOURLY_COST_THRESHOLD:
         await send_slack_alert(
-            f"⚠️ Token maliyeti yüksek: ${last_
+            f"Token maliyeti eşiği aştı: {last_hour_cost:.2f} USD"
+        )
+```
+
+Eşiği kendi ortalama kullanımınıza göre belirleyin. Sonsuz döngüye giren bir prompt gibi hatalar bu uyarı sayesinde saatler yerine dakikalar içinde fark edilir. Kullanım verisi biriktikçe hangi isteklerin pahalı olduğunu görür, optimizasyon çabanızı doğru yere yöneltirsiniz.
+
+## Token Optimizasyonu İçin Kontrol Listesi
+
+1. Tüm isteklerin input ve output token sayısını kaydedin.
+2. En çok token tüketen isteği bulun; çoğu zaman bu MCP sunucu yanıtıdır.
+3. Sunucu tarafında alanları ve satırları filtreleyin.
+4. Sistem promptu ve araç tanımlarında prompt caching kullanın.
+5. Konuşma geçmişini kayan pencere ve özetle sınırlayın.
+6. Her istek türü için `max_tokens` değerini ayarlayın.
+7. Basit işleri küçük modele, karmaşık işleri büyük modele yönlendirin.
+8. Her değişiklikten sonra kendi verinizle önce ve sonrayı karşılaştırın.
+
+MCP kurulumlarını AI agent mimarisiyle birlikte düşünüyorsanız [AI agent nedir ve dijital pazarlamada nasıl kullanılır](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısı genel çerçeveyi verir. Müşteri hizmetleri tarafında maliyeti ve otomasyonu birlikte ele almak için [AI agent ile müşteri hizmetleri otomasyonu](/ai-agent-musteri-hizmetleri-otomasyonu) yazısına bakabilirsiniz.
+
+Kendi MCP kurulumunuzun token maliyetini ölçmek, hangi modeli nerede kullanacağınıza karar vermek ve bütçeyi öngörülebilir hale getirmek için [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.
