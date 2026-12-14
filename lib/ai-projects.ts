@@ -27,7 +27,7 @@ export const aiProjects: AiProject[] = [
     stack:["Product Design","UX","HTML/JavaScript","SEO","GEO","Claude"],
     confirmedAiTools:["Claude"],
 
-    image: "https://i.etsystatic.com/54551047/r/il/ed6f99/8402700086/il_794xN.8402700086_sz8k.jpg",
+    image: "/products/auditpro/review.jpg",
     externalUrl:etsy("4510766367","white-label-website-audit-toolkit-for")
   },
 {

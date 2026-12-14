@@ -31,7 +31,7 @@ const products = [
     slug: "auditpro",
     name: "AuditPro",
     tagline: "211 maddelik UX, SEO, dönüşüm ve yapay zeka görünürlüğü analiz aracı — markalı PDF raporlarla.",
-    image: "/products/auditpro/dashboard.jpg",
+    image: "/products/auditpro/review.jpg",
   },
 ];
 

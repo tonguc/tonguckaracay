@@ -17,7 +17,7 @@ export const metadata: Metadata = {
       "x-default": "https://tonguckaracay.com/en/products/auditpro",
     },
   },
-  openGraph: { title: c.meta.title, description: c.meta.description, type: "website", locale: "tr_TR", images: [`${AUDITPRO_IMG}/dashboard.jpg`] },
+  openGraph: { title: c.meta.title, description: c.meta.description, type: "website", locale: "tr_TR", images: [{ url: `${AUDITPRO_IMG}/og-tr.jpg`, width: 1200, height: 630, alt: c.meta.ogAlt }] },
 };
 
 type Props = { params: { locale: string } };

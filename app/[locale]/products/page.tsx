@@ -31,7 +31,7 @@ const products = [
     slug: "auditpro",
     name: "AuditPro",
     tagline: "211-point UX, SEO, CRO and AI-visibility audit toolkit with white-label PDF reports.",
-    image: "/products/auditpro/dashboard.jpg",
+    image: "/products/auditpro/review.jpg",
   },
 ];
 

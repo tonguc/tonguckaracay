@@ -137,7 +137,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
       let opener: HTMLElement | null = null;
       const open = (img: HTMLImageElement) => {
         opener = img;
-        lbImg.src = img.src;
+        lbImg.src = img.currentSrc || img.src; // phones show their own crop
         lbImg.alt = img.alt;
         lb.classList.add("open");
         lbClose?.focus({ preventScroll: true });
