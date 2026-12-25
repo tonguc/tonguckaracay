@@ -1,5 +1,6 @@
 ---
-title: "En İyi Anahtar Kelime Araştırma SEO Araçları 2026: Ahrefs, SEMrush ve Diğerleri"
+title: "En İyi Anahtar Kelime Araştırma SEO Araçları: Ahrefs, SEMrush ve Diğerleri"
+seoTitle: "En İyi Anahtar Kelime Araçları: Ahrefs, SEMrush ve Dahası"
 slug: "anahtar-kelime-analizi-yapan-seo-araclari"
 description: "En iyi anahtar kelime araştırma araçları karşılaştırması: Ahrefs, SEMrush, Moz, Google Keyword Planner ve ücretsiz alternatifler. Bütçenize ve hedeflerinize uygun aracı bulun."
 date: "2026-04-24"

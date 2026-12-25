@@ -1,5 +1,6 @@
 ---
 title: "Müşteri Hizmetlerinde AI Agent: Kontrollü Pilot ve Ölçüm Rehberi"
+seoTitle: "Müşteri Hizmetlerinde AI Agent: Pilot ve Ölçüm Rehberi"
 slug: "ai-agent-musteri-hizmetleri-otomasyonu"
 description: "Müşteri hizmetleri AI agent pilotunu kapsam, insan devri, KVKK veri sınırı, kalite ölçümü ve görev başı maliyetle planlama rehberi."
 date: "2026-04-11"

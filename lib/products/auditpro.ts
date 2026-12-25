@@ -163,7 +163,7 @@ export type AuditProCopy = typeof en;
 
 const tr: AuditProCopy = {
   meta: {
-    title: 'AuditPro: 211 Maddelik Web Sitesi Analiz Aracı | Tonguç Karaçay',
+    title: 'AuditPro: 211 Maddelik Web Sitesi Analiz Aracı',
     description: 'UX, SEO, dönüşüm ve yapay zeka görünürlüğünü 211 maddede analiz edin; müşterinize markalı PDF rapor, sunum ve teklif verin. Tek seferlik ödeme.',
     ogAlt: 'AuditPro, freelancer ve ajanslar için web sitesi analiz aracı',
   },

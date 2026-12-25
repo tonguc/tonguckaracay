@@ -1,5 +1,6 @@
 ---
 title: "E-Ticaret İçin Yerel SEO: Uygunluk, Mağaza Sayfaları ve Ölçüm"
+seoTitle: "E-Ticaret İçin Yerel SEO: Mağaza Sayfaları ve Ölçüm"
 slug: "e-ticaret-yerel-seo-rehberi"
 description: "Doğrulanmış konum, ürün verisi, mağaza sayfası ve ölçülebilir sonuçlarla e-ticaret için politika uyumlu yerel SEO rehberi."
 date: "2026-09-21"

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Calendar, Clock, ArrowUpRight, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
 import { getAllPosts, isLabPost, BlogPost } from '@/lib/blog-utils';
 import BlogImage from '@/components/BlogImage';
+import { pageTitle } from '@/lib/seo-title';
 
 type Locale = 'tr' | 'en';
 
@@ -45,20 +46,25 @@ export async function generateMetadata({ params: { locale }, searchParams }: Pro
   const currentPage = Math.max(1, parseInt(searchParams.page || '1', 10));
   const root = locale === 'tr' ? 'https://tonguckaracay.com/blog' : 'https://tonguckaracay.com/en/blog';
   const canonical = withQuery(root, viewQuery(locale, view), currentPage);
+  // 2. sayfadan itibaren title ve description sayfa numarası taşır; yoksa hepsi aynı metni tekrarlar.
+  const pageLabel = currentPage > 1 ? (locale === 'tr' ? `Sayfa ${currentPage}` : `Page ${currentPage}`) : '';
 
   return {
-    title: lab
-      ? 'AI Lab | Tonguç Karaçay'
-      : locale === 'tr'
-        ? 'Yapay Zeka, GEO, UX/UI ve SEO Blogu | Tonguç Karaçay'
-        : 'AI Automation, GEO, UX/UI & SEO Blog | Tonguç Karaçay',
-    description: lab
+    title: pageTitle([
+      lab
+        ? (locale === 'tr' ? 'AI Lab: Yapay Zeka Modelleri, API ve MCP' : 'AI Lab: AI Models, API Costs and MCP')
+        : (locale === 'tr' ? 'Yapay Zeka, GEO, UX/UI ve SEO Blogu' : 'AI Automation, GEO, UX/UI & SEO Blog'),
+      pageLabel,
+    ].filter(Boolean).join(' - ')),
+    // "İşletmeler İçin" filtresi ana listenin alt kümesi; yazılar taranmaya devam eder (follow).
+    ...(view === 'business' ? { robots: { index: false, follow: true } } : {}),
+    description: (pageLabel ? `${pageLabel}: ` : '') + (lab
       ? (locale === 'tr'
           ? 'Yapay zeka modelleri, API maliyetleri, MCP ve prompt mühendisliği üzerine teknik notlar ve deneyler.'
           : 'Technical notes and experiments on AI models, API costs, MCP and prompt engineering.')
       : (locale === 'tr'
           ? 'Yapay zeka otomasyonu, GEO (yapay zeka aramaları), UX/UI tasarım ve SEO üzerine uygulamalı rehberler: işletmenizin trafiğini ve gelirini adım adım büyütün.'
-          : 'Hands-on guides on AI automation, GEO (AI search), UX/UI design and SEO: step-by-step ways to grow your business traffic and revenue.'),
+          : 'Hands-on guides on AI automation, GEO (AI search), UX/UI design and SEO: step-by-step ways to grow your business traffic and revenue.')),
     alternates: {
       canonical,
       // Pagination and filtered views may contain different sets between

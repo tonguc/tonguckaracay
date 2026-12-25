@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Target, TrendingUp, DollarSign, Users, BarChart3, RefreshCw, Search, Play, ShoppingCart, Smartphone, Clock, AlertTriangle, Eye, Zap, Building2, Briefcase, HeartPulse, Scale, Utensils, MousePointer } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Google Ads Management Services | AI-Powered PPC | Tonguç Karaçay",
+  title: "Google Ads Management Services | AI-Powered PPC",
   description: "Google Ads, Meta and YouTube ads management with AI-assisted targeting, creative testing and conversion tracking. ROAS-focused campaigns, every dollar measured.",
   keywords: ["Google Ads management", "Meta Ads", "PPC advertising", "paid search", "performance marketing", "remarketing", "ROAS optimization", "digital advertising"],
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.en],
-    title: "Google Ads Management Services | AI-Powered PPC | Tonguç Karaçay",
+    title: "Google Ads Management Services | AI-Powered PPC",
     description: "Google Ads, Meta and YouTube ads management with AI-assisted targeting, creative testing and conversion tracking. ROAS-focused campaigns, every dollar measured.",
     type: "website",
     url: "https://tonguckaracay.com/en/services/online-advertising",

@@ -156,6 +156,7 @@ Dil switcher buna bağlı — güncellenmezse dil geçişi kırılır.
 ```yaml
 ---
 title: "Başlık"
+seoTitle: "Kısa title"         # isteğe bağlı: title 60 karakteri aşıyorsa yalnızca <title> için; H1 `title` kalır
 slug: "url-dostu-slug"
 description: "150-160 karakter meta açıklama"
 date: "YYYY-MM-DD"            # bot saatle yazar: "YYYY-MM-DDTHH:MM:SSZ" (UTC) — aynı gün sıralaması için

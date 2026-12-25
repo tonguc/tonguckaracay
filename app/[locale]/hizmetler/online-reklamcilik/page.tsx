@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Target, TrendingUp, DollarSign, Users, BarChart3, RefreshCw, Search, Play, ShoppingCart, Smartphone, Clock, AlertTriangle, Eye, Zap, Building2, Briefcase, HeartPulse, Scale, Utensils, MousePointer } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Google Ads Uzmanı | AI Destekli Reklam Yönetimi | Tonguç Karaçay",
+  title: "Google Ads Uzmanı | AI Destekli Reklam Yönetimi",
   description: "Google Ads, Meta ve YouTube reklam yönetimi: AI destekli hedefleme, kreatif testleri ve dönüşüm takibi. ROAS odaklı kampanyalar, her lira ölçülür.",
   keywords: ["Google Ads yönetimi", "Meta Ads", "dijital reklam", "PPC", "performans pazarlama", "remarketing", "ROAS optimizasyonu", "reklam danışmanlığı"],
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.tr],
-    title: "Google Ads Uzmanı | AI Destekli Reklam Yönetimi | Tonguç Karaçay",
+    title: "Google Ads Uzmanı | AI Destekli Reklam Yönetimi",
     description: "Google Ads, Meta ve YouTube reklam yönetimi: AI destekli hedefleme, kreatif testleri ve dönüşüm takibi. ROAS odaklı kampanyalar, her lira ölçülür.",
     type: "website",
     url: "https://tonguckaracay.com/hizmetler/online-reklamcilik",

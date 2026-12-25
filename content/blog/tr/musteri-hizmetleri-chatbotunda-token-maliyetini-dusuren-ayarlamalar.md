@@ -1,5 +1,6 @@
 ---
 title: "Müşteri Hizmetleri Chatbotunda Token Maliyetini Düşüren 7 Ayar"
+seoTitle: "Chatbot Token Maliyetini Düşüren 7 Ayar"
 slug: "musteri-hizmetleri-chatbotunda-token-maliyetini-dusuren-ayarlamalar"
 description: "Chatbot token maliyetini ölçmek ve kaliteyi bozmadan azaltmak için güncel fiyat bağlantıları, hesap formülü, test protokolü ve yedi teknik ayar."
 date: "2026-05-01"

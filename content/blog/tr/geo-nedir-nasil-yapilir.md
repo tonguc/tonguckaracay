@@ -1,5 +1,5 @@
 ---
-title: "GEO Nedir ve Nasıl Yapılır? Yapay Zeka SEO Rehberi 2026"
+title: "GEO Nedir ve Nasıl Yapılır? Yapay Zeka SEO Rehberi"
 slug: "geo-nedir-nasil-yapilir"
 description: "GEO (Generative Engine Optimization) nedir, nasıl yapılır? ChatGPT, Perplexity ve Google SGE'de görünür olmak için adım adım GEO stratejileri ve rehber."
 date: "2026-01-06"

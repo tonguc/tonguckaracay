@@ -1,5 +1,6 @@
 ---
 title: "ChatGPT Product Descriptions for E-commerce: A Verified Workflow"
+seoTitle: "ChatGPT Product Descriptions for E-commerce: A Workflow"
 slug: "chatgpt-ecommerce-product-descriptions-guide"
 description: "Build a source-grounded, human-reviewed and measurable workflow for AI-assisted ecommerce product descriptions."
 date: "2026-09-20"

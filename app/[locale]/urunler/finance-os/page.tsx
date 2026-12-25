@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     canonical: "https://tonguckaracay.com/urunler/finance-os",
     languages: { tr: "https://tonguckaracay.com/urunler/finance-os", en: "https://tonguckaracay.com/en/products/finance-os", "x-default": "https://tonguckaracay.com/en/products/finance-os" },
   },
-  title: "Finance OS — Kişisel Bütçe & Net Değer Takibi | Tonguç Karaçay",
+  title: "Finance OS — Kişisel Bütçe & Net Değer Takibi",
   description: "Bütçe, borç ödeme ve net değerinizi tek dosyalık, tamamen çevrimdışı bir uygulamada takip edin. Hesap gerektirmez, verileriniz cihazınızda kalır.",
   keywords: ["bütçe uygulaması", "kişisel finans", "net değer takibi", "borç ödeme planlayıcı", "çevrimdışı bütçe"],
   openGraph: {

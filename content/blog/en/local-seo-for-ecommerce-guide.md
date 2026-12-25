@@ -1,5 +1,6 @@
 ---
 title: "Local SEO for Ecommerce: Eligibility, Store Pages and Measurement"
+seoTitle: "Local SEO for Ecommerce: Store Pages and Measurement"
 slug: "local-seo-for-ecommerce-guide"
 description: "A policy-safe local SEO workflow for ecommerce stores with verified locations, product data, store pages and measurable outcomes."
 date: "2026-09-21"

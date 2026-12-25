@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Sparkles, FileSearch, Quote, ListChecks, ShieldCheck, BarChart3, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Generative Engine Optimization (GEO) Services | Tonguç Karaçay",
+  title: "Generative Engine Optimization (GEO) Services",
   description: "GEO services to get your brand cited and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Measurable visibility in AI search.",
   keywords: ["GEO", "Generative Engine Optimization", "AI search optimization", "ChatGPT visibility", "AI SEO", "AI Overviews", "Perplexity optimization"],
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.en],
-    title: "Generative Engine Optimization (GEO) Services | Tonguç Karaçay",
+    title: "Generative Engine Optimization (GEO) Services",
     description: "GEO services to get your brand cited and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Measurable visibility in AI search.",
     type: "website",
     url: "https://tonguckaracay.com/en/services/geo-optimization",

@@ -1,5 +1,6 @@
 ---
 title: "AI Agents in Customer Service: Controlled Pilot and Measurement Guide"
+seoTitle: "AI Agents in Customer Service: Pilot & Measurement Guide"
 slug: "ai-agent-customer-service-automation"
 description: "Plan a customer-service AI agent pilot with bounded tasks, human handoff, privacy controls, quality measurement, and cost per accepted task."
 date: "2026-04-11"
