@@ -22,7 +22,7 @@ To deliver the best possible experience, UX Designers must use data to analyze t
 
 ## What Is a UI Designer?
 
-There isn't much difference between graphic design and UI design. It's the discipline that encompasses typography, icons, buttons, colors, and responsive design options when building a website or application. A UI Designer ensures applications or websites are visually aesthetic.
+UI design shares its foundations with graphic design, but it is not the same job: an interface has to respond to clicks, show errors and adapt to different screens. UI design encompasses typography, icons, buttons, colors, and responsive design options when building a website or application. A UI Designer ensures applications or websites are visually aesthetic.
 
 On the other hand, UI Designers must maintain consistency across all visual elements. This consistency should extend across both web and mobile applications.
 
