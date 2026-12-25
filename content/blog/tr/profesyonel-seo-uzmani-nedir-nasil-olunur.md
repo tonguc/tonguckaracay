@@ -27,7 +27,7 @@ SEO uzmanı çalışmasına başlarken, ilk olarak siteyi analiz eder. Çalışm
 - Arama motoru sitelerinin algoritma yapılarında var olan güncellemeleri takip etmek ve bu yeni algoritma yapısını çalışma yürütülen web sitelerine uygulamak.
 - Arama motorunda sitenin öne çıkmasına destek verecek kelimeleri belirleyerek, bu kelimelerde sitenin üst sıralara taşınması gerektiği konusunda analizler yapmak.
 - SEO açısından site arayüzünde bulunan ve hatalı olan kodları tespit ederek düzenlemek.
-- Arama motorları tarafından gerekli olan backlink, tanıtım yazısı, forum tanıtımı, link alımı gibi konularda çalışma yapmak.
+- Güvenilir sitelerden doğal bağlantı kazandıracak içerik ve iletişim çalışmalarını planlamak. Google, sıralama için link alıp satmayı [spam sayar](https://developers.google.com/search/docs/essentials/spam-policies).
 - Site içi SEO çalışması için gerekli olan kelime araştırması, site içi linkleme ve mevcut içeriğin optimizasyonunu gerçekleştirmek.
 - Rakip siteleri kontrol etmek ve onların gerçekleştirdiği SEO çalışmalarını araştırarak değerlendirmelerde bulunmak.
 - Google Analytics gibi çeşitli web analitik araçlarını kullanarak, SEO istatistiklerinin yönetimini yapmak.
@@ -60,4 +60,4 @@ Giderek yıldızı parlayan bir uzmanlık alanı olan SEO, dijital pazarlama sek
 - Backlink Risk Yönetimi
 - Google Analytics ile Kullanıcı Davranışı Analizi
 
-Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).
+Bir uzmanla çalışmayı düşünüyorsanız [freelance SEO danışmanlığı hizmetinin](/hizmetler/seo-danismanligi) kapsamına ve danışmana sorabileceğiniz sorulara bakın ya da [iletişime geçin](/iletisim).

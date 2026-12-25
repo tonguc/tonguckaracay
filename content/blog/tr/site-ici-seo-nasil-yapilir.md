@@ -48,4 +48,4 @@ Google'ın arama kriterlerindeki en büyük silahı; kullanıcılar bir sorgu ya
 
 **10. Kullanıcı Katılımı:** Web sitenizin sayfa içi SEO öğelerini geliştirmek savaşın yalnızca yarısıdır. Kullanıcıların hemen çıkmayacağından emin olmak için site hızı, kullanıcı deneyimi ve içerik optimizasyonuna odaklanın.
 
-Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).
+Sayfalarınızın bir uzman tarafından incelenmesini isterseniz [SEO danışmanlığı sürecine](/hizmetler/seo-danismanligi) bakın ya da [iletişime geçin](/iletisim).

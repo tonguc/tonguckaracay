@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { ogImage } from "@/lib/og-image";
-import GeoServicePage, { inlineLink, type GeoServiceContent } from "@/components/geo/GeoServicePage";
+import ServicePage, { inlineLink, type ServicePageContent } from "@/components/services/ServicePage";
 
 const url = "https://tonguckaracay.com/hizmetler/geo-optimizasyonu";
 const title = "Yapay Zeka SEO (GEO) Danışmanlığı | Tonguç Karaçay";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: { images: [ogImage.tr], title, description, type: "website", url },
 };
 
-const content: GeoServiceContent = {
+const content: ServicePageContent = {
   locale: "tr",
   url,
   home: { label: "Ana Sayfa", href: "/", url: "https://tonguckaracay.com" },
@@ -194,6 +194,7 @@ const content: GeoServiceContent = {
     name: "Yapay Zeka SEO (GEO) Danışmanlığı",
     description: "Markaların ChatGPT, Gemini, Perplexity ve Google yapay zeka yanıtlarındaki görünürlüğünü ölçen ve geliştiren danışmanlık hizmeti.",
     areaServed: "TR",
+    type: "Generative Engine Optimization",
   },
 };
 
@@ -201,5 +202,5 @@ type Props = { params: { locale: string } };
 
 export default function GeoOptimizasyonuPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-  return <GeoServicePage content={content} />;
+  return <ServicePage content={content} />;
 }
