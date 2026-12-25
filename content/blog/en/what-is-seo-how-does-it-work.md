@@ -32,4 +32,6 @@ However, search results have been evolving over the past several years to give u
 
 Also note that features like rich results and Knowledge Panels in search results can increase visibility and provide users with more information about your company directly in results.
 
+AI answers are a separate place to be found. See [how GEO compares with SEO](/en/what-is-geo-generative-engine-optimization).
+
 If you want help deciding where to start, see my [SEO consulting services](/en/services/seo-consulting) or [get in touch](/en/contact).

@@ -162,4 +162,4 @@ Tonguç Karaçay, dijital pazarlama ve analitik rehberlerini kanıt odaklı bir 
 
 GEO çalışması, dış bir cevap sistemini kontrol etme vaadi olarak değil; disiplinli yayıncılık ve ölçüm pratiği olarak ele alındığında daha sağlamdır.
 
-Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+Kavramın kendisi ve SEO'dan farkı için [GEO nedir](/geo-nedir-nasil-yapilir) yazısına bakın. Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

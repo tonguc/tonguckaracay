@@ -271,6 +271,8 @@ Humans should still send the message and handle follow-ups, because relationship
 
 ## How do you optimize for generative search engines?
 
+If the term is new to you, start with [what GEO is and how it differs from SEO](/en/what-is-geo-generative-engine-optimization).
+
 ### Google AI Overviews
 
 Google's Search Central documentation says AI Overviews and AI Mode do not need special schema or a special file. A page needs to be indexed and eligible to show a snippet. Beyond that, the practical work is the same as good SEO:
