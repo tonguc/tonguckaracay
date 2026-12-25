@@ -40,4 +40,4 @@ Bu noktada SEO uzmanlarının da tercihi olan bilinen en iyi profesyonel SEO ara
 
 **10. Screaming Frog:** Teknik SEO analizi için vazgeçilmez bir araçtır. Site taraması yaparak hataları tespit eder.
 
-Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).
+Araçlardan çıkan verileri iş planına çevirmek için [SEO danışmanından destek](/hizmetler/seo-danismanligi) alabilir ya da doğrudan [iletişime geçebilirsiniz](/iletisim).

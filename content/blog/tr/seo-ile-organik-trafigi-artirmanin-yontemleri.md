@@ -32,4 +32,4 @@ Kısacası yapılacak etkin bir reklam çalışması yerine var olan web siteniz
 
 **SEO Araçları ve Google Web Yöneticisi Araçlarını Kullanın:** Web sitenizin belli aralıklarla analiz edilmesi, sorunları tespit edebilmek ve sitenizi iyileştirebilmek için önem taşımaktadır. İnternet üzerinde SEO analizi yapabileceğiniz birçok ücretsiz araç olduğu gibi, en iyi sonuçları alabileceğiniz arama motoru devi Google tarafından sunulan araçlar da bulunmaktadır.
 
-Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).
+Hangi yöntemin sizin için öncelikli olduğunu birlikte belirlemek isterseniz [SEO danışmanlığı hizmetine](/hizmetler/seo-danismanligi) bakın ya da [iletişime geçin](/iletisim).

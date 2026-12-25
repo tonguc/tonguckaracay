@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { ogImage } from "@/lib/og-image";
-import GeoServicePage, { inlineLink, type GeoServiceContent } from "@/components/geo/GeoServicePage";
+import ServicePage, { inlineLink, type ServicePageContent } from "@/components/services/ServicePage";
 
 const url = "https://tonguckaracay.com/en/services/geo-optimization";
 const title = "Generative Engine Optimization (GEO) Services";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: { images: [ogImage.en], title, description, type: "website", url },
 };
 
-const content: GeoServiceContent = {
+const content: ServicePageContent = {
   locale: "en",
   url,
   home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },
@@ -181,6 +181,7 @@ const content: GeoServiceContent = {
     name: "Generative Engine Optimization (GEO) Services",
     description: "Consulting that measures and improves how brands appear in answers from ChatGPT, Gemini, Perplexity and Google's AI features.",
     areaServed: "Worldwide",
+    type: "Generative Engine Optimization",
   },
 };
 
@@ -188,5 +189,5 @@ type Props = { params: { locale: string } };
 
 export default function GeoOptimizationPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-  return <GeoServicePage content={content} />;
+  return <ServicePage content={content} />;
 }

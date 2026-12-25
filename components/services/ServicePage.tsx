@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { preAuditPath } from "@/lib/offers";
 import type { ReactNode } from "react";
 
-/** GEO hizmet sayfasının TR/EN ortak düzeni. Metinler sayfa dosyalarında, dil başına ayrı yazılır. */
-export interface GeoServiceContent {
+/** Hizmet sayfalarının (SEO, GEO) TR/EN ortak düzeni. Metinler sayfa dosyalarında, dil başına ayrı yazılır. */
+export interface ServicePageContent {
   locale: "tr" | "en";
   url: string;
   home: { label: string; href: string; url: string };
@@ -19,6 +19,8 @@ export interface GeoServiceContent {
   scope: { title: string; intro: string; items: { title: string; desc: ReactNode }[] };
   process: { title: string; intro: string; steps: { title: string; desc: ReactNode }[] };
   measure: { title: string; intro: ReactNode; items: { title: string; desc: string }[]; note: ReactNode };
+  /** Ölçüm ile uygunluk arasına giren isteğe bağlı bölümler (en fazla 2: koyu gri, siyah) */
+  extra?: { title: string; intro: ReactNode; items: { title: string; desc: ReactNode }[] }[];
   fit: { title: string; yesTitle: string; yes: string[]; noTitle: string; no: string[] };
   cost: { title: string; intro: string; factors: string[]; note: string };
   about: { title: string; body: ReactNode };
@@ -27,7 +29,7 @@ export interface GeoServiceContent {
   reading: { title: string; links: { href: string; label: string }[] };
   final: { title: string; body: string; email: string };
   reviewed: { label: string; iso: string };
-  service: { name: string; description: string; areaServed: string };
+  service: { name: string; description: string; areaServed: string; type: string };
 }
 
 export const inlineLink =
@@ -35,7 +37,7 @@ export const inlineLink =
 
 const jsonLd = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
 
-export default function GeoServicePage({ content: c }: { content: GeoServiceContent }) {
+export default function ServicePage({ content: c }: { content: ServicePageContent }) {
   const inLanguage = c.locale;
 
   return (
@@ -142,6 +144,23 @@ export default function GeoServicePage({ content: c }: { content: GeoServiceCont
         </div>
       </section>
 
+      {c.extra?.map((x, i) => (
+        <section key={x.title} className={`${i % 2 === 0 ? "bg-surface-dark " : ""}py-20 md:py-28`}>
+          <div className="container-custom">
+            <h2 className="section-title">{x.title}</h2>
+            <p className="max-w-3xl text-[17px] leading-relaxed text-primary-300">{x.intro}</p>
+            <div className="mt-10 border-b border-surface-border">
+              {x.items.map((it) => (
+                <div key={it.title} className="grid gap-2 border-t border-surface-border py-6 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
+                  <h3 className="text-lg font-semibold text-white">{it.title}</h3>
+                  <p className="text-base leading-relaxed text-primary-300">{it.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
       <section className="bg-surface-dark py-20 md:py-28">
         <div className="container-custom">
           <h2 className="section-title">{c.fit.title}</h2>
@@ -238,7 +257,7 @@ export default function GeoServicePage({ content: c }: { content: GeoServiceCont
           description: c.service.description,
           provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
           areaServed: c.service.areaServed,
-          serviceType: "Generative Engine Optimization",
+          serviceType: c.service.type,
         })}
       />
       <script

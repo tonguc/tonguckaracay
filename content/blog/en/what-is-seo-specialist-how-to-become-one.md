@@ -27,7 +27,7 @@ When starting work, an SEO specialist first analyzes the site. While determining
 - Follow updates in the algorithm structures of search engine sites and apply this new algorithm structure to the websites being worked on.
 - Determine keywords that will support the site's prominence in search engines and analyze how the site should be moved to the top for these keywords.
 - Identify and edit erroneous codes in the site interface from an SEO perspective.
-- Work on backlinks, promotional articles, forum promotion, and link acquisition required by search engines.
+- Plan content and outreach that earns links from trusted sites. Google treats buying links for ranking purposes as [link spam](https://developers.google.com/search/docs/essentials/spam-policies).
 - Perform keyword research, internal linking, and optimization of existing content required for on-site SEO work.
 - Check competitor sites and evaluate the SEO work they do.
 - Manage SEO statistics using various web analytics tools like Google Analytics.
@@ -60,4 +60,4 @@ SEO, a rising star expertise area, is considered the golden bracelet of the digi
 - Backlink Risk Management
 - User Behavior Analysis with Google Analytics
 
-For professional SEO consulting, [get in touch](/en/contact).
+Hiring rather than training? See what my [freelance SEO consulting](/en/services/seo-consulting) covers and which questions to ask any consultant, or [get in touch](/en/contact).

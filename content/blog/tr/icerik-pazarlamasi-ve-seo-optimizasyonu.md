@@ -36,4 +36,4 @@ SEO ve içerik pazarlaması çalışmalarını birlikte sürdürenler her zaman 
 
 **İçeriklerde Video Kullanımı:** Video ile zenginleştirilen içeriklerin önemi her geçen gün artıyor. Bu nedenle içeriğinizi zenginleştirirken, görsel ya da grafikler yanında video kullanmaya özen gösterin.
 
-Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).
+İçerik planınızı arama verisine göre kurmak isterseniz [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakın ya da [iletişime geçin](/iletisim).
