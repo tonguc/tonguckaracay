@@ -1,5 +1,6 @@
 ---
 title: "Google Ads Campaign Optimization: Measurement and Experiments"
+seoTitle: "Google Ads Campaign Optimization: Measurement & Testing"
 slug: "google-ads-campaign-optimization-guide"
 description: "Optimize Google Ads with defined conversions, search-term evidence, controlled experiments and documented decisions."
 date: "2026-09-21"

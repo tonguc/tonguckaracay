@@ -1,5 +1,6 @@
 ---
 title: "Claude MCP ile Instagram İçerik Takvimi: Kontrollü Otomasyon Rehberi"
+seoTitle: "Claude MCP ile Instagram İçerik Takvimi Otomasyonu"
 slug: "claude-mcp-instagram-icerik-takvimi-otomasyonu"
 description: "Claude MCP ile Instagram içerik takvimi hazırlama, insan onayı, yayınlama sınırları, maliyet hesabı ve manuel-AI destekli pilot ölçümü."
 date: "2026-05-26"

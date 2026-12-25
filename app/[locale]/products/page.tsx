@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     canonical: "https://tonguckaracay.com/en/products",
     languages: { tr: "https://tonguckaracay.com/urunler", en: "https://tonguckaracay.com/en/products", "x-default": "https://tonguckaracay.com/en/products" },
   },
-  title: "Products | Tonguç Karaçay",
-  description: "Digital products I've built: personal finance, productivity, and business tools.",
+  title: "Finance OS and AuditPro: Offline Digital Tools",
+  description: "Track your budget, debt and net worth with Finance OS, or audit websites against 211 checks with AuditPro. Both run offline in your browser.",
   openGraph: {
     images: [ogImage.en],
-    title: "Products | Tonguç Karaçay",
-    description: "Digital products I've built: personal finance, productivity, and business tools.",
+    title: "Finance OS and AuditPro: Offline Digital Tools",
+    description: "Track your budget, debt and net worth with Finance OS, or audit websites against 211 checks with AuditPro. Both run offline in your browser.",
     type: "website",
   },
 };
@@ -55,7 +55,10 @@ export default function ProductsPage({ params: { locale } }: Props) {
             <span className="text-gradient">Products</span>
           </h1>
           <p className="text-lg md:text-xl text-primary-300 max-w-2xl leading-relaxed">
-            Alongside consulting, I build self-contained digital tools people actually use.
+            Alongside consulting, I build self-contained digital tools.
+          </p>
+          <p className="mt-4 text-primary-300 max-w-2xl leading-relaxed">
+            Finance OS is for tracking a personal budget, debt and net worth. AuditPro is a 211-point website audit toolkit for consultants and agencies. Both run offline in your browser, with nothing to install, and your data stays on your own device.
           </p>
         </div>
       </section>

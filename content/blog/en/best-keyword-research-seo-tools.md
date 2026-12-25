@@ -1,5 +1,5 @@
 ---
-title: "Best Keyword Research SEO Tools in 2026: Ahrefs, SEMrush & More"
+title: "Best Keyword Research SEO Tools: Ahrefs, SEMrush & More"
 slug: "best-keyword-research-seo-tools"
 description: "The best keyword research SEO tools compared: Ahrefs, SEMrush, Moz, Google Keyword Planner, and free alternatives. Find the right tool for your budget and goals."
 date: "2026-04-24"

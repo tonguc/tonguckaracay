@@ -1,5 +1,6 @@
 ---
 title: "Instagram Reels İçin Yapay Zeka ile Trend Analizi ve İçerik Planlama"
+seoTitle: "Instagram Reels Trend Analizi: Yapay Zeka ile Planlama"
 slug: "instagram-reels-yapay-zeka-trend-analizi-icerik-planlama"
 description: "Instagram Reels verisini kaynak göstererek analiz edin; trend adaylarını insan onayı ve kontrollü deneylerle içerik planına dönüştürün."
 date: "2026-09-20"

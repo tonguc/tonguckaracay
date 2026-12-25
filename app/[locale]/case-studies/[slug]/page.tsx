@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogImage } from "@/lib/og-image";
+import { pageTitle } from "@/lib/seo-title";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import CaseDetail from "@/components/cases/CaseDetail";
@@ -17,7 +18,7 @@ export function generateMetadata({ params: { locale, slug } }: Props): Metadata 
   if (!item || locale !== "en") return {};
   const tr = "https://tonguckaracay.com/projeler/" + slug;
   const en = "https://tonguckaracay.com/en/case-studies/" + slug;
-  const title = item.title["en"] + " | Tonguç Karaçay";
+  const title = pageTitle(item.title["en"]);
   return {
     title,
     description: item.summary["en"],

@@ -1,5 +1,6 @@
 ---
 title: "Claude MCP for Instagram Content Calendars: A Controlled Workflow"
+seoTitle: "Claude MCP for Instagram Content Calendars: A Workflow"
 slug: "automate-instagram-content-calendar-claude-mcp"
 description: "Build a controlled Claude MCP Instagram workflow with permission checks, human approval, cost accounting, and a manual-versus-assisted pilot."
 date: "2026-05-26"

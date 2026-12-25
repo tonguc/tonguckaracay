@@ -10,6 +10,8 @@ export interface FAQItem {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Yalnızca <title> etiketi için kısa başlık (≤60 karakter); H1 `title` olarak kalır. */
+  seoTitle?: string;
   description: string;
   date: string;
   updatedDate?: string;
@@ -49,6 +51,7 @@ export function getAllPosts(locale: 'tr' | 'en' = 'tr'): BlogPost[] {
       return {
         slug: data.slug || fileName.replace(/\.md$/, ''),
         title: data.title || '',
+        seoTitle: data.seoTitle,
         description: data.description || '',
         date: data.date || '',
         updatedDate: data.updatedDate,

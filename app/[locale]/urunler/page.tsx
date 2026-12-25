@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     canonical: "https://tonguckaracay.com/urunler",
     languages: { tr: "https://tonguckaracay.com/urunler", en: "https://tonguckaracay.com/en/products", "x-default": "https://tonguckaracay.com/en/products" },
   },
-  title: "Ürünler | Tonguç Karaçay",
-  description: "Geliştirdiğim dijital ürünler: kişisel finans, üretkenlik ve iş araçları.",
+  title: "Finance OS ve AuditPro: Çevrimdışı Dijital Araçlar",
+  description: "Finance OS ile bütçenizi, borçlarınızı ve net değerinizi takip edin; AuditPro ile web sitelerini 211 maddede analiz edin. İkisi de çevrimdışı çalışır.",
   openGraph: {
     images: [ogImage.tr],
-    title: "Ürünler | Tonguç Karaçay",
-    description: "Geliştirdiğim dijital ürünler: kişisel finans, üretkenlik ve iş araçları.",
+    title: "Finance OS ve AuditPro: Çevrimdışı Dijital Araçlar",
+    description: "Finance OS ile bütçenizi, borçlarınızı ve net değerinizi takip edin; AuditPro ile web sitelerini 211 maddede analiz edin. İkisi de çevrimdışı çalışır.",
     type: "website",
   },
 };
@@ -56,6 +56,9 @@ export default function ProductsPage({ params: { locale } }: Props) {
           </h1>
           <p className="text-lg md:text-xl text-primary-300 max-w-2xl leading-relaxed">
             Danışmanlık işimin yanı sıra geliştirdiğim, kendi kendine yeten dijital araçlar.
+          </p>
+          <p className="mt-4 text-primary-300 max-w-2xl leading-relaxed">
+            Finance OS kişisel bütçe, borç ve net değer takibi içindir. AuditPro ise web sitesi analizi yapan uzmanlar ve ajanslar için 211 maddelik bir kontrol aracıdır. İkisi de tarayıcınızda çevrimdışı çalışır; kurulum gerekmez, verileriniz kendi cihazınızda kalır.
           </p>
         </div>
       </section>

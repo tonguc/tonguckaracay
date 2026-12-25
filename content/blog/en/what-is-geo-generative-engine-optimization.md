@@ -1,5 +1,5 @@
 ---
-title: "What Is GEO and How to Do It? AI SEO Guide 2026"
+title: "What Is GEO and How to Do It? AI SEO Guide"
 slug: "what-is-geo-generative-engine-optimization"
 description: "What is GEO (Generative Engine Optimization) and how to implement it? Step-by-step GEO strategies to get cited in ChatGPT, Perplexity, and Google SGE responses."
 date: "2026-01-06"

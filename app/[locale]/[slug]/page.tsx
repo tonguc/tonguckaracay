@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, Hash } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts, getAllSlugs, getAllPosts } from '@/lib/blog-utils';
+import { pageTitle } from '@/lib/seo-title';
 import { slugMappingTrToEn, slugMappingEnToTr } from '@/lib/slug-mappings';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import FAQ from '@/components/FAQ';
@@ -75,7 +76,7 @@ export async function generateMetadata({ params: { locale, slug } }: Props): Pro
   languages['x-default'] = enSlug ? `${baseUrl}/en/${enSlug}` : canonicalUrl;
 
   return {
-    title: `${post.title} | Tonguç Karaçay`,
+    title: pageTitle(post.seoTitle || post.title),
     description: post.description,
     keywords: post.tags,
     openGraph: {

@@ -1,5 +1,6 @@
 ---
 title: "What Is an AI Agent in Digital Marketing? Permission and Measurement Guide"
+seoTitle: "What Is an AI Agent in Digital Marketing? A Practical Guide"
 slug: "what-is-ai-agent-digital-marketing-guide"
 description: "Deploy a digital-marketing AI agent with task boundaries, tool permissions, human approval, experiment design, and measured cost."
 date: "2026-04-11"

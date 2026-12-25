@@ -39,6 +39,12 @@
 | R-19 | P3 | Eski URL varyantlarının GSC'den düşmesini izle (kodda zaten 301 var) | analiz §7 | — | — | bekliyor | |
 | R-20 | P3 | Hatay SEO yerel sayfası — **önerim: açma** | — | Ubersuggest: "hatay seo" 10/ay · GSC 38 gösterim · doorway riski | Tonguç kararı | karar bekliyor | |
 | R-21 | izle | "ui designer nedir" 4 → 76'ya düştü (Ubersuggest, 29.10 → 26.11); R-02 sonrası tekrar bak | /ui-ux-designer-nedir-nasil-calisirlar | Ubersuggest | R-02 | bekliyor | |
+| R-22 | P2 | Title'lar ≤60 karakter: marka eki yalnızca sığarsa eklenir (`lib/seo-title.ts`); uzun başlıklarda isteğe bağlı `seoTitle` (H1 değişmez) | blog, AI projeleri, projeler, 7 statik sayfa | Ubersuggest site denetimi (Aralık 2026): 115 uzun title | — | hazır (branch `seo/teknik-duzeltmeler`, yayında değil) | 2026-12-25 |
+| R-23 | P2 | 6 yazının başlığından yıl çıkarıldı | 2 TR + 4 EN | Yıl yasağı (CLAUDE.md) | — | hazır (branch `seo/teknik-duzeltmeler`, yayında değil) | 2026-12-25 |
+| R-24 | P2 | Blog: "İşletmeler" filtresi `noindex, follow`; 2+ sayfalarda title/description'a sayfa numarası; AI Lab title'ı açıklayıcı | /blog?…, /en/blog?… | Ubersuggest site denetimi (Aralık 2026): 16 tekrar eden title, 14 tekrar eden description | — | hazır (branch `seo/teknik-duzeltmeler`, yayında değil) | 2026-12-25 |
+| R-25 | P2 | `/squad` ve Finance OS demosu `noindex`; `/squad` artık ana sayfaya canonical vermiyor | /squad, /en/squad, /demos/finance-os/index.html | canlı kontrol | — | hazır (branch `seo/teknik-duzeltmeler`, yayında değil) | 2026-12-25 |
+| R-26 | P3 | Ürün listesi: açıklayıcı title/description + kısa giriş; ürün listesi ve Finance OS sayfaları sitemap'te | /urunler, /en/products, …/finance-os | Ubersuggest site denetimi (Aralık 2026) + sitemap kontrolü | — | hazır (branch `seo/teknik-duzeltmeler`, yayında değil) | 2026-12-25 |
+| R-27 | P1 | Kaynak tarihlerini doğrula: Ocak 2026 tarihli yazılar Mayıs–Aralık 2026 tarihli kaynak ve istatistik gösteriyor. Kaynaklara bakmadan tarih değiştirme | /en/how-to-get-cited-in-chatgpt, /en/what-is-geo-generative-engine-optimization, /geo-nedir-nasil-yapilir | repo incelemesi, 2026-12-25 | R-03, R-06 ile birlikte | bekliyor | |
 
 ## Tamamlananlar
 

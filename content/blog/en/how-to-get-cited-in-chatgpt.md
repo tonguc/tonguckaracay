@@ -1,5 +1,5 @@
 ---
-title: "ChatGPT GEO: How to Get Cited in AI Search (2026 Guide)"
+title: "ChatGPT GEO: How to Get Cited in AI Search"
 slug: "how-to-get-cited-in-chatgpt"
 description: "How to get visible in ChatGPT? ChatGPT GEO strategies, LLM optimization, and step-by-step guide to getting cited in AI search responses."
 date: "2026-01-11"

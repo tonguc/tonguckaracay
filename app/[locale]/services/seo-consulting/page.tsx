@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight, CheckCircle2, Search, Globe, Link2, BarChart3, FileText, Zap, TrendingUp, Clock, Users, Shield, Target, Layers, AlertTriangle, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "SEO Consultant Services | Freelance SEO Expert | Tonguç Karaçay",
+  title: "SEO Consultant Services | Freelance SEO Expert",
   description: "SEO consulting for e-commerce and service businesses: technical SEO, content and GEO for lasting traffic from Google and AI search. Get a free SEO pre-audit.",
   keywords: ["SEO consulting", "SEO services", "search engine optimization", "technical SEO", "content strategy", "link building", "Google ranking", "organic traffic"],
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.en],
-    title: "SEO Consultant Services | Freelance SEO Expert | Tonguç Karaçay",
+    title: "SEO Consultant Services | Freelance SEO Expert",
     description: "SEO consulting for e-commerce and service businesses: technical SEO, content and GEO for lasting traffic from Google and AI search. Get a free SEO pre-audit.",
     type: "website",
     url: "https://tonguckaracay.com/en/services/seo-consulting",

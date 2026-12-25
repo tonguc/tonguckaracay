@@ -1,5 +1,6 @@
 ---
 title: "Küçük E-Ticaret Siteleri İçin Ücretsiz ve Türkçe Yapay Zeka Araçları"
+seoTitle: "E-Ticaret İçin Ücretsiz ve Türkçe Yapay Zeka Araçları"
 slug: "ucretsiz-turkce-yapay-zeka-araclari-e-ticaret"
 description: "Küçük e-ticaret siteniz için ücretsiz planı olan, Türkçe çalışan yapay zeka araçları: içerik, SEO, görsel ve müşteri hizmetleri için kullanım rehberi."
 date: "2026-04-14"
