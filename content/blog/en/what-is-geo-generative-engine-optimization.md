@@ -254,7 +254,7 @@ GEO builds on SEO. Make the page easy to reach and clearly relevant first, then 
 
 ---
 
-For GEO consulting and AI-focused digital marketing strategies, [get in touch](/en/contact).
+If you want help with the measurement and the fixes, see my [GEO services](/en/services/geo-optimization) or [get in touch](/en/contact).
 
 **Sources:**
 - [Aggarwal et al., GEO: Generative Engine Optimization (2023, revised 2024)](https://arxiv.org/abs/2311.09735)

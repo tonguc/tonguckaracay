@@ -241,4 +241,4 @@ Bu kalıbı yalnızca kaynağı gerçekten doğruladığınız ve cümlede belir
 7. Yayından önce bir insan editörden geçirin.
 8. Sabit bir sorgu listesiyle AI platformlarında görünürlüğü düzenli kaydedin.
 
-Yapay zeka SEO'su, klasik SEO'nun yerine geçmez; onu netlik, yapı ve doğrulanabilirlik açısından bir adım ileri taşır. Kendi sitenizde bu yapıyı kurmak veya içerik stratejinizi gözden geçirmek isterseniz [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.
+Yapay zeka SEO'su, klasik SEO'nun yerine geçmez; onu netlik, yapı ve doğrulanabilirlik açısından bir adım ileri taşır. Bu işi bir uzmanla yürütmek isterseniz [yapay zeka SEO hizmetinin](/hizmetler/geo-optimizasyonu) kapsamına ve sürecine bakın ya da [iletişim](/iletisim) sayfasından bana ulaşın.
