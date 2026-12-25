@@ -1,66 +1,60 @@
 ---
 title: "GEO Nedir ve Nasıl Yapılır? Yapay Zeka SEO Rehberi"
 slug: "geo-nedir-nasil-yapilir"
-description: "GEO (Generative Engine Optimization) nedir, nasıl yapılır? ChatGPT, Perplexity ve Google SGE'de görünür olmak için adım adım GEO stratejileri ve rehber."
+description: "GEO (Generative Engine Optimization) nedir, SEO'dan farkı ne? Yapay zeka yanıtlarında kaynak gösterilmek için kanıtı olan adımları örneklerle öğrenin."
 date: "2026-01-06"
 category: "SEO"
 tags: ["GEO", "Generative Engine Optimization", "AI SEO", "ChatGPT", "Perplexity", "SGE", "Yapay Zeka", "LLM Optimizasyonu"]
-readTime: "15 dk"
+readTime: "8 dk"
 image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "what-is-geo-generative-engine-optimization"
 faq:
   - question: "GEO nedir?"
     answer: "GEO (Generative Engine Optimization), yapay zeka destekli arama motorlarında içeriğinizin görünür olmasını ve kaynak olarak alıntılanmasını sağlayan optimizasyon sürecidir. ChatGPT, Perplexity, Google Gemini ve Claude gibi LLM tabanlı platformlarda markanızın referans gösterilmesini hedefler."
   - question: "GEO, SEO'nun yerini mi alacak?"
-    answer: "Hayır. GEO, SEO'yu tamamlayan yeni bir katmandır. Güçlü SEO temeli olan siteler, GEO'da da avantajlıdır. Her iki stratejiyi birlikte uygulamak en iyi sonuçları verir."
+    answer: "Hayır. GEO, SEO'yu tamamlayan yeni bir katmandır. Güçlü SEO temeli olan siteler, GEO'da da avantajlıdır. İkisini tek bir plan içinde yürütün."
   - question: "GEO nasıl yapılır?"
-    answer: "GEO için içerik yapısını optimize edin, semantik bütünlük sağlayın, istatistik ve veri ekleyin, güvenilir kaynaklara atıf yapın, E-E-A-T sinyallerini güçlendirin, Schema markup uygulayın ve içeriği güncel tutun."
+    answer: "GEO için içerik yapısını optimize edin, semantik bütünlük sağlayın, istatistik ve veri ekleyin, güvenilir kaynaklara atıf yapın, gerçek uzmanlığınızı gösterin ve içeriği doğru ve güncel tutun."
   - question: "ChatGPT içeriğimi nasıl bulacak?"
-    answer: "ChatGPT ve diğer LLM'ler, web tarama (crawling) yaparak içerik toplar. Sitenizin teknik olarak erişilebilir olması, içeriğinizin kaliteli ve güvenilir olması, yapılandırılmış veri kullanmanız şansınızı artırır."
+    answer: "ChatGPT ve diğer LLM'ler, web tarama (crawling) yaparak içerik toplar. ChatGPT araması için OAI-SearchBot'un sitenizi taramasına izin verin. Erişilebilen ve soruyu net cevaplayan bir sayfanın kaynak gösterilme olasılığı daha yüksektir, ama bunu kimse garanti edemez."
   - question: "GEO ne kadar sürede sonuç verir?"
-    answer: "GEO, SEO gibi uzun vadeli bir stratejidir. AI motorlarının içeriğinizi indekslemesi ve güvenilir kaynak olarak değerlendirmesi zaman alır. Genellikle 3-6 ay içinde ilk sonuçlar görülmeye başlar."
+    answer: "Bunun için açıklanmış bir süre yok. Sayfanın ne zaman tarandığı, sorunun ne kadar rekabetçi olduğu ve sitenizin tanınırlığı sonucu etkiler. Değişimi görmek için aynı soruları her ay deneyin."
 ---
 
 GEO (Generative Engine Optimization), yapay zeka destekli arama motorlarında içeriğinizin görünür olmasını ve kaynak olarak alıntılanmasını sağlayan optimizasyon sürecidir. ChatGPT, Perplexity, Google Gemini ve Claude gibi LLM tabanlı platformlarda markanızın referans gösterilmesi için uygulanan stratejilerin tümünü kapsar.
 
 Bu rehberde GEO'nun ne olduğunu, neden önemli olduğunu ve adım adım nasıl uygulanacağını öğreneceksiniz.
 
+*26 Aralık 2026'da gözden geçirildi. Rakamlar kaynağından kontrol edildi, doğrulanamayanlar çıkarıldı.*
+
 ## GEO Nedir?
 
-GEO (Generative Engine Optimization), Türkçe'de "Üretken Motor Optimizasyonu" olarak adlandırılır. Princeton Üniversitesi araştırmacıları tarafından 2023 yılında akademik bir makaleyle tanıtılan bu kavram, yapay zeka çağında dijital pazarlamanın yeni sınırını temsil ediyor.
+GEO (Generative Engine Optimization), Türkçe'de "Üretken Motor Optimizasyonu" olarak adlandırılır. Kavram, 2023'te Aggarwal ve arkadaşlarının [akademik makalesiyle](https://arxiv.org/abs/2311.09735) tanıtıldı.
 
-Geleneksel SEO, Google ve Bing gibi arama motorlarında sıralama elde etmeye odaklanır. GEO ise ChatGPT, Perplexity, Google SGE (Search Generative Experience) ve Claude gibi yapay zeka platformlarında içeriğinizin güvenilir kaynak olarak gösterilmesini hedefler.
+Geleneksel SEO, Google ve Bing gibi arama motorlarında sıralama elde etmeye odaklanır. GEO ise ChatGPT, Perplexity, Google AI Overviews ve Claude gibi yapay zeka platformlarında içeriğinizin güvenilir kaynak olarak gösterilmesini hedefler.
 
 Basitçe ifade etmek gerekirse: SEO "mavi linklerde üst sırada çıkmak" iken, GEO "yapay zekanın cevabının kaynağı olmak"tır.
 
-## GEO Neden Bu Kadar Önemli?
+## GEO Neden Önemli?
 
-Yapay zeka arama motorları, kullanıcıların bilgiye erişim şeklini kökten değiştiriyor. İşte dikkat çekici veriler:
+Kullanıcılar birçok sorunun cevabını artık bir siteye girmeden alıyor. Bu yüzden cevabın kaynağı olmak başlı başına değer taşıyor.
 
-**Kullanım istatistikleri:**
-- ChatGPT, 2024 sonunda 800 milyon aktif kullanıcıya ulaştı (6 ayda 2 katına çıktı)
-- Perplexity AI, Mayıs 2026'te 153 milyon web ziyareti aldı (yıllık %191.9 büyüme)
-- 2026'in ilk yarısında AI kaynaklı web trafiği %527 arttı
-- Profesyonellerin %43'ü iş için ChatGPT kullanıyor
+- OpenAI, 31 Temmuz 2026'da ürünlerinin toplamda [1 milyardan fazla aktif kullanıcıya](https://www.freemalaysiatoday.com/category/business/2026/08/01/openai-says-has-more-than-1-billion-active-users) ulaştığını açıkladı.
+- Bain & Company'nin 2025 araştırmasına göre tüketicilerin yaklaşık [%80'i, aramalarının en az %40'ında tıklama gerektirmeyen sonuçlarla](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/) yetiniyor. Şirket, bunun organik trafiği %15–25 azalttığını tahmin ediyor.
 
-**Ekonomik değer:**
-- GEO pazarı 2024'te 886 milyon dolar değerindeydi
-- 2031'de 7.3 milyar dolara ulaşması bekleniyor (%34 CAGR)
-- Ortalama bir LLM arama ziyaretçisi, geleneksel organik arama ziyaretçisinden 4.4 kat daha değerli
+Bu rakamlar Türkiye'ye özel değildir. GEO'nun kaybedilen trafiği geri getireceğini de kanıtlamaz; ikisini ayrı ayrı ölçün.
 
-**Zero-click eğilimi:**
-Bain & Company raporuna göre, tüketicilerin %80'i aramalarının en az %40'ında sıfır tıklama sonuçlarına güveniyor. Bu durum organik trafiği %15-25 oranında azaltıyor. Yapay zekanın cevabının kaynağı olmak, bu kayıpları telafi etmenin en etkili yolu.
+## SGE Nedir? Google AI Overviews ile Farkı Ne?
 
-## SGE Nedir? Google'ın Yapay Zeka Araması
+SGE (Search Generative Experience), Google'ın yapay zeka yanıtlarını denediği dönemde kullandığı addır. Özelliğin bugünkü adı AI Overviews'tur. Google ayrıca sohbet biçiminde çalışan AI Mode'u da sunuyor.
 
-SGE (Search Generative Experience), Google'ın arama sonuç sayfasına eklediği yapay zeka destekli özet yanıtlardır. Türkiye'de "AI Overviews" olarak da bilinen bu özellik, birden fazla kaynaktan bilgi derleyerek kullanıcıya doğrudan cevap sunar.
+Bu alanlarda görünmek için özel bir kod gerekmez. [Google'ın üretken yapay zeka rehberine](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) göre:
 
-**SGE'nin özellikleri:**
-- Mobil cihazlarda sorguların %81'inde aktif
-- Google AI Overviews'taki alıntıların %9.5'i, SERP'te 11-100 arasında sıralanan sayfalardan geliyor
-- %14.4'ü ise ilk 100'ün dışındaki sayfalardan alıntılanıyor
-
-Bu istatistikler şunu gösteriyor: Klasik SEO'da üst sıralarda olmasanız bile, GEO uyumlu içerikle AI özetlerinde yer alabilirsiniz.
+- Sayfa dizine eklenmiş olmalı ve arama sonuçlarında snippet ile gösterilebilmeli.
+- Site, Search Console'daki üretken yapay zeka ayarında hariç tutulmamış olmalı (varsayılan: dahil).
+- llms.txt gibi yeni dosyalar oluşturmanız gerekmez.
+- İçeriği küçük parçalara bölmeniz gerekmez.
+- Yapılandırılmış veri zorunlu değildir.
 
 ## SEO ve GEO Arasındaki Farklar
 
@@ -69,15 +63,15 @@ Bu istatistikler şunu gösteriyor: Klasik SEO'da üst sıralarda olmasanız bil
 | **Hedef** | SERP'te üst sıralama | AI yanıtlarında kaynak gösterilme |
 | **Çıktı** | Mavi link listesi | Sentezlenmiş cevap |
 | **Başarı metriği** | Sıralama pozisyonu, CTR | Alıntı oranı, atıf sayısı |
-| **Odak noktası** | Anahtar kelime yoğunluğu | Semantik bütünlük, bağlamsal netlik |
-| **İçerik yapısı** | Meta tag optimizasyonu | Yapılandırılmış veri, Q&A formatı |
-| **Platform** | Google, Bing | ChatGPT, Perplexity, Gemini, Claude, SGE |
+| **Odak noktası** | Arama niyetini karşılamak | Soruyu kanıtla ve net biçimde cevaplamak |
+| **İçerik yapısı** | Başlıklar, iç bağlantılar | Tek başına anlaşılan doğrudan cevaplar |
+| **Platform** | Google, Bing | ChatGPT, Perplexity, Gemini, Claude, AI Overviews |
 
 **Önemli not:** GEO, SEO'nun rakibi değil tamamlayıcısıdır. Güçlü bir SEO temeli, GEO için de iyi bir başlangıç noktasıdır. Her iki strateji de modern dijital pazarlamada birlikte kullanılmalıdır.
 
 ## GEO Nasıl Çalışır?
 
-Yapay zeka arama motorları, RAG (Retrieval-Augmented Generation) mimarisi kullanır. Bu sistemlerin çalışma prensibi şöyledir:
+Birçok yapay zeka arama motoru, RAG (Retrieval-Augmented Generation) adı verilen bir yöntem kullanır. Basitleştirilmiş hali şöyledir:
 
 1. **Tarama ve indeksleme:** Web'den içerik toplar
 2. **Vektörleştirme:** İçeriği vektör uzayına dönüştürür (embedding)
@@ -85,15 +79,15 @@ Yapay zeka arama motorları, RAG (Retrieval-Augmented Generation) mimarisi kulla
 4. **Sentezleme:** Bilgileri birleştirerek tutarlı bir cevap oluşturur
 5. **Atıf:** Kullandığı kaynaklara referans verir
 
-GEO'nun amacı, içeriğinizi bu süreçte AI'ın güvenilir kaynak olarak seçeceği şekilde optimize etmektir. Princeton araştırmasına göre, doğru GEO stratejileri görünürlüğü %40'a kadar artırabilir.
+GEO'nun amacı, içeriğinizi bu süreçte AI'ın güvenilir kaynak olarak seçeceği şekilde optimize etmektir. GEO'yu tanıtan makale, görünürlükte %40'a varan artış bildirdi. [45 çalışmayı inceleyen 2026 tarihli bir derleme](https://arxiv.org/abs/2607.14035) ise önemli bir sınır koyuyor: Bu kazanç, sistemin zaten bulduğu sayfalar için geçerli; aynı düzenlemelerin sayfanın bulunmasını sağladığı kanıtlanmış değil.
 
 ## GEO Nasıl Yapılır? Adım Adım Rehber
 
 ### Adım 1: İçerik Yapısını Optimize Edin
 
-Yapay zeka motorları, net ve hiyerarşik yapılandırılmış içerikleri tercih eder.
+Net bir yapı, okurun cevabı bulmasını kolaylaştırır. Tek başına kaynak gösterilme sağladığı kanıtlanmış değildir.
 
-**Ters piramit kuralı:** En önemli bilgiyi başa koyun. İlk 40-60 kelimede soruya doğrudan cevap verin.
+**Ters piramit kuralı:** En önemli bilgiyi başa koyun. Soruya ilk cümlelerde doğrudan cevap verin.
 
 ```
 ✅ Doğru:
@@ -109,7 +103,7 @@ teknolojileri hızla gelişti. Bu gelişmeler arama motorlarını da etkiledi...
 
 **Başlık hiyerarşisi:** H1 > H2 > H3 yapısını doğru kullanın. Her başlık, altındaki içeriği net şekilde tanımlamalı.
 
-**Soru-cevap formatı:** "X nedir?", "Y nasıl yapılır?", "Z'nin avantajları nelerdir?" gibi başlıklar, AI'ın bilgiyi doğrudan çekmesini kolaylaştırır.
+**Soru-cevap formatı:** "X nedir?", "Y nasıl yapılır?", "Z'nin avantajları nelerdir?" gibi başlıklar, okura bölümün neyi cevapladığını açıkça gösterir.
 
 ### Adım 2: Semantik Bütünlük Sağlayın
 
@@ -127,33 +121,31 @@ Yapay zeka motorları, anahtar kelime eşleşmesinin ötesinde anlam bağlamın�
 
 **Doğal dil kullanın:** Anahtar kelime doldurmak yerine, konuyu bir uzmana anlatır gibi yazın.
 
-### Adım 3: İstatistik ve Veri Ekleyin
+### Adım 3: Gereken Yerde Kanıt Ekleyin
 
-Princeton araştırmasına göre "Statistics Addition" en etkili GEO stratejilerinden biri. AI motorları, veri destekli içeriği daha güvenilir bulur.
-
-**Uygulama kuralı:** Her 150-200 kelimede en az bir istatistik veya somut veri ekleyin.
+GEO'yu tanıtan makalede kaynak, alıntı ve istatistik eklemek, görünürlük ölçülerinden birinde %30–40 artış sağladı. Rakamı okurun karar vermesine yardım ediyorsa kullanın ve nereden geldiğini gösterin.
 
 ```
-❌ "E-ticaret hızla büyüyor."
-✅ "E-ticaret pazarı 2024'te %15 büyüyerek 6.3 trilyon dolara ulaştı."
-
-❌ "ChatGPT çok popüler."
-✅ "ChatGPT, 2024 sonunda 800 milyon aktif kullanıcıya ulaştı."
+❌ "İnsanlar artık arama sonuçlarına tıklamıyor."
+✅ "Bain & Company'nin 2025 araştırmasına göre tüketicilerin yaklaşık %80'i, aramalarının
+   en az %40'ında tıklama gerektirmeyen sonuçlarla yetiniyor."
 ```
+
+"Her 150 kelimede bir istatistik" gibi kanıtlanmış bir kural yoktur.
 
 ### Adım 4: Güvenilir Kaynaklara Atıf Yapın
 
-AI motorları, doğrulanabilir bilgileri tercih eder. "Cite Sources" stratejisi, alıntı oranını %30-40 artırabilir.
+Okur, önemli her iddiayı kontrol edebilmeli. Bilgiyi aktaran habere değil, asıl araştırmaya veya resmi sayfaya bağlantı verin.
 
 **Kaynak gösterme kuralları:**
-- Akademik araştırmalara referans verin
-- Sektör raporlarını (McKinsey, Gartner, Statista) kullanın
-- Resmi kurumların verilerini dahil edin
-- Uzman görüşlerini alıntılayın
+- Türkiye verisi için TÜİK gibi resmi kurumlara öncelik verin
+- Kaynağın adını ve yılını cümlenin içinde yazın
+- Küçük örneklem veya tek sektör gibi sınırları belirtin
+- Kaynağını bulamadığınız rakamı kullanmayın
 
 ### Adım 5: E-E-A-T Sinyallerini Güçlendirin
 
-Google'ın içerik kalitesini değerlendirirken kullandığı E-E-A-T prensibi, GEO için de kritik öneme sahiptir:
+E-E-A-T, Google'ın içerik kalitesi yönergelerinden gelir. İnsanların güvenmesini istediğiniz her sayfa için iyi bir kontrol listesidir:
 
 **Experience (Deneyim):** Konuyla ilgili pratik deneyiminizi paylaşın. Vaka çalışmaları, gerçek örnekler ekleyin.
 
@@ -163,87 +155,69 @@ Google'ın içerik kalitesini değerlendirirken kullandığı E-E-A-T prensibi, 
 
 **Trustworthiness (Güvenilirlik):** Şeffaf ve doğrulanabilir bilgi verin. Kaynaklarınızı gösterin, tarih ekleyin, güncellemeleri belirtin.
 
-### Adım 6: Schema Markup Uygulayın
+### Adım 6: Schema Markup'ı Doğru Kullanın
 
-Yapılandırılmış veri, AI'ın içeriğinizi daha iyi anlamasını sağlar. Temel schema türleri:
+Schema markup, sayfayı arama motorlarına tanıtan yapılandırılmış veridir. Sayfada görünen içerikle uyuşuyorsa faydalıdır, ama yapay zeka yanıtlarında kaynak gösterilmenin kanıtlanmış bir yolu değildir. [Yaklaşık 2 milyon alıntıyı inceleyen 2026 tarihli bir çalışmada](https://arxiv.org/abs/2609.35077) SSS blokları ve yapılandırılmış verinin, siteler arası farklar hesaba katılınca güvenilir bir etkisi görülmedi.
 
-**Article Schema:**
+Bir makalede yazarı ve gerçek yayın tarihini belirtin:
+
 ```json
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "GEO Nedir ve Nasıl Yapılır?",
+  "headline": "Yazınızın başlığı",
   "author": {
     "@type": "Person",
-    "name": "Tonguç Karaçay"
+    "name": "Yazarın adı"
   },
-  "datePublished": "2026-01-11",
-  "dateModified": "2026-01-11"
+  "datePublished": "YYYY-AA-GG"
 }
 ```
 
-**FAQ Schema:** Sıkça sorulan sorular bölümü için mutlaka FAQ schema ekleyin. Bu, AI'ın Q&A formatındaki bilgileri doğrudan çekmesini kolaylaştırır.
-
-**HowTo Schema:** "Nasıl yapılır?" içerikleri için adım adım talimatları işaretleyin.
-
 ### Adım 7: İçeriği Güncel Tutun
 
-Yapay zeka motorları, özellikle Perplexity, güncelliğe büyük önem verir.
+Güncellik etkili olabilir. OpenAI, ChatGPT'nin [bilginin ne kadar güncel olduğuna](https://help.openai.com/en/articles/9237897-chatgpt-search) baktığını söylüyor. Ahrefs'e göre yapay zeka asistanlarının kaynak gösterdiği sayfalar, organik sonuçlardakilerden [ortalama %25,7 daha yeni](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/). Google AI Overviews bunun istisnasıydı.
 
 **Güncelleme stratejisi:**
-- Her 3-6 ayda içeriği gözden geçirin
-- Yeni istatistikler ekleyin
-- Değişen bilgileri düzeltin
-- "Son güncelleme" tarihini belirtin
+- Fiyat, mevzuat ve yazılım anlatan sayfaları daha sık kontrol edin
+- Değişen bilgileri ve kırık kaynakları düzeltin
+- Gözden geçirme tarihini gösterin
+- İçerik değişmediyse tarihi değiştirmeyin
 
-## Platform Bazlı GEO Stratejileri
+## Her Yapay Zeka Platformu İçin Ayrı Strateji Gerekir mi?
 
-Her AI platformunun farklı öncelikleri var. Platform bazlı optimizasyon için:
+Çoğu zaman hayır. Erişilebilir, konuyla ilgili ve net sayfalar hepsinin ortak temelidir. Resmi belgelerin desteklediği farklar daha çok erişimle ilgilidir:
 
 ### ChatGPT İçin GEO
 
-ChatGPT, ansiklopedik ve yapılandırılmış içeriği tercih eder.
+robots.txt dosyanızda **OAI-SearchBot**'a izin verin. OpenAI, bu tarayıcıyı engelleyen sitelerin [ChatGPT arama yanıtlarında gösterilmeyeceğini](https://developers.openai.com/api/docs/bots) belirtiyor. GPTBot ise model eğitimi için ayrı bir tarayıcıdır. Tüm adımlar için [ChatGPT GEO rehberini](/chatgpt-geo-nasil-yapilir) okuyun.
 
-- Wikipedia tarzı net tanımlar kullanın
-- Faktüel sorularda kaynak gösterin (ChatGPT, Wikipedia'yı %47.9 oranında alıntılıyor)
-- Uzun, kapsamlı içerikler oluşturun
-- Doğal dil ve akıcı anlatım kullanın
+### Google AI Overviews İçin GEO
 
-### Perplexity AI İçin GEO
+Bilinen SEO kurallarını uygulayın. Sayfanın dizinde olduğunu ve yanlışlıkla noindex ya da nosnippet kuralı almadığını kontrol edin.
 
-Perplexity, güncellik ve topluluk doğrulamasına önem verir.
+### Perplexity ve Diğerleri İçin GEO
 
-- İçeriği sık güncelleyin
-- Gerçek zamanlı veri ve trendleri dahil edin
-- Tartışmalı konularda farklı görüşleri sunun
-- Kaynak çeşitliliği sağlayın
-
-### Google AI Overviews (SGE) İçin GEO
-
-Google SGE, mevcut SEO sinyallerini de değerlendirir.
-
-- Klasik SEO temellerini ihmal etmeyin
-- Featured snippet formatında içerik hazırlayın
-- Yerel SEO'yu güçlendirin (yerel sorgular için)
-- Mobil uyumluluğu optimize edin
+Arama tarayıcısının engellenmediğini kontrol edin, sonra kendi sorularınızı orada deneyin. Yapay zeka araçları aynı soruda çoğu zaman farklı kaynaklar gösterir; birindeki sonuç diğeri için pek bilgi vermez.
 
 ## GEO Kontrol Listesi
 
 İçerik oluşturmadan önce bu listeyi kontrol edin:
 
 **Yapı:**
-- [ ] İlk 40-60 kelimede doğrudan cevap var mı?
+- [ ] İlk cümlelerde doğrudan cevap var mı?
 - [ ] H1 > H2 > H3 hiyerarşisi doğru mu?
 - [ ] Soru-cevap formatı kullanıldı mı?
 
 **İçerik kalitesi:**
-- [ ] Her 150-200 kelimede istatistik var mı?
-- [ ] Güvenilir kaynaklara atıf yapıldı mı?
-- [ ] Uzman alıntıları eklendi mi?
+- [ ] Her rakamın kaynağı gösterildi mi?
+- [ ] Başka sayfalarda olmayan bir bilgi var mı?
 - [ ] Semantik ilişkili kavramlar dahil edildi mi?
 
 **Teknik:**
-- [ ] Schema markup uygulandı mı?
+- [ ] Yapay zeka arama tarayıcılarına izin verildi mi?
+- [ ] Sayfa dizinde mi ve snippet gösterebiliyor mu?
+- [ ] Schema markup görünen içerikle uyuşuyor mu?
 - [ ] Sayfa hızı optimize mi?
 - [ ] Mobil uyumluluk sağlandı mı?
 
@@ -268,25 +242,23 @@ Bu kavramların hepsi birbiriyle ilişkili ve çoğu zaman birbirinin yerine kul
 
 ## Sonuç
 
-GEO, dijital pazarlamanın geleceğini şekillendiren kritik bir stratejidir. Yapay zeka arama motorlarının yükselişiyle birlikte, içeriklerinizi hem SEO hem de GEO için optimize etmek artık bir zorunluluk haline geliyor.
+GEO, SEO'nun üzerine kurulur. Önce sayfayı erişilebilir ve konuyla ilgili hale getirin, sonra yapay zekaya onu kaynak göstermesi için bir neden verin.
 
 **Temel prensipler:**
-- Doğrudan cevaplar sunun (ilk 40-60 kelime)
-- İstatistiklerle destekleyin (her 150-200 kelime)
-- Güvenilir kaynaklara atıf yapın
-- Semantik bütünlük sağlayın
-- Yapısal veri (schema) kullanın
-- E-E-A-T sinyallerini güçlendirin
-
-Bu stratejileri uygulayarak yapay zeka çağında görünürlüğünüzü koruyabilir ve rakiplerinizin önüne geçebilirsiniz.
+- Arama tarayıcılarının sayfalarınıza ulaşmasına izin verin
+- Her sayfada tek bir soruyu net cevaplayın
+- Önemli iddiaların kaynağını gösterin
+- Yalnızca sizin sunabileceğiniz bir bilgi yayınlayın
+- Yanıtlar değiştiği için düzenli ölçüm yapın
 
 ---
 
 GEO danışmanlığı ve yapay zeka odaklı dijital pazarlama stratejileri için [iletişime geçin](/iletisim).
 
 **Kaynaklar:**
-- Princeton University GEO Research, Aggarwal et al. (2023)
-- ACM SIGKDD Conference on Knowledge Discovery and Data Mining (2024)
-- Previsible AI Traffic Report (2026)
-- Bain & Company Zero-Click Research (2026)
-- Valuates Reports GEO Market Analysis (2024)
+- [Aggarwal ve ark., GEO: Generative Engine Optimization (2023, 2024'te güncellendi)](https://arxiv.org/abs/2311.09735)
+- [Martinez, Optimizing Visibility in Generative Engines (2026)](https://arxiv.org/abs/2607.14035)
+- [Moore ve Dunne, What Drives Citations in Production Large Language Models? (2026)](https://arxiv.org/abs/2609.35077)
+- [Google Search Central, yapay zeka optimizasyon rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [OpenAI, tarayıcı belgeleri](https://developers.openai.com/api/docs/bots)
+- [Bain & Company, tıklamasız arama araştırması](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/)

@@ -1,66 +1,60 @@
 ---
 title: "What Is GEO and How to Do It? AI SEO Guide"
 slug: "what-is-geo-generative-engine-optimization"
-description: "What is GEO (Generative Engine Optimization) and how to implement it? Step-by-step GEO strategies to get cited in ChatGPT, Perplexity, and Google SGE responses."
+description: "What is GEO (Generative Engine Optimization)? Learn how it differs from SEO, which steps have evidence behind them, and how to apply them to your own site."
 date: "2026-01-06"
 category: "SEO"
 tags: ["GEO", "Generative Engine Optimization", "AI SEO", "ChatGPT", "Perplexity", "SGE", "Artificial Intelligence", "LLM Optimization"]
-readTime: "15 min"
+readTime: "8 min"
 image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "geo-nedir-nasil-yapilir"
 faq:
   - question: "What is GEO?"
     answer: "GEO (Generative Engine Optimization) is the practice of optimizing your content to be visible and cited as a source in AI-powered search engines like ChatGPT, Perplexity, Google Gemini, and Claude."
   - question: "Will GEO replace SEO?"
-    answer: "No. GEO is a new layer that complements SEO. Sites with strong SEO foundations also have advantages in GEO. Applying both strategies together yields the best results."
+    answer: "No. GEO is a new layer that complements SEO. Sites with strong SEO foundations also have advantages in GEO. Plan them together, not as rivals."
   - question: "How to do GEO?"
-    answer: "To implement GEO, optimize content structure, ensure semantic coherence, add statistics and data, cite credible sources, strengthen E-E-A-T signals, implement Schema markup, and keep content fresh."
+    answer: "To implement GEO, optimize content structure, ensure semantic coherence, add statistics and data, cite credible sources, show real expertise, and keep content accurate and up to date."
   - question: "How will ChatGPT find my content?"
-    answer: "ChatGPT and other LLMs collect content through web crawling. Having your site technically accessible, your content high-quality and trustworthy, and using structured data increases your chances of being cited."
+    answer: "ChatGPT and other LLMs collect content through web crawling. For ChatGPT search, allow OAI-SearchBot to crawl your site. An accessible page that clearly answers the question has a better chance of being cited, but no one can guarantee it."
   - question: "How long does GEO take to show results?"
-    answer: "GEO, like SEO, is a long-term strategy. It takes time for AI engines to index your content and evaluate it as a trusted source. Generally, initial results appear within 3-6 months."
+    answer: "There is no published timeline. It depends on when the page is crawled, how competitive the question is and how well known your site is. Test the same questions every month to see whether anything changes."
 ---
 
 GEO (Generative Engine Optimization) is the practice of optimizing your content to be visible and cited as a source in AI-powered search engines. It encompasses all strategies for getting your brand referenced in LLM-based platforms like ChatGPT, Perplexity, Google Gemini, and Claude.
 
 In this guide, you'll learn what GEO is, why it matters, and how to implement it step by step.
 
+*Reviewed December 26, 2026. Figures were checked against their sources, and those we could not confirm were removed.*
+
 ## What Is GEO?
 
-GEO (Generative Engine Optimization) was introduced by Princeton University researchers in a 2023 academic paper. This concept represents the new frontier of digital marketing in the AI era.
+GEO (Generative Engine Optimization) was introduced in a [2023 academic paper](https://arxiv.org/abs/2311.09735) by Aggarwal et al.
 
-Traditional SEO focuses on ranking in search engines like Google and Bing. GEO, on the other hand, aims to get your content cited as a trusted source in AI platforms like ChatGPT, Perplexity, Google SGE (Search Generative Experience), and Claude.
+Traditional SEO focuses on ranking in search engines like Google and Bing. GEO, on the other hand, aims to get your content cited as a trusted source in AI platforms like ChatGPT, Perplexity, Google AI Overviews, and Claude.
 
 Simply put: SEO is about "ranking high in blue links," while GEO is about "becoming the source of AI's answer."
 
-## Why GEO Matters So Much
+## Why GEO Matters
 
-AI search engines are fundamentally changing how users access information. Here are the key statistics:
+People now get many answers without opening a website, so being the source behind the answer has value of its own.
 
-**Usage statistics:**
-- ChatGPT reached 800 million active users by late 2024 (doubled in 6 months)
-- Perplexity AI received 153 million web visits in May 2026 (191.9% YoY growth)
-- AI-referred web sessions jumped 527% in the first half of 2026
-- 43% of professionals use ChatGPT for work-related tasks
+- OpenAI announced on July 31, 2026 that it had passed [1 billion active users](https://www.freemalaysiatoday.com/category/business/2026/08/01/openai-says-has-more-than-1-billion-active-users) across its products.
+- In 2025, Bain & Company reported that about [80% of consumers rely on zero-click results](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/) in at least 40% of their searches. Bain estimated that this reduces organic web traffic by 15% to 25%.
 
-**Economic value:**
-- The GEO market was valued at $886 million in 2024
-- Projected to reach $7.3 billion by 2031 (34% CAGR)
-- The average LLM search visitor is worth 4.4x the average traditional organic search visitor
+These figures show a change in behavior. They do not show that GEO will replace the traffic you lose, so measure both.
 
-**Zero-click trend:**
-According to Bain & Company, 80% of consumers rely on zero-click results in at least 40% of their searches. This reduces organic traffic by 15-25%. Becoming the source of AI's answer is the most effective way to compensate for these losses.
+## What Happened to SGE? Google AI Overviews
 
-## What Is SGE? Google's AI Search
+SGE (Search Generative Experience) was the name of Google's experiment with AI answers in search. The feature is now called AI Overviews, and Google also offers a conversational AI Mode.
 
-SGE (Search Generative Experience) is Google's AI-powered summary feature added to search result pages. Also known as "AI Overviews," this feature synthesizes information from multiple sources to provide users with direct answers.
+Google does not ask for special markup to appear in these features. According to [Google's guide to generative AI in Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide):
 
-**SGE characteristics:**
-- Active in 81% of queries on mobile devices
-- 9.5% of citations in Google AI Overviews come from pages ranking 11-100 in SERPs
-- 14.4% come from pages outside the top 100
-
-These statistics show that even if you're not ranking high in traditional SEO, you can appear in AI summaries with GEO-optimized content.
+- A page must be indexed and eligible to appear in Google Search with a snippet.
+- The site must not be excluded in Search Console's generative AI setting (it is included by default).
+- You do not need new machine-readable files such as llms.txt.
+- You do not need to break your content into tiny pieces.
+- Structured data is not required.
 
 ## SEO vs GEO: Key Differences
 
@@ -69,15 +63,15 @@ These statistics show that even if you're not ranking high in traditional SEO, y
 | **Goal** | Rank high in SERPs | Get cited in AI responses |
 | **Output** | Blue link list | Synthesized answer |
 | **Success metric** | Ranking position, CTR | Citation rate, reference count |
-| **Focus** | Keyword density | Semantic coherence, contextual clarity |
-| **Content structure** | Meta tag optimization | Structured data, Q&A format |
-| **Platforms** | Google, Bing | ChatGPT, Perplexity, Gemini, Claude, SGE |
+| **Focus** | Matching search intent | Answering the question clearly, with evidence |
+| **Content structure** | Titles, headings, internal links | Direct answers that make sense on their own |
+| **Platforms** | Google, Bing | ChatGPT, Perplexity, Gemini, Claude, AI Overviews |
 
 **Important note:** GEO doesn't replace SEO—it complements it. A strong SEO foundation is also a good starting point for GEO. Both strategies should be used together in modern digital marketing.
 
 ## How GEO Works
 
-AI search engines use RAG (Retrieval-Augmented Generation) architecture. Here's how these systems work:
+Many AI search engines use an approach called RAG (Retrieval-Augmented Generation). In simplified form, it works like this:
 
 1. **Crawling and indexing:** Collect content from the web
 2. **Vectorization:** Convert content into vector space (embedding)
@@ -85,15 +79,15 @@ AI search engines use RAG (Retrieval-Augmented Generation) architecture. Here's 
 4. **Synthesis:** Combine information into coherent answers
 5. **Citation:** Reference the sources used
 
-GEO's goal is to optimize your content so AI engines select it as a trusted source. According to Princeton research, proper GEO strategies can boost visibility by up to 40%.
+GEO's goal is to optimize your content so AI engines select it as a trusted source. The original GEO paper reported visibility gains of up to 40%. A [2026 review of 45 studies](https://arxiv.org/abs/2607.14035) adds an important limit: those gains apply to pages the system had already retrieved, and they do not prove that the same edits help a page get found.
 
 ## How to Do GEO: Step-by-Step Guide
 
 ### Step 1: Optimize Content Structure
 
-AI engines prefer clear, hierarchically structured content.
+Clear structure helps readers find the answer. It is not a proven way to win AI citations on its own.
 
-**Inverted pyramid rule:** Put the most important information first. Answer the question directly in the first 40-60 words.
+**Inverted pyramid rule:** Put the most important information first. Answer the question directly in the opening sentences.
 
 ```
 ✅ Correct:
@@ -110,7 +104,7 @@ affected search engines...
 
 **Heading hierarchy:** Use H1 > H2 > H3 structure correctly. Each heading should clearly describe the content beneath it.
 
-**Q&A format:** Headings like "What is X?", "How to do Y?", "What are the benefits of Z?" make it easier for AI to extract information directly.
+**Q&A format:** Headings like "What is X?", "How to do Y?", "What are the benefits of Z?" tell readers exactly what the section answers.
 
 ### Step 2: Ensure Semantic Coherence
 
@@ -128,33 +122,31 @@ For example, when writing about "GEO," include these concepts:
 
 **Use natural language:** Instead of keyword stuffing, write as if explaining the topic to an expert.
 
-### Step 3: Add Statistics and Data
+### Step 3: Add Evidence Where It Answers Something
 
-According to Princeton research, "Statistics Addition" is one of the most effective GEO strategies. AI engines find data-backed content more trustworthy.
-
-**Implementation rule:** Include at least one statistic or concrete data point every 150-200 words.
+In the original GEO paper, adding citations, quotations and statistics improved visibility by 30–40% on one of its measures. Use a number when it helps the reader decide, and link to where it came from.
 
 ```
-❌ "E-commerce is growing rapidly."
-✅ "E-commerce grew 15% in 2024, reaching $6.3 trillion globally."
-
-❌ "ChatGPT is very popular."
-✅ "ChatGPT reached 800 million active users by late 2024."
+❌ "Many consumers no longer click on search results."
+✅ "In 2025, Bain & Company found that about 80% of consumers rely on
+   zero-click results in at least 40% of their searches."
 ```
+
+There is no proven quota, such as one statistic every 150 words.
 
 ### Step 4: Cite Credible Sources
 
-AI engines prefer verifiable information. The "Cite Sources" strategy can increase citation rates by 30-40%.
+A reader should be able to check each important claim. Link to the original study or official page instead of an article that repeats it.
 
 **Citation guidelines:**
-- Reference academic research
-- Use industry reports (McKinsey, Gartner, Statista)
-- Include data from official institutions
-- Quote expert opinions
+- Prefer primary sources: research papers, official documentation, company announcements
+- Name the source and the year in the sentence
+- State the limits, such as a small sample or a single industry
+- Remove a number if you cannot find where it came from
 
 ### Step 5: Strengthen E-E-A-T Signals
 
-Google's E-E-A-T framework for evaluating content quality is also critical for GEO:
+E-E-A-T comes from Google's guidelines for judging content quality. It is a useful checklist for any page you want people to trust:
 
 **Experience:** Share your practical experience with the topic. Add case studies and real examples.
 
@@ -164,87 +156,69 @@ Google's E-E-A-T framework for evaluating content quality is also critical for G
 
 **Trustworthiness:** Provide transparent, verifiable information. Show your sources, add dates, and note updates.
 
-### Step 6: Implement Schema Markup
+### Step 6: Keep Schema Markup Accurate
 
-Structured data helps AI better understand your content. Key schema types:
+Schema markup describes a page to search engines. It is good practice when it matches the visible content, but it is not a proven way to win AI citations. In a [2026 study of about 2 million AI citations](https://arxiv.org/abs/2609.35077), FAQ blocks and structured data showed no reliable benefit once differences between sites were controlled for.
 
-**Article Schema:**
+For an article, name the author and use the real publication date:
+
 ```json
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What Is GEO and How to Do It?",
+  "headline": "Your article title",
   "author": {
     "@type": "Person",
-    "name": "Tonguç Karaçay"
+    "name": "Author name"
   },
-  "datePublished": "2026-01-11",
-  "dateModified": "2026-01-11"
+  "datePublished": "YYYY-MM-DD"
 }
 ```
 
-**FAQ Schema:** Always add FAQ schema for frequently asked questions sections. This makes it easier for AI to extract Q&A format information directly.
-
-**HowTo Schema:** Mark up step-by-step instructions for "how to" content.
-
 ### Step 7: Keep Content Fresh
 
-AI engines, especially Perplexity, place high value on recency.
+Recency can matter. OpenAI says ChatGPT considers [how recent the information is](https://help.openai.com/en/articles/9237897-chatgpt-search), and Ahrefs found that pages cited by AI assistants were [25.7% fresher on average](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/) than pages in organic results. Google AI Overviews was the exception.
 
 **Update strategy:**
-- Review content every 3-6 months
-- Add new statistics
-- Correct outdated information
-- Include "last updated" date
+- Review pages about prices, software and regulations most often
+- Correct outdated facts and broken sources
+- Show the review date
+- Do not change the date if the content has not changed
 
-## Platform-Specific GEO Strategies
+## Does Each AI Platform Need a Different Strategy?
 
-Each AI platform has different priorities. For platform-specific optimization:
+Mostly no. Clear, relevant and accessible pages are the common base. The differences that official documentation supports are about access:
 
 ### GEO for ChatGPT
 
-ChatGPT prefers encyclopedic and structured content.
+Allow **OAI-SearchBot** in robots.txt. OpenAI says sites that opt out of it [will not be shown in ChatGPT search answers](https://developers.openai.com/api/docs/bots). GPTBot is a separate crawler for model training. For the full process, read [how to get cited by ChatGPT](/en/how-to-get-cited-in-chatgpt).
 
-- Use Wikipedia-style clear definitions
-- Cite sources for factual questions (ChatGPT cites Wikipedia 47.9% of the time)
-- Create long, comprehensive content
-- Use natural language and fluid writing
+### GEO for Google AI Overviews
 
-### GEO for Perplexity AI
+Follow normal SEO practice. The page must be indexed and able to show a snippet, so check for unintended noindex or nosnippet rules.
 
-Perplexity values recency and community validation.
+### GEO for Perplexity and Other Engines
 
-- Update content frequently
-- Include real-time data and trends
-- Present different perspectives on controversial topics
-- Ensure source diversity
-
-### GEO for Google AI Overviews (SGE)
-
-Google SGE also evaluates existing SEO signals.
-
-- Don't neglect classic SEO fundamentals
-- Prepare content in featured snippet format
-- Strengthen local SEO (for local queries)
-- Optimize mobile compatibility
+Check that the engine's search crawler is not blocked, then test your own questions there. AI engines often cite different sources for the same question, so a result in one tells you little about another.
 
 ## GEO Checklist
 
 Check this list before creating content:
 
 **Structure:**
-- [ ] Direct answer in first 40-60 words?
+- [ ] Direct answer in the opening sentences?
 - [ ] H1 > H2 > H3 hierarchy correct?
 - [ ] Q&A format used?
 
 **Content quality:**
-- [ ] Statistics every 150-200 words?
-- [ ] Citations to credible sources?
-- [ ] Expert quotes included?
+- [ ] Every number linked to its source?
+- [ ] Something included that other pages do not have?
 - [ ] Semantically related concepts included?
 
 **Technical:**
-- [ ] Schema markup implemented?
+- [ ] AI search crawlers allowed?
+- [ ] Page indexed and able to show a snippet?
+- [ ] Schema markup matches the visible content?
 - [ ] Page speed optimized?
 - [ ] Mobile compatibility ensured?
 
@@ -269,25 +243,23 @@ These concepts are all related and often used interchangeably. What matters is e
 
 ## Conclusion
 
-GEO is a critical strategy shaping the future of digital marketing. With the rise of AI search engines, optimizing your content for both SEO and GEO is becoming essential.
+GEO builds on SEO. Make the page easy to reach and clearly relevant first, then give AI engines a reason to cite it.
 
 **Core principles:**
-- Provide direct answers (first 40-60 words)
-- Support with statistics (every 150-200 words)
-- Cite credible sources
-- Ensure semantic coherence
-- Use structured data (schema)
-- Strengthen E-E-A-T signals
-
-By implementing these strategies, you can maintain and increase your visibility in the AI era while staying ahead of your competitors.
+- Allow search crawlers to reach your pages
+- Answer one clear question per page
+- Link important claims to their source
+- Publish something only you can offer
+- Measure repeatedly, because AI answers change
 
 ---
 
 For GEO consulting and AI-focused digital marketing strategies, [get in touch](/en/contact).
 
 **Sources:**
-- Princeton University GEO Research, Aggarwal et al. (2023)
-- ACM SIGKDD Conference on Knowledge Discovery and Data Mining (2024)
-- Previsible AI Traffic Report (2026)
-- Bain & Company Zero-Click Research (2026)
-- Valuates Reports GEO Market Analysis (2024)
+- [Aggarwal et al., GEO: Generative Engine Optimization (2023, revised 2024)](https://arxiv.org/abs/2311.09735)
+- [Martinez, Optimizing Visibility in Generative Engines: A Critical Survey (2026)](https://arxiv.org/abs/2607.14035)
+- [Moore & Dunne, What Drives Citations in Production Large Language Models? (2026)](https://arxiv.org/abs/2609.35077)
+- [Google Search Central, AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [OpenAI, crawler documentation](https://developers.openai.com/api/docs/bots)
+- [Bain & Company, zero-click search research](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/)
