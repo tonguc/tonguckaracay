@@ -36,4 +36,6 @@ SEO ve içerik pazarlaması çalışmalarını birlikte sürdürenler her zaman 
 
 **İçeriklerde Video Kullanımı:** Video ile zenginleştirilen içeriklerin önemi her geçen gün artıyor. Bu nedenle içeriğinizi zenginleştirirken, görsel ya da grafikler yanında video kullanmaya özen gösterin.
 
+İçeriğinizin ChatGPT gibi araçlarda da kaynak gösterilmesini istiyorsanız [GEO çalışmasının nasıl yapıldığına](/geo-nedir-nasil-yapilir) bakın.
+
 İçerik planınızı arama verisine göre kurmak isterseniz [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakın ya da [iletişime geçin](/iletisim).

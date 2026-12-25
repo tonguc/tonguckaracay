@@ -32,4 +32,6 @@ Bununla birlikte, arama sonuçları, kullanıcılara daha doğrudan yanıtlar ve
 
 Ayrıca, arama sonuçlarındaki zengin sonuçlar ve Bilgi Panelleri gibi özelliklerin görünürlüğü artırabileceğini ve kullanıcılara doğrudan sonuçlarda şirketiniz hakkında daha fazla bilgi sağlayabileceğini unutmayın.
 
+Yapay zeka yanıtlarında görünmenin SEO'dan farkını [GEO nedir](/geo-nedir-nasil-yapilir) yazısında bulabilirsiniz.
+
 Sitenizde nereden başlayacağınıza birlikte karar vermek isterseniz [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakın ya da [iletişime geçin](/iletisim).

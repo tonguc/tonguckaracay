@@ -162,4 +162,4 @@ Tonguç Karaçay publishes digital marketing and analytics guidance with an evid
 
 GEO work is strongest when it is treated as disciplined publishing and measurement, not a promise to control an external answer system.
 
-If you would like help applying this to your own business, [get in touch](/en/contact).
+For the concept itself, read [GEO vs. SEO explained](/en/what-is-geo-generative-engine-optimization). If you would like help applying this to your own business, [get in touch](/en/contact).
