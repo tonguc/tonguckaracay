@@ -253,7 +253,7 @@ GEO, SEO'nun üzerine kurulur. Önce sayfayı erişilebilir ve konuyla ilgili ha
 
 ---
 
-GEO danışmanlığı ve yapay zeka odaklı dijital pazarlama stratejileri için [iletişime geçin](/iletisim).
+Ölçümü ve düzeltmeleri birlikte yapmak isterseniz [GEO danışmanlığı](/hizmetler/geo-optimizasyonu) sayfasına bakın ya da [iletişime geçin](/iletisim).
 
 **Kaynaklar:**
 - [Aggarwal ve ark., GEO: Generative Engine Optimization (2023, 2024'te güncellendi)](https://arxiv.org/abs/2311.09735)

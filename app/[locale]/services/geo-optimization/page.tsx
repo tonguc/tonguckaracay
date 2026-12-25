@@ -1,410 +1,192 @@
 import { Metadata } from "next";
-import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
-import { setRequestLocale } from 'next-intl/server';
-import { ArrowRight, CheckCircle2, Sparkles, FileSearch, Quote, ListChecks, ShieldCheck, BarChart3, Building2, ShoppingCart, Briefcase, HeartPulse, Scale, Utensils } from "lucide-react";
+import { setRequestLocale } from "next-intl/server";
+import { ogImage } from "@/lib/og-image";
+import GeoServicePage, { inlineLink, type GeoServiceContent } from "@/components/geo/GeoServicePage";
+
+const url = "https://tonguckaracay.com/en/services/geo-optimization";
+const title = "Generative Engine Optimization (GEO) Services";
+const description =
+  "GEO services that start with measurement: see how ChatGPT, Gemini, Perplexity and Google AI answer your buyers' questions, then fix what keeps you out.";
 
 export const metadata: Metadata = {
-  title: "Generative Engine Optimization (GEO) Services",
-  description: "GEO services to get your brand cited and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Measurable visibility in AI search.",
-  keywords: ["GEO", "Generative Engine Optimization", "AI search optimization", "ChatGPT visibility", "AI SEO", "AI Overviews", "Perplexity optimization"],
+  title,
+  description,
   alternates: {
-    canonical: "https://tonguckaracay.com/en/services/geo-optimization",
+    canonical: url,
     languages: {
       tr: "https://tonguckaracay.com/hizmetler/geo-optimizasyonu",
-      en: "https://tonguckaracay.com/en/services/geo-optimization",
-      "x-default": "https://tonguckaracay.com/en/services/geo-optimization",
+      en: url,
+      "x-default": url,
     },
   },
-  openGraph: {
-    images: [ogImage.en],
-    title: "Generative Engine Optimization (GEO) Services",
-    description: "GEO services to get your brand cited and recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews. Measurable visibility in AI search.",
-    type: "website",
-    url: "https://tonguckaracay.com/en/services/geo-optimization",
-  },
+  openGraph: { images: [ogImage.en], title, description, type: "website", url },
 };
 
-const services = [
-  {
-    icon: FileSearch,
-    title: "AI Visibility Audit",
-    description: "Where — if anywhere — your brand currently shows up across ChatGPT, Perplexity, Google AI Overviews and Claude for the queries that matter to you.",
+const content: GeoServiceContent = {
+  locale: "en",
+  url,
+  home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },
+  breadcrumb: "GEO Optimization",
+  h1: "Generative Engine Optimization (GEO) Services",
+  lead: "When a buyer asks ChatGPT, Gemini or Google which provider to choose, who gets named? I measure that first. Then we fix the access, content and brand information problems that keep you out of the answer.",
+  cta: "Request a free pre-audit",
+  processCta: "See the process",
+  proof: "26+ years in digital · Remote work with international clients · One plan with SEO",
+  answer: {
+    title: "What do GEO services include?",
+    body: (
+      <>
+        <p>
+          Generative engine optimization (GEO) services help a brand get found, described correctly and cited in AI-generated answers. The work covers measurement, crawl access, content, brand information and the third-party pages that AI tools cite.
+        </p>
+        <p>
+          GEO builds on SEO. To appear as a link in Google&apos;s AI features, a page must be{" "}
+          <a href="https://developers.google.com/search/docs/appearance/ai-features" className={inlineLink}>indexed and eligible to be shown with a snippet</a>, and the site must not be excluded in Search Console&apos;s generative AI setting. Google asks for no special schema or AI text file.
+        </p>
+      </>
+    ),
   },
-  {
-    icon: Quote,
-    title: "Citation-Ready Content",
-    description: "The structure AI models prefer to quote: clear definitions, direct answers, evidence and sourcing, written to be easily summarized.",
+  compare: {
+    title: "SEO vs. GEO: what changes",
+    intro: "Both use the same site and the same content. The goal and the way you measure it are different.",
+    head: ["", "SEO", "GEO"],
+    rows: [
+      ["Goal", "Rank high and earn the click", "Be named and cited inside the answer"],
+      ["Unit of work", "Keyword and page", "A buyer's question and the passage that answers it"],
+      ["Off-site signals", "Links to your pages", "Links, plus accurate coverage on sites AI tools cite"],
+      ["Metrics", "Rankings, impressions, clicks", "Mention rate, citation rate, AI referral visits"],
+      ["Variability", "Rankings can shift from day to day", "The same prompt can give two different answers"],
+    ],
   },
-  {
-    icon: ListChecks,
-    title: "Structured Data & Schema",
-    description: "FAQ, HowTo and Article schema so machines parse your content correctly, plus proper llms.txt and AI crawler access configuration.",
+  scope: {
+    title: "What I work on",
+    intro: "Few projects need everything here. The baseline decides what comes first.",
+    items: [
+      { title: "AI visibility baseline", desc: "We agree on the unbranded questions your buyers ask. I run them in ChatGPT, Gemini, Perplexity and Google, and record who gets recommended and which pages get cited." },
+      {
+        title: "Crawl and index access",
+        desc: (
+          <>
+            I check whether key pages are indexed and whether search bots can reach them. OpenAI lets you{" "}
+            <a href="https://developers.openai.com/api/docs/bots" className={inlineLink}>control OAI-SearchBot and GPTBot separately</a>, so you can opt out of model training and stay eligible for ChatGPT search.
+          </>
+        ),
+      },
+      { title: "Content built around questions", desc: "Service, product and comparison pages get rewritten so the answer comes first, the conditions are clear and every figure has a source. Important questions with no page get one planned." },
+      { title: "Consistent brand facts", desc: "Your name, category, locations and experts should read the same on your site, your profiles and industry directories. I list the conflicts and the order to fix them in." },
+      { title: "Third-party sources", desc: "If review sites, trade press or directories are what gets cited in your category, we plan a real, accurate presence there. No paid reviews and no manufactured mentions." },
+      {
+        title: "Structured data, in proportion",
+        desc: (
+          <>
+            Schema should match what the page shows. I don&apos;t sell it as a shortcut: in a{" "}
+            <a href="https://arxiv.org/abs/2609.35077" className={inlineLink}>2026 study of about 2 million AI citations in B2B SaaS</a>, it showed no reliable benefit once site-level differences were controlled for.
+          </>
+        ),
+      },
+    ],
   },
-  {
-    icon: ShieldCheck,
-    title: "Entity & Authority Signals",
-    description: "Wikipedia, LinkedIn, industry directories and consistent entity data so AI models have a clear, confident answer to 'who is this brand?'",
+  process: {
+    title: "How a GEO project runs",
+    intro: "Each step ends with something you can use, so you can stop or continue based on what it shows.",
+    steps: [
+      { title: "Pre-audit", desc: "Send your URL and your goal. I reply in writing with the biggest opportunities I see across SEO, AI visibility and conversion." },
+      { title: "Question set and baseline", desc: "You approve the questions. I run each one several times per tool and log the answers with dates. You get the baseline table." },
+      { title: "Priorities", desc: "Gaps are ranked by business impact and effort. You get a work list that says which page changes and why." },
+      { title: "Implementation", desc: "Access and indexing problems come first, then content, then off-site work. You approve copy before it goes live." },
+      { title: "Re-measurement", desc: "I rerun the same questions with the same method and report what moved and what didn't." },
+    ],
   },
-  {
-    icon: BarChart3,
-    title: "AI Mention Tracking",
-    description: "Ongoing tracking of how often, and in what context, your brand is mentioned by AI chat engines compared to competitors.",
+  measure: {
+    title: "How results are measured",
+    intro: "One ChatGPT screenshot proves nothing, because answers vary from run to run. I repeat each question and report a rate, such as “named in 3 of 10 runs.”",
+    items: [
+      { title: "Mention rate", desc: "The share of runs in which the answer names your brand." },
+      { title: "Citation rate", desc: "The share of runs in which the answer links to your site. It is tracked separately, because you can have one without the other." },
+      { title: "Accuracy", desc: "Whether what the answer says about your services, locations and prices is true." },
+      { title: "Visits and leads", desc: "Referral visits from AI tools, Search Console data, and the inquiries that follow." },
+    ],
+    note: (
+      <>
+        Nobody can guarantee a place in an AI answer. OpenAI itself says{" "}
+        <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" className={inlineLink}>placement in ChatGPT search is not guaranteed</a>. What I commit to is an open method and a clear record of the work.
+      </>
+    ),
   },
-  {
-    icon: Sparkles,
-    title: "Integrated with SEO",
-    description: "GEO doesn't replace SEO, it sits alongside it — a strategy that keeps your Google rankings while adding visibility in AI search.",
+  fit: {
+    title: "Is GEO right for you now?",
+    yesTitle: "A good fit",
+    yes: [
+      "B2B, SaaS and professional services firms whose buyers build a shortlist before they call",
+      "E-commerce brands in categories people compare in detail",
+      "Companies that rank on Google but see only competitors in AI answers",
+      "Teams with an SEO lead or agency who need measurement and priorities",
+    ],
+    noTitle: "Start somewhere else first",
+    no: [
+      "Key pages aren't indexed or the site has serious technical problems: fix SEO first",
+      "Your site doesn't make clear what you sell and to whom: fix the offer pages first",
+      "You need leads within weeks: paid search may be the better first step",
+    ],
   },
-];
-
-const process = [
-  { step: "01", title: "AI Visibility Audit", description: "Which brands AI tools currently recommend for the queries that matter in your industry." },
-  { step: "02", title: "Gap Analysis", description: "Where competitors get cited and you don't." },
-  { step: "03", title: "Content & Structure Work", description: "Rewriting content to be clear, quotable and evidence-backed." },
-  { step: "04", title: "Technical & Schema Setup", description: "Structured data, llms.txt and AI crawler access settings." },
-  { step: "05", title: "Authority Building", description: "Consistent, verifiable brand presence across third-party sources and entity databases." },
-  { step: "06", title: "Monitoring & Iteration", description: "Monthly AI mention tracking and strategy adjustments as model behavior changes." },
-];
-
-const industries = [
-  { icon: ShoppingCart, name: "E-commerce", desc: "Getting recommended in product comparison queries" },
-  { icon: Building2, name: "Enterprise", desc: "Brand authority and accurate representation" },
-  { icon: Briefcase, name: "B2B & SaaS", desc: "\"Best tool for X\" comparison queries" },
-  { icon: HeartPulse, name: "Healthcare", desc: "Being cited as a trustworthy source" },
-  { icon: Scale, name: "Legal", desc: "Accurate representation in expertise queries" },
-  { icon: Utensils, name: "Local Business", desc: "\"Near me\" style AI chat queries" },
-];
-
-const advantages = [
-  {
-    title: "Early-Mover Advantage",
-    description: "GEO is still new — most of your competitors aren't thinking about it yet. Starting now means building citation habits with AI models before the space gets crowded.",
+  cost: {
+    title: "What affects the cost?",
+    intro: "I quote per project, based on scope. These change the price most:",
+    factors: [
+      "How many questions, AI tools and markets we measure",
+      "How many pages need rewriting or creating",
+      "The site's technical condition, and who implements the changes",
+      "Whether you want a one-time audit or ongoing tracking",
+    ],
+    note: "If SEO work is already under way, one shared plan avoids paying twice for work on the same page.",
   },
-  {
-    title: "Realistic Expectations",
-    description: "No one fully controls which source an AI model picks, or when. I don't sell \"guaranteed ranking\" — the goal is measurable visibility growth.",
+  about: {
+    title: "Who you work with",
+    body: (
+      <>
+        <p>I&apos;m Tonguç Karaçay. I have worked in digital product, UX and growth for more than 26 years. You deal with me directly, not an account manager.</p>
+        <p>
+          I treat GEO as part of <Link href="/en/services/seo-consulting" className={inlineLink}>SEO consulting</Link> and user experience. A citation is worth little if the page behind it doesn&apos;t help the visitor decide.
+        </p>
+        <p>
+          See <Link href="/en/about" className={inlineLink}>my background and the brands I&apos;ve worked with</Link>, or browse the <Link href="/en/case-studies" className={inlineLink}>case studies</Link>.
+        </p>
+      </>
+    ),
   },
-  {
-    title: "SEO + GEO Together",
-    description: "GEO is built on top of your existing search strategy, not separate from it — both draw from the same content foundation.",
+  faqTitle: "Frequently asked questions",
+  faqs: [
+    { question: "Does GEO replace SEO?", answer: "No. AI tools also draw on web pages, and a page that can't be found or indexed has little chance of being cited. GEO adds question-level measurement, clearer answers and third-party sources to the SEO work." },
+    { question: "How long do GEO services take to show results?", answer: "There is no reliable fixed timeline. Access problems can be fixed fairly quickly. Content changes depend on when pages are crawled again, and off-site work depends on other publishers. That is why the project starts with a baseline and repeats the same measurement." },
+    { question: "Can you guarantee that ChatGPT will recommend us?", answer: "No, and be careful with anyone who does. AI answers change between runs, and no outside consultant controls which sources a tool selects. The work can remove obstacles and strengthen the evidence about your brand." },
+    { question: "Do we need an llms.txt file?", answer: "Not for Google. Google says no special AI text file is needed to appear in its AI features. It won't hurt your Google visibility, but it won't fix access, content or brand information problems." },
+    { question: "Can you work with our in-house team or SEO agency?", answer: "Yes. I can handle the measurement and the priorities while your team or agency implements. We agree in writing at the start who changes what." },
+  ],
+  reading: {
+    title: "Prefer to start on your own?",
+    links: [
+      { href: "/en/what-is-geo-generative-engine-optimization", label: "What GEO is and how to do it" },
+      { href: "/en/how-to-get-cited-in-chatgpt", label: "How to get cited by ChatGPT" },
+      { href: "/en/ai-seo-strategy-implementation-guide", label: "AI SEO strategy implementation guide" },
+    ],
   },
-  {
-    title: "Measurable Tracking",
-    description: "I regularly test whether your brand shows up in AI answers for the queries we've agreed matter most, and report on it.",
+  final: {
+    title: "Find out where you stand in AI answers",
+    body: "Send me your URL and your goal. Within a few business days you get the biggest opportunities in writing, and you decide what happens next.",
+    email: "Send an email",
   },
-];
-
-const faqs = [
-  {
-    question: "What is GEO (Generative Engine Optimization)?",
-    answer: "GEO is the practice of optimizing your brand to be cited or recommended in answers from AI-powered search and chat tools like ChatGPT, Perplexity, Google AI Overviews and Claude. Traditional SEO targets Google rankings; GEO targets which sources AI models consider trustworthy enough to cite.",
+  reviewed: { label: "Last updated: December 26, 2026", iso: "2026-12-26" },
+  service: {
+    name: "Generative Engine Optimization (GEO) Services",
+    description: "Consulting that measures and improves how brands appear in answers from ChatGPT, Gemini, Perplexity and Google's AI features.",
+    areaServed: "Worldwide",
   },
-  {
-    question: "Does GEO replace SEO?",
-    answer: "No. Google search still drives significant traffic and SEO remains necessary. GEO is an additional layer that optimizes the same content foundation for AI engines too — the two work together, not against each other.",
-  },
-  {
-    question: "How are GEO results measured?",
-    answer: "I regularly test an agreed set of key queries across ChatGPT, Perplexity and Google AI Overviews to track how often and in what context your brand gets cited. AI Overview visibility data in Google Search Console is part of this tracking too.",
-  },
-  {
-    question: "Does every business need GEO?",
-    answer: "The impact is more immediate in industries where buyers research and compare before deciding, or where expertise/trust matters — B2B, healthcare, legal, tech, e-commerce. In a free consultation we assess honestly whether it's a priority for your industry now or later.",
-  },
-  {
-    question: "How long until I see GEO results?",
-    answer: "AI models update their training and indexing data on different cycles than SEO — some changes show up within weeks, others take longer depending on the model. Generally we start tracking early visibility shifts within 2-4 months.",
-  },
-];
+};
 
 type Props = { params: { locale: string } };
 
 export default function GeoOptimizationPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-
-  return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-        <div className="container-custom relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
-            <Link href="/en" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white">GEO Optimization</span>
-          </nav>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-accent-400 text-sm font-medium mb-4">
-                <Sparkles className="w-4 h-4" />
-                Next-Generation Visibility
-              </span>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                <span className="text-gradient">GEO</span> Consulting: Visibility in AI Search
-              </h1>
-              <p className="text-lg md:text-xl text-primary-300 mb-8 leading-relaxed">
-                When someone asks ChatGPT, Perplexity, Google AI Overviews or Claude, does your brand get cited? Users increasingly ask AI directly instead of searching — Generative Engine Optimization (GEO) makes you visible in this new layer of search.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Link href="/en/contact" className="btn-primary group text-lg">
-                  Free AI Visibility Audit
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-                <Link href="#process" className="btn-secondary text-lg">
-                  My Process
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap gap-6 text-sm text-primary-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>26+ Years Experience</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Integrated with SEO</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Measurable Tracking</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="card p-8">
-              <h2 className="text-xl font-semibold text-white mb-4">Why Now?</h2>
-              <p className="text-primary-300 text-sm leading-relaxed mb-4">
-                User behavior is shifting fast: many searches now start in an AI chat window instead of a Google search box. Brands that don't get cited in that channel are invisible to that user — even if a competitor ranks #5 on Google.
-              </p>
-              <p className="text-primary-300 text-sm leading-relaxed">
-                GEO is still new enough that most businesses haven't thought about it at all. Starting early means capturing "trusted source" status with AI models before the field gets crowded.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Scope of <span className="text-gradient">Work</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              From AI visibility audits to content structuring — end-to-end GEO work.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, i) => (
-              <div key={i} className="card p-6">
-                <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
-                  <service.icon className="w-7 h-7 text-accent-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{service.title}</h3>
-                <p className="text-primary-300">{service.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section id="process" className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              My <span className="text-gradient">Process</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              A structured process for GEO consulting.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {process.map((step, i) => (
-              <div key={i} className="card p-6 relative group">
-                <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                <p className="text-primary-300">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="section-title mb-6">
-                Where It's <span className="text-gradient">Most Effective</span>
-              </h2>
-              <p className="text-primary-300 mb-8">
-                GEO's impact shows up faster in industries where users research, compare or look for expertise before deciding.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {industries.map((industry, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center flex-shrink-0">
-                      <industry.icon className="w-5 h-5 text-accent-500" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-white">{industry.name}</h3>
-                      <p className="text-sm text-primary-400">{industry.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="card p-8">
-              <h3 className="text-xl font-semibold text-white mb-6">AI Platforms I Track</h3>
-              <div className="flex flex-wrap gap-3">
-                {["ChatGPT", "Perplexity", "Google AI Overviews", "Claude", "Copilot", "Gemini"].map((platform, i) => (
-                  <span key={i} className="px-4 py-2 bg-surface-border/50 rounded-full text-primary-200 text-sm">
-                    {platform}
-                  </span>
-                ))}
-              </div>
-              <p className="text-primary-400 text-sm mt-6">
-                Each platform picks sources differently — analysis and strategy adapt accordingly.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Me */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Why Work <span className="text-gradient">With Me</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              A realistic, measurable approach to a new field.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {advantages.map((adv, i) => (
-              <div key={i} className="card p-6">
-                <h3 className="text-xl font-semibold text-white mb-3">{adv.title}</h3>
-                <p className="text-primary-300">{adv.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 card p-8 border-accent-500/30">
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-semibold text-white mb-2">Stronger Together With SEO</h3>
-                <p className="text-primary-300">
-                  I build GEO on top of my existing <Link href="/en/services/seo-consulting" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">SEO consulting</Link> work. The same content and technical foundation feeds both Google rankings and AI citations — no separate budget, no separate strategy needed.
-                </p>
-              </div>
-              <Link href="/en/services/seo-consulting" className="btn-secondary flex-shrink-0">
-                SEO Consulting
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {faqs.map((faq, i) => (
-              <details key={i} className="card p-6 group">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
-                  <span className="text-accent-500 group-open:rotate-180 transition-transform flex-shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-4 text-primary-300 leading-relaxed">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-            Let's Assess Your AI Visibility
-          </h2>
-          <p className="text-primary-300 mb-8 max-w-xl">
-            In a free consultation, let's look at where your brand stands today in ChatGPT, Perplexity and similar tools.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-start gap-4">
-            <Link href="/en/contact" className="btn-primary group text-lg">
-              Free AI Visibility Audit
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Link>
-            <a href="mailto:info@tonguckaracay.com" className="btn-secondary text-lg">
-              Send an Email
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Schema.org FAQ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer,
-              },
-            })),
-          }),
-        }}
-      />
-
-      {/* Schema.org Service */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "url": "https://tonguckaracay.com/en/services/geo-optimization",
-            "name": "GEO Consulting",
-            "description": "Generative Engine Optimization consulting so your brand gets cited by ChatGPT, Perplexity, Google AI Overviews and Claude.",
-            "provider": {
-              "@type": "Person",
-              "name": "Tonguç Karaçay",
-              "url": "https://tonguckaracay.com",
-            },
-            "areaServed": "Worldwide",
-            "serviceType": "Generative Engine Optimization",
-          }),
-        }}
-      />
-    </div>
-  );
+  return <GeoServicePage content={content} />;
 }
