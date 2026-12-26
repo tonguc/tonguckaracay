@@ -67,9 +67,9 @@ Ahrefs, sektörde en doğru anahtar kelime zorluk puanlama aracı olarak kabul e
 
 **En uygun kullanım:** Rekabetçi anahtar kelime araştırması ve backlink analizi yapan köklü siteler.
 
-**Fiyatlandırma:** Aylık 99 dolardan başlar (Lite planı).
+**Fiyatlandırma:** Lite planı aylık 129 dolar, daha sınırlı Starter planı 29 dolar (26 Aralık 2026).
 
-**Sınırlama:** Ücretsiz deneme yok. Anahtar kelime veritabanı büyük olsa da SEMrush'tan küçüktür.
+**Sınırlama:** Ücretsiz hesapta Site Explorer ve Site Audit yalnızca sahipliğini doğruladığınız sitelerde çalışır. Anahtar kelime veritabanı büyük olsa da SEMrush'tan küçüktür.
 
 ---
 
@@ -85,7 +85,7 @@ SEMrush, herhangi bir aracın sahip olduğu en büyük anahtar kelime veritaban�
 
 **En uygun kullanım:** Çok sayıda müşteri veya pazarda geniş kapsamlı rekabet istihbaratına ihtiyaç duyan ajanslar ve SEO ekipleri.
 
-**Fiyatlandırma:** Aylık 129 dolardan başlar (Pro planı).
+**Fiyatlandırma:** SEO planı aylık 139 dolardan başlar (26 Aralık 2026).
 
 **Sınırlama:** Anahtar kelime zorluk puanları, kafa kafaya karşılaştırmalarda Ahrefs'ten daha az doğru olma eğilimindedir.
 
@@ -102,13 +102,13 @@ Moz'un Keyword Explorer'ı Ahrefs veya SEMrush'tan daha basittir; bu da SEO'ya y
 
 **En uygun kullanım:** Net ve uygulanabilir veriler isteyen SEO'ya başlayan küçük işletmeler.
 
-**Fiyatlandırma:** Ücretsiz plan mevcut (aylık 10 sorgu); ücretli planlar aylık 99 dolardan başlar.
+**Fiyatlandırma:** Güncel plan ve fiyatlar için Moz'un fiyat sayfasına bakın.
 
 ---
 
-### KWFinder (Mangools) — En İyi Değer/Fiyat Dengesi
+### KWFinder (Mangools) — Kelime Araştırmasına Odaklı
 
-KWFinder, Ahrefs veya SEMrush'tan çok daha düşük bir fiyata doğru anahtar kelime zorluk puanları ve sağlam anahtar kelime verileri sunar. Mangools paketinin bir parçasıdır.
+KWFinder, anahtar kelime zorluğu ve arama hacmi verisi sunan, kelime araştırmasına odaklı bir araçtır. Mangools paketinin bir parçasıdır.
 
 **Öne çıkan özellikler:**
 - Uzun kuyruklu anahtar kelime bulucu
@@ -117,7 +117,7 @@ KWFinder, Ahrefs veya SEMrush'tan çok daha düşük bir fiyata doğru anahtar k
 
 **En uygun kullanım:** Doğru anahtar kelime verilerine hâlâ ihtiyaç duyan ancak daha sıkı bütçeli serbest çalışanlar ve küçük ajanslar.
 
-**Fiyatlandırma:** Aylık 29 dolardan başlar.
+**Fiyatlandırma:** Ücretsiz planı var; güncel ücretli fiyatlar için Mangools'un fiyat sayfasına bakın.
 
 ---
 
@@ -125,7 +125,7 @@ KWFinder, Ahrefs veya SEMrush'tan çok daha düşük bir fiyata doğru anahtar k
 
 ### Google Keyword Planner — En Güvenilir Ücretsiz Veri
 
-Google Keyword Planner, anahtar kelime verilerini doğrudan Google'dan çeken tek araçtır. Google Ads için tasarlanmış olsa da arama hacmi verilerinin en güvenilir ücretsiz kaynaklarından biri olmaya devam etmektedir.
+Google Keyword Planner, arama hacmi tahminini doğrudan Google'dan alır. Google Ads için tasarlanmış olsa da arama hacmi verilerinin en güvenilir ücretsiz kaynaklarından biri olmaya devam etmektedir.
 
 **Öne çıkan özellikler:**
 - Arama hacmi aralıkları (aktif reklam harcamasıyla kesin hacimler görülebilir)
@@ -133,7 +133,7 @@ Google Keyword Planner, anahtar kelime verilerini doğrudan Google'dan çeken te
 - Konum ve dil filtresi
 - TBM tahminleri
 
-**Sınırlama:** Aktif kampanyanız yoksa hacim verileri aralık olarak gösterilir. Anahtar kelime zorluğu için kullanışlı değildir.
+**Sınırlama:** Aktif kampanyanız yoksa hacim verileri aralık olarak gösterilir. Anahtar kelime zorluğu için kullanışlı değildir. Temel özellikler için Google Ads hesabına fatura bilgisi girmeniz gerekir.
 
 **En uygun kullanım:** Herhangi bir maliyet olmadan yönlendirici hacim verileri bulmak.
 
@@ -170,7 +170,7 @@ Keywordtool.io, Google, YouTube, Bing, Amazon ve Instagram'dan otomatik tamamlam
 | Profesyonel SEO, ajans işi | Ahrefs veya SEMrush |
 | Rekabet istihbaratı odaklı | SEMrush |
 | Backlink + anahtar kelime birlikte | Ahrefs |
-| Aylık 30 doların altında bütçe | KWFinder (Mangools) |
+| Sınırlı bütçe | KWFinder veya Ahrefs Starter |
 | Tam yeni başlayan | Moz veya Ubersuggest |
 | Ücretsiz, güvenilir hacim verisi | Google Keyword Planner |
 | Mevcut sıralamaları takip et | Google Search Console |
@@ -189,5 +189,7 @@ Keywordtool.io, Google, YouTube, Bing, Amazon ve Instagram'dan otomatik tamamlam
 **Anahtar kelime araştırmasını yıllık olarak yenileyin.** Arama davranışları değişir. Ahrefs ve SEMrush gibi araçlar anahtar kelime trend verilerini gösterir — rekabet farkına varmadan önce yükselen anahtar kelimeleri belirlemek için kullanın.
 
 ---
+
+Hız, teknik denetim ve dizin takibi için gereken araçları [SEO araçları rehberinde](/kullanmaniz-gereken-seo-araclari) bulabilirsiniz.
 
 Siteniz için özelleştirilmiş bir anahtar kelime stratejisi için [Tonguç Karaçay ile iletişime geçin](/iletisim).
