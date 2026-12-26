@@ -5,15 +5,15 @@
  */
 export const ogImage = {
   tr: {
-    url: "/og/tonguc-karacay-tr.jpg",
+    url: "/og/tonguc-karacay-2-tr.jpg",
     width: 1200,
     height: 630,
-    alt: "Tonguç Karaçay: dijital ürün, UX ve yapay zeka",
+    alt: "Tonguç Karaçay: web sitesi, arama görünürlüğü ve yapay zeka sistemleri",
   },
   en: {
-    url: "/og/tonguc-karacay-en.jpg",
+    url: "/og/tonguc-karacay-2-en.jpg",
     width: 1200,
     height: 630,
-    alt: "Tonguç Karaçay: digital product, UX and AI",
+    alt: "Tonguç Karaçay: websites, search visibility and AI systems",
   },
 };

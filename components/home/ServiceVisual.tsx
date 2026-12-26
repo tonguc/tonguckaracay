@@ -1,84 +1,77 @@
-import Image from "next/image";
+import { Check, MapPin, Search } from "lucide-react";
+import BlogImage from "@/components/BlogImage";
 
-// Hizmet kartlarının görselleri: her hizmetin ne ürettiğini gösteren küçük çizimler (süs, ekran okuyucudan gizli).
+/**
+ * Hizmet kartı görselleri (2026-12): tek hikaye, örnek bir mahalle çiçekçisi.
+ * Zemin gerçek fotoğraf (Unsplash), üstünde hizmetin sonucunu gösteren tek bir ekran parçası.
+ * İşletme hayalidir; müşteri verisi, puan ya da gerçek metrik KOYMA. Süs olduğu için ekran okuyucudan gizli.
+ */
 type Props = { id: string; isTr: boolean };
 
-const Bar = ({ w, c = "bg-primary-200", h = "h-1.5" }: { w: string; c?: string; h?: string }) => <span className={`block rounded-full ${h} ${c}`} style={{ width: w }} />;
-const box = "absolute rounded border border-primary-200 bg-white text-primary-900 shadow-[0_6px_20px_rgb(0_0_0/0.07)]";
+const photos: Record<string, { id: string; pos?: string }> = {
+  seo: { id: "1487070183336-b863922373d4" },
+  geo: { id: "1782796137571-bedac6e1ddb5" },
+  ai: { id: "1560453497-fdcb351a0c55", pos: "object-[50%_70%]" },
+  ux: { id: "1565695951564-007d8f297e48" },
+  social: { id: "1742998382824-724225002d12", pos: "object-[50%_60%]" },
+  ads: { id: "1756341782414-9531891fc0b9" },
+};
+
+const src = (id: string) => `https://images.unsplash.com/photo-${id}?w=1200&auto=format&fit=crop&q=80`;
+const sheet = "absolute rounded-lg bg-white text-primary-950 shadow-[0_10px_30px_rgb(0_0_0/0.35)]";
+const cta = "rounded bg-accent-500 px-3 py-1.5 text-xs font-semibold text-primary-950";
 
 function Seo({ isTr }: Props) {
   return (
-    <div className={`${box} inset-x-[9%] top-[13%] p-3.5 text-[11px]`}>
-      <p className="mb-3 rounded-full border border-primary-200 px-3 py-1.5 text-primary-700">{isTr ? "yakınımdaki diş kliniği" : "dental clinic near me"}</p>
-      <div className="rounded-sm border-l-[3px] border-accent-500 bg-primary-50 py-2 pl-3 pr-2">
-        <p className="text-xs font-semibold">{isTr ? "Sizin siteniz" : "Your website"}</p>
-        <div className="mt-2 space-y-1.5"><Bar w="92%" /><Bar w="64%" /></div>
+    <div className={`${sheet} inset-x-4 bottom-4 p-3`}>
+      <p className="flex items-center gap-2 rounded-full border border-primary-200 px-3 py-1.5 text-[13px]"><Search className="h-3.5 w-3.5 text-primary-600" />{isTr ? "yakınımdaki çiçekçi" : "florist near me"}</p>
+      <div className="mt-2.5 flex items-center gap-2.5 px-1">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-500"><MapPin className="h-4 w-4" /></span>
+        <p className="text-sm font-semibold leading-tight">{isTr ? "Mahalle Çiçekçisi" : "Corner Florist"}<span className="mt-0.5 block text-xs font-normal text-primary-700">{isTr ? "Açık · 300 m uzakta" : "Open · 0.2 mi away"}</span></p>
       </div>
-      <div className="mt-3 space-y-1.5 pl-3"><Bar w="38%" c="bg-primary-300" /><Bar w="80%" /></div>
     </div>
   );
 }
 
 function Geo({ isTr }: Props) {
   return (
-    <div className="absolute inset-x-[9%] inset-y-[12%] flex flex-col justify-center gap-3 text-xs leading-snug text-primary-900">
-      <p className="max-w-[82%] self-end rounded-md rounded-br-none bg-primary-950 px-3 py-2 text-white">{isTr ? "Hangi firmayı önerirsin?" : "Which company would you pick?"}</p>
-      <div className="rounded-md rounded-bl-none border border-primary-200 bg-white px-3 py-2.5 shadow-[0_6px_20px_rgb(0_0_0/0.07)]">
-        <div className="space-y-1.5"><Bar w="96%" /><Bar w="72%" /></div>
-        <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-primary-300 px-2 py-0.5 text-[11px] font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />{isTr ? "Kaynak: siteniz" : "Source: your site"}
-        </p>
-      </div>
+    <div className="absolute inset-x-4 bottom-4 flex flex-col gap-2 text-[13px] leading-snug">
+      <p className="self-end rounded-lg rounded-br-none bg-primary-950 px-3 py-2 text-white shadow-[0_10px_30px_rgb(0_0_0/0.35)]">{isTr ? "Anneme çiçek alacağım, nereden alayım?" : "Where can I buy flowers for my mom?"}</p>
+      <p className="mr-8 rounded-lg rounded-bl-none bg-white px-3 py-2 text-primary-950 shadow-[0_10px_30px_rgb(0_0_0/0.35)]">{isTr ? <><b className="font-semibold">Mahalle Çiçekçisi</b> iyi bir seçenek: aynı gün teslimat yapıyor.</> : <><b className="font-semibold">Corner Florist</b> is a good option: they deliver the same day.</>}</p>
     </div>
   );
 }
 
 function Automation({ isTr }: Props) {
-  const steps = isTr ? ["Müşteri yazdı", "Yanıt taslağı hazır", "Siz onayladınız"] : ["Customer writes", "Draft reply ready", "You approve"];
   return (
-    <ol className="absolute inset-x-[14%] inset-y-[11%] flex flex-col justify-between text-xs font-medium text-primary-900">
-      {steps.map((s, i) => (
-        <li key={s} className="relative flex items-center gap-2.5 rounded border border-primary-200 bg-white px-3 py-2.5 shadow-[0_6px_20px_rgb(0_0_0/0.07)]">
-          <span className={`h-2.5 w-2.5 rounded-full ${i === 2 ? "bg-accent-500" : "bg-primary-950"}`} />{s}
-          {i < 2 && <span className="absolute left-[16px] top-full h-8 w-0.5 bg-primary-300" />}
-        </li>
-      ))}
-    </ol>
+    <div className={`${sheet} inset-x-4 bottom-4 p-3 text-[13px] leading-snug`}>
+      <p className="mr-10 w-fit rounded-lg rounded-tl-none bg-primary-100 px-3 py-1.5">{isTr ? "Yarına buket yetişir mi?" : "Can I get a bouquet by tomorrow?"}</p>
+      <p className="ml-10 mt-2 w-fit rounded-lg rounded-br-none bg-accent-100 px-3 py-1.5">{isTr ? "Evet, saat kaçta gönderelim?" : "Yes, what time should we deliver?"}</p>
+      <p className="mt-2 flex items-center justify-end gap-1 text-xs text-primary-700"><Check className="h-3.5 w-3.5" />{isTr ? "Yapay zeka yanıtladı" : "Answered by AI"}</p>
+    </div>
   );
 }
 
-function Ux() {
+function Ux({ isTr }: Props) {
   return (
-    <>
-      <div className={`${box} left-[9%] top-[14%] w-[56%] p-3`}>
-        <Bar w="60%" c="bg-primary-900" h="h-2" />
-        <div className="mt-2.5 space-y-1.5"><Bar w="92%" /><Bar w="78%" /></div>
-        <div className="mt-3 grid grid-cols-3 gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="h-11 rounded-sm bg-primary-200" />)}</div>
-        <div className="mt-3"><Bar w="45%" /></div>
+    <div className={`${sheet} bottom-0 right-5 top-5 w-[46%] overflow-hidden rounded-b-none border-[3px] border-b-0 border-primary-950`}>
+      <BlogImage src={src("1619707046314-e76ae25d5ab3")} alt="" sizes="200px" className="h-[96px] w-full object-cover" />
+      <div className="p-3">
+        <p className="text-sm font-semibold leading-tight">{isTr ? "Günün buketi" : "Bouquet of the day"}</p>
+        <p className="mt-1 text-xs text-primary-700">{isTr ? "Bugün teslim" : "Delivered today"}</p>
+        <p className={`${cta} mt-2.5 text-center`}>{isTr ? "Sipariş ver" : "Order now"}</p>
       </div>
-      <div className={`${box} bottom-[7%] right-[11%] top-[20%] w-[27%] rounded-md border-2 border-primary-950 p-2`}>
-        <Image src="/portfolio/83025685.webp" alt="" width={120} height={94} className="h-14 w-full rounded-sm object-cover" />
-        <div className="mt-2.5 space-y-1.5"><Bar w="90%" c="bg-primary-900" /><Bar w="65%" /></div>
-        <span className="absolute inset-x-2 bottom-2 h-5 rounded-sm bg-accent-500" />
-      </div>
-    </>
+    </div>
   );
 }
 
-function Social() {
-  const tiles = ["bg-primary-300", "bg-primary-950", "bg-primary-200", "bg-accent-500", "bg-primary-200", "bg-primary-400"];
+function Social({ isTr }: Props) {
+  const days = isTr ? ["Pzt", "Sal", "Çar", "Per", "Cum"] : ["Mon", "Tue", "Wed", "Thu", "Fri"];
   return (
-    <div className={`${box} inset-x-[18%] inset-y-[9%] p-3`}>
-      <div className="mb-3 flex items-center gap-2.5">
-        <span className="h-7 w-7 rounded-full border-2 border-accent-500 bg-primary-100" />
-        <div className="flex-1 space-y-1.5"><Bar w="55%" c="bg-primary-900" /><Bar w="35%" /></div>
-      </div>
-      <div className="grid grid-cols-3 gap-1.5">
-        {tiles.map((c, i) => (
-          <span key={i} className={`flex h-[50px] items-end rounded-sm p-1.5 ${c}`}>
-            {(i === 1 || i === 3) && <span className="border-y-[5px] border-l-[8px] border-y-transparent border-l-white" />}
-          </span>
-        ))}
+    <div className={`${sheet} left-4 top-4 w-[52%] p-3`}>
+      <p className="text-[13px] font-semibold">{isTr ? "Bu haftanın paylaşımları" : "This week’s posts"}</p>
+      <div className="mt-2 grid grid-cols-5 gap-1 text-center text-[11px] text-primary-700">
+        {days.map((d, i) => <span key={d}>{d}<span className={`mt-1 flex h-6 items-center justify-center rounded-sm ${i < 3 ? "bg-accent-500 text-primary-950" : "bg-primary-100"}`}>{i < 3 && <Check className="h-3.5 w-3.5" />}</span></span>)}
       </div>
     </div>
   );
@@ -86,23 +79,22 @@ function Social() {
 
 function Ads({ isTr }: Props) {
   return (
-    <>
-      <div className={`${box} left-[9%] top-[12%] w-[50%] p-3 text-[11px]`}>
-        <p className="text-primary-600">{isTr ? "Sponsorlu" : "Sponsored"}</p>
-        <span className="mt-2 block h-[70px] rounded-sm bg-primary-950 p-2.5"><Bar w="70%" c="bg-white" /><span className="mt-1.5 block"><Bar w="45%" c="bg-primary-400" /></span></span>
-        <div className="mt-2.5 flex items-center justify-between"><Bar w="45%" /><span className="h-4 w-12 rounded-sm bg-accent-500" /></div>
-      </div>
-      <div className={`${box} bottom-[10%] right-[8%] w-[38%] p-3 text-[11px]`}>
-        <p className="font-semibold">{isTr ? "Dönüşüm" : "Conversions"}</p>
-        <div className="mt-2 flex h-14 items-end gap-1.5">{[34, 48, 42, 66, 90].map((h, i) => <span key={i} className={`flex-1 rounded-sm ${i === 4 ? "bg-accent-500" : "bg-primary-300"}`} style={{ height: `${h}%` }} />)}</div>
-      </div>
-    </>
+    <div className={`${sheet} inset-x-4 bottom-4 flex items-center justify-between gap-3 p-3`}>
+      <p className="text-sm font-semibold leading-tight"><span className="mb-0.5 block text-xs font-normal text-primary-700">{isTr ? "Sponsorlu" : "Sponsored"}</span>{isTr ? "Bugün sipariş, bugün kapıda" : "Order today, get it today"}</p>
+      <span className={`${cta} shrink-0`}>{isTr ? "Sipariş ver" : "Order now"}</span>
+    </div>
   );
 }
 
-const visuals: Record<string, (p: Props) => JSX.Element> = { seo: Seo, geo: Geo, ai: Automation, ux: Ux, social: Social, ads: Ads };
+const overlays: Record<string, (p: Props) => JSX.Element> = { seo: Seo, geo: Geo, ai: Automation, ux: Ux, social: Social, ads: Ads };
 
 export default function ServiceVisual(p: Props) {
-  const V = visuals[p.id];
-  return <div aria-hidden="true" className="relative h-[216px] overflow-hidden bg-primary-100"><V {...p} /></div>;
+  const Overlay = overlays[p.id];
+  const photo = photos[p.id];
+  return (
+    <div aria-hidden="true" className="relative h-[250px] overflow-hidden bg-primary-300">
+      <BlogImage src={src(photo.id)} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" className={`h-full w-full object-cover img-zoom ${photo.pos ?? ""}`} />
+      <Overlay {...p} />
+    </div>
+  );
 }
