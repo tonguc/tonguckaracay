@@ -117,7 +117,7 @@ Ask the same questions repeatedly and count. One answer proves little, because A
 4. Repeat monthly with exactly the same questions.
 5. Track visits from ChatGPT in your analytics separately. A citation does not always bring a click.
 
-Report the result as a count, such as "cited in 4 of 30 runs." That is more honest than a single visibility score.
+Report the result as a count, such as "cited in 4 of 30 runs." That is more honest than a single visibility score. If you want to automate the checks, see [how AI visibility tools compare](/en/ai-visibility-tools-compared).
 
 ## What should you skip?
 

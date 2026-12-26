@@ -106,7 +106,7 @@ One test is an anecdote, because the same question can produce different answers
 - Record three things separately: were you mentioned, was your site cited, and was the information right?
 - Repeat a month later.
 
-For Google, use the generative AI performance report in Search Console. Track leads and sales separately, since being mentioned is not the same as being chosen.
+For Google, use the generative AI performance report in Search Console. Track leads and sales separately, since being mentioned is not the same as being chosen. For software that repeats these checks, read the [AI visibility tools comparison](/en/ai-visibility-tools-compared).
 
 ## The short version
 
