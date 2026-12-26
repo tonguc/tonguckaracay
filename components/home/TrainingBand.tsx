@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import PackageVisual from "@/components/PackageVisual";
-import { trainingPackages } from "@/lib/training";
+import TrainingCards from "@/components/TrainingCards";
 
 /** Ana sayfa eğitim bölümü. TR: dört paket kartı. EN: paketler İngilizce sayfaya taşınana kadar kısa tanıtım (ROADMAP R-44). */
 export default function TrainingBand({ locale }: { locale: string }) {
@@ -26,20 +25,7 @@ export default function TrainingBand({ locale }: { locale: string }) {
           <Link href="/ai-egitimi" className="link-rest font-medium text-ink">Eğitimin ayrıntıları</Link>
         </div>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-body">Yapay zekayı kendi işinizde kullanmayı öğreten dört bağımsız paket. Kod bilgisi gerekmez.</p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {trainingPackages.map((p) => (
-            <article key={p.id} className="group relative overflow-hidden rounded-md border border-line bg-page transition-colors duration-200 hover:border-primary-950">
-              <PackageVisual id={p.id} />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold tracking-tight text-ink">
-                  <Link href="/ai-egitimi#paketler" className="after:absolute after:inset-0"><span className="link-draw">{p.title}</span></Link>
-                </h3>
-                <p className="mt-1 text-[15px] leading-snug text-ink-body">{p.who}</p>
-                <p className="mt-4 text-sm font-medium text-ink">Yaklaşık {p.hours} saat</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <TrainingCards />
       </div>
     </section>
   );

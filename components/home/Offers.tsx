@@ -38,22 +38,19 @@ export default function Offers({ locale }: { locale: string }) {
         <p className="max-w-2xl text-lg leading-relaxed text-ink-body">
           {isTr ? "Tek bir hizmet alabilir ya da hepsini tek elden yürütebilirsiniz." : "Take one service, or run all of them with a single partner."}
         </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <article key={s.id} className="group relative flex flex-col overflow-hidden rounded-md border border-line bg-page transition-colors duration-200 hover:border-primary-950">
+            <article key={s.id} className="group relative flex flex-col">
               <ServiceVisual id={s.id} isTr={isTr} />
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">{s.title[loc]}</h3>
-                <p className="mt-2 text-base leading-relaxed text-ink-body">{s.text[loc]}</p>
-                <Link href={s.href[loc]} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-ink after:absolute after:inset-0">
-                  <span className="link-draw">{s.name[loc]}</span>
-                  <ArrowRight className="h-4 w-4 text-accent-ink" />
-                </Link>
-              </div>
+              <h3 className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight text-ink">{s.title[loc]}</h3>
+              <p className="mt-2 text-base leading-relaxed text-ink-body">{s.text[loc]}</p>
+              <Link href={s.href[loc]} className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink after:absolute after:inset-0">
+                <span className="link-draw">{s.name[loc]}</span>
+                <ArrowRight className="h-4 w-4 text-accent-ink" />
+              </Link>
             </article>
           ))}
         </div>
-        <p className="mt-5 text-sm text-ink-muted">{isTr ? "Görsellerdeki çiçekçi örnek bir işletmedir." : "The florist in the images is a fictional example."}</p>
       </div>
     </section>
   );
