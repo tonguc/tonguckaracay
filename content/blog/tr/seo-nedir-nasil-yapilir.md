@@ -84,6 +84,16 @@ Belirtiye göre ilk işi seçin:
 
 Sonuç sayfasındaki harita, soru kutusu ve yapay zeka yanıtı gibi alanları tanımıyorsanız [SERP nedir](/serp-nedir-google-icin-neden-onemlidir) yazısıyla başlayın.
 
+## Organik trafik nasıl artırılır?
+
+Organik trafiği artırmanın ilk yolu yeni yazı eklemek değildir. Önce elinizdeki sayfalara bakın:
+
+1. **Eksik cevabı tamamlayın.** Search Console'da sayfanızın göründüğü sorguları okuyun. Sayfada karşılığı olmayan bir soru varsa ona bir bölüm açın.
+2. **Benzer yazıları birleştirin.** Aynı soruyu anlatan iki kısa yazı yerine tek ve eksiksiz bir sayfa hazırlayın, eski adresi yeni sayfaya yönlendirin.
+3. **Telefonda kontrol edin.** Google, dizine ekleme ve sıralama için [sayfanın mobil sürümünü](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing?hl=tr) kullanıyor. Masaüstünde olup mobilde olmayan bilgi kaybolur.
+4. **Adresleri anlaşılır kurun.** `/?p=1` yerine `/mutfak-dolabi` gibi kelimeler kullanın. Yayındaki eski bir adresi yalnızca bunun için değiştirmeyin.
+5. **Sonra yeni konu ekleyin.** Müşterinin sorduğu ama sitenizde cevabı olmayan soruları seçin. Nasıl yazacağınızı [SEO uyumlu içerik](/icerik-pazarlamasi-ve-seo-optimizasyonu) yazısında anlattım.
+
 ## SEO ile Google reklamları arasındaki fark nedir?
 
 | | SEO | Google Ads |

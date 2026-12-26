@@ -82,6 +82,22 @@ Google's answer: some changes show [within hours, others take several months](ht
 
 So track impressions, then clicks, then inquiries: each one depends on the one before. If impressions are flat after a few months, look at indexing and at whether the topic has any demand.
 
+## How do you increase organic traffic?
+
+Start with the pages you already have. Search Console usually points to the next move:
+
+| What you see | What to try first |
+|---|---|
+| No impressions at all | Check that the page is indexed, then whether anyone searches for the topic |
+| Impressions but few clicks | Look at your position, then compare your title with the results around it |
+| It appears for a question it barely answers | Add a section that answers it properly |
+| Two short pages cover the same question | Merge them and redirect the old address |
+| Clicks are fading on an older page | Update what has changed, not just the date |
+
+Open each page on a phone as well. Google uses [the mobile version](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) of your content for indexing and ranking, so anything missing there may not count.
+
+Write something new only when customers ask a question that none of your pages answers.
+
 ## What SEO is not
 
 - **Paying for position.** Google [doesn't accept payment](https://developers.google.com/search/docs/fundamentals/how-search-works) to rank a page higher.

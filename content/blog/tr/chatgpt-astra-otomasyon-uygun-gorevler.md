@@ -336,7 +336,7 @@ Agent, belirli kurallara göre içerik taslağı hazırlayabilir; insan editör 
 
 **Örnek senaryo:** Bir ajans her müşteri için aylık paylaşım takvimini sıfırdan kuruyor. Agent sektör trendlerinden bir öneri listesi çıkarırsa ekip yalnızca seçim yapıp görselleri ekler.
 
-**Dikkat:** Marka hikâyesi, özgün düşünce yazıları ve yaratıcı kampanya konseptleri otomasyona uygun **değildir**; bunlar stratejik ve yaratıcı karar gerektirir. İçerik kalitesinin neden önemli olduğunu [kaliteli ve özgün içeriğin SEO için önemi](/kaliteli-ve-ozgun-icerigin-seo-icin-onemi) yazısında okuyabilirsiniz.
+**Dikkat:** Marka hikâyesi, özgün düşünce yazıları ve yaratıcı kampanya konseptleri otomasyona uygun **değildir**; bunlar stratejik ve yaratıcı karar gerektirir. İçerik kalitesinin neden önemli olduğunu [içerik pazarlaması ve özgün içerik](/icerik-pazarlamasi-ve-seo-optimizasyonu) yazısında okuyabilirsiniz.
 
 **Tipik entegrasyonlar:** SEO araçları, takvim araçları, e-ticaret platformu, reklam hesapları.
 

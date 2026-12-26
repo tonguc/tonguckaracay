@@ -2,9 +2,10 @@
 // Google's selected canonical is NOT exposed by this script; the GSC sample
 // export only provides the URL and historical last-crawl date.
 const origin = "https://tonguckaracay.com";
+// tr:null = the Turkish counterpart was merged into another article (R-38).
 const pairs = [
   {source:"/en/on-page-seo-complete-guide",en:"/en/on-page-seo-complete-guide",tr:"/site-ici-seo-nasil-yapilir",lastGscCrawl:"2026-06-04"},
-  {source:"/en/importance-of-quality-original-content-for-seo/",en:"/en/importance-of-quality-original-content-for-seo",tr:"/kaliteli-ve-ozgun-icerigin-seo-icin-onemi",lastGscCrawl:"2026-04-21"}
+  {source:"/en/importance-of-quality-original-content-for-seo/",en:"/en/importance-of-quality-original-content-for-seo",tr:null,lastGscCrawl:"2026-04-21"}
 ];
 const htmlAttr=(tag,name)=>tag.match(new RegExp("\\b"+name+"\\s*=\\s*[\"']([^\"']+)[\"']", "i"))?.[1]||null;
 const tags=html=>(html.match(/<link\b[^>]*>/gi)||[]);
@@ -43,26 +44,26 @@ const sitemapSet=new Set([...sitemap.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 const records=[],issues=[];
 for(const pair of pairs){
  try{
-  const en=await follow(pair.source),tr=await follow(pair.tr);
-  const expectedEN=normalize(pair.en),expectedTR=normalize(pair.tr);
+  const en=await follow(pair.source),tr=pair.tr?await follow(pair.tr):null;
+  const expectedEN=normalize(pair.en),expectedTR=pair.tr?normalize(pair.tr):null;
   const problems=[];
   if(en.error)problems.push("EN "+en.error);
-  if(tr.error)problems.push("TR "+tr.error);
+  if(tr && tr.error)problems.push("TR "+tr.error);
   if(en.status!==200)problems.push("EN terminal HTTP "+en.status);
-  if(tr.status!==200)problems.push("TR terminal HTTP "+tr.status);
+  if(tr && tr.status!==200)problems.push("TR terminal HTTP "+tr.status);
   if(en.finalPath && normalize(en.finalPath)!==expectedEN)problems.push("EN unexpected terminal path");
-  if(tr.finalPath && normalize(tr.finalPath)!==expectedTR)problems.push("TR unexpected terminal path");
+  if(tr && tr.finalPath && normalize(tr.finalPath)!==expectedTR)problems.push("TR unexpected terminal path");
   if(normalize(en.canonical||"/MISSING")!==expectedEN)problems.push("EN wrong self canonical");
-  if(normalize(tr.canonical||"/MISSING")!==expectedTR)problems.push("TR wrong self canonical");
+  if(tr && normalize(tr.canonical||"/MISSING")!==expectedTR)problems.push("TR wrong self canonical");
   if(en.htmlLang!=="en")problems.push("EN HTML lang="+en.htmlLang);
-  if(tr.htmlLang!=="tr")problems.push("TR HTML lang="+tr.htmlLang);
+  if(tr && tr.htmlLang!=="tr")problems.push("TR HTML lang="+tr.htmlLang);
   if(!sitemapSet.has(expectedEN))problems.push("EN missing in sitemap");
-  if(!sitemapSet.has(expectedTR))problems.push("TR missing in sitemap");
+  if(tr && !sitemapSet.has(expectedTR))problems.push("TR missing in sitemap");
   const hasAlt=(from,lang,target)=>(from.alternate||[]).some(a=>a.hreflang===lang && a.href && normalize(a.href)===target);
-  if(!hasAlt(en,"tr",expectedTR))problems.push("EN does not link TR hreflang");
-  if(!hasAlt(tr,"en",expectedEN))problems.push("TR does not link EN hreflang");
+  if(tr && !hasAlt(en,"tr",expectedTR))problems.push("EN does not link TR hreflang");
+  if(tr && !hasAlt(tr,"en",expectedEN))problems.push("TR does not link EN hreflang");
   if(/\bnoindex\b/i.test(en.robots+" "+en.xRobots))problems.push("EN noindex");
-  if(/\bnoindex\b/i.test(tr.robots+" "+tr.xRobots))problems.push("TR noindex");
+  if(tr && /\bnoindex\b/i.test(tr.robots+" "+tr.xRobots))problems.push("TR noindex");
   const record={source:pair.source,lastGscCrawl:pair.lastGscCrawl,expectedEnglish:pair.en,expectedTurkish:pair.tr,en,tr,problems};
   records.push(record);if(problems.length)issues.push({source:pair.source,problems});
  }catch(e){issues.push({source:pair.source,error:String(e)})}
