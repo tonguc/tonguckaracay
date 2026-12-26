@@ -64,4 +64,6 @@ Bu alana yeni giriyorsanız önce [SEO'nun ne olduğunu ve nasıl işlediğini](
 
 Backlink risk yönetiminin ne demek olduğunu görmek için [backlink satın almanın risklerine](/kaliteli-backlink-nedir-nasil-alinir) bakın.
 
+İşe hangi araçlarla başlayabileceğinizi ve ücretli araçların fiyatlarını [SEO araçları](/kullanmaniz-gereken-seo-araclari) yazısında karşılaştırdım.
+
 Bir uzmanla çalışmayı düşünüyorsanız [freelance SEO danışmanlığı hizmetinin](/hizmetler/seo-danismanligi) kapsamına ve danışmana sorabileceğiniz sorulara bakın ya da [iletişime geçin](/iletisim).

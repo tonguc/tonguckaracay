@@ -1,43 +1,120 @@
 ---
-title: "Profesyonel SEO için Kullanmanız Gereken En İyi Araçlar"
+title: "SEO Araçları: Ücretsiz mi, Ücretli mi? Seçim Rehberi"
 slug: "kullanmaniz-gereken-seo-araclari"
-description: "Profesyonel SEO çalışmaları için mutlaka kullanmanız gereken 10 SEO aracı ve nasıl kullanıldıkları hakkında detaylı rehber."
+description: "Küçük bir site için ücretsiz SEO araçları çoğu zaman yeter. Hangi aracın hangi soruyu yanıtladığını, güncel fiyatları ve ücretliye geçme zamanını okuyun."
 date: "2021-10-12"
 category: "SEO"
 tags: ["SEO Araçları", "Google Search Console", "Ahrefs", "SEMrush"]
-readTime: "10 dk"
+readTime: "6 dk"
 image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "essential-seo-tools-you-should-use"
+faq:
+  - question: "En iyi SEO aracı hangisi?"
+    answer: "Tek bir en iyi araç yoktur; doğru seçim, yanıtlamak istediğiniz soruya bağlıdır. Kendi sitenizin Google'daki durumu için Search Console, rakip araştırması için Semrush ya da Ahrefs gibi ücretli bir araç uygundur."
+  - question: "Ücretsiz SEO araçları yeterli mi?"
+    answer: "Tek sitesi olan küçük bir işletme için başlangıçta çoğu zaman yeterlidir. Rakipleri düzenli inceliyor ya da birden çok siteyi yönetiyorsanız ücretsiz sürümlerin sınırlarına takılırsınız."
+  - question: "SEO araçları sitemi üst sıraya çıkarır mı?"
+    answer: "Hayır. SEO araçları sorunu ve fırsatı gösterir, düzeltmeyi yapmaz. Sıralamayı etkileyen, bu bilgiyle sitenizde yaptığınız değişikliklerdir."
+  - question: "İki araç neden farklı arama hacmi gösteriyor?"
+    answer: "Üçüncü taraf araçlar arama hacmini kendi verileri ve yöntemleriyle tahmin eder. Rakamı kesin sayı gibi değil, kelimeleri aynı araç içinde birbiriyle karşılaştırmak için kullanın."
+  - question: "Aynı anda hem Ahrefs hem Semrush almak gerekir mi?"
+    answer: "Küçük işletmelerin çoğu için hayır. İkisi de kelime araştırması, rakip analizi ve site denetimi yapar. Kendi kelimelerinizle deneyip birini seçin."
 ---
 
-## Profesyonel SEO Araçları
+SEO araçları; sitenizin Google'da nasıl göründüğünü, hangi sayfada sorun olduğunu ve insanların ne aradığını gösteren yazılımlardır. Küçük bir site için Google Search Console, PageSpeed Insights ve Screaming Frog'un ücretsiz sürümü çoğu zaman yeterli bir başlangıçtır. Ücretli araca, rakipleri düzenli izlemeniz gerektiğinde geçin.
 
-İnternet sitesinin arama motorları tarafından dikkate alınması ve ziyaretçi sayısını artırmak için yapılacak olan SEO çalışması, oldukça geniş kapsamlı bir çalışmayı gerektirir. Bu çalışmaları yürütürken de, arama motoru tarafından dikkate alınabilecek olan kriterlerin ölçülmesi ya da varsa hataların tespit edilerek giderilmesi gerekiyor.
+*26 Aralık 2026'da yeniden yazıldı. Fiyatlar aynı tarihte, resmi sayfalardaki aylık ödeme tutarlarıdır; vergi hariç olabilir ve değişebilir.*
 
-Elbette bu aşamayı kolaylaştıran birçok basit ya da daha üst düzey tespitler yapmanızı sağlayacak mutlaka kullanmanız gereken profesyonel SEO araçlarından faydalanılıyor. Profesyonel SEO araçları ile; site sayfalarının analizinden anahtar kelime tespitine, HTML kod hatalarından backlinklerin tespit edilerek zararlıların ayıklanmasına yardımcı olacak analizlere kadar birçok işlemi yapabiliyorsunuz.
+## Hangi soru için hangi SEO aracı?
 
-Bu noktada SEO uzmanlarının da tercihi olan bilinen en iyi profesyonel SEO araçları arasında Google, Yandex, Bing gibi arama motorları tarafından sunulan webmaster araçları bulunmaktadır. Google Search Console bunların başında sayılabilir. Ayrıca ücretli ya da ücretsiz faydalanabileceğiniz seçenekleri bulunan; Ahrefs, MOZ, Majestic, SpyFu, SeoQuake, SEMRush gibi araçlardan faydalanılabilir.
+Araç listesinden değil, yanıtlamak istediğiniz sorudan başlayın.
 
-## En İyi 10 SEO Aracı
+| Sorunuz | Ücretsiz başlangıç | Ücretli seçenek |
+|---|---|---|
+| Google'da hangi aramalarda çıkıyorum? | Google Search Console | Gerek yok |
+| Sayfalarım dizinde mi? | Google Search Console | Gerek yok |
+| Sitem yavaş mı? | PageSpeed Insights | Çoğu site için gerek yok |
+| Sitede kırık bağlantı ya da eksik başlık var mı? | Screaming Frog (500 adrese kadar) | Screaming Frog lisansı |
+| İnsanlar ne arıyor? | Google Keyword Planner, Google Trends | Ubersuggest, Ahrefs, Semrush |
+| Rakibim hangi kelimelerde çıkıyor? | Sınırlı ücretsiz raporlar | Ahrefs, Semrush, SE Ranking |
+| Bana kim bağlantı veriyor? | Search Console, Ahrefs Free | Ahrefs, Semrush |
+| Ziyaretçi sayfada nerede takılıyor? | Microsoft Clarity | Çoğu site için gerek yok |
 
-**1. Google Search Console:** Arama motoru devi Google, site yöneticileri ve SEO çalışması yürütecek olanlara da önemli kolaylığı Google Search Console ile getiriyor. Google tarafından sunulan araç, tamamen Türkçe içeriklere sahip ve ücretsizdir. İnternet sitenizin ve sayfalarınızın arama sonuçlarındaki performansı izlenebilir, sorunlar tespit edilebilir, analizler yapılarak SEO için gerekli yönlendirmeler belirlenebilir.
+## Ücretsiz SEO araçları
 
-**2. Spyfu:** Bir ücretsiz araç olarak oldukça başarılı olan Spyfu, anahtar kelime bazlı SEO analizleri yapabileceğiniz bir araçtır. Anahtar kelimenizin tıklama performansını görmenizi sağlar. Bu araç ile anahtar kelime sıralamaları, rakiplerin kullandığı anahtar kelimeleri ve Google Ads ile oluşturdukları reklamları görme olanaklarını elde edersiniz.
+### 1. Google Search Console
 
-**3. Ahrefs:** Başarısı ile her zaman en iyi SEO araçları listesinde yer almayı hak eden Ahrefs, yeni başlayacak olanlara da profesyonellere de hitap ediyor. Ücretli versiyonda; detaylı site performansı analizlerini alabilirsiniz. Araç olarak Google'dan sonra en iyisi olarak gösterilebilir. Ahrefs, sitenizi optimize etmek, performans iyileştirmelerine gitmek için gerekli her şeyi sunmaktadır.
+İlk kurmanız gereken araç budur. [Google'ın ücretsiz hizmetidir](https://support.google.com/webmasters/answer/9128668?hl=tr); sitenizin hangi aramalarda göründüğünü, kaç tıklama aldığını ve hangi sayfaların dizinde olmadığını gösterir.
 
-**4. Robots.txt Tester:** Robots.txt dosyası bir internet sitesinin olmazsa olmaz dosyalarından biridir ve arama motorları tarafından dikkate alınır. Bu dosyanın doğru yapılandırılması SEO için kritik öneme sahiptir.
+Eski listelerde önerilen "Robots.txt Tester" yerine bugün Search Console içindeki [robots.txt raporunu](https://support.google.com/webmasters/answer/6062598?hl=tr) kullanın.
 
-**5. Google Keyword Planner:** Google'ın ücretsiz anahtar kelime araştırma aracıdır. Anahtar kelime fikirleri ve arama hacmi verileri sunar.
+### 2. PageSpeed Insights
 
-**6. Google PageSpeed Insights:** İnternet sayfa hızı, arama motoru ve Google tarafından dikkate alınan önemli bir kriterdir. Google SEO araçları arasında yer alan Google PageSpeed aracı, sitenizin masaüstü ve mobil performans testlerini yapmanızı ve gerekli iyileştirmeleri yapmanıza olanak veriyor.
+Bir sayfanın hızını mobil ve masaüstü için ölçer. İki tür veri verir: [laboratuvar testi ve gerçek kullanıcı verisi](https://developers.google.com/speed/docs/insights/v5/about). Önce gerçek kullanıcı verisine bakın; son 28 günü kapsar. Az ziyaret alan sitelerde bu bölüm boş kalabilir.
 
-**7. DeepCrawl:** Detaylı raporlar ile tam anlamıyla profesyonel bir araç arıyorsanız DeepCrawl aracını denemelisiniz. Web siteniz için en ufak bir hata bile gözden kaçırılmadan size raporlanmaktadır.
+### 3. Screaming Frog
 
-**8. SE Ranking:** Siteniz için detaylı ve derin web site analizleri yapmak, backlink araştırmalarını gerçekleştirmek istiyorsanız SE Ranking isimli işlevsel aracı denemelisiniz.
+Bilgisayarınıza kurulur ve sitenizi arama motoru gibi gezer. Kırık bağlantıları, eksik başlıkları ve yönlendirmeleri listeler. Ücretsiz sürüm tek taramada 500 adresle sınırlıdır. Küçük bir kurumsal site için bu genellikle yeter, büyük bir e-ticaret sitesi için yetmez.
 
-**9. SEMRush:** Kapsamlı SEO analizi ve rakip araştırması için en popüler araçlardan biridir. Anahtar kelime araştırması, site denetimi ve içerik analizi yapabilirsiniz.
+### 4. Ahrefs Free
 
-**10. Screaming Frog:** Teknik SEO analizi için vazgeçilmez bir araçtır. Site taraması yaparak hataları tespit eder.
+Eski adı Ahrefs Webmaster Tools. [Sahibi olduğunuzu doğruladığınız siteler](https://ahrefs.com/webmaster-tools) için teknik denetim ve bağlantı verisi sunar. Rakip sitelerin ayrıntılı verisi için ücretli plan gerekir.
 
-Araçlardan çıkan verileri iş planına çevirmek için [SEO danışmanından destek](/hizmetler/seo-danismanligi) alabilir ya da doğrudan [iletişime geçebilirsiniz](/iletisim).
+### 5. Google Keyword Planner ve Google Trends
+
+Keyword Planner, kelime fikirleri ve aylık arama tahmini verir. Google Ads hesabı ister ve temel özellikler için bile [fatura bilgilerinizi girmenizi](https://support.google.com/google-ads/answer/7337243?hl=tr) bekler. Google Trends arama sayısı vermez; ilgiyi [0 ile 100 arasında](https://support.google.com/trends/answer/4365533?hl=tr) gösterir. Mevsimsel ürünlerde işe yarar.
+
+### 6. Microsoft Clarity
+
+[Ücretsizdir](https://clarity.microsoft.com/). Tıklama haritası ve oturum kaydıyla ziyaretçinin sayfada nerede takıldığını gösterir. Kurmadan önce çerez izni ve KVKK aydınlatma metninizi gözden geçirin.
+
+## Ücretli SEO araçları ve fiyatları
+
+| Araç | Giriş fiyatı (aylık) | Kime uygun? |
+|---|---|---|
+| [Ahrefs](https://ahrefs.com/pricing) | Starter 29 dolar, Lite 129 dolar | Bağlantı ve rakip analizi yapanlar |
+| [Semrush](https://www.semrush.com/pricing/) | SEO planı 139 dolar | SEO'ya her hafta zaman ayıran ekipler |
+| [SE Ranking](https://seranking.com/subscription.html) | 129 dolar | Birkaç siteyi izleyenler |
+| [SpyFu](https://www.spyfu.com/pricing) | 39 dolar | Rakiplerin Google Ads kelimelerine bakanlar |
+| [Ubersuggest](https://ubersuggest.com/en/pricing) | Plana göre değişir; aylık aboneliklerde 7 günlük deneme var | Kelime araştırmasına yeni başlayanlar |
+
+Fiyata vergi eklenebilir, TL karşılığı da kurla değişir. Yıllık plan almadan önce aracı bir ay deneyin.
+
+Eski listelerdeki DeepCrawl'un adı artık [Lumar](https://www.lumar.io/blog/company-news/deepcrawl-is-now-lumar/). Küçük bir sitede yukarıdaki ücretsiz araçlarla başlamak daha mantıklıdır.
+
+Kelime araçlarını kendi aralarında karşılaştırmak için [anahtar kelime araştırma araçları](/anahtar-kelime-analizi-yapan-seo-araclari) yazısına bakın.
+
+## Ücretli araca ne zaman geçmelisiniz?
+
+Şu üç durumdan biri varsa düşünün:
+
+1. Search Console'daki sorunları çözdünüz ve yeni konu arıyorsunuz.
+2. Rakiplerinizi en az ayda bir inceleyecek zamanınız var.
+3. Birden fazla siteyi yönetiyorsunuz.
+
+Aracı kullanacak kişi ve ayıracağı saat belli değilse beklemek daha doğru. Kullanılmayan bir abonelik, SEO'nuzu geliştirmez.
+
+## Örnek: Haftada bir saatle SEO takibi
+
+*Kurgu örnek: 40 sayfalık sitesi olan bir mobilya atölyesi.*
+
+1. **İlk hafta:** Search Console kurulur, dizinde olmayan sayfalar not edilir.
+2. **İkinci hafta:** Screaming Frog ile site taranır, kırık bağlantılar düzeltilir.
+3. **Üçüncü hafta:** En çok ziyaret alan üç sayfa PageSpeed Insights'ta ölçülür.
+4. **Dördüncü hafta:** Search Console'da çok gösterim alıp az tıklanan bir sayfanın başlığı yenilenir.
+
+Dört haftanın araç maliyeti sıfırdır. Atölye, ancak yeni ürün grubu için kelime araştırması gerektiğinde bir aylık ücretli plan alır.
+
+## Araç verisini okurken üç hata
+
+- **Puanı hedef yapmak.** "SEO puanı" ve "domain otoritesi" araçların kendi ölçüsüdür, Google'ın değil.
+- **Tahmini kesin sanmak.** Arama hacmi ve rakip trafiği tahmindir. Kendi siteniz için Search Console'a güvenin.
+- **Her uyarıyı düzeltmek.** Önce dizine girmeyi engelleyen sorunları, sonra çok ziyaret alan sayfaları ele alın.
+
+Temel kavramlara hakim değilseniz önce [SEO nedir ve nasıl yapılır](/seo-nedir-nasil-yapilir) yazısını okuyun.
+
+## Sıradaki adım
+
+Bugün Search Console'u açın ve dizinde olmayan sayfaların listesine bakın. Önemli bir sayfanız oradaysa ilk işiniz odur.
+
+Araçların gösterdiklerini iş planına çevirmek için [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakabilir ya da [iletişime geçebilirsiniz](/iletisim).

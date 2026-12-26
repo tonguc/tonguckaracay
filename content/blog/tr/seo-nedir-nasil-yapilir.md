@@ -112,6 +112,8 @@ Hayır, ama ölçtüğünüz şeyi değiştirdi. Bazı soruların cevabı artık
 
 Google, küçük ve yerel işletmelerin [işin önemli bir kısmını muhtemelen kendilerinin yapabileceğini](https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=tr) söylüyor. Yukarıdaki tabloyla başlayın.
 
+Bu adımlarda hangi aracın işe yaradığını [ücretsiz ve ücretli SEO araçları](/kullanmaniz-gereken-seo-araclari) yazısında karşılaştırdım.
+
 Sitenizi taşıyorsanız, birden fazla dilde yayın yapıyorsanız ya da sorunun nerede olduğunu bulamıyorsanız destek almak daha güvenlidir. Nasıl çalıştığımı [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasında görebilir ya da [iletişime geçebilirsiniz](/iletisim).
 
 **Kaynaklar:**

@@ -66,9 +66,9 @@ Ahrefs is widely considered the most accurate keyword difficulty scoring tool in
 
 **Best for:** Established sites doing competitive keyword research and backlink analysis.
 
-**Pricing:** Starts at $99/month (Lite plan).
+**Pricing:** Lite is $129/month; the more limited Starter plan is $29/month (December 26, 2026).
 
-**Limitation:** No free trial. The keyword database, while large, is smaller than SEMrush's.
+**Limitation:** In the free account, Site Explorer and Site Audit work only for sites you have verified as yours. The keyword database, while large, is smaller than SEMrush's.
 
 ---
 
@@ -84,7 +84,7 @@ SEMrush has the largest keyword database of any tool — over 25 billion keyword
 
 **Best for:** Agencies and SEO teams that need broad competitive intelligence across many clients or markets.
 
-**Pricing:** Starts at $129/month (Pro plan).
+**Pricing:** The SEO plan starts at $139/month (December 26, 2026).
 
 **Limitation:** Keyword difficulty scores tend to be less accurate than Ahrefs in head-to-head comparisons.
 
@@ -101,13 +101,13 @@ Moz's Keyword Explorer is simpler than Ahrefs or SEMrush, which makes it a bette
 
 **Best for:** Small businesses and individuals starting with SEO who want clear, actionable data.
 
-**Pricing:** Free tier available (10 queries/month); paid plans from $99/month.
+**Pricing:** See Moz's pricing page for current plans and prices.
 
 ---
 
-### KWFinder by Mangools — Best Value Paid Tool
+### KWFinder by Mangools — Focused on Keyword Research
 
-KWFinder offers accurate keyword difficulty scores and solid keyword data at a significantly lower price than Ahrefs or SEMrush. It is part of the Mangools suite, which also includes SERPChecker, SERPWatcher, and LinkMiner.
+KWFinder is a tool focused on keyword research, with difficulty scores and search volume data. It is part of the Mangools suite, which also includes SERPChecker, SERPWatcher, and LinkMiner.
 
 **Key features:**
 - Long-tail keyword finder
@@ -116,7 +116,7 @@ KWFinder offers accurate keyword difficulty scores and solid keyword data at a s
 
 **Best for:** Freelancers and small agencies on a tighter budget who still need accurate keyword data.
 
-**Pricing:** Starts at $29/month.
+**Pricing:** A free plan is available; see Mangools' pricing page for current paid prices.
 
 ---
 
@@ -124,7 +124,7 @@ KWFinder offers accurate keyword difficulty scores and solid keyword data at a s
 
 ### Google Keyword Planner — Most Reliable Free Data
 
-Google Keyword Planner is the only tool that pulls keyword data directly from Google. While it was designed for Google Ads, it remains one of the most reliable free sources of search volume data.
+Google Keyword Planner takes its search volume estimates directly from Google. While it was designed for Google Ads, it remains one of the most reliable free sources of search volume data.
 
 **Key features:**
 - Search volume ranges (exact volumes require active ad spend)
@@ -132,7 +132,7 @@ Google Keyword Planner is the only tool that pulls keyword data directly from Go
 - Location and language filtering
 - CPC estimates
 
-**Limitation:** Volume data is shown as ranges (e.g., 1K–10K) unless you have active campaigns. Not useful for keyword difficulty.
+**Limitation:** Volume data is shown as ranges (e.g., 1K–10K) unless you have active campaigns. Not useful for keyword difficulty. You must enter billing information in Google Ads to use basic features.
 
 **Best for:** Getting directional volume data and finding related keyword themes at no cost.
 
@@ -169,7 +169,7 @@ Keywordtool.io pulls autocomplete suggestions from Google, YouTube, Bing, Amazon
 | Professional SEO, agency work | Ahrefs or SEMrush |
 | Competitive intelligence focus | SEMrush |
 | Backlink + keyword combined | Ahrefs |
-| Budget under $30/month | KWFinder (Mangools) |
+| Tight budget | KWFinder or Ahrefs Starter |
 | Complete beginner | Moz or Ubersuggest |
 | Free, reliable volume data | Google Keyword Planner |
 | Track existing rankings | Google Search Console |
@@ -190,5 +190,7 @@ Regardless of which tool you use, these principles apply:
 **Refresh keyword research annually.** Search behavior shifts. Tools like Ahrefs and SEMrush show keyword trend data — use it to identify rising keywords before competition catches on.
 
 ---
+
+For speed, crawling and indexing, see [SEO tools for small business](/en/essential-seo-tools-you-should-use).
 
 For a tailored keyword strategy for your site, [get in touch with Tonguç Karaçay](/en/contact).
