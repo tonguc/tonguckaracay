@@ -47,7 +47,7 @@ Define read, draft, and write permissions separately for every tool. Begin the p
 
 ## How should the first pilot be bounded?
 
-Run the first pilot on one channel, one language, and no more than three request types. A shadow run is safer for real traffic: the agent proposes an answer while a representative decides what to send. Shadow mode reveals failure classes without exposing customers to automatic actions.
+Run the first pilot on one channel, one language, and no more than three request types. A shadow run is safer for real traffic: the agent proposes an answer while a representative decides what to send. Shadow mode reveals failure classes without exposing customers to automatic actions. If you host the pilot yourself, this guide shows [how to run an AI agent on a VPS](/en/how-to-run-ai-agent-on-vps).
 
 Use a pilot card with these fields:
 

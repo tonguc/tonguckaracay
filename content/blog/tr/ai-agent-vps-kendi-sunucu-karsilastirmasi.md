@@ -48,7 +48,7 @@ VPS, fiziksel bir sunucunun sanallaştırma ile bölünmesiyle oluşan, bağıms
 
 Hetzner, DigitalOcean, Linode ve yerel sağlayıcılar giriş seviyesi planlar sunar. Basit bir [AI agent müşteri hizmetleri otomasyonu](/ai-agent-musteri-hizmetleri-otomasyonu) için giriş seviyesi bir plan çoğu zaman yeterli olur; güncel plan özelliklerini ve fiyatlarını sağlayıcıların resmi sayfalarından kontrol edin.
 
-VPS üzerinde Docker, Python ortamları ve TensorFlow ya da PyTorch gibi framework'ler kurularak production ortamı hızla oluşturulabilir. Flask veya FastAPI ile modeliniz bir API'ye dönüştürülebilir.
+Agent'ınızı VPS'te kendi kodunuzla ya da n8n gibi bir otomasyon aracıyla çalıştırabilirsiniz. Modeli API üzerinden çağırıyorsanız sunucuya ayrıca bir model kurmanız gerekmez.
 
 ## Kendi Sunucum Ne Zaman Mantıklı Olur?
 
@@ -123,35 +123,16 @@ Model eğitiyor veya yerelde büyük dil modeli çalıştırıyorsanız GPU krit
 
 KVKK kapsamında kişisel veri işleyen işletmelerin verinin nerede ve nasıl saklandığını değerlendirmesi gerekir. Yurt dışındaki veri merkezleri ek yükümlülükler doğurabilir; kendi durumunuz için güncel mevzuatı ve gerekirse hukuki danışmanınızı kontrol edin.
 
-## AI Framework Kurulumu ve Ortam Yönetimi
+## Kurulum: VPS'te ve Kendi Sunucunuzda
 
-### VPS'te kurulum
+VPS'te kurulumun sırası bellidir: sunucuyu güvene alın, agent'ı ya da n8n'i kurun, servis olarak başlatın ve yedekten geri dönmeyi deneyin. Komutların tamamı [VPS'te AI agent ve n8n kurulumu](/vps-ai-agent-n8n-kurulumu) rehberinde.
 
-```bash
-# Ubuntu üzerinde temel AI ortamı
-sudo apt update && sudo apt install -y python3-pip python3-venv
-python3 -m venv ai_env
-source ai_env/bin/activate
-pip install tensorflow torch flask fastapi
-```
+Kendi sunucunuzda aynı adımlara üç iş eklenir:
+- Statik IP veya dinamik DNS (DDNS) ayarı
+- Dışarıdan erişilecekse modemde port yönlendirme
+- Alan adını sunucuya bağlayan bir ara sunucu (örneğin Nginx) ve HTTPS
 
-Docker ile izole ortam:
-
-```bash
-docker pull tensorflow/tensorflow:latest
-docker run -d -p 8888:8888 tensorflow/tensorflow:latest-jupyter
-```
-
-SSH ile her yerden erişim, `tmux` ile kesintisiz oturum yönetimi ve root erişimiyle kurulum özgürlüğü VPS'in pratik avantajlarıdır.
-
-### Kendi sunucuda kurulum
-
-Aynı komutlar geçerlidir; ek olarak şunlar gerekir:
-- Statik IP veya dinamik DNS (DDNS) yapılandırması
-- Router üzerinde gerekli portların yönlendirilmesi
-- Nginx reverse proxy ile alan adı bağlama
-
-Jupyter Notebook gibi servislere dışarıdan erişim açıyorsanız SSL ve kimlik doğrulama katmanları eklemek şarttır. Veri yoğun uygulamalarda (örneğin [SEO araçları ve analizler](/anahtar-kelime-analizi-yapan-seo-araclari)) disk G/Ç performansı belirleyici olabilir.
+Dışarıya açtığınız her panelde HTTPS ve giriş zorunluluğu olmalı. Yalnızca sizin kullandığınız panelleri internete hiç açmayın.
 
 ## Hibrit Çözüm: İki Dünyadan da Yararlanmak
 

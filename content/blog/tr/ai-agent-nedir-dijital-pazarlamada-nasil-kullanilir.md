@@ -101,7 +101,7 @@ Aylık abonelik tek başına maliyeti göstermez. Şu hesap daha doğrudur:
 
 `Kabul edilen görev başı maliyet = (model + araçlar + kurulum payı + kontrol süresinin maliyeti + hata maliyeti) / kabul edilen iş sayısı`
 
-Bunu bugünkü maliyetinizle karşılaştırın. Agent'ı nerede çalıştıracağınız da hesabı etkiler; seçenekler için [VPS mi kendi sunucum mu](/ai-agent-vps-kendi-sunucu-karsilastirmasi) yazısına bakın.
+Bunu bugünkü maliyetinizle karşılaştırın. Agent'ı nerede çalıştıracağınız da hesabı etkiler; seçenekler için [VPS mi kendi sunucum mu](/ai-agent-vps-kendi-sunucu-karsilastirmasi) yazısına, adımlar için [VPS'te n8n ve AI agent kurulumu](/vps-ai-agent-n8n-kurulumu) rehberine bakın.
 
 ## Riskler ve KVKK
 
