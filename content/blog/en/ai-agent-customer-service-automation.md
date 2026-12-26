@@ -28,7 +28,7 @@ faq:
 
 ## What does a customer-service AI agent do?
 
-A customer-service AI agent combines a language model with defined tools to interpret a request and perform permitted steps. The [OpenAI agent guide](https://developers.openai.com/api/docs/guides/agents) describes agent workflows in terms of models, tools, knowledge, and controls. Technical capability does not justify unlimited permission.
+A customer-service AI agent combines a language model with defined tools to interpret a request and perform permitted steps. The [OpenAI agent guide](https://developers.openai.com/api/docs/guides/agents) describes agents as able to plan and complete tasks using tools. Technical capability does not justify unlimited permission.
 
 | Task | First-pilot status | Required control |
 | --- | --- | --- |
@@ -103,5 +103,7 @@ If your team will build the workflow, [AI training](/en/ai-training) provides a
 practical starting point. If you need process discovery, a controlled pilot,
 integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
+
+For tasks beyond support, see [what AI agents can do for marketing](/en/what-is-ai-agent-digital-marketing-guide).
 
 If you would like help applying this to your own business, [get in touch](/en/contact).

@@ -157,4 +157,6 @@ bir başlangıç sunar. Veri sınıflandırması, kontrollü pilot, entegrasyon 
 bakımı proje olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin. Sağlık iş akışları ayrı hukuk ve güvenlik incelemesi gerektirir.
 
+Agent ile klasik otomasyon arasındaki farkı [AI agent nedir](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısında anlattım.
+
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

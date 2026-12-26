@@ -28,7 +28,7 @@ faq:
 
 ## Müşteri hizmetleri AI agent'ı ne yapar?
 
-Müşteri hizmetleri AI agent'ı, dil modeli ile tanımlı araçları bir araya getirerek destek talebini yorumlar ve izin verilen adımları uygular. [OpenAI'ın agent rehberi](https://developers.openai.com/api/docs/guides/agents), agent iş akışlarını model, araç, bilgi ve kontrol bileşenleri üzerinden açıklar. Bu teknik yetenek, agent'a sınırsız işlem yetkisi verilmesi gerektiği anlamına gelmez.
+Müşteri hizmetleri AI agent'ı, dil modeli ile tanımlı araçları bir araya getirerek destek talebini yorumlar ve izin verilen adımları uygular. [OpenAI'ın agent rehberi](https://developers.openai.com/api/docs/guides/agents), agent'ları araçlarla planlama yapıp görev tamamlayan sistemler olarak tanımlar. Bu teknik yetenek, agent'a sınırsız işlem yetkisi verilmesi gerektiği anlamına gelmez.
 
 | Görev | İlk pilotta izin | Zorunlu kontrol |
 | --- | --- | --- |
@@ -103,5 +103,7 @@ Ekibiniz bu iş akışını kendi kuracaksa [AI eğitimi](/ai-egitimi) uygulamal
 bir başlangıç sunar. Süreç analizi, kontrollü pilot, entegrasyon ve bakımı
 proje olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin.
+
+Kavrama yeniyseniz temelini [AI agent nedir, chatbot'tan farkı ne](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısında anlattım.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
