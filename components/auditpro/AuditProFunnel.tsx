@@ -122,7 +122,8 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
       <section id="deliverables">
         <div className="wrap">
           <div className="head"><h2>{c.steps.h2}</h2><p className="lead">{c.steps.lead}</p></div>
-          <ol className="steps">
+          {/* Phones: a swipe row with dots (data-rail, FunnelBehavior); wider screens: stacked */}
+          <ol className="steps" data-rail aria-label={c.steps.h2}>
             {c.steps.items.map((s) => (
               <li key={s.key}>
                 <div className="step-text"><h3>{s.title}</h3><p>{s.text}</p><p className="more">{s.more}</p></div>
@@ -133,6 +134,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
               </li>
             ))}
           </ol>
+          <div className="dots" data-dots aria-hidden="true">{c.steps.items.map((x, i) => <i key={x.key} className={i === 0 ? "on" : undefined} />)}</div>
         </div>
       </section>
 

@@ -185,6 +185,48 @@ html:has(.ap), body:has(.ap) { background:#fff; }
 .ap .ap-footer a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-underline-offset:4px; }
 @media (min-width:821px) { .ap .ap-footer { padding-bottom:22px; } }
 
+/* phones: a shorter page. Steps and report pages swipe sideways; nothing is removed. */
+.ap .dots { display:none; }
+@media (max-width:760px) {
+  .ap section { padding:44px 0; }
+  .ap .head { margin-bottom:26px; }
+  .ap .head .lead, .ap .brand .lead { margin-top:14px; }
+  .ap .hero-shot img { aspect-ratio:820/632; object-fit:cover; object-position:top; }
+  .ap .demo-tall { width:min(100%,400px,calc(64svh * 9 / 16)); }
+  .ap .steps, .ap .pages { display:flex; gap:14px; margin:0 -20px; padding:0 20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding:0 20px; scrollbar-width:none; }
+  .ap .steps::-webkit-scrollbar, .ap .pages::-webkit-scrollbar { display:none; }
+  .ap .steps li { flex:none; width:84%; max-width:360px; align-content:start; gap:18px; scroll-snap-align:start; }
+  .ap .steps picture { order:-1; }
+  .ap .steps h3 { font-size:28px; margin-bottom:10px; }
+  .ap .dots { display:flex; justify-content:center; gap:8px; margin-top:22px; }
+  .ap .dots i { width:8px; height:8px; border-radius:50%; background:#B4BFD3; transition:background-color .2s; }
+  .ap .dots i.on { background:var(--blue); }
+  .ap .brand-grid { gap:32px; }
+  .ap .brand ul { margin-top:18px; }
+  .ap .brand li { padding:10px 0; }
+  .ap .covers { width:min(100%,290px); margin:0 auto; }
+  .ap .cats li { grid-template-columns:58px 1fr; gap:2px 12px; padding:13px 0; }
+  .ap .cats .n { font-size:40px; }
+  .ap .cats h3 { font-size:19px; }
+  .ap .cats p { font-size:16px; line-height:1.4; }
+  .ap .cats i { height:7px; margin-top:8px; }
+  .ap .score { padding-top:24px; gap:8px; }
+  .ap .pages { padding-bottom:24px; }
+  .ap .pages figure { flex:none; width:44%; max-width:200px; scroll-snap-align:start; }
+  .ap .pages figcaption { margin-top:12px; font-size:16px; }
+  .ap .dl { margin-top:6px; }
+  .ap .honest { gap:28px; }
+  .ap .honest h3 { font-size:23px; padding-bottom:10px; }
+  .ap .honest li { padding:10px 0; line-height:1.4; }
+  .ap .offer-grid { gap:30px; }
+  .ap .files { padding:20px; }
+  .ap .files h3 { font-size:23px; margin-bottom:8px; }
+  .ap .files dl > div { padding:10px 0; line-height:1.4; }
+  .ap .faq-grid { gap:22px; }
+  .ap .faq summary { min-height:54px; padding:11px 0; font-size:18px; }
+  .ap .final .lead { margin:16px 0 24px; }
+}
+
 /* mobile sticky buy bar */
 .ap .mbar { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; gap:12px; align-items:center; padding:10px 20px calc(10px + env(safe-area-inset-bottom)); background:#000; color:#fff; transform:translateY(110%); visibility:hidden; transition:transform .25s,visibility .25s; }
 .ap .mbar.show { transform:none; visibility:visible; }
