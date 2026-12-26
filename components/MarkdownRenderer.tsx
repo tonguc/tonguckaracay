@@ -38,7 +38,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         strong: ({ children }) => <strong className="text-white font-semibold">{children}</strong>,
         em: ({ children }) => <em className="text-primary-200 italic">{children}</em>,
         ul: ({ children }) => <ul className="list-disc list-inside space-y-2 mb-6 text-primary-300">{children}</ul>,
-        ol: ({ children }) => <ol className="list-decimal list-inside space-y-2 mb-6 text-primary-300">{children}</ol>,
+        ol: ({ children, start }) => <ol start={start} className="list-decimal list-inside space-y-2 mb-6 text-primary-300">{children}</ol>,
         li: ({ children }) => <li className="text-primary-300 pl-2">{children}</li>,
         blockquote: ({ children }) => (
           <blockquote className="border-l-4 border-accent-500 bg-surface-card/50 text-primary-200 py-4 px-6 rounded-r-xl my-6 italic">
@@ -47,7 +47,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         ),
         code: ({ className, children }) => {
           const isInline = !className;
-          if (isInline) return <code className="bg-surface-card text-accent-500 px-1.5 py-0.5 rounded text-sm">{children}</code>;
+          if (isInline) return <code className="bg-surface-card text-accent-500 px-1.5 py-0.5 rounded text-sm break-words">{children}</code>;
           return <code className={className}>{children}</code>;
         },
         pre: ({ children }) => <pre tabIndex={0} className="bg-surface-darker border border-surface-border rounded-md p-4 overflow-x-auto mb-6">{children}</pre>,

@@ -1,160 +1,145 @@
 ---
-title: "Heading Tags Nedir, H1 Etiketi Nasıl Kullanılır?"
+title: "H1 Nedir? Heading Etiketleri (H1-H6) Nasıl Kullanılır?"
 slug: "heading-tags-nedir-h1-etiketi-nasil-kullanilir"
-description: "Heading tags (H1–H6), bir web sayfasının başlık hiyerarşisini tanımlayan HTML öğeleridir. Google'ın bunları nasıl okuduğunu ve H1'i SEO için nasıl doğru kullanacağınızı öğrenin."
+description: "H1 nedir, title etiketinden farkı ne, sayfada kaç tane olmalı? Heading etiketlerinin doğru kullanımı, sık söylenen yanlışlar ve kontrol listesi."
 date: "2026-04-24"
 category: "SEO"
 tags: ["Heading Tags", "H1 Etiketi", "HTML", "Sayfa İçi SEO", "SEO"]
-readTime: "9 dk"
+readTime: "7 dk"
 featured: false
 image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "what-are-heading-tags-how-to-use-h1"
 faq:
-  - question: "H1 etiketi nedir?"
-    answer: "H1 etiketi, bir web sayfasındaki birincil HTML başlık öğesidir. Sayfanın ana konusunu tanımlar ve sayfada yalnızca bir kez görünmelidir. Google, H1'i sayfa içeriğini anlamak için birincil sinyal olarak kullanır."
-  - question: "Bir sayfada kaç tane H1 etiketi olmalıdır?"
-    answer: "Bir tane. Her sayfada yalnızca bir H1 etiketi olmalıdır. Tek bir sayfada birden fazla H1 etiketi bulunması, Google'a sayfanın ana konusu hakkında karmaşık sinyaller gönderir ve sıralamayı olumsuz etkileyebilir."
-  - question: "Heading etiketleri SEO'yu etkiler mi?"
-    answer: "Evet. Heading etiketleri, Google'ın sayfa yapısını ve konu hiyerarşisini anlamasına yardımcı olarak SEO'yu doğrudan etkiler. H1 ve H2 etiketlerindeki anahtar kelimeler, gövde metnindeki anahtar kelimelerden daha fazla ağırlık taşır."
-  - question: "H1 ile title tag arasındaki fark nedir?"
-    answer: "Title tag, tarayıcı sekmelerinde ve Google arama sonuçlarında görünür. H1 etiketi ise sayfada görünen ana başlık olarak kullanıcıya sunulur. İkisi ayrı öğelerdir; benzer metin içerebilirler ancak aynı olmak zorunda değillerdir."
-  - question: "H1 ana anahtar kelimeyi içermeli mi?"
-    answer: "Evet. H1, sayfanın birincil anahtar kelimesini içermeli, tercihen mümkün olduğunca başa yakın bir yerde geçmelidir. Bu, Google'a sayfanın ağırlıklı olarak ne hakkında olduğunu bildirir."
-  - question: "H2 ve H3 etiketleri birden fazla kullanılabilir mi?"
-    answer: "Evet. İhtiyaç duyulduğu kadar H2 ve H3 etiketi kullanılabilir. Bu etiketler içeriği mantıksal bölümler ve alt konular halinde yapılandırır; hem okuyucuların hem de arama motorlarının sayfada gezinmesini kolaylaştırır."
-  - question: "Heading seviyelerini atlamak ne anlama gelir?"
-    answer: "H2 olmadan H1'den doğrudan H3'e geçmek hatalı bir uygulamadır. Sayfanın mantıksal hiyerarşisini bozar; ekran okuyucuların ve arama motorlarının içerik yapısını doğru şekilde ayrıştırmasını zorlaştırır."
-  - question: "SEO için doğru heading hiyerarşisi nasıl olmalıdır?"
-    answer: "Doğru hiyerarşi şu şekildedir: H1 (sayfa başlığı) → H2 (ana bölümler) → H3 (H2 içindeki alt bölümler) → H4 (H3 içindeki alt bölümler). Her seviye, bir üstündeki seviyenin içinde mantıksal olarak yer almalıdır."
+  - question: "Bir sayfada kaç tane H1 olmalı?"
+    answer: "Bir tane kullanmak en temiz yoldur. HTML standardı iç içe olmayan birden fazla H1'e izin verir, yani ikinci bir H1 sayfayı bozmaz; ama ziyaretçi ve Google için ana başlığı belirsizleştirir."
+  - question: "H1 ile title etiketi aynı olmak zorunda mı?"
+    answer: "Hayır, ama aynı konuyu anlatmalı. Title arama sonucunda ve tarayıcı sekmesinde, H1 ise sayfanın içinde görünür. Google arama sonucundaki başlığı oluştururken H1'i de kullanabilir."
+  - question: "Heading etiketi ile kalın yazı aynı şey mi?"
+    answer: "Hayır. Kalın yazı, cümle içindeki bir ifadeyi öne çıkarır. Heading etiketi ise altındaki bölümün adını verir ve ekran okuyucuda başlık olarak listelenir. Bölüm adı yazıyorsanız heading, yalnızca vurgu yapıyorsanız kalın yazı kullanın."
+  - question: "Logo H1 olmalı mı?"
+    answer: "Genellikle hayır. Logo her sayfada aynıdır, H1 ise o sayfanın konusunu anlatmalıdır. Logoyu bağlantılı görsel olarak bırakın ve H1'i sayfanın kendi başlığına verin."
 ---
 
-## Kısa Cevap
+**Kısa Cevap:** H1, bir web sayfasının ana başlığını gösteren HTML etiketidir. H2 ana bölümleri, H3 ise bu bölümlerin alt başlıklarını gösterir; etiketler H6'ya kadar gider. Bunlara heading etiketleri ya da başlık etiketleri denir. Görevleri yazıyı büyütmek değil, sayfanın hangi parçasının neyi anlattığını ziyaretçiye, ekran okuyucuya ve arama motoruna göstermektir.
 
-Heading etiketleri (H1–H6), bir web sayfasının başlık ve bölüm yapısını tanımlayan HTML öğeleridir. H1 etiketi en önemlisidir — Google'a sayfanın ne hakkında olduğunu söyler, sayfada yalnızca bir kez kullanılmalı ve birincil anahtar kelimeyi içermelidir. H2 ve H3 etiketleri ise içeriği bölümler ve alt bölümler halinde düzenler.
+## Heading etiketleri nedir?
 
----
-
-Heading etiketleri, sayfa içi SEO'nun en temel öğelerinden biridir. Buna rağmen yanlış kullanımı hâlâ yaygındır. Birçok sayfa heading etiketlerini ya tamamen atlar, ya anahtar kelimelerle doldurur, ya da birden fazla H1 kullanır ve neden sıralamalarının durduğunu merak eder.
-
-Bu rehber, heading etiketlerinin tam olarak ne olduğunu, Google'ın bunları nasıl okuduğunu ve H1, H2 ile H3'ü doğru kullanmak için uygulamanız gereken kuralları kapsamaktadır.
-
-## Heading Tags Nedir?
-
-Heading etiketleri, bir web sayfasındaki içeriğin yapısal hiyerarşisini tanımlayan HTML öğeleridir — H1'den H6'ya kadar. Bunları bir belgenin taslağı gibi düşünebilirsiniz: H1 başlıktır, H2 bölüm başlığıdır, H3 o bölüm içindeki bir alt başlıktır ve bu böyle devam eder.
+Heading etiketleri, sayfanın içindekiler tablosu gibi çalışır. Bir halı mağazasının bakım rehberi şöyle görünebilir:
 
 ```html
-<h1>Heading Tags Nedir, H1 Etiketi Nasıl Kullanılır?</h1>
-<h2>Heading Etiketleri SEO İçin Neden Önemlidir?</h2>
-<h3>Google Heading Etiketlerini Nasıl Okur?</h3>
+<h1>Yün Halı Nasıl Temizlenir?</h1>
+  <h2>Evde günlük bakım</h2>
+  <h2>Leke çıkarma</h2>
+    <h3>Çay ve kahve lekesi</h3>
+    <h3>Yağ lekesi</h3>
+  <h2>Ne zaman profesyonel yıkama gerekir?</h2>
 ```
 
-Arama motorları, heading etiketlerini bir sayfanın konusunu ve yapısını anlamak için kullanır — sadece metni farklı boyutlarda görüntülemek için değil. Google bir sayfayı taradığında, birincil konuyu belirlemek için önce H1'i okur; ardından ana bölümleri haritalamak için H2'leri okur.
+Metnin tamamını silseniz bile bu başlıklardan sayfanın ne anlattığı anlaşılır. İyi bir başlık yapısını böyle test edebilirsiniz.
 
-## H1 Etiketi Nedir?
+## H1 ile title etiketi arasındaki fark nedir?
 
-H1 etiketi, bir sayfanın birincil başlığıdır. Konu alaka düzeyini Google'a iletmek için en önemli sayfa içi öğedir.
+En çok karıştırılan iki öğe bunlardır:
 
-**H1 etiketi hakkında temel bilgiler:**
-- Sayfa başına **yalnızca bir tane H1** bulunmalıdır
-- Sayfa için **birincil anahtar kelimeyi** içermelidir
-- Sayfanın **erken bölümünde** yer almalıdır — tercihen ilk görünür metin başlığı olarak
-- **Title tag'ten** ayrıdır (tarayıcı sekmelerinde ve arama sonuçlarında görünen)
+| | Title etiketi | H1 |
+|---|---|---|
+| Nerede görünür? | Tarayıcı sekmesi ve arama sonucu | Sayfanın içinde |
+| Kime seslenir? | Sayfayı henüz açmamış kişiye | Sayfaya gelmiş kişiye |
+| Kaç tane olur? | Bir | Bir olması önerilir |
+| Örnek | Yün Halı Nasıl Temizlenir? Lekelere Göre Rehber | Yün Halı Nasıl Temizlenir? |
 
-Sık yapılan bir hata, H1 ile SEO title tag'ini aynı şey olarak değerlendirmektir. Bunlar aynı değildir. Title tag, sayfanın Google arama sonuçlarında nasıl göründüğünü kontrol eder. H1 ise kullanıcıların sayfaya geldiklerinde gördükleri şeydir. Anlam olarak benzer olmalıdırlar ancak birebir aynı olmak zorunda değillerdir.
+Google, arama sonucundaki başlığı yalnızca title'dan almaz. Sayfada [göze en çok çarpan ana başlığı ve H1 gibi heading öğelerini](https://developers.google.com/search/docs/appearance/title-link) de kullanabilir. Title "Ana Sayfa", H1 "Yün Halı Temizliği" ise Google'a iki farklı bilgi vermiş olursunuz.
 
-**Örnek:**
-- Title tag: `H1 Etiketi Nedir? Eksiksiz SEO Rehberi (2026)`
-- H1: `Heading Tags Nedir, H1 Etiketi Nasıl Kullanılır?`
+## Heading etiketleri SEO'yu etkiler mi?
 
-Her ikisi de aynı konuyu hedefler; ancak title tag, arama sonuçlarında tıklanma oranı için optimize edilmişken H1, sayfaya zaten gelmiş olan okuyucu için optimize edilmiştir.
+Evet, ama çoğu yazının anlattığı kadar mekanik değildir. Başlıklar Google'ın ve okuyucunun sayfayı anlamasına yardım eder. Buna karşılık doğru sırayla dizilmiş altı başlık eklemek tek başına sıralama getirmez.
 
-## Heading Etiketleri SEO İçin Neden Önemlidir?
+Sık duyacağınız dört iddianın kaynaklardaki karşılığı şöyle:
 
-Google, heading etiketlerinin bir sıralama faktörü olduğunu doğrulamıştır. Özellikle H1 etiketi, Google'ın bir sayfanın ne hakkında olduğunu anlamasına yardımcı olur; H2/H3 etiketleri ise sayfanın hangi alt konuları kapsadığına dair sinyal verir.
+| Sık söylenen | Kaynaklar ne diyor? |
+|---|---|
+| "Birden fazla H1 ceza getirir." | [HTML standardı izin verir, tek H1 ise önerilir](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements). Google'ın başlangıç rehberinde böyle bir cezadan söz edilmez. |
+| "Sıra bozuksa sıralama düşer." | Google Arama için [sıra fark yaratmaz](https://developers.google.com/search/docs/fundamentals/seo-starter-guide); düzgün sıra ekran okuyucular için çok değerlidir. |
+| "Her sayfada en az beş H2 olmalı." | Aynı rehbere göre ideal bir başlık sayısı yoktur. |
+| "Anahtar kelime her başlıkta geçmeli." | Kelime doldurmak Google'ın spam politikalarına aykırıdır. |
 
-Google'ın ötesinde, heading etiketleri üç pratik nedenle önem taşır:
+Bu yazının önceki sürümünde de bu iddiaların bazıları kesin bilgi gibi geçiyordu; kaynaklarla karşılaştırılıp düzeltildi.
 
-**1. Tarama verimliliği.** Googlebot, her kelimeyi okumadan bir sayfanın içeriğini hızla haritalamak için başlıkları kullanır. İyi yapılandırılmış bir heading hiyerarşisi, sayfanın daha kolay ve hızlı taranmasını sağlar.
+## H1, H2 ve H3 nasıl yazılır?
 
-**2. Öne çıkan snippet'lar.** Google, öne çıkan snippet'lar ve "Bunları da soruyor" yanıtları oluştururken sıklıkla H2 ve H3 bölümlerinden içerik çeker. Soru formatında net H2/H3 başlıklara sahip sayfalar, yapay zeka destekli arama özetlerinde alıntılanma ihtimali daha yüksektir.
+### H1: Sayfanın tek cümlelik cevabı
 
-**3. Erişilebilirlik.** Ekran okuyucular, sayfa içeriğinde gezinmek için heading yapısını kullanır. Doğru bir hiyerarşi yalnızca iyi SEO değil, aynı zamanda WCAG erişilebilirlik uyumluluğu için de gereklidir.
+H1, ziyaretçiye doğru yere geldiğini söylemeli. İnsanların aradığı ifadeyi doğal biçimde kullanın ve sayfanın kendisine özel olsun.
 
-## H1, H2 ve H3 Doğru Nasıl Kullanılır?
+- **Zayıf:** Hoş Geldiniz
+- **Zayıf:** Halı Yıkama Ucuz Halı Yıkama İzmir Halı Yıkama
+- **Güçlü:** İzmir'de Yerinde Halı Yıkama
 
-### H1: Sayfada Bir Tane, Birincil Anahtar Kelimeyi İçerir
+Google, ana başlığın [sayfada ilk görünen H1'e yazılmasını](https://developers.google.com/search/docs/appearance/title-link) öneriyor. Aynı boyda birkaç büyük başlık varsa hangisinin ana başlık olduğu anlaşılmayabilir.
 
-H1'i tam olarak bir kez kullanın. Şu özelliklere sahip olmalıdır:
-- Sayfanın ana konusunu açıkça belirtir
-- Birincil anahtar kelimeyi içerir, tercihen başlığın ilk yarısında
-- Site genelinde benzersizdir — her sayfanın kendine özgü bir H1'i olmalıdır
+### H2: Okuyucunun sıradaki sorusu
 
-**İyi H1:** `Heading Tags Nedir, H1 Etiketi Nasıl Kullanılır?`
-**Kötü H1:** `Blog Yazısı #4` veya `Sitemize Hoş Geldiniz`
+Her H2, ayrı bir soruyu ya da adımı karşılasın. "Genel Bilgiler" yerine "Yıkama kaç gün sürer?" yazın. Başlığın hemen altındaki ilk cümlede de cevabı verin.
 
-### H2: Her Ana Bölüm İçin Bir Tane
+### H3: Yalnızca gerektiğinde
 
-H2 etiketlerini kullanarak sayfayı mantıksal bölümlere ayırın. Her H2, H1'in farklı bir alt konusunu temsil etmelidir. "Heading tags" hedefleyen bir sayfa için uygun H2'ler şunlar olabilir:
+Bir H2 bölümü kendi içinde ayrılıyorsa H3 kullanın. İki paragraflık bir bölümü üç H3'e bölmek okumayı kolaylaştırmaz. H4 ve sonrası uzun teknik belgelerde işe yarar, çoğu hizmet sayfasında gerekmez.
 
-- `H1 Etiketi Nedir?`
-- `Heading Etiketleri SEO İçin Neden Önemlidir?`
-- `H2 ve H3 Etiketleri Nasıl Kullanılır?`
-- `Yaygın Heading Etiketi Hataları`
+## Örnek: Hizmet sayfası için başlık iskeleti
 
-H2 etiketleri ikincil anahtar kelimeler içerebilir — ana konunun ilgili terimleri ve varyasyonları — ancak bunlar asla doldurulmamalıdır. Başlık, bölümü doğru şekilde tanımlamalıdır.
+Aşağıdaki iskelet, İzmir'de halı yıkayan örnek bir işletme için hazırlandı; gerçek bir müşteri değildir. Kendi hizmetinize göre soruları değiştirin:
 
-### H3: Bir H2 İçindeki Alt Bölümler
+| Etiket | Başlık | Altında ne olmalı? |
+|---|---|---|
+| H1 | İzmir'de Yerinde Halı Yıkama | Hizmetin kime uygun olduğu ve nasıl randevu alınacağı |
+| H2 | Hangi halılar yerinde yıkanır? | Yün, ipek ve makine halısı için kısa cevaplar |
+| H2 | Yıkama nasıl yapılır, kaç günde kurur? | Adımlar ve kurumayı etkileyen koşullar |
+| H2 | Fiyatı neler belirler? | Ölçü, halı türü ve leke durumu |
+| H3 | Ücretlendirmeye neler dahil? | Taşıma, leke işlemi ve asgari tutar |
+| H2 | Hangi ilçelere geliyorsunuz? | Gerçekten hizmet verilen yerler |
 
-H3 etiketlerini, bir H2 bölümüne ait olan ancak kendi etiketi gerektiren içerikler için kullanın. Örneğin, "Heading Etiketi En İyi Uygulamaları" başlıklı bir H2 içinde şu H3 etiketlerini kullanabilirsiniz:
+Soruları tahmin etmeyin. Telefonda, WhatsApp'ta ve pazar yeri mesajlarında müşterilerin en çok sorduklarını bir hafta not edin, H2 başlıklarını bu listeden seçin.
 
-- `H1 Kuralları`
-- `H2 Kuralları`
-- `H3 Kuralları`
+## Erişilebilirlik için neye dikkat etmeli?
 
-H4, H5 ve H6 mevcut olsa da standart blog içeriklerinde veya açılış sayfalarında nadiren gereklidir.
+Ekran okuyucu kullanan biri sayfada başlıktan başlığa atlayarak gezebilir. Bu yüzden başlık yapısı görünümden fazlasıdır.
 
-## Yaygın Heading Etiketi Hataları
+W3C'nin rehberi [seviye atlamanın kafa karıştırabileceğini ve mümkünse kaçınılması gerektiğini](https://www.w3.org/WAI/tutorials/page-structure/headings/) söylüyor. Erişilebilirlik ölçütü WCAG ise tek H1'i ya da kusursuz bir sırayı şart koşmaz. AA düzeyinde istediği, [kullandığınız başlıkların konuyu tarif etmesidir](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html). A düzeyindeki başka bir ölçüt de [görünüşle anlatılan yapının kodda da bulunmasını](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) ister; yani başlık gibi görünen metin kodda da başlık olmalıdır.
 
-**Birden fazla H1 etiketi kullanmak.** Bazı CMS platformları, hem sayfa başlığına hem de ilk içerik başlığına otomatik olarak H1 atar. Chrome'da Ctrl+U tuş kombinasyonuyla sayfanın HTML kaynağını açın ve `<h1>` arayarak tam olarak bir tane olduğunu doğrulayın.
+İki pratik kural yeter:
 
-**Heading seviyelerini atlamak.** H2 olmadan H1'den doğrudan H3'e geçmek mantıksal hiyerarşiyi bozar. Google sayfayı yine de indeksleyebilir; ancak yapı, hem tarayıcıların hem de ekran okuyucuların ayrıştırmasını zorlaştırır.
+- Yazıyı büyütmek için H2 kullanmayın; bunun için stil ayarı var.
+- Başlık gibi görünen kalın yazıyı gerçekten heading etiketi yapın.
 
-**Görsel stillendirme için heading kullanmak.** Metni büyütmek veya kalınlaştırmak için H2/H3 etiketleri kullanmak, sayfanın anlamsal yapısını bozar. Görsel stillendirme için CSS kullanın.
+## Sayfanızdaki H1'i nasıl kontrol edersiniz?
 
-**Heading'leri çok genel yapmak.** "Giriş," "Genel Bakış" veya "Sonuç" gibi başlıklar değerli bir SEO fırsatını boşa harcar. Bunları açıklayıcı, anahtar kelime içerikli metinlerle değiştirin.
+1. Sayfayı bilgisayarda Chrome ile açın.
+2. Başlığın üzerine sağ tıklayıp **İncele** seçeneğine basın. Etiketin h1 mi, yoksa yalnızca büyük yazılmış bir div mi olduğunu görürsünüz.
+3. Açılan paneldeki **Console** sekmesine şunu yazın: `document.querySelectorAll('h1').length` (Chrome yapıştırmaya izin vermezse önce `allow pasting` yazıp Enter'a basın.)
+4. Sonuç 1 ise tamam. Sıfırsa ana başlığı H1 yapın. Birden fazlaysa tema ya da eklentinin nereden ikinci H1 eklediğini bulun.
 
-**Herhangi bir heading'e anahtar kelime eklememek.** Birincil anahtar kelime H1'de, ilgili kelimeler ise H2/H3 etiketlerinde doğal biçimde yer almalıdır.
+WordPress, ikas, Shopify ve benzeri sistemlerde yazı başlığı genellikle kendiliğinden H1 olur; kullandığınız temada kontrol edin. Öyleyse metnin içine eklediğiniz H1, sayfadaki ikinci H1 olur.
 
-## Heading Etiketi Kontrol Listesi
+## Yapay zeka aramaları için başlık yapısı önemli mi?
 
-Herhangi bir sayfayı yayınlamadan önce şunları kontrol edin:
+Açık başlık ve hemen altında net cevap, okuyan herkes için iyidir. Google, yapay zeka özelliklerinde görünmek için [özel bir işaretleme gerekmediğini](https://developers.google.com/search/docs/appearance/ai-features) söylüyor. Sayfanın dizinde olması ve arama sonucunda özetle gösterilebilmesi gerekir. Site, Search Console'daki üretken yapay zeka ayarında hariç tutulmamış da olmalıdır. Başlığı soru biçiminde yazmak alıntılanmayı garanti etmez.
 
-- [ ] Sayfada tam olarak bir H1 var
-- [ ] H1, birincil anahtar kelimeyi içeriyor
-- [ ] H1, sitedeki diğer H1 etiketlerinden farklı
-- [ ] H2 etiketleri sayfayı mantıksal ana bölümlere ayırıyor
-- [ ] Hiçbir heading seviyesi atlanmamış (H1 → H2 → H3)
-- [ ] Hiçbir heading yalnızca görsel stillendirme için kullanılmamış
-- [ ] Her H2 ve H3 açıklayıcı, genel değil
-- [ ] İkincil anahtar kelimeler H2/H3 başlıklarında doğal biçimde geçiyor
+## Yayın öncesi kontrol listesi
 
-## Heading Etiketleri ve Yapay Zeka Araması (GEO)
+- [ ] Sayfada bir H1 var ve o sayfaya özel
+- [ ] H1 ile title aynı konuyu anlatıyor
+- [ ] Her H2 ayrı bir soruyu ya da adımı karşılıyor
+- [ ] Başlığın altındaki ilk cümle cevabı veriyor
+- [ ] Hiçbir başlık yalnızca yazıyı büyütmek için kullanılmadı
+- [ ] Seviyeler atlanmadı
+- [ ] Başlıklar tek başına okununca sayfanın konusu anlaşılıyor
 
-Yapay zeka destekli arama sonuçları (ChatGPT, Gemini, Perplexity) yaygınlaştıkça heading yapısı daha da kritik hale gelmiştir. Yapay zeka sistemleri, web sayfalarından yanıtları geleneksel arama motorlarıyla aynı yapısal sinyalleri kullanarak çıkarır — ve yanıtın ilgili bir başlığın altında açıkça yer aldığı sayfaları güçlü biçimde tercih eder.
+Başlıklar işin yalnızca bir adımı. Sıradaki adımlar için [site içi SEO kontrolüne](/site-ici-seo-nasil-yapilir) bakabilir, sitenizi birlikte incelemek isterseniz [bana yazabilirsiniz](/iletisim).
 
-İçeriğinizin yapay zeka arama yanıtlarında alıntılanmasını istiyorsanız H2 ve H3 başlıklarınızı doğrudan sorular veya net konu ifadeleri olarak yapılandırın; her başlığı o bölümün ilk cümlesinde doğrudan, kısa bir yanıtla takip edin.
+**Kaynaklar:**
+- [Google Arama Merkezi, SEO başlangıç rehberi](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Arama Merkezi, title bağlantıları](https://developers.google.com/search/docs/appearance/title-link)
+- [MDN, HTML heading öğeleri (İngilizce)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements)
+- [W3C WAI, başlıklar (İngilizce)](https://www.w3.org/WAI/tutorials/page-structure/headings/)
 
-**Örnek:**
-
-```
-## Bir Sayfada Kaç Tane H1 Etiketi Olmalıdır?
-
-Bir sayfada tam olarak bir H1 etiketi olmalıdır. Birden fazla H1 etiketi
-Google'a sayfanın birincil konusu hakkında çelişkili sinyaller gönderir.
-```
-
-Bu format, hem geleneksel öne çıkan snippet'lar hem de yapay zeka alıntısı için olasılığı en üst düzeye çıkarır.
-
----
-
-Sitenizin heading yapısı ve sayfa içi optimizasyonu için kapsamlı bir SEO analizi için [Tonguç Karaçay ile iletişime geçin](/iletisim).
+*Bu yazı 26 Aralık 2026'da yeniden yazıldı.*
