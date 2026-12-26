@@ -84,7 +84,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda turuncu panelde portre (`public/tonguc-karacay-portre-2.webp`)
 2. `Offers` — altı eşit hizmet kartı. Görseller `ServiceVisual`: müşterinin telefonunda göreceği Türkçe ekran (Google araması, ChatGPT yanıtı, WhatsApp, önce/sonra mağaza, Instagram, reklam), içinde yerel fotoğraflar; görsel başlığı tek başına anlatmalı (kullanıcı isteği: stok insan fotoğrafı YOK, gri şema çizimi YOK, tek sektör hikayesi YOK, müşteri verisi YOK). Başlık müşterinin kazancı, bağlantı hizmetin adı. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
 3. `TrustedBy` — sade marka satırları
-4. `TrainingBand` — TR: dört eğitim paketi kartı, masaüstünde 2x2 (`components/TrainingCards.tsx` + önce-sonra görselleri `components/TrainingVisual.tsx` + `lib/training.ts`, /ai-egitimi ile ortak); EN: kısa tanıtım (R-44)
+4. `TrainingBand` — TR: dört eğitim paketi kartı, masaüstünde 2x2 (`components/TrainingCards.tsx` + önce-sonra görselleri `components/TrainingVisual.tsx` + `lib/training.ts`, /ai-egitimi ile ortak); EN: aynı kartlar `trainingPackagesEn` ile
 5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
 6. `PersonalStory` — fotoğraf + kısa tanıtım + dört adımlı süreç, tek bölüm (eski `Engagement` buraya katıldı)
 7. `FeaturedPost` + `Insights` — en yeni yazı büyük kart, sonraki 3 yazı liste
@@ -103,6 +103,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 
 ### Kurallar / notlar
 - **Portreler (kullanıcı seçimi, 2026-12):** `public/tonguc-karacay-portre-2.webp` = siyah polo, arka planı silinmiş; ana sayfa hero, son turuncu bant, /ai-egitimi mentorluk dairesi (yalnızca turuncu zeminde). `public/tonguc-karacay-egitim.webp` = mikrofonlu, /ai-egitimi "Eğitimi kim veriyor?". `public/tonguc-karacay.jpg` = tabletli, `PersonalStory`.
+- **Eğitim sayfaları ortak şablonu:** `components/TrainingPage.tsx`; /ai-egitimi ve /en/ai-training yalnızca metin (`content`) taşır. Kart görsellerindeki metinler `TrainingVisual` içindeki `copy`'de.
 - **/ai-egitimi sırası (K-26):** açılış → `#kurumsal` / `#bireysel` → `#paketler` (`TrainingCards modules`) → `#secim` (`components/PackageFinder.tsx`) → `#surec` → eğitmen → `#ayrintilar` (tek soru listesi) → turuncu kapanış. Soru değişirse `faqs` hem görünen listeyi hem FAQPage şemasını besler.
 - **Tek H1:** sayfada yalnızca `ValueProposition` H1'i (değer önermesi). Layout'a/başka yere ikinci H1 ekleme.
 - **Eski component'ler** (`Hero, Services, About, BlogPreview, FinalCTA, Expertise`) artık homepage'de kullanılmıyor; geri dönüş için repoda duruyor (silinmedi).
