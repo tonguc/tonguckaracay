@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
+import BlogImage from "@/components/BlogImage";
 import TrainingCards from "@/components/TrainingCards";
 import { inlineLink } from "@/components/services/ServicePage";
 import { trainingPackages } from "@/lib/training";
@@ -76,10 +77,10 @@ const packages = trainingPackages.map((p) => ({ ...p, modules: modules[p.id] }))
 const totalHours = packages.reduce((sum, p) => sum + p.hours, 0);
 
 const steps = [
-  { title: "Tanışma görüşmesi", desc: "İşinizi ve hedefinizi konuşuruz. Eğitim gerekmiyorsa söylerim." },
-  { title: "Program", desc: "Çalışacağınız işleri ve örnekleri birlikte seçeriz." },
-  { title: "Uygulamalı oturumlar", desc: "İzlemezsiniz, kendi işinizi oturumda yaparsınız." },
-  { title: "Mentorluk", desc: "Takıldığınız yerleri günlük işinizde birlikte çözeriz." },
+  { title: "Tanışma görüşmesi", photo: "1566346289644-4e9c3dce657d", desc: "İşinizi ve hedefinizi konuşuruz. Eğitim gerekmiyorsa söylerim." },
+  { title: "Program", photo: "1585435465945-bef5a93f8849", desc: "Çalışacağınız işleri ve örnekleri birlikte seçeriz." },
+  { title: "Uygulamalı oturumlar", photo: "1516387938699-a93567ec168e", desc: "İzlemezsiniz, kendi işinizi oturumda yaparsınız." },
+  { title: "Mentorluk", photo: "", desc: "Takıldığınız yerleri günlük işinizde birlikte çözeriz." },
 ];
 
 const measures = [
@@ -244,9 +245,14 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           <h2 className="section-title">Eğitim nasıl ilerler?</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="border-t border-primary-400 pt-5">
-                <span aria-hidden="true" className="text-3xl font-semibold text-ink-muted">{i + 1}</span>
-                <h3 className="mt-3 text-lg font-semibold text-ink">{s.title}</h3>
+              <li key={s.title} className="relative">
+                {i < steps.length - 1 && <span aria-hidden="true" className="absolute left-40 right-0 top-20 hidden border-t-2 border-dashed border-primary-300 lg:block" />}
+                <div aria-hidden="true" className="relative h-40 w-40 overflow-hidden rounded-full bg-accent-500">
+                  {s.photo
+                    ? <BlogImage src={`https://images.unsplash.com/photo-${s.photo}?w=800&auto=format&fit=crop&q=80`} alt="" sizes="160px" className="h-full w-full object-cover" />
+                    : <Image src="/tonguckaracay-ux-seo-ai.png" alt="" fill sizes="260px" className="origin-[55%_12%] scale-[1.45] object-cover object-top" />}
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
                 <p className={`mt-1.5 ${body}`}>{s.desc}</p>
               </li>
             ))}
