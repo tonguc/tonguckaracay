@@ -107,23 +107,23 @@ export default async function BlogPage({ params: { locale }, searchParams }: Pro
 
         {/* Header */}
         <div className="mb-10">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-ink mb-4">
             {lab ? 'AI Lab' : t('title')}
           </h1>
-          <p className="text-lg text-primary-300 max-w-2xl">
+          <p className="text-lg text-ink-body max-w-2xl">
             {lab
               ? (locale === 'tr'
                   ? 'Modeller, API maliyetleri, MCP ve prompt mühendisliği üzerine teknik notlar ve deneyler.'
                   : 'Technical notes and experiments on models, API costs, MCP and prompt engineering.')
               : t('subtitle')}
           </p>
-          <nav className="mt-8 inline-flex gap-1 rounded-full border border-surface-border bg-surface-card/60 p-1" aria-label={locale === 'tr' ? 'Blog bölümleri' : 'Blog sections'}>
+          <nav className="mt-8 inline-flex gap-1 rounded-full border border-line bg-panel/60 p-1" aria-label={locale === 'tr' ? 'Blog bölümleri' : 'Blog sections'}>
             {tabs.map((tab) => (
               <Link
                 key={tab.href}
                 href={tab.href}
                 aria-current={tab.active ? 'page' : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab.active ? 'bg-accent-500 text-primary-950' : 'text-primary-300 hover:text-white'}`}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab.active ? 'bg-accent-500 text-primary-950' : 'text-ink-body hover:text-ink'}`}
               >
                 {tab.label}
               </Link>
@@ -145,7 +145,7 @@ export default async function BlogPage({ params: { locale }, searchParams }: Pro
 
         {paginatedPosts.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-primary-400">
+            <p className="text-ink-muted">
               {locale === 'tr' ? 'Henüz yazı bulunmuyor.' : 'No posts found.'}
             </p>
           </div>
@@ -169,7 +169,7 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
 
   return (
     <Link href={blogPath} className="group block mb-10">
-      <article className="relative rounded-md overflow-hidden border border-surface-border hover:border-accent-500/50 transition-all duration-300 bg-surface-card/30">
+      <article className="relative rounded-md overflow-hidden border border-line hover:border-accent-500/50 transition-all duration-300 bg-panel/30">
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image */}
           <div className="aspect-video md:aspect-auto md:h-80 overflow-hidden">
@@ -184,26 +184,26 @@ function FeaturedPost({ post, locale, t }: { post: BlogPost; locale: Locale; t: 
           {/* Content */}
           <div className="p-8 md:p-10 flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-4">
-              <span className="px-3 py-1 bg-accent-500/20 text-accent-400 text-xs font-semibold rounded-full uppercase tracking-wider">
+              <span className="px-3 py-1 bg-accent-500/20 text-accent-ink text-xs font-semibold rounded-full uppercase tracking-wider">
                 {post.category}
               </span>
-              <span className="text-xs text-primary-500 flex items-center gap-1">
+              <span className="text-xs text-ink-muted flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
                 {post.readTime}
               </span>
             </div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-4 leading-tight">
               <span className="link-draw">{post.title}</span>
             </h2>
-            <p className="text-primary-300 leading-relaxed mb-6 line-clamp-3">
+            <p className="text-ink-body leading-relaxed mb-6 line-clamp-3">
               {post.description}
             </p>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-primary-500 flex items-center gap-1">
+              <span className="text-xs text-ink-muted flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 {formattedDate}
               </span>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-400 ">
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-ink ">
                 {t('readMore')} <ArrowUpRight className="w-4 h-4" />
               </span>
             </div>
@@ -233,7 +233,7 @@ function BlogCard({ post, index, locale, t }: {
         style={{ animationDelay: `${index * 50}ms` }}
       >
         {/* Image */}
-        <div className="aspect-video bg-gradient-to-br from-surface-border to-surface-dark relative overflow-hidden">
+        <div className="aspect-video bg-gradient-to-br from-line to-band relative overflow-hidden">
           <BlogImage
             src={post.image}
             alt={post.title}
@@ -243,7 +243,7 @@ function BlogCard({ post, index, locale, t }: {
         </div>
         {/* Content */}
         <div className="p-6">
-          <div className="flex items-center gap-3 text-xs text-primary-400 mb-3">
+          <div className="flex items-center gap-3 text-xs text-ink-muted mb-3">
             <span className="flex items-center gap-1">
               <Calendar className="w-3 h-3" /> {formattedDate}
             </span>
@@ -251,13 +251,13 @@ function BlogCard({ post, index, locale, t }: {
               <Clock className="w-3 h-3" /> {post.readTime}
             </span>
           </div>
-          <h2 className="text-lg font-display font-semibold text-white mb-3 line-clamp-2">
+          <h2 className="text-lg font-display font-semibold text-ink mb-3 line-clamp-2">
             <span className="link-draw">{post.title}</span>
           </h2>
-          <p className="text-primary-300 text-sm leading-relaxed mb-4 line-clamp-2">
+          <p className="text-ink-body text-sm leading-relaxed mb-4 line-clamp-2">
             {post.description}
           </p>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-primary-300">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-ink-body">
             {t('readMore')} <ArrowUpRight className="w-4 h-4" />
           </span>
         </div>
@@ -280,30 +280,30 @@ function Pagination({ currentPage, totalPages, locale, query }: {
   return (
     <nav className="flex items-center justify-center gap-2 mt-12" aria-label="Pagination">
       {currentPage > 1 ? (
-        <Link href={getPageUrl(currentPage - 1)} aria-label={locale === 'tr' ? 'Önceki sayfa' : 'Previous page'} className="flex items-center gap-1 px-3 py-2 text-sm text-primary-300 hover:text-white transition-colors">
+        <Link href={getPageUrl(currentPage - 1)} aria-label={locale === 'tr' ? 'Önceki sayfa' : 'Previous page'} className="flex items-center gap-1 px-3 py-2 text-sm text-ink-body hover:text-ink transition-colors">
           <ChevronLeft className="w-4 h-4" />
           <span className="hidden sm:inline">{locale === 'tr' ? 'Önceki' : 'Previous'}</span>
         </Link>
       ) : (
-        <span className="flex items-center gap-1 px-3 py-2 text-sm text-primary-500 cursor-not-allowed" aria-hidden="true">
+        <span className="flex items-center gap-1 px-3 py-2 text-sm text-ink-muted cursor-not-allowed" aria-hidden="true">
           <ChevronLeft className="w-4 h-4" />
           <span className="hidden sm:inline">{locale === 'tr' ? 'Önceki' : 'Previous'}</span>
         </span>
       )}
       <div className="flex items-center gap-1">
         {pages.map((page) => (
-          <Link key={page} href={getPageUrl(page)} className={`w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${page === currentPage ? 'bg-accent-500 text-primary-950' : 'text-primary-300 hover:text-white hover:bg-surface-card'}`}>
+          <Link key={page} href={getPageUrl(page)} className={`w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${page === currentPage ? 'bg-accent-500 text-primary-950' : 'text-ink-body hover:text-ink hover:bg-panel'}`}>
             {page}
           </Link>
         ))}
       </div>
       {currentPage < totalPages ? (
-        <Link href={getPageUrl(currentPage + 1)} aria-label={locale === 'tr' ? 'Sonraki sayfa' : 'Next page'} className="flex items-center gap-1 px-3 py-2 text-sm text-primary-300 hover:text-white transition-colors">
+        <Link href={getPageUrl(currentPage + 1)} aria-label={locale === 'tr' ? 'Sonraki sayfa' : 'Next page'} className="flex items-center gap-1 px-3 py-2 text-sm text-ink-body hover:text-ink transition-colors">
           <span className="hidden sm:inline">{locale === 'tr' ? 'Sonraki' : 'Next'}</span>
           <ChevronRight className="w-4 h-4" />
         </Link>
       ) : (
-        <span className="flex items-center gap-1 px-3 py-2 text-sm text-primary-500 cursor-not-allowed" aria-hidden="true">
+        <span className="flex items-center gap-1 px-3 py-2 text-sm text-ink-muted cursor-not-allowed" aria-hidden="true">
           <span className="hidden sm:inline">{locale === 'tr' ? 'Sonraki' : 'Next'}</span>
           <ChevronRight className="w-4 h-4" />
         </span>

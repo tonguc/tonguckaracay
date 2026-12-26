@@ -6,6 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, Check } from "lucide-react";
 import PackageVisual from "@/components/PackageVisual";
 import { inlineLink } from "@/components/services/ServicePage";
+import { trainingPackages } from "@/lib/training";
 import { ogImage } from "@/lib/og-image";
 
 const URL_TR = "https://tonguckaracay.com/ai-egitimi";
@@ -39,42 +40,21 @@ const departments: [string, string, string][] = [
 ];
 
 // Dört bağımsız paket, her modül tek bir iş. Süreler yaklaşık; ilk grupta ölçülüp güncellenecek (docs/seo/ROADMAP.md, R-44).
-// `short`: kartta görünen kısa ad; tam anlatım aşağıdaki açılır bölümde.
-type Module = { title: string; short: string; desc: ReactNode; result: string };
-const packages: { id: string; title: string; subtitle: string; hours: number; who: string; modules: Module[] }[] = [
-  {
-    id: "ofis",
-    title: "Hızlı Ofis",
-    subtitle: "Teklif, araştırma ve Excel",
-    hours: 4,
-    who: "Masa başı işleri çok zaman alanlar için",
-    modules: [
-      { title: "Toplantı notundan teklif, sunum ve e-postaya", short: "Teklif, sunum ve e-posta", desc: "Dağınık notlarınızı özete, görev listesine ve sonra bölüm bölüm belgeye çevirirsiniz.", result: "kendi işinizden bir teklif ya da sunum taslağı" },
-      { title: "Rakip ve pazar araştırması", short: "Rakip araştırması", desc: "Rakiplerin sunduklarını yapay zekaya karşılaştırtır, her bilgiyi kaynağından kontrol edersiniz.", result: "kaynakları yazılı bir karşılaştırma tablosu" },
-      { title: "Excel temizleme, raporlama ve faturadan tablo", short: "Excel raporu ve faturadan tablo", desc: "Karışık tabloyu düzeltir, örnek faturalardaki bilgiyi tabloya aktarır ve yanlış okunan satırları yakalarsınız.", result: "her ay yenileyebileceğiniz bir rapor taslağı" },
-    ],
-  },
-  {
-    id: "icerik",
-    title: "İçerik Stüdyosu",
-    subtitle: "Sosyal medya, görsel ve video",
-    hours: 6,
-    who: "Hesabını kendi yönetenler için",
-    modules: [
-      { title: "Aylık sosyal medya planı", short: "Aylık sosyal medya planı", desc: "Marka bilgi kartınızı yazar, tek konudan farklı paylaşımlar çıkarırsınız.", result: "bir aylık içerik takvimi ve metin taslakları" },
-      { title: "Ürün fotoğrafı ve reklam görseli", short: "Ürün fotoğrafı ve reklam görseli", desc: "Telefonla çektiğiniz fotoğrafı düzenler, reklam için görsel ve metin seçenekleri hazırlarsınız. Ürünün kendisi olduğundan farklı gösterilmez.", result: "karşılaştırabileceğiniz reklam taslakları" },
-      { title: "Tanıtım videosu, seslendirme ve Reels", short: "Tanıtım videosu ve Reels", desc: "Metinden ya da fotoğraftan kısa video yapar, uzun bir kayıttan klip çıkarır ve altyazı eklersiniz.", result: "paylaşıma hazır ilk videonuz" },
-    ],
-  },
-  {
-    id: "otomasyon",
-    title: "Dijital Asistan",
-    subtitle: "Müşteri yanıtları ve otomasyon",
-    hours: 6,
-    who: "Aynı soruları yanıtlayan ekipler için",
-    modules: [
+type Module = { title: string; desc: ReactNode; result: string };
+const modules: Record<string, Module[]> = {
+  ofis: [
+      { title: "Toplantı notundan teklif, sunum ve e-postaya", desc: "Dağınık notlarınızı özete, görev listesine ve sonra bölüm bölüm belgeye çevirirsiniz.", result: "kendi işinizden bir teklif ya da sunum taslağı" },
+      { title: "Rakip ve pazar araştırması", desc: "Rakiplerin sunduklarını yapay zekaya karşılaştırtır, her bilgiyi kaynağından kontrol edersiniz.", result: "kaynakları yazılı bir karşılaştırma tablosu" },
+      { title: "Excel temizleme, raporlama ve faturadan tablo", desc: "Karışık tabloyu düzeltir, örnek faturalardaki bilgiyi tabloya aktarır ve yanlış okunan satırları yakalarsınız.", result: "her ay yenileyebileceğiniz bir rapor taslağı" },
+  ],
+  icerik: [
+      { title: "Aylık sosyal medya planı", desc: "Marka bilgi kartınızı yazar, tek konudan farklı paylaşımlar çıkarırsınız.", result: "bir aylık içerik takvimi ve metin taslakları" },
+      { title: "Ürün fotoğrafı ve reklam görseli", desc: "Telefonla çektiğiniz fotoğrafı düzenler, reklam için görsel ve metin seçenekleri hazırlarsınız. Ürünün kendisi olduğundan farklı gösterilmez.", result: "karşılaştırabileceğiniz reklam taslakları" },
+      { title: "Tanıtım videosu, seslendirme ve Reels", desc: "Metinden ya da fotoğraftan kısa video yapar, uzun bir kayıttan klip çıkarır ve altyazı eklersiniz.", result: "paylaşıma hazır ilk videonuz" },
+  ],
+  otomasyon: [
       {
-        title: "WhatsApp mesajlarına yanıt hazırlama", short: "WhatsApp yanıtları",
+        title: "WhatsApp mesajlarına yanıt hazırlama",
         desc: (
           <>
             Gelen soruları türüne göre ayırır, onaylı bilgilerinizden yanıt taslağı üretirsiniz. Ayrıntısı <Link href="/ai-agent-musteri-hizmetleri-otomasyonu" className={inlineLink}>müşteri hizmetlerinde yapay zeka rehberinde</Link>.
@@ -82,23 +62,17 @@ const packages: { id: string; title: string; subtitle: string; hours: number; wh
         ),
         result: "yanıt şablonları ve taslak akışı",
       },
-      { title: "Şirket bilgilerinizle yanıt veren asistan", short: "Şirketinizi bilen asistan", desc: "Onaylı belgelerinizi yükler, asistanın bilmediği soruda bunu söylemesini sağlarsınız.", result: "kendi sorularınızla denediğiniz bir asistan" },
-      { title: "Tekrarlanan işi otomatikleştirme", short: "Tekrarlanan işlerin otomasyonu", desc: "Her hafta yaptığınız bir işi, sizin onayınızda duran adımlara böler ve araçlarınıza bağlarsınız.", result: "tek komutla başlayan bir iş akışı" },
-    ],
-  },
-  {
-    id: "web",
-    title: "Web Atölyesi",
-    subtitle: "Web sitesi, SEO ve uygulama",
-    hours: 8,
-    who: "Sitesini kendisi yapmak isteyenler için",
-    modules: [
-      { title: "Web sitesi yapma ve Telegram'dan güncelleme", short: "Web sitesi ve Telegram'dan güncelleme", desc: "Sitenizi yapay zekaya yazdırır, telefonda kontrol edersiniz. Sonra Telegram'dan yazdığınız mesajla bir metni değiştiren akışı kurarsınız; değişiklik siz onaylamadan yayına girmez.", result: "yayına hazır bir web sitesi" },
-      { title: "Google'da ve ChatGPT'de bulunma", short: "Google'da ve ChatGPT'de bulunma", desc: "Blog yazınızı kaynaklarıyla hazırlar, arama (SEO) ve yapay zeka yanıtları (GEO) için kurallarınızı tek komutla çalışan bir skill'e çevirirsiniz. Skill, yapay zekaya aynı işi aynı kurallarla yaptıran talimat dosyasıdır.", result: "kontrol edilmiş bir yazı ve kendi SEO ve GEO skill'iniz" },
-      { title: "Kod bilmeden küçük uygulama yapma", short: "Kod bilmeden küçük uygulama", desc: "Vibe coding denen yöntemle, istediğinizi yazarak fiyat hesaplama ya da başvuru formu gibi küçük bir araç yaptırır ve denersiniz.", result: "çalışan basit bir araç" },
-    ],
-  },
-];
+      { title: "Şirket bilgilerinizle yanıt veren asistan", desc: "Onaylı belgelerinizi yükler, asistanın bilmediği soruda bunu söylemesini sağlarsınız.", result: "kendi sorularınızla denediğiniz bir asistan" },
+      { title: "Tekrarlanan işi otomatikleştirme", desc: "Her hafta yaptığınız bir işi, sizin onayınızda duran adımlara böler ve araçlarınıza bağlarsınız.", result: "tek komutla başlayan bir iş akışı" },
+  ],
+  web: [
+      { title: "Web sitesi yapma ve Telegram'dan güncelleme", desc: "Sitenizi yapay zekaya yazdırır, telefonda kontrol edersiniz. Sonra Telegram'dan yazdığınız mesajla bir metni değiştiren akışı kurarsınız; değişiklik siz onaylamadan yayına girmez.", result: "yayına hazır bir web sitesi" },
+      { title: "Google'da ve ChatGPT'de bulunma", desc: "Blog yazınızı kaynaklarıyla hazırlar, arama (SEO) ve yapay zeka yanıtları (GEO) için kurallarınızı tek komutla çalışan bir skill'e çevirirsiniz. Skill, yapay zekaya aynı işi aynı kurallarla yaptıran talimat dosyasıdır.", result: "kontrol edilmiş bir yazı ve kendi SEO ve GEO skill'iniz" },
+      { title: "Kod bilmeden küçük uygulama yapma", desc: "Vibe coding denen yöntemle, istediğinizi yazarak fiyat hesaplama ya da başvuru formu gibi küçük bir araç yaptırır ve denersiniz.", result: "çalışan basit bir araç" },
+  ],
+};
+// Kart bilgileri (ad, süre, kısa maddeler) ana sayfayla ortak: lib/training.ts
+const packages = trainingPackages.map((p) => ({ ...p, modules: modules[p.id] }));
 const totalHours = packages.reduce((sum, p) => sum + p.hours, 0);
 
 const steps = [
@@ -183,14 +157,14 @@ const schemas = [
   },
 ];
 
-const body = "text-base leading-relaxed text-primary-300";
+const body = "text-base leading-relaxed text-ink-body";
 
 function Fold({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
-    <details open={open} className="group border-t border-surface-border py-5">
+    <details open={open} className="group border-t border-line py-5">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
-        <span aria-hidden="true" className="text-2xl leading-none text-primary-400 transition-transform group-open:rotate-45">+</span>
+        <h3 className="text-lg font-semibold text-ink">{title}</h3>
+        <span aria-hidden="true" className="text-2xl leading-none text-ink-muted transition-transform group-open:rotate-45">+</span>
       </summary>
       <div className="pb-3 pt-4">{children}</div>
     </details>
@@ -199,11 +173,11 @@ function Fold({ title, open, children }: { title: string; open?: boolean; childr
 
 function Rows({ items }: { items: { title: string; desc: ReactNode }[] }) {
   return (
-    <div className="mt-6 border-b border-surface-border">
+    <div className="mt-6 border-b border-line">
       {items.map((it) => (
-        <div key={it.title} className="grid gap-2 border-t border-surface-border py-4 md:grid-cols-[0.85fr_1.15fr] md:gap-8">
-          <h4 className="text-base font-semibold text-white">{it.title}</h4>
-          <p className="text-base leading-relaxed text-primary-300">{it.desc}</p>
+        <div key={it.title} className="grid gap-2 border-t border-line py-4 md:grid-cols-[0.85fr_1.15fr] md:gap-8">
+          <h4 className="text-base font-semibold text-ink">{it.title}</h4>
+          <p className="text-base leading-relaxed text-ink-body">{it.desc}</p>
         </div>
       ))}
     </div>
@@ -212,8 +186,8 @@ function Rows({ items }: { items: { title: string; desc: ReactNode }[] }) {
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="mt-5 border-b border-surface-border text-base leading-relaxed text-primary-300">
-      {items.map((x) => <li key={x} className="border-t border-surface-border py-3.5">{x}</li>)}
+    <ul className="mt-5 border-b border-line text-base leading-relaxed text-ink-body">
+      {items.map((x) => <li key={x} className="border-t border-line py-3.5">{x}</li>)}
     </ul>
   );
 }
@@ -225,17 +199,17 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
     <div className="pt-20">
       <section className="py-12 md:py-16">
         <div className="container-custom">
-          <nav aria-label="Sayfa yolu" className="mb-6 flex items-center gap-2 text-sm text-primary-400">
+          <nav aria-label="Sayfa yolu" className="mb-6 flex items-center gap-2 text-sm text-ink-muted">
             <Link href="/" className="link-draw">Ana Sayfa</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-white">Yapay Zeka Eğitimi</span>
+            <span aria-current="page" className="text-ink">Yapay Zeka Eğitimi</span>
           </nav>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
-            <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl xl:text-6xl">
+            <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-ink md:text-5xl xl:text-6xl">
               Şirketinize özel kurumsal yapay zeka eğitimi
             </h1>
             <div>
-              <p className="text-lg leading-relaxed text-primary-300">
+              <p className="text-lg leading-relaxed text-ink-body">
                 Her modülde bir işi yapay zekayla baştan sona yaparsınız. Şirketlere ve bireylere, online ya da yüz yüze.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -270,10 +244,10 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                     <span className="text-base text-primary-700">saat, yaklaşık</span>
                   </p>
                   <ul className="mb-7 mt-5 space-y-3 border-t border-primary-200 pt-5 text-[15px] leading-snug">
-                    {p.modules.map((m) => (
-                      <li key={m.short} className="flex gap-2.5">
+                    {p.items.map((item) => (
+                      <li key={item} className="flex gap-2.5">
                         <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-700" />
-                        {m.short}
+                        {item}
                       </li>
                     ))}
                   </ul>
@@ -300,9 +274,9 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           <h2 className="section-title">Eğitim nasıl ilerler?</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="border-t border-primary-500 pt-5">
-                <span aria-hidden="true" className="text-3xl font-semibold text-primary-400">{i + 1}</span>
-                <h3 className="mt-3 text-lg font-semibold text-white">{s.title}</h3>
+              <li key={s.title} className="border-t border-primary-400 pt-5">
+                <span aria-hidden="true" className="text-3xl font-semibold text-ink-muted">{i + 1}</span>
+                <h3 className="mt-3 text-lg font-semibold text-ink">{s.title}</h3>
                 <p className={`mt-1.5 ${body}`}>{s.desc}</p>
               </li>
             ))}
@@ -310,14 +284,14 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
         </div>
       </section>
 
-      <section className="bg-surface-dark py-16 md:py-24">
+      <section className="bg-band py-16 md:py-24">
         <div className="container-custom grid items-center gap-10 md:grid-cols-[0.6fr_1.4fr] lg:gap-16">
-          <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-surface-card">
+          <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-panel">
             <Image src="/tonguc-karacay-portre.jpg" alt="Tonguç Karaçay" fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover object-[50%_35%] saturate-[0.85]" />
           </div>
           <div>
             <h2 className="section-title">Eğitimi kim veriyor?</h2>
-            <div className="max-w-2xl space-y-4 text-[17px] leading-relaxed text-primary-300">
+            <div className="max-w-2xl space-y-4 text-[17px] leading-relaxed text-ink-body">
               <p>
                 Ben veriyorum: Tonguç Karaçay. 26 yılı aşkın süredir dijital ürün, kullanıcı deneyimi ve dijital pazarlama alanlarında çalışıyorum. eva.guru&apos;da yapay zeka destekli reklam otomasyonu platformunun kullanıcı deneyimi çalışmalarına liderlik ettim.
               </p>
@@ -335,7 +309,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
             <h2 className="section-title">Eğitimin ayrıntıları</h2>
             <p className={`max-w-sm ${body}`}>Merak ettiğiniz başlığı açın.</p>
           </div>
-          <div className="min-w-0 border-b border-surface-border">
+          <div className="min-w-0 border-b border-line">
             <Fold title="Kurumsal yapay zeka eğitimi nedir, neleri kapsar?" open>
           <div className={`space-y-4 ${body}`}>
             <p>
@@ -351,7 +325,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           {/* Mobilde departman üstte, iki sütun yan yana; display değiştiği için tablo rolleri açıkça yazılı. */}
           <table role="table" className="mt-6 block w-full text-left text-[15px] md:table">
             <thead role="rowgroup" className="block md:table-header-group">
-              <tr role="row" className="grid grid-cols-2 gap-x-6 border-b border-surface-border text-white md:table-row">
+              <tr role="row" className="grid grid-cols-2 gap-x-6 border-b border-line text-ink md:table-row">
                 <th role="columnheader" scope="col" className="hidden md:table-cell md:py-3 md:pr-6">Departman</th>
                 <th role="columnheader" scope="col" className="py-3 font-semibold md:pr-6">Eğitimde çalışılan iş</th>
                 <th role="columnheader" scope="col" className="py-3 font-semibold md:pr-6">İnsanın kontrol ettiği</th>
@@ -359,8 +333,8 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
             </thead>
             <tbody role="rowgroup" className="block md:table-row-group">
               {departments.map((r) => (
-                <tr key={r[0]} role="row" className="grid grid-cols-2 gap-x-6 gap-y-1.5 border-b border-surface-border py-4 align-top text-primary-300 md:table-row">
-                  <th role="rowheader" scope="row" className="col-span-2 font-medium text-white md:py-4 md:pr-6">{r[0]}</th>
+                <tr key={r[0]} role="row" className="grid grid-cols-2 gap-x-6 gap-y-1.5 border-b border-line py-4 align-top text-ink-body md:table-row">
+                  <th role="rowheader" scope="row" className="col-span-2 font-medium text-ink md:py-4 md:pr-6">{r[0]}</th>
                   <td role="cell" className="md:py-4 md:pr-6">{r[1]}</td>
                   <td role="cell" className="md:py-4 md:pr-6">{r[2]}</td>
                 </tr>
@@ -372,11 +346,11 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           <div className="space-y-9">
             {packages.map((p) => (
               <div key={p.id}>
-                <h4 className="text-lg font-semibold text-white">{p.title}, yaklaşık {p.hours} saat</h4>
+                <h4 className="text-lg font-semibold text-ink">{p.title}, yaklaşık {p.hours} saat</h4>
                 <ul className="mt-3 space-y-4">
                   {p.modules.map((m) => (
                     <li key={m.title} className={body}>
-                      <strong className="font-semibold text-white">{m.title}.</strong> {m.desc} Modül sonunda: {m.result}.
+                      <strong className="font-semibold text-ink">{m.title}.</strong> {m.desc} Modül sonunda: {m.result}.
                     </li>
                   ))}
                 </ul>
@@ -391,12 +365,12 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           <p className={`${body}`}>
             Bu hafta en çok zamanınızı alan işi düşünün ve onu öğreten paketle başlayın. Aşağıdaki tablo başlangıç önerisidir.
           </p>
-          <div className="mt-6 border-b border-surface-border">
+          <div className="mt-6 border-b border-line">
             {guide.map(([who, pack, check]) => (
-              <div key={who} className="grid gap-1.5 border-t border-surface-border py-5 md:grid-cols-[1fr_1fr_1.4fr] md:gap-8">
-                <h4 className="text-base font-semibold text-white">{who}</h4>
-                <p className="text-base text-white">{pack}</p>
-                <p className="text-base leading-relaxed text-primary-300">Dikkat: {check}.</p>
+              <div key={who} className="grid gap-1.5 border-t border-line py-5 md:grid-cols-[1fr_1fr_1.4fr] md:gap-8">
+                <h4 className="text-base font-semibold text-ink">{who}</h4>
+                <p className="text-base text-ink">{pack}</p>
+                <p className="text-base leading-relaxed text-ink-body">Dikkat: {check}.</p>
               </div>
             ))}
           </div>
@@ -435,9 +409,9 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           </p>
           <dl className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-2">
             {measures.map((m) => (
-              <div key={m.title} className="border-t border-surface-border pt-5">
-                <dt className="text-lg font-semibold text-white">{m.title}</dt>
-                <dd className="mt-1.5 text-base leading-relaxed text-primary-300">{m.desc}</dd>
+              <div key={m.title} className="border-t border-line pt-5">
+                <dt className="text-lg font-semibold text-ink">{m.title}</dt>
+                <dd className="mt-1.5 text-base leading-relaxed text-ink-body">{m.desc}</dd>
               </div>
             ))}
           </dl>
@@ -451,7 +425,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           </p>
           <div className="mt-6 grid gap-10 md:grid-cols-2 md:gap-12">
             <div id="kurumsal" className="scroll-mt-28">
-              <h4 className="text-lg font-semibold text-white">Kurumsal program</h4>
+              <h4 className="text-lg font-semibold text-ink">Kurumsal program</h4>
               <Bullets
                 items={[
                   "5 kişi ve üzeri ekipler",
@@ -464,7 +438,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
               <Link href={CONTACT} className="btn-secondary mt-7">Kurumsal program için yazın</Link>
             </div>
             <div id="bireysel" className="scroll-mt-28">
-              <h4 className="text-lg font-semibold text-white">Bireysel program</h4>
+              <h4 className="text-lg font-semibold text-ink">Bireysel program</h4>
               <Bullets
                 items={[
                   "Serbest çalışanlar ve kendi işini yürütenler",
@@ -492,16 +466,16 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
         </div>
       </section>
 
-      <section className="bg-surface-dark py-16 md:py-24">
+      <section className="bg-band py-16 md:py-24">
         <div className="container-custom grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <h2 className="section-title">Sık sorulan sorular</h2>
-            <h3 className="mt-8 text-lg font-semibold text-white">Önce okumak isterseniz</h3>
+            <h3 className="mt-8 text-lg font-semibold text-ink">Önce okumak isterseniz</h3>
             <ul className="mt-3 space-y-3 text-base">
               {reading.map((l) => <li key={l.href}><Link href={l.href} className={inlineLink}>{l.label}</Link></li>)}
             </ul>
           </div>
-          <div className="border-b border-surface-border">
+          <div className="border-b border-line">
             {faqs.map((f) => (
               <Fold key={f.question} title={f.question}>
                 <p className={body}>{f.answer}</p>
@@ -526,7 +500,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
               WhatsApp&apos;tan yazın
             </a>
           </div>
-          <p className="mt-10 text-sm text-primary-400"><time dateTime="2026-12-26">Son güncelleme: 26 Aralık 2026</time></p>
+          <p className="mt-10 text-sm text-ink-muted"><time dateTime="2026-12-26">Son güncelleme: 26 Aralık 2026</time></p>
         </div>
       </section>
 

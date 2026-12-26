@@ -33,14 +33,14 @@ export default function TrustedBy({ locale }: Props) {
   const loc = locale === "tr" ? "tr" : "en";
 
   return (
-    <section id="trusted-by" className="border-y border-surface-border/70 py-8">
+    <section id="trusted-by" className="py-10 md:py-12">
       <div className="container-custom flex flex-col gap-4 md:flex-row md:items-start md:gap-12">
-        <p className="shrink-0 pt-1 text-sm text-primary-400 md:w-40">
+        <p className="shrink-0 pt-1 text-sm text-ink-muted md:w-40">
           {loc === "tr" ? "Birlikte çalıştığım markalar" : "Brands I’ve worked with"}
         </p>
         <div className="flex flex-col gap-2 md:gap-3">
           {rows.map((row, i) => (
-            <ul key={i} className="flex flex-wrap gap-x-8 gap-y-2 font-display text-base font-semibold text-primary-500 md:text-lg">
+            <ul key={i} className="flex flex-wrap gap-x-8 gap-y-2 font-display text-base font-semibold text-ink-muted md:text-lg">
               {row.map((b) => (
                 <li key={b.tr} className="whitespace-nowrap">
                   {b[loc]}

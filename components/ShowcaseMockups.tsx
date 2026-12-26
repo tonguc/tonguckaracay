@@ -14,15 +14,15 @@ export const WhatTimeMockup = () => (
           <span className="text-sm leading-none">{flag}</span>
           <div>
             <div className="text-[9px] text-slate-300 leading-none">{city}</div>
-            <div className="text-xs font-bold text-white leading-tight">{time}</div>
+            <div className="text-xs font-bold text-ink leading-tight">{time}</div>
             <div className="text-[8px] text-slate-500">{offset}</div>
           </div>
         </div>
       ))}
     </div>
-    <div className="mt-2 bg-white/5 border border-surface-border rounded-lg px-2 py-1.5">
-      <div className="text-[8px] text-primary-300">Best overlap window</div>
-      <div className="text-[10px] font-semibold text-white">14:00 – 16:00 Istanbul</div>
+    <div className="mt-2 bg-ink/5 border border-line rounded-lg px-2 py-1.5">
+      <div className="text-[8px] text-ink-body">Best overlap window</div>
+      <div className="text-[10px] font-semibold text-ink">14:00 – 16:00 Istanbul</div>
     </div>
   </div>
 );
@@ -38,26 +38,26 @@ export const UxSeoMockup = ({ locale = "tr" }: { locale?: Locale }) => {
   ];
   return (
     <div className="absolute inset-0 pt-7 p-3 space-y-2 overflow-hidden">
-      <div className="bg-surface-darker/70 rounded-lg p-2 flex items-center gap-3">
+      <div className="bg-page/70 rounded-lg p-2 flex items-center gap-3">
         <div className="flex-1">
-          <div className="text-[9px] text-primary-400">tonguckaracay.com</div>
-          <div className="h-1 w-full bg-surface-border rounded mt-1">
-            <div className="h-1 w-[73%] bg-surface-card rounded" />
+          <div className="text-[9px] text-ink-muted">tonguckaracay.com</div>
+          <div className="h-1 w-full bg-line rounded mt-1">
+            <div className="h-1 w-[73%] bg-panel rounded" />
           </div>
         </div>
         <div className="text-right">
-          <div className="font-bold text-xl text-primary-300 leading-none">73</div>
-          <div className="text-[8px] text-primary-500">/100</div>
+          <div className="font-bold text-xl text-ink-body leading-none">73</div>
+          <div className="text-[8px] text-ink-muted">/100</div>
         </div>
       </div>
-      <div className="text-[9px] text-white font-medium px-1">{title}</div>
+      <div className="text-[9px] text-ink font-medium px-1">{title}</div>
       <div className="space-y-1">
         {items.map(({ label, ok }) => (
-          <div key={label} className="flex items-center gap-2 bg-surface-darker/40 rounded px-2 py-0.5">
+          <div key={label} className="flex items-center gap-2 bg-page/40 rounded px-2 py-0.5">
             <span className={`text-[10px] flex-shrink-0 ${ok ? "text-green-400" : "text-red-400"}`}>
               {ok ? "✓" : "✗"}
             </span>
-            <span className="text-[9px] text-primary-300">{label}</span>
+            <span className="text-[9px] text-ink-body">{label}</span>
           </div>
         ))}
       </div>
@@ -80,21 +80,21 @@ export const OnayFormuMockup = ({ locale = "tr" }: { locale?: Locale }) => {
 
   return (
     <div className="absolute inset-0 pt-7 p-3 flex flex-col gap-2 overflow-hidden">
-      <div className="bg-surface-darker/70 rounded-lg p-2 flex-1">
-        <div className="text-[9px] font-medium text-white mb-2">{title}</div>
+      <div className="bg-page/70 rounded-lg p-2 flex-1">
+        <div className="text-[9px] font-medium text-ink mb-2">{title}</div>
         {fields.map((field) => (
           <div key={field} className="mb-1.5">
-            <div className="text-[8px] text-primary-400 mb-0.5">{field}</div>
-            <div className="h-4 bg-surface-border/60 rounded border border-surface-border" />
+            <div className="text-[8px] text-ink-muted mb-0.5">{field}</div>
+            <div className="h-4 bg-line/60 rounded border border-line" />
           </div>
         ))}
-        <div className="mt-2 bg-white/5 rounded text-center py-1">
-          <span className="text-[9px] text-white font-medium">{buttonLabel}</span>
+        <div className="mt-2 bg-ink/5 rounded text-center py-1">
+          <span className="text-[9px] text-ink font-medium">{buttonLabel}</span>
         </div>
       </div>
       <div className="bg-green-900/40 border border-green-500/30 rounded-lg p-2">
         <div className="text-[9px] text-green-300 font-medium mb-0.5">{smsLabel}</div>
-        <div className="text-[8px] text-primary-400">{smsText}</div>
+        <div className="text-[8px] text-ink-muted">{smsText}</div>
       </div>
     </div>
   );
@@ -112,8 +112,8 @@ export const DijitalTespitMockup = ({ locale = "tr" }: { locale?: Locale }) => {
   return (
     <div className="absolute inset-0 pt-7 p-3 overflow-hidden">
       <div className="flex items-center justify-between mb-2">
-        <div className="text-[9px] text-primary-400">{sector}</div>
-        <div className="text-[9px] text-primary-300 bg-white/5 px-1.5 py-0.5 rounded">
+        <div className="text-[9px] text-ink-muted">{sector}</div>
+        <div className="text-[9px] text-ink-body bg-ink/5 px-1.5 py-0.5 rounded">
           {results}
         </div>
       </div>
@@ -122,8 +122,8 @@ export const DijitalTespitMockup = ({ locale = "tr" }: { locale?: Locale }) => {
           const score = scores[i];
           const color = score < 25 ? "text-red-400" : "text-orange-400";
           return (
-            <div key={name} className="flex items-center gap-2 bg-surface-darker/40 rounded px-2 py-1">
-              <div className="flex-1 text-[9px] text-primary-200 truncate">{name}</div>
+            <div key={name} className="flex items-center gap-2 bg-page/40 rounded px-2 py-1">
+              <div className="flex-1 text-[9px] text-ink-soft truncate">{name}</div>
               <div className={`text-[9px] font-bold flex-shrink-0 ${color}`}>{score}/100</div>
             </div>
           );

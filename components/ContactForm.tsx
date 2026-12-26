@@ -125,8 +125,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   };
 
   const field =
-    "w-full px-4 py-3 bg-surface-darker border border-surface-border rounded-xl text-white placeholder-primary-500 focus:outline-none focus:border-accent-500 transition-colors";
-  const label = "block text-sm font-medium text-primary-300 mb-2";
+    "w-full px-4 py-3 bg-page border border-line rounded-xl text-ink placeholder-ink-muted focus:outline-none focus:border-accent-500 transition-colors";
+  const label = "block text-sm font-medium text-ink-body mb-2";
 
   const select = (name: keyof typeof empty, text: string, options: readonly string[]) => (
     <div>
@@ -144,9 +144,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     return (
       <div className="py-12">
         <CheckCircle2 className="w-16 h-16 text-green-400 mb-4" />
-        <h3 className="text-2xl font-display font-bold text-white mb-3">{c.doneTitle}</h3>
-        <p className="text-primary-300 mb-6">{c.doneText}</p>
-        <button onClick={() => setIsSubmitted(false)} className="link-draw text-accent-400 font-medium">
+        <h3 className="text-2xl font-display font-bold text-ink mb-3">{c.doneTitle}</h3>
+        <p className="text-ink-body mb-6">{c.doneText}</p>
+        <button onClick={() => setIsSubmitted(false)} className="link-draw text-accent-ink font-medium">
           {c.again}
         </button>
       </div>
@@ -155,8 +155,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <h2 className="text-2xl font-display font-bold text-white mb-2">{isPre ? c.titlePre : c.title}</h2>
-      {isPre && <p className="text-primary-300 mb-4">{c.introPre}</p>}
+      <h2 className="text-2xl font-display font-bold text-ink mb-2">{isPre ? c.titlePre : c.title}</h2>
+      {isPre && <p className="text-ink-body mb-4">{c.introPre}</p>}
 
       {BOOKING_URL && (
         <a
@@ -164,9 +164,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           data-contact-method="booking"
           target="_blank"
           rel="noopener noreferrer"
-          className="mb-6 flex items-center gap-3 rounded-md border border-accent-500/30 bg-accent-500/5 px-4 py-3 text-sm font-medium text-accent-200 transition-colors hover:border-accent-500/60 hover:text-white"
+          className="mb-6 flex items-center gap-3 rounded-md border border-accent-500/30 bg-accent-500/5 px-4 py-3 text-sm font-medium text-accent-ink transition-colors hover:border-accent-500/60 hover:text-ink"
         >
-          <CalendarDays className="h-5 w-5 shrink-0 text-accent-400" />
+          <CalendarDays className="h-5 w-5 shrink-0 text-accent-ink" />
           {c.booking} →
         </a>
       )}
@@ -221,7 +221,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           )}
         </button>
 
-        <p className="text-sm text-primary-400 text-center">{c.required}</p>
+        <p className="text-sm text-ink-muted text-center">{c.required}</p>
       </form>
     </>
   );

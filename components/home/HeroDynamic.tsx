@@ -37,7 +37,7 @@ export default function HeroDynamic({ locale }: Props) {
       {/* Arka plan gradient blob'ları */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-1/4 h-72 w-72 md:h-[28rem] md:w-[28rem] rounded-full bg-accent-500/10 animate-pulse" style={{ animationDuration: "5s" }} />
-        <div className="absolute bottom-0 right-1/4 h-72 w-72 md:h-[28rem] md:w-[28rem] rounded-full bg-white/5 animate-pulse" style={{ animationDuration: "6s", animationDelay: "1s" }} />
+        <div className="absolute bottom-0 right-1/4 h-72 w-72 md:h-[28rem] md:w-[28rem] rounded-full bg-ink/5 animate-pulse" style={{ animationDuration: "6s", animationDelay: "1s" }} />
       </div>
 
       <div className="container-custom relative z-10">
@@ -45,18 +45,18 @@ export default function HeroDynamic({ locale }: Props) {
           {/* Büyük hero paneli — H1 + alt başlık + servis etiketleri + CTA + istatistik, tek görsel bütün */}
           <div className="card flex flex-col items-center px-6 py-12 md:px-14 md:py-16">
             {/* Müsaitlik rozeti */}
-            <div className="mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-surface-border bg-white/5 px-3 py-1.5">
+            <div className="mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-ink/5 px-3 py-1.5">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-surface-card opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-surface-card" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-panel opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-panel" />
               </span>
-              <span className="text-xs font-medium text-primary-300">
+              <span className="text-xs font-medium text-ink-body">
                 {isTr ? "Yeni danışmanlık projelerine açık" : "Available for consulting"}
               </span>
             </div>
 
             {/* H1 — değer önermesi */}
-            <h1 className="font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.1] text-ink sm:text-5xl md:text-6xl lg:text-7xl">
               {isTr ? (
                 <>
                   UX, SEO ve Yapay Zeka ile <span className="text-gradient">Ölçülebilir Büyüme</span>
@@ -73,7 +73,7 @@ export default function HeroDynamic({ locale }: Props) {
               {skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-accent-500/20 bg-accent-500/5 px-3 py-1 text-xs font-medium text-accent-200 md:text-sm"
+                  className="rounded-full border border-accent-500/20 bg-accent-500/5 px-3 py-1 text-xs font-medium text-accent-ink md:text-sm"
                 >
                   {skill}
                 </span>
@@ -81,7 +81,7 @@ export default function HeroDynamic({ locale }: Props) {
             </div>
 
             {/* Alt başlık */}
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-primary-300 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-body md:text-lg">
               {isTr
                 ? "26+ yıldır işletmelerin trafiğini, dönüşümlerini ve müşteri deneyimini birlikte büyütüyorum."
                 : "Helping businesses improve traffic, conversions and customer experience for 26+ years."}
@@ -100,11 +100,11 @@ export default function HeroDynamic({ locale }: Props) {
             </div>
 
             {/* İstatistikler — panelin doğal devamı, kendi kutusu yok */}
-            <div className="mt-10 grid w-full grid-cols-2 gap-6 border-t border-surface-border/40 pt-8 sm:grid-cols-4">
+            <div className="mt-10 grid w-full grid-cols-2 gap-6 border-t border-line/40 pt-8 sm:grid-cols-4">
               {stats.map((s) => (
                 <div key={s.label} className="text-center">
                   <div className="text-gradient font-display text-3xl font-bold md:text-4xl">{s.value}</div>
-                  <div className="mt-1 text-xs text-primary-400 md:text-sm">{s.label}</div>
+                  <div className="mt-1 text-xs text-ink-muted md:text-sm">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -128,15 +128,15 @@ export default function HeroDynamic({ locale }: Props) {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h2 className="mt-1 truncate font-display text-sm font-semibold text-white transition-colors group-hover:text-accent-400 md:text-base">
+                <h2 className="mt-1 truncate font-display text-sm font-semibold text-ink transition-colors group-hover:text-accent-ink md:text-base">
                   {latest.title}
                 </h2>
-                <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-primary-400">
+                <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted">
                   <Clock className="h-3.5 w-3.5" />
                   {latest.readTime || (isTr ? "5 dk okuma" : "5 min read")}
                 </span>
               </div>
-              <ArrowRight className="h-5 w-5 shrink-0 text-primary-400 transition-transform group-hover:translate-x-1 group-hover:text-accent-400" />
+              <ArrowRight className="h-5 w-5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-accent-ink" />
             </Link>
           )}
 
@@ -153,8 +153,8 @@ export default function HeroDynamic({ locale }: Props) {
               />
             </div>
             <div className="text-left">
-              <div className="font-semibold text-white">Tonguç Karaçay</div>
-              <div className="text-sm text-primary-400">
+              <div className="font-semibold text-ink">Tonguç Karaçay</div>
+              <div className="text-sm text-ink-muted">
                 {isTr ? "UX • SEO • AI Büyüme Danışmanı" : "UX • SEO • AI Growth Consultant"}
               </div>
             </div>

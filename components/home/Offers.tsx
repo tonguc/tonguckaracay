@@ -1,105 +1,52 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { offers } from "@/lib/offers";
-import type { Locale, OfferKey } from "@/lib/cases";
+import ServiceVisual from "@/components/home/ServiceVisual";
 
 /**
- * Hizmetler (2026-11) — sayfanın tek AÇIK zeminli bölümü (ritim kırılması).
- * İkonlu kart grid'i yerine numaralı satırlar; AI Otomasyon en üstte siyah "öne çıkan" satır
- * (alt hizmetler + AI Eğitimi linki). Her satırın sağında ilgili gerçek proje görseli (masaüstü).
- * SEO & GEO satırında ayrı GEO linki korunur.
+ * Hizmetler (2026-12, K-25): hero'nun hemen altında altı eşit görselli kart, markaların ÜSTÜNDE (kullanıcı isteği).
+ * SEO ve GEO iki ayrı, eşit hizmet. Kartın tamamı tıklanır.
  */
-const thumbs: Record<OfferKey, string> = {
-  "ai-growth": "/portfolio/251295211.webp",
-  "seo-geo": "/portfolio/251295577.webp",
-  "ux-conversion": "/portfolio/139240279.webp",
-  social: "/portfolio/73081745.webp",
-  "ai-ads": "/portfolio/83025685.webp",
-};
-
-const tags: Record<OfferKey, { tr: string; en: string }> = {
-  "ai-growth": { tr: "", en: "" },
-  "seo-geo": { tr: "Teknik SEO · İçerik stratejisi · AI görünürlüğü", en: "Technical SEO · Content strategy · AI visibility" },
-  "ux-conversion": { tr: "UX araştırma · Arayüz tasarımı · Dönüşüm optimizasyonu", en: "UX research · Interface design · Conversion optimization" },
-  social: { tr: "Strateji · İçerik takvimi · Topluluk yönetimi", en: "Strategy · Content calendar · Community management" },
-  "ai-ads": { tr: "Google Ads · Meta Ads · YouTube · Dönüşüm takibi", en: "Google Ads · Meta Ads · YouTube · Conversion tracking" },
-};
+const services = [
+  { id: "seo", href: { tr: "/hizmetler/seo-danismanligi", en: "/en/services/seo-consulting" }, name: { tr: "SEO Danışmanlığı", en: "SEO Consulting" },
+    text: { tr: "Müşterileriniz Google'da aradığında sizi bulsun.", en: "Get found when your customers search on Google." } },
+  { id: "geo", href: { tr: "/hizmetler/geo-optimizasyonu", en: "/en/services/geo-optimization" }, name: { tr: "GEO Optimizasyonu", en: "GEO Optimization" },
+    text: { tr: "ChatGPT ve Gemini gibi araçlarda daha görünür olun.", en: "Become more visible in tools like ChatGPT and Gemini." } },
+  { id: "ai", href: { tr: "/hizmetler/yapay-zeka-cozumleri", en: "/en/services/ai-solutions" }, name: { tr: "Yapay Zeka Otomasyonu", en: "AI Automation" },
+    text: { tr: "Tekrarlanan işleri yapay zekaya bırakın, son onay sizde kalsın.", en: "Hand repetitive work to AI and keep the final say." } },
+  { id: "ux", href: { tr: "/hizmetler/ui-ux-tasarim", en: "/en/services/ui-ux-design" }, name: { tr: "UX ve Dönüşüm", en: "UX & Conversion" },
+    text: { tr: "Sitenize gelen ziyaretçiyi müşteriye çeviren tasarım.", en: "Design that turns the visitors you have into customers." } },
+  { id: "social", href: { tr: "/hizmetler/sosyal-medya-yonetimi", en: "/en/services/social-media-management" }, name: { tr: "Sosyal Medya Yönetimi", en: "Social Media Management" },
+    text: { tr: "Strateji, içerik takvimi ve düzenli paylaşım tek elden.", en: "Strategy, content calendar and steady posting in one place." } },
+  { id: "ads", href: { tr: "/hizmetler/online-reklamcilik", en: "/en/services/online-advertising" }, name: { tr: "Online Reklam", en: "Online Advertising" },
+    text: { tr: "Google, Meta ve YouTube reklamları, dönüşüm takibiyle.", en: "Google, Meta and YouTube ads with conversion tracking." } },
+];
 
 export default function Offers({ locale }: { locale: string }) {
-  const loc = (locale === "tr" ? "tr" : "en") as Locale;
+  const loc = locale === "tr" ? "tr" : "en";
   const isTr = loc === "tr";
-  const featured = offers.find((o) => o.featured);
-  const rest = offers.filter((o) => !o.featured);
-  const geoHref = isTr ? "/hizmetler/geo-optimizasyonu" : "/en/services/geo-optimization";
-  const trainingHref = isTr ? "/ai-egitimi" : "/en/ai-training";
 
   return (
-    <section id="services" className="scroll-mt-20 bg-surface-paper py-20 text-primary-950 md:py-28">
+    <section id="services" className="scroll-mt-20 bg-band py-16 md:py-24">
       <div className="container-custom">
-        <div className="mb-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
-          <h2 className="font-display text-3xl font-semibold tracking-tight md:text-5xl">{isTr ? "Hizmetler" : "Services"}</h2>
-          <p className="max-w-xl text-lg leading-relaxed text-primary-700">
-            {isTr
-              ? "Ürün, tasarım ve büyümeyi ayrı ajanslara bölmeden tek elden yürütüyorum. Nereden başlayacağımıza ilk görüşmede birlikte karar veririz."
-              : "Product, design and growth run from one place instead of being split across agencies. We decide where to start together in the first call."}
-          </p>
-        </div>
-
-        <div className="border-t border-primary-950">
-          {featured && (
-            <div className="my-4 grid gap-6 rounded bg-primary-950 p-6 text-primary-100 md:p-9 lg:grid-cols-[56px_1fr_1.15fr_132px] lg:gap-8">
-              <span className="pt-1 text-sm font-semibold text-accent-400">01</span>
-              <div>
-                <p className="mb-2 text-[13px] font-semibold text-accent-400">{isTr ? "Öne çıkan hizmet" : "Featured service"}</p>
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-white md:text-[2rem] md:leading-tight">
-                  {featured.name[loc]}
+        <h2 className="section-title">{isTr ? "Size nasıl yardımcı olabilirim?" : "How can I help you?"}</h2>
+        <p className="max-w-2xl text-lg leading-relaxed text-ink-body">
+          {isTr ? "Tek bir hizmet alabilir ya da hepsini tek elden yürütebilirsiniz." : "Take one service, or run all of them with a single partner."}
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article key={s.id} className="group relative flex flex-col overflow-hidden rounded-md border border-line bg-page transition-colors duration-200 hover:border-primary-950">
+              <ServiceVisual id={s.id} isTr={isTr} />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                  <Link href={s.href[loc]} className="after:absolute after:inset-0"><span className="link-draw">{s.name[loc]}</span></Link>
                 </h3>
-                {featured.highlights && (
-                  <p className="mt-3 text-sm leading-relaxed text-primary-400">{featured.highlights[loc].join(" · ")}</p>
-                )}
+                <p className="mt-2 text-base leading-relaxed text-ink-body">{s.text[loc]}</p>
+                <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-ink">
+                  {isTr ? "İncele" : "Learn more"}
+                  <ArrowRight className="h-4 w-4 text-accent-ink" />
+                </span>
               </div>
-              <div>
-                <p className="text-[17px] leading-relaxed text-primary-300">{featured.value[loc]}</p>
-                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-                  <Link href={featured.href[loc]} className="link-rest inline-flex items-center gap-1.5 font-semibold text-white">
-                    {isTr ? "AI otomasyon detayı" : "AI automation details"}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link href={trainingHref} className="link-draw font-medium text-primary-300">
-                    {isTr ? "Ekibiniz için AI eğitimi" : "AI training for your team"}
-                  </Link>
-                </div>
-              </div>
-              <div className="relative hidden aspect-[640/501] overflow-hidden rounded lg:block">
-                <Image src={thumbs[featured.key]} alt="" fill sizes="132px" className="object-cover" />
-              </div>
-            </div>
-          )}
-
-          {rest.map((o, i) => (
-            <div key={o.key} className="group relative grid gap-3 border-b border-primary-200 py-8 lg:grid-cols-[56px_1fr_1.15fr_132px] lg:gap-8">
-              <span className="pt-1 text-sm text-primary-600">{String(i + 2).padStart(2, "0")}</span>
-              <div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight">
-                  <Link href={o.href[loc]} className="after:absolute after:inset-0">
-                    <span className="link-draw">{o.name[loc]}</span>
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-primary-600">{tags[o.key][loc]}</p>
-              </div>
-              <div>
-                <p className="text-base leading-relaxed text-primary-700">{o.value[loc]}</p>
-                {o.key === "seo-geo" && (
-                  <Link href={geoHref} className="relative z-10 mt-3 inline-block text-sm font-medium link-rest text-primary-950">
-                    {isTr ? "GEO optimizasyonu detayı" : "GEO optimization details"}
-                  </Link>
-                )}
-              </div>
-              <div className="relative hidden aspect-[640/501] overflow-hidden rounded lg:block">
-                <Image src={thumbs[o.key]} alt="" fill sizes="132px" className="object-cover img-zoom" />
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

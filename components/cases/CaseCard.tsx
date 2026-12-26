@@ -24,7 +24,7 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
       <Link
         href={href}
         data-vt={item.slug}
-        className="relative block h-[185px] shrink-0 overflow-hidden bg-surface-darker"
+        className="relative block h-[185px] shrink-0 overflow-hidden bg-page"
         // Aynı hedefe giden başlık linki zaten var; görsel klavye ve ekran okuyucuda tekrar etmesin.
         tabIndex={-1}
         aria-hidden="true"
@@ -41,29 +41,29 @@ export default function CaseCard({ item, locale, priority = false }: Props) {
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-5 md:px-6 md:pb-6">
         <div className="flex items-center gap-2">
-          <span className="truncate text-[11px] font-bold uppercase tracking-[0.11em] text-accent-400">
+          <span className="truncate text-[11px] font-bold uppercase tracking-[0.11em] text-accent-ink">
             {item.client}
           </span>
         </div>
-        <h3 className="mt-3 line-clamp-2 font-display text-xl font-bold leading-snug text-white">
+        <h3 className="mt-3 line-clamp-2 font-display text-xl font-bold leading-snug text-ink">
           <Link href={href} className="link-draw">
             {item.shortTitle[locale]}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-primary-300">
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-body">
           {item.summary[locale]}
         </p>
-        <div className="mt-4 border-t border-surface-border/60 pt-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-400">
+        <div className="mt-4 border-t border-line/60 pt-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
             {tr ? "Proje kapsamı" : "Project scope"}
           </p>
-          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-primary-200">
+          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink-soft">
             {item.responsibilitySummary[locale]}
           </p>
         </div>
         <Link
           href={href}
-          className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-sm font-semibold text-accent-400"
+          className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 text-sm font-semibold text-accent-ink"
         >
           {tr ? "Projeyi İncele" : "View Project"}
           <ArrowUpRight className="h-4 w-4" />

@@ -40,7 +40,7 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
           {isTr ? "Seçili " : "Selected "}
           <span className="text-gradient">{isTr ? "Çalışmalar" : "Work"}</span>
         </h2>
-        <p className=" mt-3 max-w-2xl text-primary-300">
+        <p className=" mt-3 max-w-2xl text-ink-body">
           {isTr
             ? "26 yılı aşkın kariyerimde yer aldığım 200+ dijital projeden seçili örnekler: medya, otomotiv, fintech ve kamu. Her kart Behance'teki proje sayfasını açar."
             : "Selected work from 200+ digital projects across a career spanning more than 26 years, including media, automotive, fintech and the public sector. Each card opens the project on Behance."}
@@ -57,7 +57,7 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
             className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
               filter === f.key
                 ? "border-accent-500 bg-accent-500 text-primary-950"
-                : "border-surface-border text-primary-300 hover:border-accent-500/50 hover:text-white"
+                : "border-line text-ink-body hover:border-accent-500/50 hover:text-ink"
             }`}
           >
             {f.label}
@@ -72,9 +72,9 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:border-accent-500/50"
+              className="group block overflow-hidden rounded-md border border-line/60 bg-panel/40 transition-all duration-300 hover:border-accent-500/50"
             >
-              <div className="relative aspect-[404/316] overflow-hidden bg-surface-darker">
+              <div className="relative aspect-[404/316] overflow-hidden bg-page">
                 <Image
                   src={`/portfolio/${p.id}.webp`}
                   alt={p.title[locale]}
@@ -85,10 +85,10 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
               </div>
               <div className="flex items-start justify-between gap-2 p-3">
                 <div className="min-w-0">
-                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white sm:truncate"><span className="link-draw">{p.title[locale]}</span></h3>
-                  <p className="mt-0.5 text-[11px] text-primary-400">{portfolioKindLabel[p.kind][locale]}</p>
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ink sm:truncate"><span className="link-draw">{p.title[locale]}</span></h3>
+                  <p className="mt-0.5 text-[11px] text-ink-muted">{portfolioKindLabel[p.kind][locale]}</p>
                 </div>
-                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-primary-400" />
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
               </div>
             </a>
           </li>
@@ -99,10 +99,10 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
             href="https://www.behance.net/tonguc"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full min-h-[140px] flex-col justify-between gap-6 rounded-md border border-surface-border bg-surface-dark p-4 transition-colors duration-300 hover:border-accent-500/50 sm:p-6"
+            className="group flex h-full min-h-[140px] flex-col justify-between gap-6 rounded-md border border-line bg-band p-4 transition-colors duration-300 hover:border-accent-500/50 sm:p-6"
           >
-            <ArrowUpRight className="h-7 w-7 self-end text-accent-400 sm:h-9 sm:w-9" strokeWidth={1.5} />
-            <span className="font-display text-base font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
+            <ArrowUpRight className="h-7 w-7 self-end text-accent-ink sm:h-9 sm:w-9" strokeWidth={1.5} />
+            <span className="font-display text-base font-semibold leading-snug text-ink sm:text-2xl lg:text-3xl">
               <span className="link-draw">{isTr ? "Behance profilime göz atın" : "Visit my Behance profile"}</span>
             </span>
           </a>

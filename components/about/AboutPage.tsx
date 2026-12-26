@@ -98,47 +98,47 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         <div className="container-custom relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <nav aria-label={locale === "tr" ? "Sayfa yolu" : "Breadcrumb"} className="mb-6 flex items-center gap-2 text-sm text-primary-400">
-                <Link href={homePath} className="transition-colors hover:text-white">{isTr ? "Ana Sayfa" : "Home"}</Link>
+              <nav aria-label={locale === "tr" ? "Sayfa yolu" : "Breadcrumb"} className="mb-6 flex items-center gap-2 text-sm text-ink-muted">
+                <Link href={homePath} className="transition-colors hover:text-ink">{isTr ? "Ana Sayfa" : "Home"}</Link>
                 <span>/</span>
-                <span className="text-white">{isTr ? "Hakkımda" : "About"}</span>
+                <span className="text-ink">{isTr ? "Hakkımda" : "About"}</span>
               </nav>
 
-              <h1 className="mb-4 font-display text-4xl font-bold leading-tight text-white md:text-5xl">
+              <h1 className="mb-4 font-display text-4xl font-bold leading-tight text-ink md:text-5xl">
                 <span className="text-gradient">Tonguç Karaçay</span>
               </h1>
-              <h2 className="mb-6 max-w-xl font-display text-xl font-semibold leading-snug text-white md:text-2xl">
+              <h2 className="mb-6 max-w-xl font-display text-xl font-semibold leading-snug text-ink md:text-2xl">
                 {isTr ? "Dijital ürün geliştirme, deneyim tasarımı ve ekip liderliği" : "Digital product development, experience design & team leadership"}
               </h2>
 
-              <p className="mb-5 text-base leading-relaxed text-primary-200 md:text-lg">
+              <p className="mb-5 text-base leading-relaxed text-ink-soft md:text-lg">
                 {isTr
                   ? "26 yılı aşkın kariyerimde dijital ürünlerin yalnızca tasarımına değil; stratejisine, ekiplerin koordinasyonuna ve fikirden canlı ürüne uzanan geliştirme sürecine odaklandım. Yüksek trafikli medya platformlarından kurumsal uygulamalara, e-ticaretten B2B SaaS ürünlerine kadar farklı ölçeklerde sorumluluk üstlendim."
                   : "Over more than 26 years, my work has extended beyond interface design to product strategy, cross-functional coordination and taking digital products from concept to launch. My experience spans high-traffic media, enterprise platforms, e-commerce and B2B SaaS."}
               </p>
-              <p className="mb-5 leading-relaxed text-primary-300">
+              <p className="mb-5 leading-relaxed text-ink-body">
                 {isTr
                   ? "Profesyonel kariyerime sırasıyla Sabancı Holding, MNG Holding ve Filli Boya'da başladım. Medya sektöründe, Sabah gazetesi, ATV, Fotomaç ve Takvim başta olmak üzere Turkuvaz Medya'nın tüm dijital yayın projelerinde görev aldım. Star, Akşam, Güneş, 24 TV ve 360 TV gibi diğer medya markalarının projelerinde de çalıştım. Bu dönemde web, mobil ve Smart TV ürünlerinin planlama, kullanıcı deneyimi, geliştirme ve ekip koordinasyonu süreçlerinde sorumluluk üstlendim."
                   : "My professional career began at Sabancı Holding, followed by MNG Holding and Filli Boya. In media, I worked across Turkuvaz Media's digital publishing projects, including Sabah newspaper, ATV, Fotomaç and Takvim, as well as projects for other media brands such as Star, Akşam, Güneş, 24 TV and 360 TV. My responsibilities covered product planning, UX, development delivery and team coordination across web, mobile and Smart TV platforms."}
               </p>
-              <p className="mb-5 leading-relaxed text-primary-300">
+              <p className="mb-5 leading-relaxed text-ink-body">
                 {isTr
                   ? "Medya alanındaki deneyimimin ardından Türk Hava Yolları, BMW, MINI, Jaguar, Land Rover ve Borusan Otomotiv'in web ve mobil ürün projelerinde görev aldım. Borusan Otomotiv sonrasında Asis'te uluslararası dijital ürün ve teknoloji projelerinin planlama, kullanıcı deneyimi ve geliştirme süreçlerinde çalıştım."
                   : "After my media experience, I worked on web and mobile product projects for Turkish Airlines, BMW, MINI, Jaguar, Land Rover and Borusan Otomotiv. Following Borusan Otomotiv, I joined Asis, working on the planning, UX and development processes of international digital product and technology projects."}
               </p>
-              <p className="mb-8 leading-relaxed text-primary-300">
+              <p className="mb-8 leading-relaxed text-ink-body">
                 {isTr
                   ? "Asis'in ardından ABD merkezli iki teknoloji şirketinde çalıştım. Network Hardwares'ta e-ticaret platformunun stratejisi, kurulumu ve ekip koordinasyonunun yanı sıra AI destekli akıllı ürün bulma, ürün seçimi ve görsel üretim iş akışları üzerinde çalıştım. eva.guru'da ise AI destekli Amazon reklam otomasyonu platformunun UX/UI süreçlerine liderlik ederek teklif optimizasyonu, kampanya analitiği ve karar destek ekranlarına odaklandım."
                   : "After Asis, I worked at two US-based technology companies. At Network Hardwares, I combined e-commerce platform strategy, launch and team coordination with AI-assisted product discovery, intelligent product selection and image-generation workflows. At eva.guru, I led UX/UI work on an AI-powered Amazon advertising automation platform, focusing on bidding optimization, campaign analytics and decision-support interfaces."}
               </p>
 
-              <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary-300">
+              <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-body">
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-5 w-5 text-accent-400" />
+                  <MapPin className="h-5 w-5 text-accent-ink" />
                   <span>{isTr ? "İstanbul, Türkiye" : "Istanbul, Turkey"}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Globe className="h-5 w-5 text-accent-400" />
+                  <Globe className="h-5 w-5 text-accent-ink" />
                   <span>{isTr ? "Uluslararası ürün ve ekip deneyimi" : "International product & team experience"}</span>
                 </div>
               </div>
@@ -160,8 +160,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <div className="relative">
               <div className="relative mx-auto max-w-md">
                 <div className="absolute inset-0 rotate-3 transform rounded-md" />
-                <div className="absolute inset-0 -rotate-3 transform rounded-md border border-surface-border bg-surface-card" />
-                <div className="relative overflow-hidden rounded-md border border-surface-border">
+                <div className="absolute inset-0 -rotate-3 transform rounded-md border border-line bg-panel" />
+                <div className="relative overflow-hidden rounded-md border border-line">
                   <Image src="/tonguc-karacay.jpg" alt="Tonguç Karaçay" width={500} height={500} className="h-auto w-full object-cover" priority />
                 </div>
               </div>
@@ -174,9 +174,9 @@ export default function AboutPage({ locale }: { locale: Locale }) {
         <div className="container-custom">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-md border border-surface-border/60 bg-surface-card/50 p-5 text-center md:p-6">
+              <div key={s.label} className="rounded-md border border-line/60 bg-panel/50 p-5 text-center md:p-6">
                 <div className="text-gradient font-display text-3xl font-extrabold md:text-5xl">{s.value}</div>
-                <div className="mt-2 text-sm font-semibold text-white">{s.label}</div>
+                <div className="mt-2 text-sm font-semibold text-ink">{s.label}</div>
               </div>
             ))}
           </div>
@@ -186,16 +186,16 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       {/* Projelerde destek verilen ülkeler — şehir veya operasyon detayı gösterilmez */}
       <section className="pb-8" aria-labelledby="global-projects-title">
         <div className="container-custom">
-          <div className="rounded-md border border-surface-border/60 bg-surface-card/30 p-6 md:p-8">
-            <h2 id="global-projects-title" className="font-display text-xl font-bold text-white md:text-2xl">
+          <div className="rounded-md border border-line/60 bg-panel/30 p-6 md:p-8">
+            <h2 id="global-projects-title" className="font-display text-xl font-bold text-ink md:text-2xl">
               {isTr ? "Uluslararası Proje Deneyimi" : "International Project Experience"}
             </h2>
-            <p className="mt-2 text-sm text-primary-300">
+            <p className="mt-2 text-sm text-ink-body">
               {isTr ? "Projelerde destek verdiğim ülkeler" : "Countries supported through project work"}
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {countriesWithProjects.map((country) => (
-                <li key={country.en} className="rounded-lg border border-surface-border bg-surface-darker/50 px-3 py-1.5 text-sm text-primary-200">
+                <li key={country.en} className="rounded-lg border border-line bg-page/50 px-3 py-1.5 text-sm text-ink-soft">
                   {country[locale]}
                 </li>
               ))}
@@ -218,11 +218,11 @@ export default function AboutPage({ locale }: { locale: Locale }) {
               const Icon = area.icon;
               return (
                 <article key={area.title.tr} className="card flex flex-col p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-accent-500/10 text-accent-400 ring-1 ring-accent-500/20">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-accent-500/10 text-accent-ink ring-1 ring-accent-500/20">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">{area.title[locale]}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-primary-300">{area.description[locale]}</p>
+                  <h3 className="mt-4 font-display text-lg font-bold text-ink">{area.title[locale]}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-body">{area.description[locale]}</p>
                 </article>
               );
             })}
@@ -231,7 +231,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Kariyer boyunca yer alınan marka ve projeler */}
-      <section className="border-y border-surface-border/40 bg-surface-card/20 py-16 md:py-20">
+      <section className="border-y border-line/40 bg-panel/20 py-16 md:py-20">
         <div className="container-custom">
           <div className="mb-10 flex flex-col items-center gap-3 md:flex-row md:items-end md:justify-between md:text-left">
             <div>
@@ -240,7 +240,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                 <span className="text-gradient">{isTr ? "Proje Deneyimi" : "Projects"}</span>
               </h2>
             </div>
-            <Link href={projectPath} className="inline-flex items-center gap-2 link-draw font-semibold text-accent-400">
+            <Link href={projectPath} className="inline-flex items-center gap-2 link-draw font-semibold text-accent-ink">
               {isTr ? "Tüm projeler" : "Explore all projects"}
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -253,9 +253,9 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-md border border-surface-border/60 bg-surface-card/40 transition-all duration-300 hover:border-accent-500/50"
+                  className="group block overflow-hidden rounded-md border border-line/60 bg-panel/40 transition-all duration-300 hover:border-accent-500/50"
                 >
-                  <div className="relative aspect-[404/316] overflow-hidden bg-surface-darker">
+                  <div className="relative aspect-[404/316] overflow-hidden bg-page">
                     <Image
                       src={`/portfolio/${item.id}.webp`}
                       alt={`${brand} — ${item.title[locale]}`}
@@ -265,8 +265,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
                     />
                   </div>
                   <div className="p-3">
-                    <h3 className="font-display text-sm font-bold text-white md:text-base"><span className="link-draw">{brand}</span></h3>
-                    <p className="mt-0.5 line-clamp-1 text-[11px] text-primary-400 md:text-xs">{item.title[locale]}</p>
+                    <h3 className="font-display text-sm font-bold text-ink md:text-base"><span className="link-draw">{brand}</span></h3>
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-ink-muted md:text-xs">{item.title[locale]}</p>
                   </div>
                 </a>
               </li>
@@ -274,30 +274,30 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </ul>
 
           <div className="mt-10 text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-400">{isTr ? "İlk Kurumsal Deneyimler" : "Early Corporate Experience"}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">{isTr ? "İlk Kurumsal Deneyimler" : "Early Corporate Experience"}</p>
             <div className="mx-auto flex max-w-4xl flex-wrap justify-start gap-2">
               {earlyEmployers.map((employer) => (
-                <span key={employer} className="rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-1.5 text-sm font-medium text-primary-200">
+                <span key={employer} className="rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-1.5 text-sm font-medium text-ink-soft">
                   {employer}
                 </span>
               ))}
             </div>
           </div>
           <div className="mt-8 text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-400">{isTr ? "Sonraki Kurumsal Deneyimler" : "Later Corporate Experience"}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">{isTr ? "Sonraki Kurumsal Deneyimler" : "Later Corporate Experience"}</p>
             <div className="mx-auto flex max-w-4xl flex-wrap justify-start gap-2">
               {laterEmployers.map((employer) => (
-                <span key={employer} className="rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-1.5 text-sm font-medium text-primary-200">
+                <span key={employer} className="rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-1.5 text-sm font-medium text-ink-soft">
                   {employer}
                 </span>
               ))}
             </div>
           </div>
           <div className="mt-10 text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary-500">{isTr ? "Diğer projelerden markalar" : "More brands from past projects"}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">{isTr ? "Diğer projelerden markalar" : "More brands from past projects"}</p>
             <div className="mx-auto flex max-w-4xl flex-wrap justify-start gap-2">
               {moreBrands.map((brand) => (
-                <span key={brand} className="rounded-lg border border-surface-border px-3 py-1.5 text-xs text-primary-300 md:text-sm">
+                <span key={brand} className="rounded-lg border border-line px-3 py-1.5 text-xs text-ink-body md:text-sm">
                   {brand}
                 </span>
               ))}

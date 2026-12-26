@@ -83,7 +83,7 @@ export default function CaseCarousel({ items, locale, variant = "compact", maxPe
             type="button"
             onClick={() => go(current - 1)}
             aria-label={isTr ? "Önceki proje" : "Previous project"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-body transition-colors hover:border-accent-500/60 hover:text-ink"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -105,7 +105,7 @@ export default function CaseCarousel({ items, locale, variant = "compact", maxPe
             type="button"
             onClick={() => go(current + 1)}
             aria-label={isTr ? "Sonraki proje" : "Next project"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-primary-300 transition-colors hover:border-accent-500/60 hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-body transition-colors hover:border-accent-500/60 hover:text-ink"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

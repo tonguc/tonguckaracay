@@ -193,12 +193,12 @@ const keyFacts = [
 
 // Color palette for cards (Tailwind classes must stay static)
 const tones = [
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
-  { card: "bg-surface-card border-surface-border hover:border-primary-600", icon: "bg-white/5 text-primary-200", chip: "bg-white/5 text-primary-200 border-surface-border", text: "text-primary-300" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
+  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
 ];
 const tone = (i: number) => tones[i % tones.length];
 
@@ -282,19 +282,19 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
 
         <div className="container-custom relative z-10 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_440px] xl:gap-16">
           <div className="max-w-4xl">
-            <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-primary-400 mb-6">
-              <Link href="/en" className="hover:text-white transition-colors">Home</Link>
+            <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-ink-muted mb-6">
+              <Link href="/en" className="hover:text-ink transition-colors">Home</Link>
               <span>/</span>
-              <span className="text-white">AI Training</span>
+              <span className="text-ink">AI Training</span>
             </nav>
 
 
-            <h1 className="font-display text-4xl md:text-6xl lg:text-[2.5rem] xl:text-[2.875rem] font-bold text-white mb-6 leading-[1.1]">
+            <h1 className="font-display text-4xl md:text-6xl lg:text-[2.5rem] xl:text-[2.875rem] font-bold text-ink mb-6 leading-[1.1]">
               Grow your business with AI.{" "}
               <span className="block md:inline">Speed up your content, ads, and operations.</span>
             </h1>
 
-            <p className="text-xl text-primary-300 mb-8 leading-relaxed max-w-2xl">
+            <p className="text-xl text-ink-body mb-8 leading-relaxed max-w-2xl">
               This program isn't a tool tutorial. You'll learn to build systems that work in your business.
             </p>
 
@@ -322,14 +322,14 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
               </a>
               <Link
                 href="#individual"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-surface-card border border-surface-border hover:border-surface-border text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-panel border border-line hover:border-line text-ink font-semibold rounded-md transition-all"
               >
                 <Users className="w-5 h-5" />
                 Individual
               </Link>
               <Link
                 href="#corporate"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-surface-card border border-surface-border hover:border-surface-border text-white font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-panel border border-line hover:border-line text-ink font-semibold rounded-md transition-all"
               >
                 <Building2 className="w-5 h-5" />
                 For my company
@@ -350,27 +350,27 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       {/* CALLOUT — Positioning */}
       <section className="py-12">
         <div className="container-custom">
-          <div className="max-w-5xl border border-surface-border rounded-md p-8 md:p-10">
+          <div className="max-w-5xl border border-line rounded-md p-8 md:p-10">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-md bg-white/5 flex items-center justify-center flex-shrink-0 mt-1">
-                <Sparkles className="w-5 h-5 text-primary-300" />
+              <div className="w-10 h-10 rounded-md bg-ink/5 flex items-center justify-center flex-shrink-0 mt-1">
+                <Sparkles className="w-5 h-5 text-ink-body" />
               </div>
               <div className="flex-1">
-                <h2 className="font-display text-xl md:text-2xl font-bold text-white mb-3">
+                <h2 className="font-display text-xl md:text-2xl font-bold text-ink mb-3">
                   This isn't just another AI course.
                 </h2>
-                <p className="text-primary-300 leading-relaxed mb-6">
+                <p className="text-ink-body leading-relaxed mb-6">
                   26 years of UX experience, SEO expertise, digital advertising knowledge, and daily AI practice — in one program.
                   Not teaching tools — teaching you to build systems that actually fit your existing business.
                 </p>
-                <p className="text-xs font-semibold text-primary-500 uppercase tracking-wider mb-3">
+                <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-3">
                   Tools we use in the program
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {["ChatGPT", "Claude", "Google Gemini", "Midjourney", "Canva AI"].map((tool) => (
                     <span
                       key={tool}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-surface-border rounded-lg text-xs text-primary-200 font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink/5 border border-line rounded-lg text-xs text-ink-soft font-medium"
                     >
                       {tool}
                     </span>
@@ -386,18 +386,18 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               What's the difference?
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Most AI use stays at the tool level and never produces results. This program builds systems.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div className="border border-surface-border rounded-md p-8">
-              <h3 className="font-display text-lg font-bold text-primary-200 mb-6 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-white/5 text-primary-200 flex items-center justify-center text-xs">✕</span>
+            <div className="border border-line rounded-md p-8">
+              <h3 className="font-display text-lg font-bold text-ink-soft mb-6 flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-ink/5 text-ink-soft flex items-center justify-center text-xs">✕</span>
                 Casual AI use
               </h3>
               <ul className="space-y-4">
@@ -408,17 +408,17 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   "Stays in the curiosity phase, no real output",
                   "No clear idea which tool does what",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-primary-200 text-sm">
-                    <XCircle className="w-4 h-4 text-primary-300 flex-shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-3 text-ink-soft text-sm">
+                    <XCircle className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border border-surface-border rounded-md p-8">
-              <h3 className="font-display text-lg font-bold text-primary-200 mb-6 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-white/5 text-primary-200 flex items-center justify-center text-xs">✓</span>
+            <div className="border border-line rounded-md p-8">
+              <h3 className="font-display text-lg font-bold text-ink-soft mb-6 flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-ink/5 text-ink-soft flex items-center justify-center text-xs">✓</span>
                 Building a system
               </h3>
               <ul className="space-y-4">
@@ -429,8 +429,8 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   "Real production output every week",
                   "Clear purpose for each tool",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-primary-100 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-primary-300 flex-shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-3 text-ink-soft text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -441,19 +441,19 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       </section>
 
       {/* SHOWCASE — Systems I've built */}
-      <section className="py-16 md:py-20 bg-surface-darker">
+      <section className="py-16 md:py-20 bg-page">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Products I&apos;ve built with AI
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Real products built with the methods I teach: a clinic system and every digital product I sell on Etsy.
             </p>
           </div>
 
           {hastaOnay && (
-            <div className="max-w-6xl mx-auto mb-8 grid lg:grid-cols-5 gap-0 rounded-md overflow-hidden border border-surface-border">
+            <div className="max-w-6xl mx-auto mb-8 grid lg:grid-cols-5 gap-0 rounded-md overflow-hidden border border-line">
               <div className="lg:col-span-3 p-3 sm:p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -461,29 +461,29 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   alt="hastaOnay clinic consent system dashboard screenshot"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto rounded-md border border-white/10"
+                  className="w-full h-auto rounded-md border border-line"
                 />
               </div>
               <div className="lg:col-span-2 p-6 md:p-8 flex flex-col justify-center">
-                <span className="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-surface-border text-primary-200 text-xs font-semibold mb-4">
+                <span className="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-ink/5 border border-line text-ink-soft text-xs font-semibold mb-4">
                   <Stethoscope className="w-3.5 h-3.5" />
                   For clinics
                 </span>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-white mb-3">
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mb-3">
                   hastaOnay — Digital patient consent system
                 </h3>
-                <p className="text-primary-200 leading-relaxed mb-5">{hastaOnay.summary.en}</p>
+                <p className="text-ink-soft leading-relaxed mb-5">{hastaOnay.summary.en}</p>
                 <ul className="space-y-2 mb-6">
                   {hastaOnay.highlights.en.slice(0, 2).map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm text-primary-200">
-                      <CheckCircle2 className="w-4 h-4 text-primary-300 flex-shrink-0 mt-0.5" />
+                    <li key={h} className="flex items-start gap-2 text-sm text-ink-soft">
+                      <CheckCircle2 className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   {hastaOnay.stack.map((tool) => (
-                    <span key={tool} className="px-2.5 py-1 text-xs bg-white/5 text-primary-200 rounded-md border border-surface-border">
+                    <span key={tool} className="px-2.5 py-1 text-xs bg-ink/5 text-ink-soft rounded-md border border-line">
                       {tool}
                     </span>
                   ))}
@@ -502,7 +502,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   href={item.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block relative aspect-[4/3] bg-surface-darker overflow-hidden"
+                  className="block relative aspect-[4/3] bg-page overflow-hidden"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -517,20 +517,20 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
 
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-4 mb-2">
-                    <h3 className="font-display text-lg font-bold text-white">{item.name}</h3>
+                    <h3 className="font-display text-lg font-bold text-ink">{item.name}</h3>
                     {item.externalUrl && (
                       <a
                         href={item.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View ${item.name} on Etsy`}
-                        className={`${tone(i).text} hover:text-white transition-colors flex-shrink-0`}
+                        className={`${tone(i).text} hover:text-ink transition-colors flex-shrink-0`}
                       >
                         <ArrowRight className="w-5 h-5 -rotate-45" />
                       </a>
                     )}
                   </div>
-                  <p className="text-primary-200 text-sm leading-relaxed mb-4">{item.summary.en}</p>
+                  <p className="text-ink-soft text-sm leading-relaxed mb-4">{item.summary.en}</p>
                   <div className="flex flex-wrap gap-2">
                     {item.stack.slice(0, 3).map((tool) => (
                       <span
@@ -546,7 +546,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
             ))}
           </div>
 
-          <p className="text-center text-primary-500 text-sm italic mt-8">
+          <p className="text-center text-ink-muted text-sm italic mt-8">
             In the program, you'll learn how to adapt systems like these to your sector.
           </p>
         </div>
@@ -556,10 +556,10 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               What sector are you in?
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Every sector has its own content language, ad logic, and operational rhythm. The program adapts to yours.
             </p>
           </div>
@@ -576,14 +576,14 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   <div className={`w-12 h-12 rounded-md flex items-center justify-center mb-4 ${tone(i).icon}`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-white mb-2">{sector.name}</h3>
-                  <p className="text-primary-300 text-sm leading-relaxed">{sector.output}</p>
+                  <h3 className="font-display text-lg font-bold text-ink mb-2">{sector.name}</h3>
+                  <p className="text-ink-body text-sm leading-relaxed">{sector.output}</p>
                 </Link>
               );
             })}
           </div>
 
-          <p className="text-center text-primary-500 text-sm italic mt-8">
+          <p className="text-center text-ink-muted text-sm italic mt-8">
             These are just a few of the things you can build. Every sector's use cases are different.
           </p>
         </div>
@@ -593,23 +593,23 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Which one fits you?
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Two programs. Two audiences. Clear focus.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div id="individual" className="border border-surface-border rounded-md p-8 flex flex-col scroll-mt-24">
+            <div id="individual" className="border border-line rounded-md p-8 flex flex-col scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-primary-300" />
+                <div className="w-12 h-12 rounded-md bg-ink/5 flex items-center justify-center">
+                  <Users className="w-6 h-6 text-ink-body" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-white">Individual</h3>
+                <h3 className="font-display text-2xl font-bold text-ink">Individual</h3>
               </div>
-              <p className="text-primary-300 mb-6">
+              <p className="text-ink-body mb-6">
                 For freelancers, solo operators, and professionals growing their own business.
               </p>
               <ul className="space-y-3 mb-8 flex-1">
@@ -620,8 +620,8 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   "Start anytime",
                   "Sector-specific prompt library",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-primary-300">
-                    <CheckCircle2 className="w-5 h-5 text-primary-300 flex-shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-3 text-ink-body">
+                    <CheckCircle2 className="w-5 h-5 text-ink-body flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -630,21 +630,21 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 href={waLink("Hi, I'd like to reserve a spot in the individual AI Training cohort.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-950 hover:bg-primary-800 text-white font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 Reserve your seat on WhatsApp
               </a>
             </div>
 
-            <div id="corporate" className="border border-surface-border rounded-md p-8 flex flex-col scroll-mt-24">
+            <div id="corporate" className="border border-line rounded-md p-8 flex flex-col scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-primary-300" />
+                <div className="w-12 h-12 rounded-md bg-ink/5 flex items-center justify-center">
+                  <Building2 className="w-6 h-6 text-ink-body" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-white">Corporate</h3>
+                <h3 className="font-display text-2xl font-bold text-ink">Corporate</h3>
               </div>
-              <p className="text-primary-300 mb-6">
+              <p className="text-ink-body mb-6">
                 Custom programs for teams of 5+. Workshop, mentoring, and systems built for your company.
               </p>
               <ul className="space-y-3 mb-8 flex-1">
@@ -654,8 +654,8 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   "Company-specific systems",
                   "Curriculum tailored to your team",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-primary-300">
-                    <CheckCircle2 className="w-5 h-5 text-primary-300 flex-shrink-0 mt-0.5" />
+                  <li key={item} className="flex items-start gap-3 text-ink-body">
+                    <CheckCircle2 className="w-5 h-5 text-ink-body flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -664,7 +664,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                 href={waLink("Hi, I'd like a quote for corporate AI Training for my company.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-paper hover:bg-white text-primary-950 font-semibold rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-950 hover:bg-primary-800 text-white font-semibold rounded-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 Request a quote on WhatsApp
@@ -675,13 +675,13 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       </section>
 
       {/* CURRICULUM */}
-      <section className="py-16 md:py-20 bg-surface-darker">
+      <section className="py-16 md:py-20 bg-page">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Curriculum
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Six modules — built around needs, not tools.
             </p>
           </div>
@@ -694,8 +694,8 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                   <div className={`w-11 h-11 rounded-md flex items-center justify-center mb-4 ${tone(idx + 2).icon}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-primary-300 text-sm leading-relaxed">{item.desc}</p>
+                  <h3 className="font-display text-lg font-bold text-ink mb-2">{item.title}</h3>
+                  <p className="text-ink-body text-sm leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -707,10 +707,10 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Sector deep-dive
             </h2>
-            <p className="text-lg text-primary-300 max-w-2xl">
+            <p className="text-lg text-ink-body max-w-2xl">
               Three sectors — concrete examples. For other sectors, get in touch.
             </p>
           </div>
@@ -729,31 +729,31 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                     <div className={`w-12 h-12 rounded-md flex items-center justify-center ${t.icon}`}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-white">{detail.name}</h3>
+                    <h3 className="font-display text-2xl font-bold text-ink">{detail.name}</h3>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <h4 className="text-sm font-semibold text-primary-300 uppercase tracking-wider mb-3">
+                      <h4 className="text-sm font-semibold text-ink-body uppercase tracking-wider mb-3">
                         What you can produce
                       </h4>
                       <ul className="space-y-2">
                         {detail.produce.map((item) => (
-                          <li key={item} className="text-primary-300 text-sm flex items-start gap-2">
-                            <span className="text-primary-300 flex-shrink-0">•</span>
+                          <li key={item} className="text-ink-body text-sm flex items-start gap-2">
+                            <span className="text-ink-body flex-shrink-0">•</span>
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-primary-300 uppercase tracking-wider mb-3">
+                      <h4 className="text-sm font-semibold text-ink-body uppercase tracking-wider mb-3">
                         How it's applied
                       </h4>
-                      <p className="text-primary-300 text-sm leading-relaxed">{detail.how}</p>
+                      <p className="text-ink-body text-sm leading-relaxed">{detail.how}</p>
                     </div>
                   </div>
-                  <p className="text-primary-500 text-xs italic mt-6">
+                  <p className="text-ink-muted text-xs italic mt-6">
                     These are just a few of the things you can build.
                   </p>
                 </div>
@@ -764,43 +764,43 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       </section>
 
       {/* WHAT THIS PROGRAM ISN'T */}
-      <section className="py-16 md:py-20 bg-surface-darker">
+      <section className="py-16 md:py-20 bg-page">
         <div className="container-custom">
           <div className="max-w-5xl mx-auto">
             <div className="mb-10">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
                 Let&apos;s set clear expectations
               </h2>
-              <p className="text-lg text-primary-300 max-w-2xl">
+              <p className="text-lg text-ink-body max-w-2xl">
                 Start with the right expectations and you&apos;ll see results faster.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="border-surface-border border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-primary-300 mb-3" />
-                <h3 className="font-display text-lg font-bold text-white mb-2">
+              <div className="border-line border rounded-md p-6">
+                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
+                <h3 className="font-display text-lg font-bold text-ink mb-2">
                   Not a get-rich-quick scheme
                 </h3>
-                <p className="text-primary-200 text-sm">
+                <p className="text-ink-soft text-sm">
                   No passive income promises. This is an infrastructure program that increases production speed in your craft.
                 </p>
               </div>
-              <div className="border-surface-border border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-primary-300 mb-3" />
-                <h3 className="font-display text-lg font-bold text-white mb-2">
+              <div className="border-line border rounded-md p-6">
+                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
+                <h3 className="font-display text-lg font-bold text-ink mb-2">
                   Not a one-click solution
                 </h3>
-                <p className="text-primary-200 text-sm">
+                <p className="text-ink-soft text-sm">
                   AI doesn't run your business by itself. You build the system, you operate it, you approve outputs.
                 </p>
               </div>
-              <div className="border-surface-border border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-primary-300 mb-3" />
-                <h3 className="font-display text-lg font-bold text-white mb-2">
+              <div className="border-line border rounded-md p-6">
+                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
+                <h3 className="font-display text-lg font-bold text-ink mb-2">
                   Doesn't work without practice
                 </h3>
-                <p className="text-primary-200 text-sm">
+                <p className="text-ink-soft text-sm">
                   Watching alone won't cut it. Weekly application and adapting it to your own business is required.
                 </p>
               </div>
@@ -813,28 +813,28 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       <section className="py-16 md:py-20">
         <div className="container-custom">
           <div className="max-w-5xl mx-auto">
-            <div className="relative border border-surface-border rounded-md overflow-hidden">
+            <div className="relative border border-line rounded-md overflow-hidden">
               <div
                 className="absolute inset-0 opacity-[0.04] pointer-events-none"
-                style={{ backgroundImage: "radial-gradient(circle, #818cf8 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+                style={{ backgroundImage: "radial-gradient(circle, #0c0c0c 1px, transparent 1px)", backgroundSize: "20px 20px" }}
               />
               <div className="absolute inset-0 pointer-events-none" />
 
               <div className="relative p-8 md:p-12">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10 pb-10 border-b border-surface-border">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10 pb-10 border-b border-line">
                   <div className="w-16 h-16 rounded-md flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-bold text-2xl font-display">TK</span>
+                    <span className="text-ink font-bold text-2xl font-display">TK</span>
                   </div>
                   <div className="flex-1">
-                    <h2 className="font-display text-2xl font-bold text-white">Tonguç Karaçay</h2>
-                    <p className="text-primary-300 text-sm mt-0.5">AI-Driven UX & Growth Partner</p>
-                    <p className="text-primary-200 text-sm">Istanbul — Turkey, Europe, USA, Gulf markets</p>
+                    <h2 className="font-display text-2xl font-bold text-ink">Tonguç Karaçay</h2>
+                    <p className="text-ink-body text-sm mt-0.5">AI-Driven UX & Growth Partner</p>
+                    <p className="text-ink-soft text-sm">Istanbul — Turkey, Europe, USA, Gulf markets</p>
                   </div>
                   <a
                     href={waLink("Hi Tonguç, I have a question about the AI Training.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-surface-border hover:border-primary-400 text-white font-semibold rounded-md transition-all text-sm flex-shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-line hover:border-primary-400 text-ink font-semibold rounded-md transition-all text-sm flex-shrink-0"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     Message
@@ -852,12 +852,12 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
                       <div className={`font-display text-2xl font-bold mb-1 ${tone([0, 1, 2, 5][i]).text}`}>
                         {stat}
                       </div>
-                      <p className="text-primary-200 text-xs leading-snug">{label}</p>
+                      <p className="text-ink-soft text-xs leading-snug">{label}</p>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-primary-300 leading-relaxed">
+                <p className="text-ink-body leading-relaxed">
                   Strategist combining 26 years of UX, SEO, and digital marketing with active AI practice.
                   Builds and deploys AI systems across Turkey, Europe, and the US — and teaches you to do the same.
                 </p>
@@ -868,10 +868,10 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 bg-surface-darker">
+      <section className="py-16 md:py-20 bg-page">
         <div className="container-custom">
           <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Frequently asked questions
             </h2>
           </div>
@@ -880,13 +880,13 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
             {faq.map((item, idx) => (
               <details
                 key={idx}
-                className="group border border-surface-border open:border-surface-border rounded-md overflow-hidden transition-colors"
+                className="group border border-line open:border-line rounded-md overflow-hidden transition-colors"
               >
-                <summary className="cursor-pointer px-6 py-4 flex items-center justify-between gap-4 text-white font-medium hover:bg-surface-border/30 transition-colors">
+                <summary className="cursor-pointer px-6 py-4 flex items-center justify-between gap-4 text-ink font-medium hover:bg-line/30 transition-colors">
                   <span>{item.q}</span>
-                  <ArrowRight className="w-5 h-5 text-primary-300 flex-shrink-0 group-open:rotate-90" />
+                  <ArrowRight className="w-5 h-5 text-ink-body flex-shrink-0 group-open:rotate-90" />
                 </summary>
-                <div className="px-6 pb-5 text-primary-300 leading-relaxed">{item.a}</div>
+                <div className="px-6 pb-5 text-ink-body leading-relaxed">{item.a}</div>
               </details>
             ))}
           </div>
@@ -896,17 +896,17 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       {/* CONSULTING ALTERNATIVE */}
       <section className="py-12">
         <div className="container-custom">
-          <div className="max-w-3xl border border-surface-border rounded-md p-6 md:p-8">
-            <h2 className="font-display text-2xl font-bold text-white mb-3">
+          <div className="max-w-3xl border border-line rounded-md p-6 md:p-8">
+            <h2 className="font-display text-2xl font-bold text-ink mb-3">
               Training or consulting?
             </h2>
-            <p className="text-primary-300 leading-relaxed mb-5">
+            <p className="text-ink-body leading-relaxed mb-5">
               Training fits teams that will build the system themselves. If you
               need process discovery, a controlled pilot, integration, and
               maintenance delivered as a project, review AI automation
               consulting instead.
             </p>
-            <Link href="/en/services/ai-solutions" className="text-primary-300 font-semibold hover:underline">
+            <Link href="/en/services/ai-solutions" className="text-ink-body font-semibold hover:underline">
               AI automation consulting for SMBs
               <ArrowRight className="inline-block ml-2 w-4 h-4" />
             </Link>
@@ -917,7 +917,7 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       {/* DISCLAIMER */}
       <section className="py-8">
         <div className="container-custom">
-          <p className="max-w-3xl mx-auto text-center text-primary-400 text-sm leading-relaxed border-t border-surface-border pt-8">
+          <p className="max-w-3xl mx-auto text-center text-ink-muted text-sm leading-relaxed border-t border-line pt-8">
             Results vary by sector, application, and consistency. This program teaches you to build the system.
           </p>
         </div>
@@ -926,11 +926,11 @@ export default function AiTrainingPage({ params }: { params: { locale: string } 
       {/* FINAL CTA */}
       <section className="py-16 md:py-24">
         <div className="container-custom">
-          <div className="max-w-3xl border border-surface-border rounded-md p-10 md:p-14">
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">
+          <div className="max-w-3xl border border-line rounded-md p-10 md:p-14">
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-ink mb-4">
               Ready? Let's start.
             </h2>
-            <p className="text-lg md:text-xl text-primary-300 mb-8 leading-relaxed">
+            <p className="text-lg md:text-xl text-ink-body mb-8 leading-relaxed">
               Seats are limited. Let's figure out the fit together.
             </p>
             <a

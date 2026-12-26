@@ -46,18 +46,18 @@ export default function ProductsPage({ params: { locale } }: Props) {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
-            <Link href="/en" className="hover:text-white transition-colors">Home</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-ink-muted mb-6">
+            <Link href="/en" className="hover:text-ink transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white">Products</span>
+            <span className="text-ink">Products</span>
           </nav>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
             <span className="text-gradient">Products</span>
           </h1>
-          <p className="text-lg md:text-xl text-primary-300 max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-ink-body max-w-2xl leading-relaxed">
             Alongside consulting, I build self-contained digital tools.
           </p>
-          <p className="mt-4 text-primary-300 max-w-2xl leading-relaxed">
+          <p className="mt-4 text-ink-body max-w-2xl leading-relaxed">
             Finance OS is for tracking a personal budget, debt and net worth. AuditPro is a 211-point website audit toolkit for consultants and agencies. Both run offline in your browser, with nothing to install, and your data stays on your own device.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function ProductsPage({ params: { locale } }: Props) {
                 href={`/en/products/${product.slug}`}
                 className="card overflow-hidden group"
               >
-                <div className="relative aspect-video overflow-hidden bg-surface-border">
+                <div className="relative aspect-video overflow-hidden bg-line">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -81,9 +81,9 @@ export default function ProductsPage({ params: { locale } }: Props) {
                   />
                 </div>
                 <div className="p-6">
-                  <h2 className="text-xl font-semibold text-white mb-2"><span className="link-draw">{product.name}</span></h2>
-                  <p className="text-primary-300 mb-4">{product.tagline}</p>
-                  <span className="inline-flex items-center text-accent-400 font-medium">
+                  <h2 className="text-xl font-semibold text-ink mb-2"><span className="link-draw">{product.name}</span></h2>
+                  <p className="text-ink-body mb-4">{product.tagline}</p>
+                  <span className="inline-flex items-center text-accent-ink font-medium">
                     Learn more
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </span>

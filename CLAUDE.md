@@ -68,28 +68,29 @@ x-default → EN (hedef kitle: yurt dışı, ABD ağırlıklı)
 
 ---
 
-## Ana Sayfa (Homepage) — Kasım 2026 Yeniden Tasarım (branch: redesign/ana-sayfa-v2)
+## Tasarım ve Ana Sayfa — Aralık 2026 beyaz tasarım (K-25)
 
 Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler `components/home/` altında**; `app/[locale]/page.tsx` sırayla render eder; TR/EN inline `locale` ternary.
 
 ### Tasarım sistemi (global — `tailwind.config.ts` + `app/globals.css`)
-- Renk: mat siyah `surface-darker #0c0c0c`, koyu gri bant `surface-dark #121212`, açık bant `surface-paper #f2f0eb`; `primary-*` artık **nötr sıcak gri** (lacivert yok). Marka vurgusu yalnızca turuncu `accent-*`.
+- **Renk (Aralık 2026, kullanıcı kararı): bütün site BEYAZ zemin; yalnızca turuncu, siyah ve gri.** Renkler rol sınıfıyla yazılır: `bg-page` (beyaz), `bg-band` (açık gri bant), `bg-panel` (kutu), `border-line`, `text-ink` / `ink-soft` / `ink-body` / `ink-muted`, `text-accent-ink` (beyazda okunan koyu turuncu yazı). Dolgu ve buton turuncusu `accent-500`, üstünde koyu yazı. Değerler `app/globals.css` `:root`.
+- **Koyu alan:** kapsayıcıya `on-dark` ver, içindeki bütün roller koyu değere döner (footer, görsel üstü yazı). `text-white` / `bg-black` serpme; eski `surface-dark*` ve `surface-card` sınıfları YOK. `logo.png` beyazdır, beyaz zeminde `invert` ister. AuditPro satış sayfası, `/squad` ve `/audit` kendi renklerini kullanır.
 - Font: **Poppins** (başlık + gövde; kullanıcı tercihi — değiştirme).
 - YASAK (AI-şablon işaretleri): başlıkta turuncu/gradient vurgulu kelime, başlık üstü küçük büyük-harf "eyebrow" etiketleri, ikon-kutulu kart grid'leri, glassmorphism/blur, glow blob'lar, ortalanmış bölüm başlıkları. `.text-gradient` geriye uyumluluk için duruyor ama artık çevre metnin rengini alır (vurgu yok). Turuncu her ekranda tek yerde (buton/tek vurgu).
 - **Hover dili (tek):** yazı linki `link-draw` (çizgi çizilir) ya da `link-rest` (gri çizgili), kart görseli `img-zoom` (üst öğe `group`), oklar lucide sınıfıyla otomatik kayar. `hover:scale-*`, `hover:-translate-y-*`, `group-hover:translate-x-*` ekleme; tıklanmayan kutuya hover verme. Proje kartı → detay geçişi: `components/ProjectTransition.tsx` (`data-vt-*` işaretleri).
-- Bölüm ritmi: siyah → koyu gri → siyah → AÇIK → siyah → koyu gri → siyah → TURUNCU. Her bölüm üst+alt eşit boşluk (`py-20 md:py-28`).
+- Bölüm ritmi: beyaz ve açık gri bant dönüşümlü, sonda turuncu iletişim bandı ve siyah footer.
 
 ### Bölüm sırası
-1. `ValueProposition` — tek H1 (vurgusuz), KOBİ satırı, CTA, tek satır kanıt (26+ · 200+ · 100+ · ülke), sağda iki kolonlu zıt yönde kayan iş kolajı (`public/portfolio/*.webp`)
-2. `TrustedBy` — tek satır, sola yaslı marka şeridi
-3. `PortfolioMarquee` — kendi koyu gri bandında, büyük kartlı akan Behance şeridi (`id="projeler"`)
-4. `CaseHighlights` — `featuredCases` ilk 3, büyük görselli sağlı-sollu satırlar (carousel yok)
-5. `Offers` — AÇIK bant; AI Otomasyon siyah "öne çıkan" satır (+AI Eğitimi), diğerleri numaralı satır + sağda proje görseli; SEO satırında GEO linki
-6. `Engagement` — sade numaralı liste (KORUNUYOR; WhyMe mesajı açıklamaya katıldı)
-7. `PersonalStory` — gerçek portre `public/tonguc-karacay-portre.jpg`
-8. `Insights` — filtresiz en yeni 3 yazı, satır listesi
-9. `FinalCTASection` — TURUNCU bant; eski PreAudit'in "ilk görüşmede konuştuklarımız" maddeleri + `preAuditPath` birincil CTA + e-posta + WhatsApp
-- `WhyMe`, `PreAudit` dosyaları duruyor ama ana sayfada kullanılmıyor. Yüzen WhatsApp: `components/WhatsAppFloat.tsx` (layout).
+1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda turuncu panelde portre (`public/tonguckaracay-ux-seo-ai.png`)
+2. `Offers` — altı eşit görselli hizmet kartı (`ServiceVisual` çizimleri). **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
+3. `TrustedBy` — sade marka satırları
+4. `TrainingBand` — TR: dört eğitim paketi kartı (`lib/training.ts`, /ai-egitimi ile ortak kaynak); EN: kısa tanıtım (R-44)
+5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
+6. `Engagement` — numaralı süreç listesi
+7. `PersonalStory` — fotoğrafsız (portre hero'da)
+8. `FeaturedPost` + `Insights` — en yeni yazı büyük kart, sonraki 3 yazı liste
+9. `FinalCTASection` — TURUNCU bant; `preAuditPath` birincil CTA + e-posta + WhatsApp
+- `WhyMe`, `PreAudit`, `CaseHighlights` dosyaları duruyor ama ana sayfada kullanılmıyor. Yüzen WhatsApp: `components/WhatsAppFloat.tsx` (layout).
 - Tüm sayfalar aynı sisteme geçirildi (2026-11): blob/blur, renkli gradient, renkli ikon tonları, başlık üstü etiketler ve ortalı bölüm başlıkları kaldırıldı; köşeler rounded-md. Yeni sayfa yazarken aynı kurallar geçerli.
 
 ### Vakalar, blog ayrımı, form
@@ -102,7 +103,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - `app/[locale]/[slug]/page.tsx`: `dynamicParams = false` — bilinmeyen URL'ler 500 yerine 404 döner.
 
 ### Kurallar / notlar
-- **Portre görseli:** `public/tonguckaracay-ux-seo-ai.png` = arka planı silinmiş (transparent) cutout; Hero avatarı + PersonalStory bunu kullanır (yumuşak ışık zemini + alta fade, montaj hissi yok). Eski `public/tonguc-karacay.jpg` artık homepage'de kullanılmıyor.
+- **Portre görseli:** `public/tonguckaracay-ux-seo-ai.png` = arka planı silinmiş kesit; ana sayfa hero'sunda düz turuncu zeminde. Gerçek fotoğraf `public/tonguc-karacay-portre.jpg` /ai-egitimi'nde.
 - **Tek H1:** sayfada yalnızca `ValueProposition` H1'i (değer önermesi). Layout'a/başka yere ikinci H1 ekleme.
 - **Eski component'ler** (`Hero, Services, About, BlogPreview, FinalCTA, Expertise`) artık homepage'de kullanılmıyor; geri dönüş için repoda duruyor (silinmedi).
 - **Testimonials:** `components/home/Testimonials.tsx` hazır ama liste boş — gerçek, izinli yorum gelince eklenir. **Uydurma referans/metrik yayınlama** (FTC/AB sahte yorum yasağı + itibar riski). Gerçek veri gelince `components/home/` altına eklenir.

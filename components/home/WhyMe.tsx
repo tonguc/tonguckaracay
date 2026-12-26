@@ -25,13 +25,13 @@ export default function WhyMe({ locale }: Props) {
   // Anlamına göre ayrık (discrete) renk tonları — sıra cols ile aynı:
   // Deneyim → amber, Teknik+İş → sky, AI-First → violet
   const tones = [
-    "bg-accent-500/10 text-accent-400 ring-1 ring-accent-500/20",
+    "bg-accent-500/10 text-accent-ink ring-1 ring-accent-500/20",
     "bg-sky-500/10 text-sky-400 ring-1 ring-sky-500/20",
     "bg-violet-500/10 text-violet-400 ring-1 ring-violet-500/20",
   ];
 
   return (
-    <section className="border-y border-surface-border/40 bg-surface-card/20 py-14 md:py-24">
+    <section className="border-y border-line/40 bg-panel/20 py-14 md:py-24">
       <div className="container-custom">
         <div className="mb-10 md:mb-14">
           <h2 className="section-title">
@@ -48,8 +48,8 @@ export default function WhyMe({ locale }: Props) {
                 <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-md md:mx-0 ${tones[i]}`}>
                   <Icon className="h-7 w-7" />
                 </div>
-                <h3 className="mt-5 font-display text-xl font-bold text-white">{c.title}</h3>
-                <p className="mt-3 leading-relaxed text-primary-300">{c.desc}</p>
+                <h3 className="mt-5 font-display text-xl font-bold text-ink">{c.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-body">{c.desc}</p>
               </div>
             );
           })}

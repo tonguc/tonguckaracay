@@ -21,10 +21,10 @@ export default function RootNotFound() {
 
   return (
     <>
-      <header style={{ borderBottom: "1px solid rgba(255,255,255,.05)", padding: "20px 0" }}>
+      <header style={{ borderBottom: "1px solid #dcdcd9", padding: "20px 0" }}>
         <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 1rem" }}>
           <a href={locale === "en" ? "/en" : "/"} style={{ display: "inline-block" }}>
-            <Image src="/logo.png" alt="Tonguç Karaçay" width={50} height={50} priority />
+            <Image src="/logo.png" alt="Tonguç Karaçay" width={50} height={50} priority style={{ filter: "invert(1)" }} />
           </a>
         </div>
       </header>

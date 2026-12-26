@@ -92,20 +92,20 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
         <div className="container-custom relative z-10">
-          <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
+          <nav aria-label="Sayfa yolu" className="flex items-center gap-2 text-sm text-ink-muted mb-6">
+            <Link href="/" className="hover:text-ink transition-colors">Ana Sayfa</Link>
             <span>/</span>
-            <Link href="/urunler" className="hover:text-white transition-colors">Ürünler</Link>
+            <Link href="/urunler" className="hover:text-ink transition-colors">Ürünler</Link>
             <span>/</span>
-            <span className="text-white">Finance OS</span>
+            <span className="text-ink">Finance OS</span>
           </nav>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
                 <span className="text-gradient">Finance OS</span>
               </h1>
-              <p className="text-lg md:text-xl text-primary-300 mb-8 leading-relaxed">
+              <p className="text-lg md:text-xl text-ink-body mb-8 leading-relaxed">
                 Bütçenizi, borç ödeme planınızı ve net değerinizi tek bir yerde takip edin — hesap yok, abonelik yok, verileriniz sadece sizde kalır.
               </p>
 
@@ -125,17 +125,17 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-6 text-sm text-primary-400">
+              <div className="flex flex-wrap gap-6 text-sm text-ink-muted">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
+                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
                   <span>Tek seferlik satın alma</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
+                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
                   <span>%100 çevrimdışı çalışır</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
+                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
                   <span>Hesap gerektirmez</span>
                 </div>
               </div>
@@ -151,11 +151,11 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
       </section>
 
       {/* Screenshots gallery */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
+      <section className="py-16 md:py-20 bg-panel/30">
         <div className="container-custom">
           <div className="mb-12">
             <h2 className="section-title mb-4">Uygulamadan <span className="text-gradient">Görüntüler</span></h2>
-            <p className="text-primary-300 max-w-2xl">Örnek verilerle - gerçek uygulama arayüzünden alınmış ekran görüntüleri.</p>
+            <p className="text-ink-body max-w-2xl">Örnek verilerle - gerçek uygulama arayüzünden alınmış ekran görüntüleri.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="card overflow-hidden p-0">
@@ -182,10 +182,10 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
             {features.map((f, i) => (
               <div key={i} className="card p-6">
                 <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
-                  <f.icon className="w-7 h-7 text-accent-400" />
+                  <f.icon className="w-7 h-7 text-accent-ink" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{f.title}</h3>
-                <p className="text-primary-300">{f.description}</p>
+                <h3 className="text-xl font-semibold text-ink mb-3">{f.title}</h3>
+                <p className="text-ink-body">{f.description}</p>
               </div>
             ))}
           </div>
@@ -193,7 +193,7 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
       </section>
 
       {/* How it works */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
+      <section className="py-16 md:py-20 bg-panel/30">
         <div className="container-custom">
           <div className="mb-12">
             <h2 className="section-title mb-4">Nasıl <span className="text-gradient">Çalışır?</span></h2>
@@ -201,8 +201,8 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((s, i) => (
               <div key={i} className="card p-6 relative group">
-                <h3 className="text-xl font-semibold text-white mb-3">{s.title}</h3>
-                <p className="text-primary-300">{s.description}</p>
+                <h3 className="text-xl font-semibold text-ink mb-3">{s.title}</h3>
+                <p className="text-ink-body">{s.description}</p>
               </div>
             ))}
           </div>
@@ -219,14 +219,14 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
             {faqs.map((faq, i) => (
               <details key={i} className="card p-6 group">
                 <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
-                  <span className="text-accent-500 group-open:rotate-180 transition-transform flex-shrink-0">
+                  <h3 className="text-lg font-semibold text-ink pr-4">{faq.question}</h3>
+                  <span className="text-accent-ink group-open:rotate-180 transition-transform flex-shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </summary>
-                <p className="mt-4 text-primary-300 leading-relaxed">{faq.answer}</p>
+                <p className="mt-4 text-ink-body leading-relaxed">{faq.answer}</p>
               </details>
             ))}
           </div>
@@ -236,10 +236,10 @@ export default function FinanceOSPage({ params: { locale } }: Props) {
       {/* CTA */}
       <section className="py-16 md:py-20">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-6">
             Bütçenizi Bugün Kontrol Altına Alın
           </h2>
-          <p className="text-primary-300 mb-8 max-w-xl">
+          <p className="text-ink-body mb-8 max-w-xl">
             Kayıt olmadan, hemen tarayıcınızda deneyin.
           </p>
           <div className="flex flex-col sm:flex-row justify-start gap-4">

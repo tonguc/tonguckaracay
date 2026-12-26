@@ -29,11 +29,11 @@ export default function CaseStudiesPage({ locale }: { locale: Locale }) {
     <div className="pt-28 pb-20 md:pt-36">
       <div className="container-custom">
         <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          <h1 className="font-display text-3xl font-bold leading-tight text-white md:text-5xl">
+          <h1 className="font-display text-3xl font-bold leading-tight text-ink md:text-5xl">
             {isTr ? "Seçili " : "Case "}
             <span className="text-gradient">{isTr ? "Projeler" : "Studies"}</span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-primary-300 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-ink-body md:text-lg">
             {isTr
               ? "Otomotiv, e-ticaret, teknoloji ve medya alanlarında; dijital ürün stratejisinden proje planlamasına, disiplinler arası ekiplerin koordinasyonundan canlıya geçişe kadar yönettiğim süreçler ve ortaya çıkan ürünler."
               : "Across automotive, e-commerce, technology and media, these projects reflect my leadership in digital product strategy, project planning, cross-functional team coordination and end-to-end delivery."}

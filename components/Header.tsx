@@ -161,8 +161,8 @@ export default function Header() {
     <>
       <header className={`vt-header fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-surface-darker border-b border-white/10 py-3"
-          : "bg-surface-darker border-b border-white/5 py-5"
+          ? "bg-page border-b border-line py-3"
+          : "bg-page border-b border-line py-5"
       }`}>
       <div className="container-custom">
         <nav aria-label={locale === 'tr' ? 'Ana menü' : 'Main menu'} className="flex items-center justify-between">
@@ -173,12 +173,13 @@ export default function Header() {
               alt="Tonguç Karaçay"
               width={50}
               height={50}
+              className="invert" // logo dosyası beyaz; beyaz header'da siyaha döner
             />
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6">
-            <Link href={navLinks.cases} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
+            <Link href={navLinks.cases} className="link-draw py-1 text-ink-soft hover:text-ink font-medium">
               {casesLabel}
             </Link>
 
@@ -188,38 +189,38 @@ export default function Header() {
                 onClick={() => setIsServicesOpen((v) => !v)}
                 aria-expanded={isServicesOpen}
                 aria-haspopup="true"
-                className="link-draw py-1 flex cursor-pointer items-center gap-1.5 font-medium text-primary-200 hover:text-white"
+                className="link-draw py-1 flex cursor-pointer items-center gap-1.5 font-medium text-ink-soft hover:text-ink"
               >
                 {servicesLabel}<ChevronDown className={`h-4 w-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
               </button>
               {isServicesOpen && (
-                <div className="absolute left-1/2 top-full z-50 mt-4 w-[min(540px,90vw)] -translate-x-1/2 rounded-md border border-surface-border bg-surface-card p-3">
+                <div className="absolute left-1/2 top-full z-50 mt-4 w-[min(540px,90vw)] -translate-x-1/2 rounded-md border border-line bg-panel p-3">
                   <div className="grid grid-cols-2 gap-1">
                     {serviceLinks.map((service) => (
-                      <Link key={service.href} href={service.href} onClick={() => setIsServicesOpen(false)} className="rounded-md px-4 py-3 text-sm font-medium text-primary-200 transition-colors hover:bg-accent-500/10 hover:text-white">{service.label}</Link>
+                      <Link key={service.href} href={service.href} onClick={() => setIsServicesOpen(false)} className="rounded-md px-4 py-3 text-sm font-medium text-ink-soft transition-colors hover:bg-accent-500/10 hover:text-ink">{service.label}</Link>
                     ))}
                   </div>
                 </div>
               )}
             </div>
-            <Link href={navLinks.training} className="link-draw py-1 whitespace-nowrap font-medium text-primary-200 hover:text-white">{trainingLabel}</Link>
-            <Link href={navLinks.blog} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
+            <Link href={navLinks.training} className="link-draw py-1 whitespace-nowrap font-medium text-ink-soft hover:text-ink">{trainingLabel}</Link>
+            <Link href={navLinks.blog} className="link-draw py-1 text-ink-soft hover:text-ink font-medium">
               {t('blog')}
             </Link>
 
-            <Link href={navLinks.about} className="link-draw py-1 text-primary-200 hover:text-white font-medium">
+            <Link href={navLinks.about} className="link-draw py-1 text-ink-soft hover:text-ink font-medium">
               {t('about')}
             </Link>
 
             {/* Language Switcher */}
-            <div className="flex items-center gap-1 bg-surface-card rounded-full px-1 py-1">
+            <div className="flex items-center gap-1 bg-panel rounded-full px-1 py-1">
               <button
                 onClick={() => switchLocale('tr')}
                 aria-label="TR: Türkçe"
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'tr'
                     ? 'bg-accent-500 text-primary-950'
-                    : 'text-primary-300 hover:text-white'
+                    : 'text-ink-body hover:text-ink'
                 }`}
               >
                 TR
@@ -230,7 +231,7 @@ export default function Header() {
                 className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all ${
                   locale === 'en'
                     ? 'bg-accent-500 text-primary-950'
-                    : 'text-primary-300 hover:text-white'
+                    : 'text-ink-body hover:text-ink'
                 }`}
               >
                 EN
@@ -246,7 +247,7 @@ export default function Header() {
           <div className="flex lg:hidden items-center gap-2">
             <Link href={navLinks.contact} className="btn-primary text-sm px-3 py-1.5">{t('contact')}</Link>
             <button
-              className="text-white p-2.5 -mr-2.5"
+              className="text-ink p-2.5 -mr-2.5"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={locale === 'tr' ? (isMobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç') : (isMobileMenuOpen ? 'Close menu' : 'Open menu')}
               aria-expanded={isMobileMenuOpen}
@@ -259,24 +260,24 @@ export default function Header() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="lg:hidden mt-4 pb-4 animate-fade-in">
-            <div className="bg-surface-card/95 border border-surface-border rounded-md p-4">
-              <div className="pt-4 border-t border-surface-border space-y-2">
-                <Link href={navLinks.cases} className="block px-2 py-2 text-primary-200 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>{casesLabel}</Link>
-                <div className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-primary-400">{servicesLabel}</div>
+            <div className="bg-panel/95 border border-line rounded-md p-4">
+              <div className="pt-4 border-t border-line space-y-2">
+                <Link href={navLinks.cases} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{casesLabel}</Link>
+                <div className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-ink-muted">{servicesLabel}</div>
                 <div className="grid grid-cols-2 gap-1">
                   {serviceLinks.map((service) => (
-                    <Link key={service.href} href={service.href} className="rounded-lg px-2 py-2 text-sm text-primary-200 hover:bg-accent-500/10 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>{service.label}</Link>
+                    <Link key={service.href} href={service.href} className="rounded-lg px-2 py-2 text-sm text-ink-soft hover:bg-accent-500/10 hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{service.label}</Link>
                   ))}
                 </div>
-                <Link href={navLinks.training} className="block px-2 py-2 font-semibold text-accent-300 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>{trainingLabel}</Link>
-                <Link href={navLinks.blog} className="block px-2 py-2 text-primary-200 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>{t('blog')}</Link>
-                <Link href={navLinks.about} className="block px-2 py-2 text-primary-200 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>{t('about')}</Link>
+                <Link href={navLinks.training} className="block px-2 py-2 font-semibold text-accent-ink hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{trainingLabel}</Link>
+                <Link href={navLinks.blog} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{t('blog')}</Link>
+                <Link href={navLinks.about} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{t('about')}</Link>
                 
                 <div className="flex items-center gap-2 px-2 py-2">
-                  <span className="text-primary-400 text-sm">{locale === 'tr' ? 'Dil:' : 'Lang:'}</span>
-                  <div className="flex items-center gap-1 bg-surface-border/30 rounded-full px-1 py-1">
-                    <button onClick={() => { switchLocale('tr'); setIsMobileMenuOpen(false); }} aria-label="TR: Türkçe" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'tr' ? 'bg-accent-500 text-primary-950' : 'text-primary-300'}`}>TR</button>
-                    <button onClick={() => { switchLocale('en'); setIsMobileMenuOpen(false); }} aria-label="EN: English" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'en' ? 'bg-accent-500 text-primary-950' : 'text-primary-300'}`}>EN</button>
+                  <span className="text-ink-muted text-sm">{locale === 'tr' ? 'Dil:' : 'Lang:'}</span>
+                  <div className="flex items-center gap-1 bg-line/30 rounded-full px-1 py-1">
+                    <button onClick={() => { switchLocale('tr'); setIsMobileMenuOpen(false); }} aria-label="TR: Türkçe" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'tr' ? 'bg-accent-500 text-primary-950' : 'text-ink-body'}`}>TR</button>
+                    <button onClick={() => { switchLocale('en'); setIsMobileMenuOpen(false); }} aria-label="EN: English" className={`px-3 py-1.5 text-sm font-medium rounded-full ${locale === 'en' ? 'bg-accent-500 text-primary-950' : 'text-ink-body'}`}>EN</button>
                   </div>
                 </div>
                 
