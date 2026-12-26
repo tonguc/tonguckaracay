@@ -1,105 +1,123 @@
 ---
-title: "Dijital Pazarlamada AI Agent Nedir? Yetki ve Ölçüm Rehberi"
+title: "AI Agent Nedir? Nasıl Çalışır, İşletmede Ne İşe Yarar?"
 slug: "ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir"
-description: "Dijital pazarlama AI agent'ını görev, araç yetkisi, insan onayı, deney tasarımı ve maliyet ölçümüyle kontrollü biçimde kurma rehberi."
+description: "AI agent (yapay zeka ajanı), verilen hedefe ulaşmak için adımlarını kendi seçen ve araç kullanan yazılımdır. Farkını, örneklerini ve güvenli başlangıcı okuyun."
 date: "2026-04-11"
 category: "Yapay Zeka"
-tags: ["ai agent", "yapay zeka ajanı", "dijital pazarlama", "otomasyon", "makine öğrenmesi"]
-readTime: "9 dk"
+tags: ["ai agent", "yapay zeka ajanı", "otomasyon", "dijital pazarlama"]
+readTime: "6 dk"
 image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "what-is-ai-agent-digital-marketing-guide"
 faq:
-  - question: "Dijital pazarlamada AI agent nedir?"
-    answer: "Dijital pazarlama AI agent'ı, belirli bir hedef için veri okuyabilen, plan önerebilen ve izin verilen pazarlama araçlarını çağırabilen yazılımdır. Agent'ın otonomisi görev ve bütçe sınırlarıyla kısıtlanmalıdır."
-  - question: "AI agent ile klasik pazarlama otomasyonu arasındaki fark nedir?"
-    answer: "Klasik otomasyon önceden yazılmış koşulları uygular. AI agent, girdiye göre adım ve araç seçebilir. Bu esneklik daha geniş test gerektirir; sonuçları kendi kendine öğrenip daima iyileşeceği varsayılmamalıdır."
-  - question: "AI agent reklam bütçesini tek başına değiştirmeli mi?"
-    answer: "İlk pilotta hayır. Agent bütçe değişikliği önerebilir, fakat hesap, kampanya ve günlük değişim sınırı belirlenmeden üretim hesabında yazma yetkisi almamalıdır. Geri alınabilir düşük riskli işlemlerle başlanmalıdır."
-  - question: "Dijital pazarlama AI agent performansı nasıl ölçülür?"
-    answer: "Aynı kampanya ve dönem için karar doğruluğu, politika ihlali, insan düzeltmesi, geri alma, dönüşüm verisi kalitesi ve toplam maliyet ölçülür. Gelir veya ROAS farkı ancak karşılaştırılabilir kontrol düzeni varsa agent'a bağlanabilir."
-  - question: "Küçük işletme AI agent'a nasıl başlamalı?"
-    answer: "Önce salt-okunur raporlama veya taslak üretimi seçin. Tek veri kaynağı, tek çıktı ve isimlendirilmiş bir onaylayan kullanın. Pilot geçmeden kampanya yayımlama veya bütçe değiştirme yetkisi vermeyin."
+  - question: "AI agent Türkçede ne demek?"
+    answer: "AI agent, Türkçede yapay zeka ajanı demektir. Buradaki ajan, sizin adınıza iş yapan yazılım anlamına gelir."
+  - question: "ChatGPT bir AI agent mı?"
+    answer: "Yalnızca soru cevapladığında sohbet asistanı gibi çalışır. Kendisine araç kullanma izni verilip çok adımlı bir işi yürüttüğünde agent gibi davranır. Belirleyici olan ürünün adı değil, işi nasıl yaptığıdır."
+  - question: "AI agent kurmak için yazılım bilmek gerekir mi?"
+    answer: "Basit akışlar kodsuz araçlarla kurulabilir. Kendi sisteminize bağlanan, müşteri verisi okuyan ya da işlem yapan bir agent için yazılım ve güvenlik bilgisi gerekir."
+  - question: "AI agent çalışanların yerini alır mı?"
+    answer: "Tek tek görevleri devralabilir, ama hedefi koymak, istisnaları çözmek ve sonuçtan sorumlu olmak insanda kalmalı. Küçük işletmede ilk amaç, tekrar eden işleri azaltmak olmalı."
+  - question: "AI agent hata yaparsa ne olur?"
+    answer: "Yetkisi kadar zarar verebilir. Bu yüzden önce yalnızca okuma ve taslak hazırlama izni verin, önceden onaylamadığınız ve geri alınamayan her işlemde insan onayı isteyin ve yapılan işlemleri kaydedin."
 ---
 
-**20 Eylül 2026 itibarıyla:** dijital pazarlama AI agent'ı, hedef doğrultusunda veri okuyup araç çağırabilen bir iş akışıdır; kendi başına başarı veya ROAS artışı garantisi değildir. Performans, aynı kapsamda kaydedilen manuel taban ve kontrollü pilotla ölçülmelidir.
+AI agent (yapay zeka ajanı), verdiğiniz hedefe ulaşmak için hangi adımları atacağına kendisi karar veren ve bu sırada araç kullanan yazılımdır. Chatbot size cevap yazar. AI agent ise siparişi sorgular, kargo durumuna bakar, yanıtı hazırlar ve izin verdiyseniz gönderir.
 
-> **Bu güncellemede ne değişti?** Belgesiz müşteri sonuçları, sabit fiyat ve süreler, genel otomasyon yüzdeleri ve “insan onayı olmadan sürekli iyileşir” ifadeleri kaldırıldı. Yetki merdiveni, deney kartı, yayın kapısı ve resmi teknik kaynaklar eklendi.
+*20 Eylül 2026'da güncellendi, 26 Aralık 2026'da yeniden yazıldı. Teknik tanımlar Anthropic, Google ve OpenAI belgelerinden kontrol edildi. İşletme örnekleri kurgudur.*
 
-## Dijital pazarlama AI agent'ı nasıl çalışır?
+## AI agent, chatbot ve otomasyon arasındaki fark nedir?
 
-Dijital pazarlama AI agent'ı bir model, talimatlar, veri kaynakları ve araçlardan oluşur. Agent; rapor okuyabilir, değişiklik taslağı hazırlayabilir veya izin verilirse bir API işlemi yapabilir. [OpenAI agent belgeleri](https://developers.openai.com/api/docs/guides/agents) bu bileşenleri ve değerlendirme ihtiyacını teknik düzeyde açıklar.
+Aradaki fark, bir sonraki adıma kimin karar verdiğidir.
 
-Agent'ın kullandığı model ile iş akışının tamamı aynı şey değildir. Başarı; kaynak verinin doğruluğuna, araç çıktısına, yetki sınırına ve insan kararına bağlıdır.
+| | Kim karar verir? | Örnek: "Kargom nerede?" |
+|---|---|---|
+| Klasik otomasyon | Önceden yazılmış kural | "Kargo" kelimesini görür, takip bağlantısını gönderir |
+| Chatbot | Kullanıcı; bot yalnızca yanıtlar | Kargo süreleri hakkında genel bilgi verir |
+| AI agent | Model, izin verilen araçlar içinde | Siparişi bulur, gecikmeyi görür, size özel yanıtı hazırlar |
 
-## Pazarlama görevlerinde hangi otonomi seviyesi uygundur?
+Anthropic de benzer bir ayrım yapıyor: iş akışlarında adımlar [önceden yazılmış kodla](https://www.anthropic.com/engineering/building-effective-agents) ilerler, agent'ta ise model kendi sürecini ve araç kullanımını yönetir.
 
-Otonomi tek bir aç/kapat ayarı değildir. Her görev için ayrı seviye seçilmelidir.
+Bir ürünün adında "AI agent" geçmesi, adımlarına kendisinin karar verdiğini göstermez. Kural tabanlı otomasyon da işinize yetebilir. Satın almadan önce "Beklenmedik bir durumda sıradaki adımı ne belirliyor?" diye sorun.
 
-| Seviye | Agent'ın yaptığı | Örnek | Onay |
-| --- | --- | --- | --- |
-| 0: Oku | Veriyi özetler | Haftalık kampanya raporu | Yayın yok |
-| 1: Öner | Değişiklik taslağı hazırlar | Negatif anahtar kelime önerisi | Uzman inceler |
-| 2: Hazırla | Araçta taslak oluşturur | Reklam metni taslağı | Yayından önce zorunlu |
-| 3: Sınırlı uygula | Geri alınabilir işlemi uygular | Etiket veya rapor güncelleme | Eşik ve kayıt zorunlu |
-| 4: Yüksek etkili işlem | Bütçe, hedefleme veya yayın değiştirir | Canlı kampanya mutasyonu | İlk pilot için uygun değil |
+## AI agent nasıl çalışır?
 
-## İlk kullanım senaryosu nasıl seçilir?
+Genellikle dört parçadan oluşur; [Google Cloud](https://cloud.google.com/discover/what-are-ai-agents) da model, araç, hafıza ve talimatları sayıyor:
 
-İlk kullanım; sık tekrarlanan, çıktısı doğrulanabilir ve hatası geri alınabilir bir görev olmalıdır. Haftalık rapor özeti, UTM kontrolü veya onaylı brief'ten reklam metni taslağı iyi adaylardır. Canlı bütçe dağıtımı, hassas kitle oluşturma ve kriz iletişimi ilk pilot için uygun değildir.
+- **Model:** Metni anlayan ve karar veren dil modeli.
+- **Talimat:** Hedef, sınırlar ve yapılmaması gerekenler.
+- **Araçlar:** Sipariş sistemi, takvim, e-posta ya da arama gibi bağlantılar.
+- **Hafıza:** O işte ne yapıldığını ve gereken bilgileri tutan kayıt.
 
-| Aday görev | Veri riski | İşlem riski | İlk pilot kararı |
-| --- | --- | --- | --- |
-| Raporu özetlemek | Düşük/orta | Düşük | Uygun |
-| UTM ve kırık bağlantı kontrolü | Düşük | Düşük | Uygun |
-| Reklam metni taslağı | Orta | Orta | İnsan onayıyla |
-| Kitle segmenti oluşturmak | Yüksek | Orta/yüksek | Veri incelemesi sonrası |
-| Bütçeyi otomatik taşımak | Orta | Yüksek | İlk pilotta uygun değil |
-| Kriz yanıtını yayımlamak | Yüksek | Yüksek | Uygun değil |
+Çalışırken bir döngü izler: hedefi okur, bir adım seçer, aracı kullanır, sonuca bakar, sonra devam eder ya da durur. OpenAI de agent'ları [araçlarla planlama yapıp görev tamamlayan ve adımlar arasında bağlamı koruyan](https://developers.openai.com/api/docs/guides/agents) sistemler olarak anlatıyor.
 
-## Reklam hesabında güvenli pilot nasıl yapılır?
+Zayıf nokta da bu döngüdür. İlk adımdaki yanlış, sonraki adımlara taşınabilir. Anthropic, agent'ların [daha yüksek maliyet ve birikerek büyüyen hata riski](https://www.anthropic.com/engineering/building-effective-agents) taşıdığını söylüyor.
 
-Üretim hesabında yazma yetkisinden önce test hesabı veya salt-okunur bağlantı kullanılmalıdır. [Google Ads API iyi uygulama rehberi](https://developers.google.com/google-ads/api/docs/best-practices/overview), geliştirme sırasında test hesaplarının kullanılmasını ve hataların kaydedilmesini önerir.
+## İşletmede AI agent ne işe yarar? 6 örnek
 
-Her araç çağrısında kullanıcı, hesap, kampanya, eski değer, önerilen değer, gerekçe, zaman ve onaylayan kaydedilmelidir. Geri alma işlemi pilot başlamadan denenmelidir.
+| Alan | Agent ne yapar? | İnsan ne yapar? |
+|---|---|---|
+| Müşteri hizmetleri | Siparişi sorgular, yanıt taslağı yazar | İade ve şikayete karar verir |
+| Reklam | Haftalık raporu okur, anormal harcamayı işaretler | Bütçeyi değiştirir |
+| İçerik | Brief'ten taslak hazırlar, eksik bilgiyi sorar | Doğrular, yayımlar |
+| Satış | Gelen formu inceler, uygun görüşme saati önerir | Teklifi verir |
+| Muhasebe | Faturayı okur, kategori önerir | Kaydı onaylar |
+| E-ticaret | Eksik ürün bilgisini bulur | Doğru bilgiyi girer |
 
-## AI agent deneyi nasıl ölçülür?
+Müşteri hizmetleri tarafını [AI agent ile müşteri hizmetleri](/ai-agent-musteri-hizmetleri-otomasyonu) yazısında, randevu hatırlatmayı [hasta takip sistemleri](/hasta-takip-hatirlatma-ai-agent-kurulumu) yazısında ayrıntılı anlattım.
 
-Manuel ve agent destekli turlar aynı brief, aynı veri kesiti ve aynı değerlendirme rubriğini kullanmalıdır.
+## Size gerçekten AI agent gerekiyor mu?
 
-| Ölçüm | Manuel tur | Agent destekli tur | Kabul kapısı |
-| --- | --- | --- | --- |
-| Hazırlık süresi | Dakika | Dakika | Kalite düşmeden azalır |
-| Maddi hata | Adet ve tür | Adet ve tür | Eşiği aşmaz |
-| İnsan düzeltmesi | Dakika | Dakika | Toplam süreye dahil |
-| Politika ihlali | Adet | Adet | Sıfır kritik ihlal |
-| Geri alınan işlem | Adet ve neden | Adet ve neden | İncelenir |
-| İlk kontrolde kabul | Evet/hayır | Evet/hayır | Korunur veya artar |
+Her zaman değil. Anthropic, [mümkün olan en basit çözümle başlamayı](https://www.anthropic.com/engineering/building-effective-agents) ve karmaşıklığı ancak gerektiğinde artırmayı öneriyor.
 
-`Net görev süresi = hazırlık + insan düzeltmesi + onay + geri alma süresi`
+- **Adımlar hep aynıysa:** Klasik otomasyon yeterlidir. Genellikle daha ucuz ve daha öngörülebilirdir.
+- **Tek bir metin gerekiyorsa:** İyi yazılmış bir [prompt](/prompt-muhendisligi-ile-para-kazanma) işi görür.
+- **Adımlar duruma göre değişiyorsa:** AI agent'ı düşünün.
+- **Hata pahalı ve geri alınamazsa:** Agent yalnızca öneri hazırlasın, işlemi insan yapsın.
 
-`Kabul edilen görev başı maliyet = model + araç + altyapı + insan emeği + hata maliyeti / kabul edilen görevler`
+## İlk AI agent nasıl kurulur? 5 adım
 
-ROAS veya dönüşüm farkı, ancak eş zamanlı ve karşılaştırılabilir kontrol düzeni varsa agent'a bağlanmalıdır. Mevsim, teklif, fiyat, kreatif ve medya bütçesi değiştiyse tek nedenli sonuç iddiası kurulamaz.
+1. **Tek bir iş seçin.** Sık tekrarlanan, sonucu kolay kontrol edilen bir iş olsun. "Kargo sorularına yanıt taslağı" iyi bir başlangıçtır, "müşteri hizmetlerini yönetsin" değildir.
+2. **Bugünkü durumu ölçün.** Bir hafta boyunca işin kaç dakika sürdüğünü ve hataları not edin.
+3. **Yetkiyi dar tutun.** Önce yalnızca okuma ve taslak izni verin. Okuma iznini de işin gerektirdiği alanlarla sınırlayın; sipariş bilgisi paylaşmadan önce müşterinin kimliğini doğrulayın.
+4. **Gerçek örneklerle deneyin.** Kişisel bilgilerini çıkardığınız 20-30 eski talebi verin, sonuçları tek tek kontrol edin.
+5. **Karşılaştırın.** Düzeltmeye harcadığınız süreyi de sayın. Toplam süre azalmıyorsa işi daraltın ya da vazgeçin.
 
-## İnsan onayı hangi işlemlerde zorunludur?
+Reklam hesabına bağlanacaksanız önce deneme hesabı kullanın. [Google Ads API kılavuzu](https://developers.google.com/google-ads/api/docs/best-practices/overview) da geliştirme sırasında test hesaplarını öneriyor.
 
-Bütçe, hedefleme, kişisel veri, yayımlanan iddia, marka güvenliği veya geri alınması zor müşteri iletişimi etkileniyorsa insan onayı zorunludur. Onaylayan kişi agent'ın gerekçesini değil, dayanak veriyi ve beklenen değişikliği görmelidir.
+### Yetkiyi hangi sırayla artırmalısınız?
 
-## Veri ve risk yönetimi nasıl kurulmalıdır?
+| Aşama | Agent'ın yetkisi | Örnek |
+|---|---|---|
+| 1 | Yalnızca okur | Haftalık raporu özetler |
+| 2 | Taslak hazırlar | Yanıtı yazar, siz gönderirsiniz |
+| 3 | Geri alınabilir işlem yapar | Talebe etiket ekler |
+| 4 | Sınır içinde işlem yapar | Önceden onayladığınız hazır yanıtı kargo sorusuna gönderir |
 
-Müşteri listesi, dönüşüm verisi ve CRM kayıtları kişisel veri içerebilir. [KVKK'nın üretken yapay zekâ rehberi](https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda), amaç ve yaşam döngüsü boyunca veri işleme değerlendirmesi için resmi bir başlangıç sağlar. [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ise risklerin yönetilmesi, ölçülmesi ve izlenmesi için genel bir yapı sunar.
+Bütçe değiştirmek, iade yapmak, toplu mesaj göndermek ve kayıt silmek için her aşamada **insan onayı** isteyin.
 
-Bu kaynaklar otomatik uygunluk belgesi değildir. Kullanılan veri, araç ve ülkeye göre hukuk, bilgi güvenliği ve platform politikası incelemesi gerekir.
+## Maliyeti nasıl hesaplarsınız?
 
-## Ne zaman üretime geçilir?
+Aylık abonelik tek başına maliyeti göstermez. Şu hesap daha doğrudur:
 
-Agent yalnız şu koşullarda bir üst yetki seviyesine geçmelidir: kabul ölçütü iki ayrı turda karşılanmış, kritik olay yaşanmamış, geri alma testi çalışmış ve sorumlu kişi kayıtları incelemiş olmalıdır. Başarısız pilotta yeni bir başarı yüzdesi tahmin edilmez; görev daraltılır veya agent yalnız öneri modunda tutulur.
+`Kabul edilen görev başı maliyet = (model + araçlar + kurulum payı + kontrol süresinin maliyeti + hata maliyeti) / kabul edilen iş sayısı`
+
+Bunu bugünkü maliyetinizle karşılaştırın. Agent'ı nerede çalıştıracağınız da hesabı etkiler; seçenekler için [VPS mi kendi sunucum mu](/ai-agent-vps-kendi-sunucu-karsilastirmasi) yazısına bakın.
+
+## Riskler ve KVKK
+
+- **Kişisel veri:** Müşteri adı, telefonu ve yazışması kişisel veridir. KVKK'nın [üretken yapay zeka rehberi](https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda) resmi bir başlangıç noktasıdır; kendi durumunuz için hukuk danışmanınıza sorun. Verinin hangi sağlayıcıya ve hangi ülkeye gittiğini de kontrol edin.
+- **Gizli talimat:** Agent'ın okuduğu bir e-posta ya da web sayfası, onu yönlendirmeye çalışan metin içerebilir. Dışarıdan gelen metin okuyan bir agent'a geniş yetki vermeyin.
+- **Kayıt eksikliği:** Neyi, ne zaman, hangi veriye göre yaptığını göremiyorsanız hatayı bulamazsınız.
+- **Sorumluluk:** Her agent'ın sonucundan sorumlu bir kişi belirleyin. Daha kapsamlı bir çerçeve için [NIST'in yapay zeka risk yönetimi çerçevesini](https://www.nist.gov/itl/ai-risk-management-framework) inceleyebilirsiniz.
 
 ## Rehberden uygulamaya
 
-Ekibiniz agent iş akışını kendi kuracaksa [AI eğitimi](/ai-egitimi)
-uygulamalı bir başlangıç sunar. Yetki sınırı, kontrollü pilot,
-entegrasyon ve bakımı proje olarak yürütmek için [KOBİ'ler için AI
-otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri) inceleyin.
+Bugün tek bir şey yapacaksanız, ekibinizin haftada en az on kez yaptığı üç işi yazın. İçlerinden hatası en kolay düzeltilen, ilk agent adayınızdır.
 
-Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+Bu akışı ekibinizle kurmayı öğrenmek isterseniz [yapay zeka eğitimi](/ai-egitimi) sayfasına, kurulumun sizin için yapılmasını isterseniz [yapay zeka otomasyon hizmeti](/hizmetler/yapay-zeka-cozumleri) sayfasına bakın ya da [iletişime geçin](/iletisim).
+
+**Kaynaklar:**
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [OpenAI, Agents](https://developers.openai.com/api/docs/guides/agents)
+- [Google Cloud, What is an AI agent?](https://cloud.google.com/discover/what-are-ai-agents)
+- [KVKK, Üretken Yapay Zeka ve Kişisel Verilerin Korunması Rehberi](https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda)
