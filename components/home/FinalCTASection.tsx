@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { preAuditPath } from "@/lib/offers";
@@ -8,7 +9,7 @@ interface Props {
 }
 
 /**
- * Final CTA (2026-11) — sayfanın tek tam turuncu bandı, siyah metin.
+ * Final CTA (2026-11) — sayfanın tek tam turuncu bandı, siyah metin; sağda bandın tabanına oturan portre.
  * Eski PreAudit bölümünün "ilk görüşmede konuştuklarımız" maddeleri buraya taşındı
  * (iletişim öncesi kaygıyı azaltır). Birincil aksiyon: taahhütsüz ön değerlendirme (preAuditPath).
  * WhatsApp: layout'taki yüzen buton (WhatsAppFloat) ile aynı numara.
@@ -34,9 +35,9 @@ export default function FinalCTASection({ locale }: Props) {
       ];
 
   return (
-    <section className="bg-accent-500 py-20 text-primary-950 md:py-28">
-      <div className="container-custom flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
+    <section className="overflow-hidden bg-accent-500 pt-20 text-primary-950 md:pt-28">
+      <div className="container-custom grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="max-w-2xl lg:pb-28">
           <h2 className="font-display text-5xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">
             {isTr ? "Projenizi konuşalım." : "Let’s talk about your project."}
           </h2>
@@ -53,30 +54,32 @@ export default function FinalCTASection({ locale }: Props) {
               </li>
             ))}
           </ul>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href={preAuditPath(loc)}
+              className="inline-flex min-h-[56px] items-center gap-2 rounded bg-primary-950 px-7 font-semibold text-primary-100 transition-colors hover:bg-primary-800"
+            >
+              {isTr ? "Ön değerlendirme talep et" : "Request an initial review"}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="mailto:tonguckaracay@gmail.com"
+              className="inline-flex min-h-[56px] items-center rounded border-[1.5px] border-primary-950 px-6 font-semibold transition-colors hover:bg-primary-950/10"
+            >
+              {isTr ? "E-posta gönder" : "Send an email"}
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[56px] items-center rounded border-[1.5px] border-primary-950 px-6 font-semibold transition-colors hover:bg-primary-950/10"
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href={preAuditPath(loc)}
-            className="inline-flex min-h-[56px] items-center gap-2 rounded bg-primary-950 px-7 font-semibold text-primary-100 transition-colors hover:bg-primary-800"
-          >
-            {isTr ? "Ön değerlendirme talep et" : "Request an initial review"}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href="mailto:tonguckaracay@gmail.com"
-            className="inline-flex min-h-[56px] items-center rounded border-[1.5px] border-primary-950 px-6 font-semibold transition-colors hover:bg-primary-950/10"
-          >
-            {isTr ? "E-posta gönder" : "Send an email"}
-          </a>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[56px] items-center rounded border-[1.5px] border-primary-950 px-6 font-semibold transition-colors hover:bg-primary-950/10"
-          >
-            WhatsApp
-          </a>
+        <div className="relative mx-auto aspect-[10/9] w-full max-w-[420px] self-end lg:max-w-none">
+          <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="(max-width: 1024px) 90vw, 520px" className="object-cover object-top" />
         </div>
       </div>
     </section>

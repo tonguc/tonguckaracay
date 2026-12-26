@@ -250,7 +250,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                 <div aria-hidden="true" className="relative h-40 w-40 overflow-hidden rounded-full bg-accent-500">
                   {s.photo
                     ? <BlogImage src={`https://images.unsplash.com/photo-${s.photo}?w=800&auto=format&fit=crop&q=80`} alt="" sizes="160px" className="h-full w-full object-cover" />
-                    : <Image src="/tonguckaracay-ux-seo-ai.png" alt="" fill sizes="260px" className="origin-[55%_12%] scale-[1.45] object-cover object-top" />}
+                    : <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="260px" className="origin-[55%_8%] scale-[1.35] object-cover object-top" />}
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
                 <p className={`mt-1.5 ${body}`}>{s.desc}</p>
@@ -263,7 +263,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
       <section className="bg-band py-16 md:py-24">
         <div className="container-custom grid items-center gap-10 md:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-panel">
-            <Image src="/tonguc-karacay-portre.jpg" alt="Tonguç Karaçay" fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover object-[50%_35%] saturate-[0.85]" />
+            <Image src="/tonguc-karacay-egitim.webp" alt="Tonguç Karaçay mikrofon başında anlatırken" fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover" />
           </div>
           <div>
             <h2 className="section-title">Eğitimi kim veriyor?</h2>
