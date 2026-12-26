@@ -35,8 +35,8 @@ export default function PortfolioMarquee({ locale }: { locale: string }) {
   );
 
   return (
-    <section id="projeler" className="scroll-mt-20 bg-page py-16 md:py-24">
-      <div className="container-custom mb-9 flex flex-wrap items-end justify-between gap-4">
+    <section id="projeler" className="scroll-mt-20 bg-page py-12 md:py-24">
+      <div className="container-custom mb-6 flex flex-wrap items-end justify-between gap-4">
         <h2 className="section-title mb-0">{isTr ? "200+ projeden seçkiler" : "Selected from 200+ projects"}</h2>
         <Link
           href={`${casesPath(loc)}#portfolio-title`}

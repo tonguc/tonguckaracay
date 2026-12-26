@@ -34,9 +34,9 @@ const scenes = (t: Copy): Record<string, { labels: string[]; a: ReactNode; b: Re
   ofis: {
     labels: t.ofis,
     a: (
-      <div className="h-full -rotate-3 bg-[#fffdf6] p-3 font-mono text-[11px] leading-relaxed text-primary-800">
+      <div className="h-full -rotate-3 bg-[#fffdf6] p-2.5 font-mono text-[10px] sm:p-3 sm:text-[11px] leading-relaxed text-primary-800">
         <p className="border-b border-dashed border-primary-400 pb-1 text-center font-bold">{t.invoice}</p>
-        {t.rows.map(([n, q]) => <p key={n} className="mt-1 flex justify-between gap-1"><span>{n}</span><span className="whitespace-nowrap">{q}</span></p>)}
+        {t.rows.map(([n, q]) => <p key={n} className="mt-1 flex justify-between gap-1"><span className="whitespace-nowrap">{n}</span><span className="whitespace-nowrap">{q}</span></p>)}
         <p className="mt-2 border-t border-dashed border-primary-400 pt-1 italic">{t.sign}</p>
       </div>
     ),
@@ -99,10 +99,10 @@ export default function TrainingVisual({ id, locale }: { id: string; locale: "tr
   const s = scenes(copy[locale])[id];
   const tile = "h-[164px] overflow-hidden rounded-md";
   return (
-    <div aria-hidden="true" className="relative grid grid-cols-2 gap-8 bg-[#ffdfc2] px-5 pb-4 pt-6 text-primary-950 sm:gap-12 sm:px-8">
+    <div aria-hidden="true" className="relative grid grid-cols-2 gap-5 bg-[#ffdfc2] px-3.5 pb-4 pt-6 text-primary-950 sm:gap-12 sm:px-8">
       <div><div className={id === "ofis" ? "h-[164px]" : tile}>{s.a}</div><p className="mt-3 text-center text-[13px] font-medium leading-snug text-primary-800">{s.labels[0]}</p></div>
       <div><div className={tile}>{s.b}</div><p className="mt-3 text-center text-[13px] font-semibold leading-snug">{s.labels[1]}</p></div>
-      <span className="absolute left-1/2 top-[106px] flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-950 text-white"><ArrowRight className="!transform-none h-5 w-5" /></span>
+      <span className="absolute left-1/2 top-[106px] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-950 text-white sm:h-10 sm:w-10"><ArrowRight className="!transform-none h-4 w-4 sm:h-5 sm:w-5" /></span>
     </div>
   );
 }

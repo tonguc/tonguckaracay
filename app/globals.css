@@ -49,6 +49,14 @@
 }
 
 @layer components {
+  /* Mobilde yana kaydırılan kart sırası: sonraki kartın kenarı görünür, böylece devamı olduğu anlaşılır. */
+  .swipe-row {
+    @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { @apply w-[80%] max-w-[400px] shrink-0 snap-start; }
+
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }

@@ -32,13 +32,13 @@ export default function Offers({ locale }: { locale: string }) {
   const isTr = loc === "tr";
 
   return (
-    <section id="services" className="scroll-mt-20 bg-band py-16 md:py-24">
+    <section id="services" className="scroll-mt-20 bg-band py-12 md:py-24">
       <div className="container-custom">
         <h2 className="section-title">{isTr ? "Size nasıl yardımcı olabilirim?" : "How can I help you?"}</h2>
         <p className="max-w-2xl text-lg leading-relaxed text-ink-body">
           {isTr ? "Tek bir hizmet alabilir ya da hepsini tek elden yürütebilirsiniz." : "Take one service, or run all of them with a single partner."}
         </p>
-        <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="swipe-row mt-7 md:mt-10 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-x-7 lg:gap-y-12 lg:overflow-visible lg:p-0 lg:[&>*]:w-auto lg:[&>*]:max-w-none">
           {services.map((s) => (
             <article key={s.id} className="group relative flex flex-col">
               <ServiceVisual id={s.id} isTr={isTr} />
