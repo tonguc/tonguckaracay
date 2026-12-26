@@ -143,7 +143,7 @@ Google Keyword Planner, anahtar kelime verilerini doğrudan Google'dan çeken te
 
 Google Search Console, zaten sıralandığınız sayfalar için en doğru anahtar kelime veri kaynağıdır. Performans raporu, hangi sorguların sayfalarınızı tetiklediğini gerçek gösterimler, tıklamalar, TO ve ortalama pozisyonla birlikte gösterir.
 
-**En uygun kullanım:** 5-20. pozisyonlar arasında sıralanan anahtar kelimeleri belirlemek. Bu sayfaların içeriklerini iyileştirmek genellikle onları birkaç hafta içinde ilk 3'e taşır.
+**En uygun kullanım:** 5-20. pozisyonlar arasında sıralanan anahtar kelimeleri belirlemek. Bu sayfaları iyileştirmek, sıfırdan yeni sayfa hazırlamaktan daha kısa sürede sonuç verebilir.
 
 ---
 
@@ -184,7 +184,7 @@ Keywordtool.io, Google, YouTube, Bing, Amazon ve Instagram'dan otomatik tamamlam
 
 **Anahtar kelimeleri konuya göre gruplandırın.** Birden fazla sayfada aynı anahtar kelimeyi hedeflemekten kaçının — bu anahtar kelime kanibalizasyonuna neden olur. Sayfa başına bir birincil anahtar kelime kullanın ve ilgili terimleri aynı URL altında gruplayın.
 
-**Hızlı kazanımlar için Google Search Console'u kullanın.** Mevcut sayfalarda 5-15. pozisyon arasında sıralanan anahtar kelimeleri filtreleyin. Bu sayfaların içeriklerini iyileştirmek genellikle onları haftalarca içinde ilk 3'e taşır.
+**Hızlı kazanımlar için Google Search Console'u kullanın.** Mevcut sayfalarda 5-15. pozisyon arasında sıralanan anahtar kelimeleri filtreleyin. Google bu sayfaları zaten ilgili buluyor; önce onları iyileştirin.
 
 **Anahtar kelime araştırmasını yıllık olarak yenileyin.** Arama davranışları değişir. Ahrefs ve SEMrush gibi araçlar anahtar kelime trend verilerini gösterir — rekabet farkına varmadan önce yükselen anahtar kelimeleri belirlemek için kullanın.
 

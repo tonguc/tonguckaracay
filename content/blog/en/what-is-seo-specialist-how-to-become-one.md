@@ -60,4 +60,6 @@ SEO, a rising star expertise area, is considered the golden bracelet of the digi
 - Backlink Risk Management
 - User Behavior Analysis with Google Analytics
 
+New to the field? Start with [how SEO works, from crawling to break-even](/en/what-is-seo-how-does-it-work).
+
 Hiring rather than training? See what my [freelance SEO consulting](/en/services/seo-consulting) covers and which questions to ask any consultant, or [get in touch](/en/contact).

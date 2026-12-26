@@ -20,7 +20,7 @@ In short, instead of effective advertising work, through effective SEO work you 
 
 ## Methods to Increase Organic Traffic
 
-**Prepare Keywords and Quality Content:** In the working logic of search engines, the words users use for searching—in other words, keywords—are of great importance. Determining the keywords that users might use during searches and creating quality content accordingly will increase the number of organic visitors who will visit your site this way. Pay attention to the frequency of using these keywords in the content you prepare.
+**Prepare Keywords and Quality Content:** In the working logic of search engines, the words users use for searching—in other words, keywords—are of great importance. Determining the keywords that users might use during searches and creating quality content accordingly will increase the number of organic visitors who will visit your site this way. Use these words naturally and avoid needless repetition.
 
 **Pay Attention to Responsive Design as Mobile Device Usage Increases:** Users visit your site using screens of different sizes. Especially after the use of tablets and smartphones of different sizes, sites with responsive design are known to be more considered by search engines.
 
@@ -33,5 +33,7 @@ In short, instead of effective advertising work, through effective SEO work you 
 **Use SEO Tools and Google Webmaster Tools:** Analyzing your website at regular intervals is important for identifying problems and improving your site. There are many free tools on the internet for SEO analysis, as well as tools offered by search engine giant Google that give the best results.
 
 To be found in AI answers as well, read [what generative engine optimization is](/en/what-is-geo-generative-engine-optimization).
+
+Before you invest, run the [SEO break-even check](/en/what-is-seo-how-does-it-work) with your own numbers.
 
 If you need help choosing which of these to do first, see my [SEO consulting services](/en/services/seo-consulting) or [get in touch](/en/contact).

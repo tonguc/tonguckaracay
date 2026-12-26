@@ -20,7 +20,7 @@ Kısacası yapılacak etkin bir reklam çalışması yerine var olan web siteniz
 
 ## Organik Trafiği Artırmanın Yöntemleri
 
-**Anahtar Kelime ve Kaliteli İçerik Hazırlamak:** Arama motorlarının çalışma mantığında, kullanıcıların arama için kullandığı kelimeler bir başka ifadeyle anahtar kelimeler büyük önem taşımaktadır. Kullanıcıların aramalar sırasında kullanabileceği anahtar kelimeleri belirleyerek buna uygun kaliteli içerik oluşturmak, bu yolla sitenizi ziyaret edecek olan organik ziyaretçi sayısını artıracaktır. Hazırladığınız içeriklerde bu anahtar kelimelerin kullanılma sıklığına dikkat edin.
+**Anahtar Kelime ve Kaliteli İçerik Hazırlamak:** Arama motorlarının çalışma mantığında, kullanıcıların arama için kullandığı kelimeler bir başka ifadeyle anahtar kelimeler büyük önem taşımaktadır. Kullanıcıların aramalar sırasında kullanabileceği anahtar kelimeleri belirleyerek buna uygun kaliteli içerik oluşturmak, bu yolla sitenizi ziyaret edecek olan organik ziyaretçi sayısını artıracaktır. Bu kelimeleri içerikte doğal biçimde kullanın, gereksiz yere tekrarlamayın.
 
 **Mobil Cihaz Kullanımı Artarken Responsive Tasarıma Önem Gösterin:** Kullanıcılar farklı boyutlarda ekranları kullanarak sitenizi ziyaret etmektedir. Özellikle tablet ve farklı boyutlarda olan akıllı telefonların kullanımı sonrasında, responsive tasarıma sahip olan sitelerin arama motorları tarafından daha fazla dikkate alındığı bilinmektedir.
 
@@ -31,5 +31,7 @@ Kısacası yapılacak etkin bir reklam çalışması yerine var olan web siteniz
 **Doğru URL Yapısı Kullanın:** Bazı internet sayfalarında "?p=1" gibi alan adı yanında adresler görebilirsiniz. İçerik yönetim sistemi olarak bilinen sitelerde bu yapı değiştirilebilir. Site içeriklerinin adreslerinde, anahtar kelimelerine yer vermeye çalışın ve bunun için gerekli yapılandırmayı yapın.
 
 **SEO Araçları ve Google Web Yöneticisi Araçlarını Kullanın:** Web sitenizin belli aralıklarla analiz edilmesi, sorunları tespit edebilmek ve sitenizi iyileştirebilmek için önem taşımaktadır. İnternet üzerinde SEO analizi yapabileceğiniz birçok ücretsiz araç olduğu gibi, en iyi sonuçları alabileceğiniz arama motoru devi Google tarafından sunulan araçlar da bulunmaktadır.
+
+Hangi sorundan başlayacağınızı bilmiyorsanız [SEO nedir](/seo-nedir-nasil-yapilir) yazısındaki belirti tablosunu kullanın.
 
 Hangi yöntemin sizin için öncelikli olduğunu birlikte belirlemek isterseniz [SEO danışmanlığı hizmetine](/hizmetler/seo-danismanligi) bakın ya da [iletişime geçin](/iletisim).
