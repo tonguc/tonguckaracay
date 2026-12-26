@@ -51,9 +51,9 @@ export default function Footer() {
 
   return (
     <footer className="on-dark bg-page text-ink">
-      <div className="container-custom py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_0.7fr_1.3fr] gap-12 lg:gap-8">
-          <div className="lg:col-span-1">
+      <div className="container-custom py-12 md:py-16">
+        <div className="grid grid-cols-[1.25fr_1fr] gap-x-4 gap-y-9 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.2fr_1.1fr_0.7fr_1.3fr] lg:gap-8">
+          <div className="col-span-2 md:col-span-1">
             <Link href={navLinks.home} className="font-display text-2xl font-bold text-ink inline-block mb-4">
               Tonguç Karaçay<span className="text-accent-ink">.</span>
             </Link>
@@ -70,7 +70,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h3 className="font-display font-semibold text-ink mb-4">{locale === 'tr' ? 'Uzmanlık Alanları' : 'Areas of Expertise'}</h3>
+            <h3 className="font-display font-semibold text-ink mb-2 md:mb-4">{locale === 'tr' ? 'Uzmanlık Alanları' : 'Areas of Expertise'}</h3>
             <ul className="md:space-y-3">
               {services.map((service) => (
                 <li key={service.href}>
@@ -80,7 +80,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-display font-semibold text-ink mb-4">Lab</h3>
+            <h3 className="font-display font-semibold text-ink mb-2 md:mb-4">Lab</h3>
             <ul className="md:space-y-3">
               {labLinks.map((l) => (
                 <li key={l.href}>
@@ -89,10 +89,10 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className="font-display font-semibold text-ink mb-4">{t('contact')}</h3>
-            <ul className="md:space-y-3">
-              <li>
+          <div className="col-span-2 md:col-span-1">
+            <h3 className="font-display font-semibold text-ink mb-2 md:mb-4">{t('contact')}</h3>
+            <ul className="grid grid-cols-[1.25fr_1fr] gap-x-4 md:block md:space-y-3">
+              <li className="col-span-2">
                 <a href="mailto:tonguckaracay@gmail.com" className="flex min-h-[44px] items-center gap-2 link-draw md:w-fit text-ink-muted md:min-h-0 hover:text-ink">
                   <Mail className="w-4 h-4" />tonguckaracay@gmail.com
                 </a>

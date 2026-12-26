@@ -29,10 +29,10 @@ export default function PersonalStory({ locale }: Props) {
       ];
 
   return (
-    <section id="hakkimda" className="scroll-mt-20 bg-band py-16 md:py-24">
-      <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-primary-200">
-          <Image src="/tonguc-karacay.jpg" alt={isTr ? "Tonguç Karaçay tabletinde çizim yaparken" : "Tonguç Karaçay sketching on his tablet"} fill sizes="(max-width: 1024px) 100vw, 500px" className="object-cover" />
+    <section id="hakkimda" className="scroll-mt-20 bg-band py-12 md:py-24">
+      <div className="container-custom grid gap-7 lg:gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+        <div className="relative aspect-[4/3] w-full lg:aspect-square overflow-hidden rounded-lg bg-primary-200">
+          <Image src="/tonguc-karacay.jpg" alt={isTr ? "Tonguç Karaçay tabletinde çizim yaparken" : "Tonguç Karaçay sketching on his tablet"} fill sizes="(max-width: 1024px) 100vw, 500px" className="object-cover object-[50%_25%]" />
         </div>
         <div>
           <h2 className="section-title">{isTr ? "Doğrudan benimle çalışırsınız" : "You work directly with me"}</h2>
@@ -45,10 +45,10 @@ export default function PersonalStory({ locale }: Props) {
             {isTr ? "Kariyerimi inceleyin" : "Explore my background"}
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <h3 id="how-i-work" className="mt-10 text-xl font-semibold tracking-tight text-ink">{isTr ? "İş nasıl ilerler?" : "How the work runs"}</h3>
-          <ol className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <h3 id="how-i-work" className="mt-8 text-xl font-semibold tracking-tight text-ink">{isTr ? "İş nasıl ilerler?" : "How the work runs"}</h3>
+          <ol className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 sm:gap-y-6">
             {steps.map((s) => (
-              <li key={s.num} className="border-t border-line pt-4">
+              <li key={s.num} className="border-t border-line pt-3 sm:pt-4">
                 <p className="font-semibold text-ink"><span className="mr-2 text-accent-ink">{Number(s.num)}</span>{s.title}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-ink-body">{s.desc}</p>
               </li>

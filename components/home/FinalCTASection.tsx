@@ -35,10 +35,10 @@ export default function FinalCTASection({ locale }: Props) {
       ];
 
   return (
-    <section className="overflow-hidden bg-accent-500 pt-20 text-primary-950 md:pt-28">
+    <section className="overflow-hidden bg-accent-500 py-14 lg:pb-0 text-primary-950 md:pt-28">
       <div className="container-custom grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-2xl lg:pb-28">
-          <h2 className="font-display text-5xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">
+          <h2 className="font-display text-4xl font-semibold leading-[1] tracking-[-0.04em] md:text-7xl">
             {isTr ? "Projenizi konuşalım." : "Let’s talk about your project."}
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-900">
@@ -46,8 +46,8 @@ export default function FinalCTASection({ locale }: Props) {
               ? "İlk görüşme taahhütsüz. Ürününüzü, hedefinizi ve önceliklerinizi dinler, nereden başlamanın mantıklı olduğunu konuşuruz. Genellikle 24 saat içinde yanıt veriyorum."
               : "The first call comes with no commitment. I listen to your product, goals and priorities, and we work out where it makes sense to start. I usually reply within 24 hours."}
           </p>
-          <p className="mb-3 mt-8 text-[15px] font-semibold">{isTr ? "İlk görüşmede konuştuklarımız" : "What we cover in the first call"}</p>
-          <ul className="border-b border-primary-950/25 text-base leading-normal text-primary-900">
+          <p className="mb-3 mt-8 hidden text-[15px] font-semibold md:block">{isTr ? "İlk görüşmede konuştuklarımız" : "What we cover in the first call"}</p>
+          <ul className="hidden border-b md:block border-primary-950/25 text-base leading-normal text-primary-900">
             {includes.map((i) => (
               <li key={i} className="border-t border-primary-950/25 py-3">
                 {i}
@@ -78,8 +78,8 @@ export default function FinalCTASection({ locale }: Props) {
             </a>
           </div>
         </div>
-        <div className="relative mx-auto aspect-[10/9] w-full max-w-[420px] self-end lg:max-w-none">
-          <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="(max-width: 1024px) 90vw, 520px" className="object-cover object-top" />
+        <div className="relative hidden aspect-[10/9] w-full self-end lg:block">
+          <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="520px" className="object-cover object-top" />
         </div>
       </div>
     </section>

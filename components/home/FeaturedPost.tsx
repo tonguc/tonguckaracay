@@ -41,11 +41,11 @@ export default function FeaturedPost({ locale }: Props) {
   );
 
   return (
-    <section className="pt-16 md:pt-24">
+    <section className="pt-12 md:pt-24">
       <div className="container-custom">
         <Link
           href={href}
-          className="on-dark group relative flex min-h-[420px] items-end overflow-hidden rounded-md border border-line bg-panel transition-colors hover:border-primary-400 md:min-h-[460px]"
+          className="on-dark group relative flex min-h-[300px] items-end overflow-hidden rounded-md border border-line bg-panel transition-colors hover:border-primary-400 md:min-h-[460px]"
         >
           {post.image && (
             <Image
@@ -56,10 +56,10 @@ export default function FeaturedPost({ locale }: Props) {
               className="object-cover img-zoom"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-page via-page/70 to-page/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-page via-page/85 to-page/40 md:via-page/70 md:to-page/10" />
           <div className="absolute inset-0 bg-gradient-to-r from-page/80 via-page/20 to-transparent" />
 
-          <div className="relative z-10 w-full p-6 pt-24 md:p-12 md:pt-32">
+          <div className="relative z-10 w-full p-6 pt-16 md:p-12 md:pt-32">
             <p className="flex flex-wrap gap-x-2 gap-y-1 text-xs font-medium uppercase tracking-[0.16em] text-ink-body md:text-sm">
               {[
                 isTr ? "Yeni yazı" : "New article",
@@ -79,11 +79,11 @@ export default function FeaturedPost({ locale }: Props) {
               {post.title}
             </h2>
             {post.description && (
-              <p className="mt-5 line-clamp-3 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+              <p className="mt-5 hidden md:line-clamp-3 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
                 {post.description}
               </p>
             )}
-            <span className="btn-secondary mt-8 inline-flex gap-2 border-white/40 bg-page/40 text-base text-ink backdrop-blur-sm group-hover:border-white">
+            <span className="btn-secondary mt-6 md:mt-8 inline-flex gap-2 border-white/40 bg-page/40 text-base text-ink backdrop-blur-sm group-hover:border-white">
               {isTr ? "Yazıyı oku" : "Read the article"}
               <ArrowRight className="h-4 w-4" />
             </span>
