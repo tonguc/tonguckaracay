@@ -44,6 +44,22 @@ Search Console bu sayfa için %99 gösterim düşüşü bildiriyor. Web araması
 
 **ÇEKİLMEDİ:** tarayıcıda Bing oturumu kapalı. Sitenin orada doğrulanmış olup olmadığı bilinmiyor. Tonguç giriş yapınca okunacak: toplam kaynak gösterilme, kaynak gösterilen sayfalar, dayanak sorgular (grounding queries), Citation Share.
 
+## Rakiplerle karşılaştırma (OpenRush, 2026-12-26)
+
+Google AI Overviews örnekleminde, Türkiye ve Türkçe için kaynak gösterilme sayısı. Bu bir örneklemdir; yukarıdaki Search Console gösterimleriyle toplanmaz ve karşılaştırılmaz.
+
+| Site | Kaynak gösterilme |
+|---|---|
+| webtures.com | 100 |
+| magnadijital.com.tr | 91 |
+| digipeak.org | 45 |
+| erhantuncer.com.tr | 5 |
+| celilcan.net | 4 |
+| agenzia.com.tr | 4 |
+| **tonguckaracay.com** | **2** (%0,8, 7. sıra) |
+
+Haftalık izleme açık; sonraki ölçüm 2027-01-04.
+
 ## Yeniden ölçüm
 
 - 2027-01-26: 28 günlük pencere (27.12–23.01) ile bu belgedeki 27.11–24.12 penceresi.
