@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import BlogImage from "@/components/BlogImage";
-import TrainingCards from "@/components/TrainingCards";
+import PackageFinder, { type FinderRow } from "@/components/PackageFinder";
+import TrainingCards, { type TrainingModule } from "@/components/TrainingCards";
 import { inlineLink } from "@/components/services/ServicePage";
 import { trainingPackages } from "@/lib/training";
 import { ogImage } from "@/lib/og-image";
@@ -41,8 +42,7 @@ const departments: [string, string, string][] = [
 ];
 
 // Dört bağımsız paket, her modül tek bir iş. Süreler yaklaşık; ilk grupta ölçülüp güncellenecek (docs/seo/ROADMAP.md, R-44).
-type Module = { title: string; desc: ReactNode; result: string };
-const modules: Record<string, Module[]> = {
+const modules: Record<string, TrainingModule[]> = {
   ofis: [
       { title: "Toplantı notundan teklif, sunum ve e-postaya", desc: "Dağınık notlarınızı özete, görev listesine ve sonra bölüm bölüm belgeye çevirirsiniz.", result: "kendi işinizden bir teklif ya da sunum taslağı" },
       { title: "Rakip ve pazar araştırması", desc: "Rakiplerin sunduklarını yapay zekaya karşılaştırtır, her bilgiyi kaynağından kontrol edersiniz.", result: "kaynakları yazılı bir karşılaştırma tablosu" },
@@ -73,8 +73,7 @@ const modules: Record<string, Module[]> = {
   ],
 };
 // Kart bilgileri (ad, süre, kısa maddeler) ana sayfayla ortak: lib/training.ts
-const packages = trainingPackages.map((p) => ({ ...p, modules: modules[p.id] }));
-const totalHours = packages.reduce((sum, p) => sum + p.hours, 0);
+const totalHours = trainingPackages.reduce((sum, p) => sum + p.hours, 0);
 
 const steps = [
   { title: "Tanışma görüşmesi", photo: "1566346289644-4e9c3dce657d", desc: "İşinizi ve hedefinizi konuşuruz. Eğitim gerekmiyorsa söylerim." },
@@ -90,24 +89,41 @@ const measures = [
   { title: "Veri kuralına uyum", desc: "Araca girilmemesi gereken bir bilginin girilip girilmediği." },
 ];
 
-const guide: [string, string, string][] = [
-  ["Kafe, güzellik salonu ya da mağaza", "İçerik Stüdyosu; siteniz de olacaksa Web Atölyesi", "Ürün ve hizmet iddiaları, fotoğrafın gerçeğe uygunluğu"],
-  ["E-ticaret", "İçerik Stüdyosu ve Dijital Asistan", "Ürün özellikleri, müşteri yanıtları"],
-  ["Emlak ofisi", "İçerik Stüdyosu ve Dijital Asistan", "İlan bilgisi, müşteri verisi"],
-  ["Muhasebe ya da danışmanlık ofisi", "Hızlı Ofis", "Rakamlar; müşteri belgesi yerine örnek belgeyle çalışılır"],
-  ["Klinik ve sağlık kuruluşu", "Hızlı Ofis ve Dijital Asistan", "Tıbbi içerik hekim onayından geçer, hasta verisi araca girilmez; tanıtımda sağlık mevzuatı ayrıca kontrol edilir"],
-  ["Ajans ya da yazılım şirketi", "Web Atölyesi ve Dijital Asistan", "Kaynaklar, müşteri onayı"],
-  ["Tek başına çalışan", "En çok zaman aldığı işin paketi", "Yayından önce kendi son okuması"],
+const pick = (...ids: string[]) => ids.map((id) => {
+  const { title, result, hours } = trainingPackages.find((p) => p.id === id)!;
+  return { id, title, result, hours };
+});
+
+const guide: FinderRow[] = [
+  { who: "Kafe, güzellik salonu ya da mağaza", packs: pick("icerik"), note: "Bir de siteniz olsun istiyorsanız Web Atölyesi'ni ekleyin.", check: "ürün ve hizmet iddiaları, fotoğrafın gerçeğe uygunluğu" },
+  { who: "E-ticaret", packs: pick("icerik", "otomasyon"), check: "ürün özellikleri ve müşteri yanıtları" },
+  { who: "Emlak ofisi", packs: pick("icerik", "otomasyon"), check: "ilan bilgisi ve müşteri verisi" },
+  { who: "Muhasebe ya da danışmanlık ofisi", packs: pick("ofis"), check: "rakamlar; müşteri belgesi yerine örnek belgeyle çalışılır" },
+  { who: "Klinik ve sağlık kuruluşu", packs: pick("ofis", "otomasyon"), check: "tıbbi içerik hekim onayından geçer, hasta verisi araca girilmez; tanıtımda sağlık mevzuatı ayrıca kontrol edilir" },
+  { who: "Ajans ya da yazılım şirketi", packs: pick("web", "otomasyon"), check: "kaynaklar ve müşteri onayı" },
+  { who: "Tek başına çalışan", packs: [], note: "Bu hafta en çok zamanınızı alan işi düşünün ve onu öğreten paketle başlayın.", check: "yayından önce kendi son okumanız" },
+];
+
+const audiences = [
+  {
+    id: "kurumsal", title: "Ekibim için", lead: "Bir ekibin çalışma biçimi değişecekse.",
+    items: ["5 kişi ve üzeri ekipler", "Departmanların kendi işlerine göre içerik", "Uygulamalı oturumlar ve mentorluk", "Şirkete özel veri ve kontrol kuralları", "Süre ve biçim birlikte belirlenir"],
+    cta: "Kurumsal eğitim için yazın", href: CONTACT,
+  },
+  {
+    id: "bireysel", title: "Kendim için", lead: "Tek kişi kendi işini hızlandıracaksa.",
+    items: ["Serbest çalışanlar ve kendi işini yürütenler", "İstediğiniz paket: 4 ile 8 saat arası", "Canlı oturumlar ve kayıtlara erişim", "Kendi işinizden örnekler ve istek kütüphanesi", "Belirli bir dönem yok; başlangıcı birlikte seçeriz"],
+    cta: "Bireysel eğitim için yazın", href: waLink("Merhaba, bireysel yapay zeka eğitimi hakkında bilgi almak istiyorum."),
+  },
 ];
 
 const faqs = [
   { question: "Yapay zeka eğitimi için teknik bilgi ya da kod bilmek gerekir mi?", answer: "Hayır. Eğitim sıfırdan başlar ve kod bilgisi istemez. Bilgisayar kullanabilmek ve oturumlar arasında uygulama yapmaya zaman ayırmak yeterlidir." },
   { question: "Kurumsal yapay zeka eğitimi ne kadar sürer?", answer: "Hızlı Ofis yaklaşık 4, İçerik Stüdyosu 6, Dijital Asistan 6, Web Atölyesi 8 saattir; dördü birlikte yaklaşık 24 saat sürer. Kurumsal programda süre, kişi sayısına ve seçilen işlere göre değişir ve tanışma görüşmesinden sonra belirlenir." },
-  { question: "Paketleri sırayla almak gerekir mi?", answer: "Hayır. Her paket kendi başına alınabilir ve hiçbiri diğerinin ön koşulu değildir. Örneğin yalnızca sosyal medya için içerik üretmek isteyen biri Hızlı Ofis paketini almadan İçerik Stüdyosu ile başlayabilir." },
   { question: "Eğitim online mı, yüz yüze mi yapılır?", answer: "İkisi de mümkündür. Bireysel programda oturumlar canlı yapılır ve kayda alınır. Kurumsal programda biçim, şirketinizin düzenine göre planlanır." },
   { question: "Eğitime şirketten kimler katılmalı?", answer: "Seçilen işi her gün yapan çalışanlar ve bu işin çıktısını onaylayan yönetici birlikte katılmalıdır. Yalnızca yöneticilerin katıldığı bir eğitim, günlük işin nasıl değişeceğini göstermez." },
   { question: "Ücretli yapay zeka aracı üyeliği gerekir mi?", answer: "Bazı modüllerde evet. Metin, sunum ve içerik planı gibi işlerin çoğu ücretsiz üyelikle denenebilir. Web sitesi, video ve otomasyon modüllerindeki bazı araçlar ücretli üyelik ister; üyelikler eğitime dahil değildir. Şirket verisiyle çalışılacaksa kurumsal hesap gerekebilir. Hangi üyeliğe gerçekten ihtiyaç olduğunu eğitimin başında netleştiririz." },
-  { question: "Sektörümüz tabloda yok, yine de katılabilir miyiz?", answer: "Evet. Programın temel yapısı sektörden bağımsızdır; örnekler sizin işlerinizden seçilir. Uygun olup olmadığını tanışma görüşmesinde birlikte değerlendiririz." },
+  { question: "Sektörümüz listede yok, yine de katılabilir miyiz?", answer: "Evet. Programın temel yapısı sektörden bağımsızdır; örnekler sizin işlerinizden seçilir. Uygun olup olmadığını tanışma görüşmesinde birlikte değerlendiririz." },
   { question: "Eğitim bitince elimizde ne kalır?", answer: "Modüllerde yaptığınız işlerin kendisi, işlerinize göre hazırlanmış istek kütüphanesi, denenmiş iş akışı taslakları ve ekibin uyacağı yazılı veri ve kontrol kuralları kalır." },
 ];
 
@@ -185,14 +201,6 @@ function Rows({ items }: { items: { title: string; desc: ReactNode }[] }) {
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-5 border-b border-line text-base leading-relaxed text-ink-body">
-      {items.map((x) => <li key={x} className="border-t border-line py-3.5">{x}</li>)}
-    </ul>
-  );
-}
-
 export default function AiEgitimiPage({ params }: { params: { locale: string } }) {
   setRequestLocale(params.locale);
 
@@ -205,15 +213,15 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="text-ink">Yapay Zeka Eğitimi</span>
           </nav>
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
-            <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-ink md:text-5xl xl:text-6xl">
-              Şirketinize özel kurumsal yapay zeka eğitimi
-            </h1>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
-              <p className="text-lg leading-relaxed text-ink-body">
+              <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-ink md:text-5xl xl:text-6xl">
+                Şirketinize özel kurumsal yapay zeka eğitimi
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-body">
                 Her modülde bir işi yapay zekayla baştan sona yaparsınız. Şirketlere ve bireylere, online ya da yüz yüze.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={CONTACT} className="btn-primary whitespace-nowrap">
                   Görüşme planlayın
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -222,48 +230,89 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
                   WhatsApp&apos;tan yazın
                 </a>
               </div>
+              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-2.5 border-t border-line pt-5 text-[15px] font-medium text-ink">
+                {["4 bağımsız paket", "Kod bilgisi gerekmez", "Kendi işiniz üzerinde"].map((x) => (
+                  <li key={x} className="flex items-center gap-2"><Check aria-hidden="true" className="h-4 w-4 text-accent-ink" />{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-panel">
+              <Image src="/tonguc-karacay-egitim.webp" alt="Tonguç Karaçay mikrofon başında anlatırken" fill priority sizes="(max-width: 1024px) 92vw, 520px" className="object-cover object-[50%_30%]" />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="paketler" className="scroll-mt-20 bg-surface-paper py-14 text-primary-950 md:py-20">
+      <section className="pb-16 md:pb-20">
+        <div className="container-custom">
+          <h2 className="section-title">Eğitim kimin için?</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {audiences.map((a) => {
+              const team = a.id === "kurumsal";
+              return (
+                <div key={a.id} id={a.id} className={`flex scroll-mt-28 flex-col items-start rounded-lg p-7 text-primary-950 md:p-10 ${team ? "bg-[#ffdfc2]" : "bg-surface-paper"}`}>
+                  <h3 className="text-3xl font-semibold tracking-tight">{a.title}</h3>
+                  <p className="mt-2 text-[17px] leading-relaxed text-primary-800">{a.lead}</p>
+                  <ul className="mb-8 mt-6 space-y-3 text-base leading-snug">
+                    {a.items.map((x) => (
+                      <li key={x} className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />{x}</li>
+                    ))}
+                  </ul>
+                  <a href={a.href} {...(team ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="mt-auto inline-flex min-h-[48px] items-center rounded bg-primary-950 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-800">{a.cta}</a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+            <section id="paketler" className="scroll-mt-20 bg-surface-paper py-14 text-primary-950 md:py-20">
         <div className="container-custom">
           <h2 className="section-title !text-primary-950">Yapay zeka eğitim paketleri</h2>
           <p className="max-w-2xl text-[17px] leading-relaxed text-primary-700">
             İhtiyacınız olanı seçin; sıra ya da ön koşul yok, kod bilgisi gerekmez. Dördü birlikte yaklaşık {totalHours} saat.
           </p>
-          <TrainingCards whatsapp={(title) => waLink(`Merhaba, ${title} eğitim paketi hakkında bilgi almak istiyorum.`)} />
+          <TrainingCards modules={modules} whatsapp={(title) => waLink(`Merhaba, ${title} eğitim paketi hakkında bilgi almak istiyorum.`)} />
           <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-primary-700">
-            <strong className="font-semibold text-primary-950">Araç üyelikleri:</strong> İçerik Stüdyosu, Dijital Asistan ve Web Atölyesi paketlerindeki bazı araçlar ücretli üyelik ister ve üyelikler eğitime dahil değildir. Hangilerine ihtiyacınız olacağını başlamadan önce yazılı olarak iletirim.
+            Her paket kısa bir girişle başlar: iyi istek (prompt) yazma, uydurma bilgiyi yakalama ve veri kuralları. Birden fazla paket alırsanız bu girişi tekrar etmeyiz. Bazı araçlar ücretli üyelik ister ve üyelikler eğitime dahil değildir; hangilerine ihtiyacınız olacağını başlamadan önce yazılı olarak iletirim.
           </p>
         </div>
       </section>
 
-      <section id="surec" className="scroll-mt-20 py-16 md:py-24">
+      <section id="secim" className="scroll-mt-20 py-16 md:py-24">
+        <div className="container-custom">
+          <h2 className="section-title">Size hangi paket uygun?</h2>
+          <p className="max-w-2xl text-lg leading-relaxed text-ink-body">İşinizi seçin, nereden başlayacağınızı görün.</p>
+          <PackageFinder rows={guide} />
+        </div>
+      </section>
+
+      <section id="surec" className="scroll-mt-20 bg-band py-16 md:py-24">
         <div className="container-custom">
           <h2 className="section-title">Eğitim nasıl ilerler?</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="relative">
+              <li key={s.title} className="relative flex items-center gap-5 sm:block">
                 {i < steps.length - 1 && <span aria-hidden="true" className="absolute left-40 right-0 top-20 hidden border-t-2 border-dashed border-primary-300 lg:block" />}
-                <div aria-hidden="true" className="relative h-40 w-40 overflow-hidden rounded-full bg-accent-500">
+                <div aria-hidden="true" className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent-500 sm:h-40 sm:w-40">
                   {s.photo
                     ? <BlogImage src={`https://images.unsplash.com/photo-${s.photo}?w=800&auto=format&fit=crop&q=80`} alt="" sizes="160px" className="h-full w-full object-cover" />
                     : <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="260px" className="origin-[55%_8%] scale-[1.35] object-cover object-top" />}
                 </div>
-                <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
-                <p className={`mt-1.5 ${body}`}>{s.desc}</p>
+                <div>
+                  <h3 className="text-lg font-semibold text-ink sm:mt-5">{s.title}</h3>
+                  <p className={`mt-1.5 ${body}`}>{s.desc}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="bg-band py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className="container-custom grid items-center gap-10 md:grid-cols-[0.6fr_1.4fr] lg:gap-16">
-          <div className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded bg-panel">
-            <Image src="/tonguc-karacay-egitim.webp" alt="Tonguç Karaçay mikrofon başında anlatırken" fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover" />
+          <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-panel">
+            <Image src="/tonguc-karacay.jpg" alt="Tonguç Karaçay tabletinde çizim yaparken" fill sizes="(max-width: 768px) 92vw, 380px" className="object-cover" />
           </div>
           <div>
             <h2 className="section-title">Eğitimi kim veriyor?</h2>
@@ -279,11 +328,14 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
         </div>
       </section>
 
-      <section id="ayrintilar" className="scroll-mt-20 py-16 md:py-24">
+      <section id="ayrintilar" className="scroll-mt-20 bg-band py-16 md:py-24">
         <div className="container-custom grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <h2 className="section-title">Eğitimin ayrıntıları</h2>
-            <p className={`max-w-sm ${body}`}>Merak ettiğiniz başlığı açın.</p>
+            <h2 className="section-title">Sık sorulan sorular</h2>
+            <h3 className="mt-8 text-lg font-semibold text-ink">Önce okumak isterseniz</h3>
+            <ul className="mt-3 space-y-3 text-base">
+              {reading.map((l) => <li key={l.href}><Link href={l.href} className={inlineLink}>{l.label}</Link></li>)}
+            </ul>
           </div>
           <div className="min-w-0 border-b border-line">
             <Fold title="Kurumsal yapay zeka eğitimi nedir, neleri kapsar?" open>
@@ -297,6 +349,11 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           </div>
 
             </Fold>
+            {faqs.map((f) => (
+              <Fold key={f.question} title={f.question}>
+                <p className={body}>{f.answer}</p>
+              </Fold>
+            ))}
             <Fold title="Hangi departman ne çalışır?">
           {/* Mobilde departman üstte, iki sütun yan yana; display değiştiği için tablo rolleri açıkça yazılı. */}
           <table role="table" className="mt-6 block w-full text-left text-[15px] md:table">
@@ -317,39 +374,6 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
               ))}
             </tbody>
           </table>
-            </Fold>
-            <Fold title="Paketlerde hangi modüller var?">
-          <div className="space-y-9">
-            {packages.map((p) => (
-              <div key={p.id}>
-                <h4 className="text-lg font-semibold text-ink">{p.title}, yaklaşık {p.hours} saat</h4>
-                <ul className="mt-3 space-y-4">
-                  {p.modules.map((m) => (
-                    <li key={m.title} className={body}>
-                      <strong className="font-semibold text-ink">{m.title}.</strong> {m.desc} Modül sonunda: {m.result}.
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <p className={body}>
-              Her paket kısa bir girişle başlar: iyi istek (prompt) yazma, uydurma bilgiyi yakalama ve veri kuralları. Birden fazla paket alırsanız bu girişi tekrar etmeyiz.
-            </p>
-          </div>
-            </Fold>
-            <Fold title="Hangi paket size uygun?">
-          <p className={`${body}`}>
-            Bu hafta en çok zamanınızı alan işi düşünün ve onu öğreten paketle başlayın. Aşağıdaki tablo başlangıç önerisidir.
-          </p>
-          <div className="mt-6 border-b border-line">
-            {guide.map(([who, pack, check]) => (
-              <div key={who} className="grid gap-1.5 border-t border-line py-5 md:grid-cols-[1fr_1fr_1.4fr] md:gap-8">
-                <h4 className="text-base font-semibold text-ink">{who}</h4>
-                <p className="text-base text-ink">{pack}</p>
-                <p className="text-base leading-relaxed text-ink-body">Dikkat: {check}.</p>
-              </div>
-            ))}
-          </div>
             </Fold>
             <Fold title="Çalışanlar şirket verisini yapay zekaya girebilir mi?">
           <div className={`space-y-4 ${body}`}>
@@ -395,39 +419,6 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
             Ölçüm tablosunu ve formülünü <Link href="/kobi-yapay-zeka-egitim-programi" className={inlineLink}>KOBİ&apos;ler için yapay zeka eğitimi rehberinde</Link> bulabilirsiniz.
           </p>
             </Fold>
-            <Fold title="Kurumsal eğitim mi, bireysel eğitim mi?">
-          <p className={`${body}`}>
-            Bir ekibin çalışma biçimi değişecekse kurumsal, tek kişi kendi işini hızlandıracaksa bireysel program uygundur.
-          </p>
-          <div className="mt-6 grid gap-10 md:grid-cols-2 md:gap-12">
-            <div id="kurumsal" className="scroll-mt-28">
-              <h4 className="text-lg font-semibold text-ink">Kurumsal program</h4>
-              <Bullets
-                items={[
-                  "5 kişi ve üzeri ekipler",
-                  "Departmanların kendi işlerine göre içerik",
-                  "Uygulamalı oturumlar ve mentorluk",
-                  "Şirkete özel veri ve kontrol kuralları",
-                  "Süre ve biçim birlikte belirlenir",
-                ]}
-              />
-              <Link href={CONTACT} className="btn-secondary mt-7">Kurumsal program için yazın</Link>
-            </div>
-            <div id="bireysel" className="scroll-mt-28">
-              <h4 className="text-lg font-semibold text-ink">Bireysel program</h4>
-              <Bullets
-                items={[
-                  "Serbest çalışanlar ve kendi işini yürütenler",
-                  "İstediğiniz paket: 4 ile 8 saat arası; dördü yaklaşık 24 saat",
-                  "Canlı oturumlar ve kayıtlara erişim",
-                  "Kendi işinizden örnekler ve istek kütüphanesi",
-                  "Belirli bir dönem yok; başlangıcı birlikte seçeriz",
-                ]}
-              />
-              <a href={waLink("Merhaba, bireysel yapay zeka eğitimi hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-7">Bireysel program için yazın</a>
-            </div>
-          </div>
-            </Fold>
             <Fold title="Eğitim mi, danışmanlık mı?">
           <div className={`mt-4 space-y-4 ${body}`}>
             <p>
@@ -442,41 +433,27 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
         </div>
       </section>
 
-      <section className="bg-band py-16 md:py-24">
-        <div className="container-custom grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-          <div>
-            <h2 className="section-title">Sık sorulan sorular</h2>
-            <h3 className="mt-8 text-lg font-semibold text-ink">Önce okumak isterseniz</h3>
-            <ul className="mt-3 space-y-3 text-base">
-              {reading.map((l) => <li key={l.href}><Link href={l.href} className={inlineLink}>{l.label}</Link></li>)}
-            </ul>
+      <section className="overflow-hidden bg-accent-500 pt-16 text-primary-950 md:pt-24">
+        <div className="container-custom grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="lg:pb-24">
+            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.035em] md:text-6xl">Ekibinizin işlerinden başlayalım</h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-900">
+              Kaç kişi olduğunuzu, hangi departmanların katılacağını ve en çok zaman alan işinizi yazın. Eğitimin size uygun olup olmadığını birlikte değerlendirelim.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={CONTACT} className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded bg-primary-950 px-7 font-semibold text-primary-100 transition-colors hover:bg-primary-800">
+                Ekibiniz için görüşelim
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href={waLink("Merhaba, ekibimiz için yapay zeka eğitimi hakkında görüşmek istiyorum.")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center justify-center rounded border-[1.5px] border-primary-950 px-6 font-semibold transition-colors hover:bg-primary-950/10">
+                WhatsApp&apos;tan yazın
+              </a>
+            </div>
+            <p className="mt-10 text-sm text-primary-900"><time dateTime="2026-12-26">Son güncelleme: 26 Aralık 2026</time></p>
           </div>
-          <div className="border-b border-line">
-            {faqs.map((f) => (
-              <Fold key={f.question} title={f.question}>
-                <p className={body}>{f.answer}</p>
-              </Fold>
-            ))}
+          <div className="relative mx-auto aspect-[10/9] w-full max-w-[420px] self-end lg:max-w-none">
+            <Image src="/tonguc-karacay-portre-2.webp" alt="" fill sizes="(max-width: 1024px) 90vw, 520px" className="object-cover object-top" />
           </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24">
-        <div className="container-custom">
-          <h2 className="section-title">Ekibinizin işlerinden başlayalım</h2>
-          <p className={`max-w-2xl ${body}`}>
-            Kaç kişi olduğunuzu, hangi departmanların katılacağını ve en çok zaman alan işinizi yazın. Eğitimin size uygun olup olmadığını birlikte değerlendirelim.
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Link href={CONTACT} className="btn-primary text-lg">
-              Ekibiniz için görüşelim
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-            <a href={waLink("Merhaba, ekibimiz için yapay zeka eğitimi hakkında görüşmek istiyorum.")} target="_blank" rel="noopener noreferrer" className="btn-secondary text-lg">
-              WhatsApp&apos;tan yazın
-            </a>
-          </div>
-          <p className="mt-10 text-sm text-ink-muted"><time dateTime="2026-12-26">Son güncelleme: 26 Aralık 2026</time></p>
         </div>
       </section>
 
