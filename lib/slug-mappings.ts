@@ -27,6 +27,7 @@ export const slugMappingTrToEn: Record<string, string> = {
   "ai-agent-musteri-hizmetleri-otomasyonu": "ai-agent-customer-service-automation",
   "chatgpt-ile-e-ticaret-urun-aciklamasi-yazma": "chatgpt-ecommerce-product-descriptions-guide",
   "ai-agent-vps-kendi-sunucu-karsilastirmasi": "ai-agent-vps-vs-own-server-comparison",
+  "vps-ai-agent-n8n-kurulumu": "how-to-run-ai-agent-on-vps",
   "ucretsiz-turkce-yapay-zeka-araclari-e-ticaret": "free-turkish-ai-tools-ecommerce",
   "e-ticaret-yerel-seo-rehberi": "local-seo-for-ecommerce-guide",
   "claude-gpt-4-token-maliyet-karsilastirmasi": "claude-gpt-4-token-cost-comparison",

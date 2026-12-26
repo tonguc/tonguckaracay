@@ -51,6 +51,25 @@ Do not size from request count alone. Measure CPU, memory, disk I/O, network tra
 
 These are operating models, not quality grades. Verify the provider contract, support boundary, backup design and actual workload before selecting one.
 
+If a VPS fits, follow the [step-by-step guide to running an AI agent on a VPS](/en/how-to-run-ai-agent-on-vps).
+
+## VPS vs cloud for AI agents
+
+Choose a VPS when the agent runs all the time, its load is steady and someone can maintain a Linux server. Choose a managed cloud service when the load comes in bursts, several people deploy to it, or nobody wants to patch a server. A VPS is also rented cloud infrastructure; the real difference is who runs the operating system.
+
+| Question | VPS | Managed cloud (containers or functions) |
+|---|---|---|
+| Who updates the system? | You | Mostly the provider |
+| How do you pay? | Usually a fixed plan | Usually by use, so a runaway loop can raise the bill |
+| Can it run around the clock? | Yes, as a normal background service | Depends on the service and its time limits |
+| Where does the agent keep its memory? | On the server's disk, which you back up | In a separate database or storage service |
+| What happens when load jumps? | You resize or add a server | Many services add instances automatically |
+| How hard is it to move? | Move files, database and settings | Harder if you use provider-specific services |
+
+Check time limits before you choose a serverless service for a long-running agent. Google Cloud Run, for example, [closes a request after 5 minutes by default and 60 minutes at most](https://docs.cloud.google.com/run/docs/configuring/request-timeout). Longer work needs a background job, a queue or an always-on process.
+
+Neither option makes the data private by itself. On both, the prompts still reach the model provider unless the model runs on hardware you control.
+
 ## Define the security boundary
 
 The [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends least-privilege tools, explicit authorization for sensitive operations, isolated memory, input validation and cost or retry limits. Those controls apply to every hosting model.
@@ -108,4 +127,4 @@ Publish a hosting result only with the tested configuration, workload, dates, ev
 
 If you would like help applying this to your own business, [get in touch](/en/contact).
 
-*Content reviewed September 21, 2026. Title and introduction updated December 26, 2026.*
+*Content reviewed September 21, 2026. Title, introduction and the VPS vs cloud section updated December 26, 2026.*
