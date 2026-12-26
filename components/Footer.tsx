@@ -52,7 +52,7 @@ export default function Footer() {
   return (
     <footer className="on-dark bg-page text-ink">
       <div className="container-custom py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_0.7fr_1.3fr] gap-12 lg:gap-8">
           <div className="lg:col-span-1">
             <Link href={navLinks.home} className="font-display text-2xl font-bold text-ink inline-block mb-4">
               Tonguç Karaçay<span className="text-accent-ink">.</span>
