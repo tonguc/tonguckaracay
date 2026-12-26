@@ -28,16 +28,16 @@ const config: Config = {
         },
         // Accent - Warm orange (custom ramp, not stock Tailwind amber)
         accent: {
-          50: '#fef6ee',
-          100: '#fce9d3',
-          200: '#f8cea3',
-          300: '#f2ad6e',
-          400: '#ec8f3f',
-          500: '#db7420',
-          600: '#b85c16',
-          700: '#944813',
-          800: '#783a14',
-          900: '#632f13',
+          50: '#fff5eb',
+          100: '#ffe8d1',
+          200: '#ffcfa1',
+          300: '#ffb266',
+          400: '#ff9433',
+          500: '#ff7a00',
+          600: '#d96200',
+          700: '#b34500',
+          800: '#8a3800',
+          900: '#6b2d05',
           ink: v('accent-ink'), // turuncu yazı: zemine göre okunur ton
         },
         // Role göre renkler: değerleri app/globals.css (:root açık, .on-dark siyah alanlar)
@@ -82,8 +82,8 @@ const config: Config = {
           '50%': { transform: 'translateY(-10px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 20px rgba(236, 143, 63, 0.1)' },
-          '100%': { boxShadow: '0 0 40px rgba(236, 143, 63, 0.2)' },
+          '0%': { boxShadow: '0 0 20px rgba(255, 148, 51, 0.1)' },
+          '100%': { boxShadow: '0 0 40px rgba(255, 148, 51, 0.2)' },
         },
       },
     },

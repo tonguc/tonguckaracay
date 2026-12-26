@@ -6,10 +6,10 @@ const css = `
 .nf h1{margin:1.5rem 0 0;font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.08;font-weight:600;letter-spacing:-.03em}
 .nf-body{margin:1.25rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.6;color:#45433f}
 .nf-links{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
-.nf-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:4px;background:#db7420;color:#0c0c0c;font-weight:600;text-decoration:none;transition:background-color .2s}
-.nf-primary:hover{background:#ec8f3f}
+.nf-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:4px;background:#ff7a00;color:#0c0c0c;font-weight:600;text-decoration:none;transition:background-color .2s}
+.nf-primary:hover{background:#ff9433}
 .nf-secondary{display:inline-flex;align-items:center;min-height:44px;color:#0c0c0c;font-weight:500;text-decoration:underline;text-decoration-color:#a8a59d;text-underline-offset:6px;transition:text-decoration-color .2s}
-.nf-secondary:hover{text-decoration-color:#ec8f3f}
+.nf-secondary:hover{text-decoration-color:#ff9433}
 .nf a:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
 `;
 
