@@ -1,13 +1,16 @@
 import { Metadata } from "next";
-import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
-import { setRequestLocale } from 'next-intl/server';
-import { ArrowRight, CheckCircle2, Share2, Users, Calendar, TrendingUp, MessageCircle, BarChart3, Instagram, Youtube, Linkedin, Twitter, Video, Image, PenTool, Target, Clock, AlertTriangle, Heart, Eye, Building2, ShoppingCart, Briefcase, Utensils, HeartPulse } from "lucide-react";
+import { setRequestLocale } from "next-intl/server";
+import { ogImage } from "@/lib/og-image";
+import ServicePage, { inlineLink, type ServicePageContent } from "@/components/services/ServicePage";
+
+const title = "Social Media Management Services and Consulting";
+const description =
+  "Social media management services and consulting: strategy, content, publishing and reports tied to inquiries. Compare options and get a free pre-audit.";
 
 export const metadata: Metadata = {
-  title: "Social Media Management Services | Tonguç Karaçay",
-  description: "Social media management services: strategy, AI-assisted content, posting calendar and community management on Instagram, TikTok and LinkedIn.",
-  keywords: ["social media management", "Instagram management", "TikTok management", "LinkedIn management", "content strategy", "community management", "social media marketing"],
+  title,
+  description,
   alternates: {
     canonical: "https://tonguckaracay.com/en/services/social-media-management",
     languages: {
@@ -18,612 +21,192 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.en],
-    title: "Social Media Management Services | Tonguç Karaçay",
-    description: "Social media management services: strategy, AI-assisted content, posting calendar and community management on Instagram, TikTok and LinkedIn.",
+    title,
+    description,
     type: "website",
     url: "https://tonguckaracay.com/en/services/social-media-management",
   },
 };
 
-// ============================================
-// ENGLISH CONTENT - INDEPENDENT RESEARCH
-// ============================================
-// Competitor Analysis (Google.com):
-// - WebFX: 45-person team, all platforms, engagement/retention focus
-// - Thrive Agency: Two decades experience, platform-specific strategies
-// - LYFE Marketing: SMB focus, 3-month contracts, 100-300 followers/month
-// - NoGood: Growth marketing approach, data-driven content
-// - Cave Social: Boutique approach, anti-big-agency positioning
-// - Goat: Influencer marketing specialist, award-winning
-//
-// Key Differentiators Found:
-// - Most agencies are large teams (20-100+ people)
-// - Individual consultant model very rare
-// - SEO + social media integration uncommon
-// - AI-powered content creation emerging
-// - Transparent pricing rare
-//
-// Long-tail Keywords (Commercial/Service Intent):
-// 1. social media management services [Commercial]
-// 2. Instagram account management [Commercial]
-// 3. TikTok content management [Service]
-// 4. LinkedIn company page management [Commercial]
-// 5. social media content strategy [Service]
-// 6. organic follower growth [Commercial]
-// 7. social media consulting [Service]
-// 8. community management services [Commercial]
-// 9. social media reporting [Service]
-// 10. brand social media management [Commercial]
-// 11. corporate social media [Service]
-// 12. social media marketing services [Commercial]
-// ============================================
-
-const platforms = [
-  { 
-    icon: Instagram, 
-    name: "Instagram", 
-    description: "Feed, Stories, and Reels content creation. Hashtag strategy, engagement boosting, and organic growth."
+const content: ServicePageContent = {
+  locale: "en",
+  url: "https://tonguckaracay.com/en/services/social-media-management",
+  home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },
+  breadcrumb: "Social Media Management",
+  h1: "Social Media Management and Consulting Services",
+  lead: "A clear plan, content you have approved, and a monthly answer to the question that matters: did it bring business? I can run your channels or coach the person who already does.",
+  cta: "Request a free pre-audit",
+  processCta: "See the process",
+  proof: "26+ years in digital · Nothing posted without approval · Remote, based in Istanbul",
+  answer: {
+    title: "What do social media management services include?",
+    body: (
+      <>
+        <p>
+          Social media management services cover strategy, content creation, scheduling, replying to comments and messages, and reporting for a company&apos;s social accounts. The provider runs these tasks every month while you supply product knowledge, material and approval.
+        </p>
+        <p>
+          Paid social is usually scoped separately, since it needs its own budget, tracking and tests.
+        </p>
+      </>
+    ),
   },
-  { 
-    icon: Video, 
-    name: "TikTok", 
-    description: "Trend-driven short-form video content. High viral potential, reaching younger demographics effectively."
+  compare: {
+    title: "Social media manager or social media consultant?",
+    intro: "Hire management when nobody has time to produce. Hire a consultant when someone produces but the work lacks direction.",
+    head: ["", "Management", "Consulting"],
+    rows: [
+      ["Who creates the content", "I do, you approve", "Your team does"],
+      ["What you get", "Finished posts, replies, reports", "Strategy, reviews, coaching"],
+      ["Your time", "Input and sign-off", "Production and posting"],
+      ["Engagement", "Monthly", "One-off or periodic"],
+      ["Fits", "Owner-led businesses without a marketer", "Teams with a content person"],
+    ],
   },
-  { 
-    icon: Linkedin, 
-    name: "LinkedIn", 
-    description: "B2B-focused professional content. Thought leadership, company page, and personal brand management."
+  scope: {
+    title: "What I can take on",
+    intro: "Channels, formats and monthly volume go into the written scope, so nobody has to guess what a package means.",
+    items: [
+      { title: "Channel audit", desc: "Which recent posts led to messages, clicks or saves, which channels only consume time, and what customers ask that you never answer publicly." },
+      { title: "Strategy and voice", desc: "A primary goal, three or four recurring themes, a job for each channel, and examples of how the brand should and shouldn't sound." },
+      { title: "Content production", desc: "Copy, graphics, carousels and short-video editing. Photo or video shoots are planned and quoted separately." },
+      { title: "Calendar and publishing", desc: "You see the month ahead, comment once, and approve. The schedule stays flexible when something newsworthy happens." },
+      { title: "Community replies", desc: "Agreed response hours, prepared answers for routine questions, and a clear route to you for complaints and sales conversations." },
+      {
+        title: "Paid support",
+        desc: (
+          <>
+            Posts that prove themselves can become ads through my <Link href="/en/services/online-advertising" className={inlineLink}>ad management service</Link>, with a separate budget.
+          </>
+        ),
+      },
+    ],
   },
-  { 
-    icon: Users, 
-    name: "Facebook", 
-    description: "Page management and community building. Broad demographic reach and advertising integration."
+  process: {
+    title: "How the work runs",
+    intro: "The first month builds the system. After that it becomes a routine you can keep up with.",
+    steps: [
+      { title: "Free pre-audit", desc: "Send your profiles and your goal. I reply in writing with the first gaps I notice." },
+      { title: "Goal and channels", desc: "We choose one main outcome and the fewest channels that can deliver it." },
+      { title: "Plan", desc: "Themes, voice, formats and the first calendar, plus a short list of material I need from you." },
+      { title: "Create and approve", desc: "You review posts in one batch. Anything you don't approve isn't published." },
+      { title: "Publish, reply, review", desc: "At month end I report what to repeat, what to change and what to drop." },
+    ],
   },
-  { 
-    icon: Twitter, 
-    name: "X (Twitter)", 
-    description: "Real-time engagement, brand voice development, and customer communication."
+  measure: {
+    title: "What should you measure?",
+    intro: (
+      <>
+        Follower count is easy to report and hard to bank. Reach is also not one contest: Instagram says it <a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained" className={inlineLink}>doesn&apos;t have a single algorithm</a>, and Feed, Explore and Reels rank content separately. I compare like with like.
+      </>
+    ),
+    items: [
+      { title: "Inquiries", desc: "Messages, calls, bookings and form fills that started on social." },
+      { title: "Site visits that do something", desc: "People who arrive from social and then view a product, sign up or buy." },
+      { title: "Saves and shares", desc: "Signs that a post was useful enough to keep or pass on." },
+      { title: "Response time", desc: "How long a customer waits for an answer." },
+    ],
+    note: "I don't buy followers or engagement, and I won't promise a follower number or a viral post.",
   },
-  { 
-    icon: Youtube, 
-    name: "YouTube", 
-    description: "Video content strategy, SEO optimization, channel growth, and Shorts content."
-  }
-];
-
-const services = [
-  { 
-    icon: PenTool, 
-    title: "Content Strategy & Creation", 
-    description: "Content calendars aligned with your brand identity, visual design, copywriting, and video content planning." 
+  extra: [
+    {
+      title: "Which channel should a small business start with?",
+      intro: "Treat this as a starting guess, then check it against where your customers actually come from.",
+      items: [
+        { title: "LinkedIn", desc: "B2B services, software and consulting. A founder's own profile often matters as much as the company page." },
+        { title: "Instagram", desc: "Food, fashion, interiors, travel, fitness and other things people judge by looking." },
+        { title: "TikTok and Shorts", desc: "Businesses that can demonstrate something in seconds and film regularly." },
+        { title: "YouTube", desc: "How-to and product questions people keep searching for long after you publish." },
+        { title: "Facebook and X", desc: "Worth it when your community or industry is active there. Skip them if the only reason is completeness." },
+      ],
+    },
+    {
+      title: "How to compare social media management proposals",
+      intro: "Two offers with the same number of posts can describe very different work. Ask each provider:",
+      items: [
+        { title: "What exactly is one post?", desc: "A resized graphic and an edited video are not the same unit." },
+        { title: "Who replies, and when?", desc: "“Community management” should come with days and hours." },
+        { title: "Who owns the accounts and files?", desc: "You should. Grant access by role where the platform allows it, not by sharing passwords." },
+        { title: "What will the report help us decide?", desc: "If it lists likes and nothing else, it won't help much." },
+      ],
+    },
+  ],
+  fit: {
+    title: "Is this the right service for you?",
+    yesTitle: "It makes sense when",
+    yes: [
+      "Buyers look you up on social before they contact you",
+      "Posting happens in bursts, then stops for weeks",
+      "You have expertise or products worth showing but no time to package them",
+      "Your content person needs senior feedback",
+    ],
+    noTitle: "Look elsewhere first when",
+    no: [
+      "You need sales this week: paid ads can move faster",
+      "No one can supply information, photos or approval",
+      "Messages already go unanswered: fix that before inviting more",
+    ],
   },
-  { 
-    icon: Calendar, 
-    title: "Scheduling & Management", 
-    description: "Regular posting schedules, optimal timing, multi-platform coordination, and content approval workflows." 
+  cost: {
+    title: "How much does social media management cost?",
+    intro: "I quote after the pre-audit instead of selling fixed tiers. When you compare prices, compare these too:",
+    factors: [
+      "Number of channels, and whether each gets its own content",
+      "Posts per month and how many are video",
+      "Whether filming and photography are included",
+      "Hours covered for comments and messages",
+      "Whether ad management and ad spend are listed separately",
+    ],
+    note: "On a tight budget, reduce the scope and keep the quality: one channel done well teaches you more than four that repeat the same graphic.",
   },
-  { 
-    icon: MessageCircle, 
-    title: "Community Management", 
-    description: "Comment and message monitoring, customer engagement, crisis management, and brand advocacy building." 
+  about: {
+    title: "Who you work with",
+    body: (
+      <>
+        <p>
+          I&apos;m Tonguç Karaçay, a digital consultant based in Istanbul with 26+ years of experience. I have worked in digital publishing, on products for major Turkish newspapers and TV channels, where content had to earn attention every day.
+        </p>
+        <p>
+          I plan social alongside your website, search and sales process. AI helps me draft options; facts and final copy are checked by a person.
+        </p>
+        <p>
+          Read <Link href="/en/about" className={inlineLink}>more about my background</Link>.
+        </p>
+      </>
+    ),
   },
-  { 
-    icon: TrendingUp, 
-    title: "Organic Growth Strategy", 
-    description: "Hashtag optimization, engagement techniques, collaboration opportunities, and algorithm alignment." 
+  faqTitle: "Frequently asked questions",
+  faqs: [
+    { question: "Can you manage just one platform?", answer: "Yes, and it is often the better way to start. A second channel can be added once the first one runs smoothly." },
+    { question: "How long until social media brings results?", answer: "It depends on your starting point, market and how often you publish. Expect the first month to go into setup, and allow several months of comparison before judging which topics bring inquiries. No one can guarantee a date." },
+    { question: "Do you create content in English?", answer: "Yes. I work in English and Turkish. For other languages you need a native writer or reviewer." },
+    { question: "Can you train our in-house team instead?", answer: "Yes. Consulting can cover strategy, a content calendar template and regular reviews of what your team produces." },
+  ],
+  reading: {
+    title: "Prefer to learn first?",
+    links: [
+      { href: "/en/social-media-management-and-online-marketing", label: "Social media and online marketing guide" },
+      { href: "/en/automate-instagram-content-calendar-claude-mcp", label: "Automating an Instagram content calendar" },
+      { href: "/en/ai-trend-analysis-instagram-reels-content-planning", label: "AI trend analysis for Reels" },
+    ],
   },
-  { 
-    icon: BarChart3, 
-    title: "Analytics & Reporting", 
-    description: "Monthly performance reports, competitor analysis, insights, and strategic recommendations." 
+  final: {
+    title: "Send me your profiles",
+    body: "Add the result you want from social media. You get my first written observations within a few business days.",
+    email: "Send an email",
   },
-  { 
-    icon: Target, 
-    title: "Advertising Integration", 
-    description: "Ad strategies aligned with organic content, boost recommendations, and budget optimization." 
-  }
-];
-
-const process = [
-  { 
-    step: "01", 
-    title: "Brand Analysis", 
-    description: "Analyze your current social presence, competitors, and target audience comprehensively." 
+  service: {
+    name: "Social Media Management Services",
+    description: "Social media strategy, content production, publishing, community replies, monthly reporting and consulting for in-house teams.",
+    type: "Social media management",
+    areaServed: "Worldwide",
   },
-  { 
-    step: "02", 
-    title: "Strategy Development", 
-    description: "Select appropriate platforms, establish content pillars, and define your brand voice." 
-  },
-  { 
-    step: "03", 
-    title: "Content Planning", 
-    description: "Create monthly content calendars and develop visual/video briefs." 
-  },
-  { 
-    step: "04", 
-    title: "Production & Approval", 
-    description: "Create content, submit for your approval, and implement necessary revisions." 
-  },
-  { 
-    step: "05", 
-    title: "Publishing & Engagement", 
-    description: "Publish content as scheduled, manage comments and messages actively." 
-  },
-  { 
-    step: "06", 
-    title: "Analysis & Optimization", 
-    description: "Analyze performance data and continuously optimize strategy." 
-  }
-];
-
-const industries = [
-  { icon: ShoppingCart, name: "E-Commerce", desc: "Product showcase, campaigns, UGC" },
-  { icon: Building2, name: "Enterprise", desc: "Employer branding, B2B content" },
-  { icon: Briefcase, name: "Professional Services", desc: "Thought leadership, trust" },
-  { icon: Utensils, name: "Restaurant & Cafe", desc: "Visual-focused, local reach" },
-  { icon: HeartPulse, name: "Health & Wellness", desc: "Educational content, credibility" },
-  { icon: Users, name: "Personal Brands", desc: "Influencers, coaches, consultants" }
-];
-
-const advantages = [
-  {
-    title: "Strategy-First Approach",
-    description: "Not just creating content, but building a holistic social media strategy that serves your business goals. Every post has a purpose."
-  },
-  {
-    title: "SEO & Social Media Integration",
-    description: "I bring my SEO expertise to social media. YouTube SEO, LinkedIn searchability, hashtag strategy to increase organic discoverability."
-  },
-  {
-    title: "AI-Powered Content",
-    description: "Using AI tools to accelerate content creation, conduct trend analysis, and make data-driven content decisions."
-  },
-  {
-    title: "Transparent Reporting",
-    description: "Detailed monthly reports show what's working and what isn't. Business results-focused KPIs, not vanity metrics."
-  }
-];
-
-const faqs = [
-  {
-    question: "What does social media management include?",
-    answer: "Strategy development, content calendar creation, visual/video content production, posting management, comment and message monitoring, community management, and monthly performance reporting. Scope can be customized to your needs."
-  },
-  {
-    question: "How many platforms do you manage?",
-    answer: "I offer single platform or multi-platform packages. Most common combinations are Instagram + LinkedIn or Instagram + TikTok. Each additional platform increases content volume and management workload, so pricing adjusts accordingly."
-  },
-  {
-    question: "How is content created?",
-    answer: "First, I understand your brand identity and target audience. I prepare monthly content calendars for your approval. Visuals are created using Canva/Figma, videos with simple editing tools. Professional photo/video shoots can be coordinated separately if needed."
-  },
-  {
-    question: "How quickly will I see results?",
-    answer: "For organic growth, the first 2-4 weeks are for analysis and strategy. Consistent growth typically begins from month 3. Meaningful organic growth is targeted by month 6. Ad-supported campaigns deliver faster results."
-  },
-  {
-    question: "What are social media management prices?",
-    answer: "Prices vary by number of platforms, content volume, and service scope. Packages start from $300/month for a single platform. I provide detailed pricing after a needs assessment."
-  }
-];
+  reviewed: { label: "Last updated: December 26, 2026", iso: "2026-12-26" },
+};
 
 type Props = { params: { locale: string } };
 
 export default function SocialMediaManagementPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-  
-  return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-        <div className="container-custom relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
-            <Link href="/en" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white">Social Media Management</span>
-          </nav>
-          
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                <span className="text-gradient">Social Media</span> Management
-              </h1>
-              <p className="text-lg md:text-xl text-primary-300 mb-8 leading-relaxed">
-                Grow your brand on social media. Content strategy, consistent posting, community management, and performance analysis to strengthen your social presence. Build a consistent and effective brand voice on Instagram, TikTok, LinkedIn, and other platforms.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Link href="/en/contact" className="btn-primary group text-lg">
-                  Free Strategy Session
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-                <Link href="#process" className="btn-secondary text-lg">
-                  My Process
-                </Link>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="flex flex-wrap gap-6 text-sm text-primary-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Strategy Focused</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Organic Growth</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Transparent Reporting</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Stats Card */}
-            <div className="card p-8">
-              <h2 className="text-xl font-semibold text-white mb-6">The power of social media</h2>
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">Global social media users</span>
-                    <span className="text-accent-500 font-bold">4.9B+</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-500 rounded-full" style={{ width: '85%' }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">Instagram users who shop on platform</span>
-                    <span className="text-accent-500 font-bold">44%</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-500 rounded-full" style={{ width: '65%' }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">Brand discovery via social media</span>
-                    <span className="text-accent-500 font-bold">76%</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-500 rounded-full" style={{ width: '76%' }} />
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs text-primary-500 mt-4">Source: We Are Social, DataReportal 2024</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Problem Section */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="max-w-3xl">
-            <h2 className="section-title mb-6">
-              What Problems Does This <span className="text-gradient">Service Solve?</span>
-            </h2>
-            <p className="text-primary-300 text-lg mb-12">
-              Professional social media management strengthens your digital presence.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Clock className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Time Constraints</h3>
-              <p className="text-primary-400 text-sm mb-3">You don't have time to create regular social media content.</p>
-              <p className="text-accent-400 text-sm">→ Full-service management takes this burden off your shoulders</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Eye className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Low Visibility</h3>
-              <p className="text-primary-400 text-sm mb-3">Your posts reach few people, engagement is low.</p>
-              <p className="text-accent-400 text-sm">→ Algorithm-aligned strategy and hashtag optimization</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <PenTool className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Content Idea Shortage</h3>
-              <p className="text-primary-400 text-sm mb-3">You don't know what to post, content ideas run dry.</p>
-              <p className="text-accent-400 text-sm">→ Content pillars and monthly calendars for fresh ideas</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Heart className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Low Engagement</h3>
-              <p className="text-primary-400 text-sm mb-3">You have followers but can't get engagement.</p>
-              <p className="text-accent-400 text-sm">→ Community management and engagement strategies</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <AlertTriangle className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Inconsistent Brand Image</h3>
-              <p className="text-primary-400 text-sm mb-3">Different tones across platforms, mixed messages.</p>
-              <p className="text-accent-400 text-sm">→ Consistent brand voice and visual identity guidelines</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <BarChart3 className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Measurement Gaps</h3>
-              <p className="text-primary-400 text-sm mb-3">You don't know what's working and what isn't.</p>
-              <p className="text-accent-400 text-sm">→ Detailed monthly reporting and data-driven optimization</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Platforms */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Platforms I <span className="text-gradient">Manage</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              Every platform has different dynamics. I apply platform-specific strategies.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platforms.map((platform, i) => (
-              <div key={i} className="card p-6">
-                <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
-                  <platform.icon className="w-7 h-7 text-accent-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{platform.name}</h3>
-                <p className="text-primary-300">{platform.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Service <span className="text-gradient">Scope</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              Comprehensive social media management services.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, i) => (
-              <div key={i} className="card p-6">
-                <div className="w-12 h-12 rounded-md bg-accent-500/10 flex items-center justify-center mb-4">
-                  <service.icon className="w-6 h-6 text-accent-500" />
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{service.title}</h3>
-                <p className="text-primary-300 text-sm">{service.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section id="process" className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              My <span className="text-gradient">Process</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              The systematic process I follow for social media management.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {process.map((step, i) => (
-              <div key={i} className="card p-6 relative group">
-                <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                <p className="text-primary-300">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="section-title mb-6">
-                Industry <span className="text-gradient">Experience</span>
-              </h2>
-              <p className="text-primary-300 mb-8">
-                Every industry has different social media dynamics. From product visuals and UGC for e-commerce, to thought leadership for B2B, to visual-focused content for restaurants—I apply industry-specific approaches.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {industries.map((industry, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center flex-shrink-0">
-                      <industry.icon className="w-5 h-5 text-accent-500" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-white">{industry.name}</h3>
-                      <p className="text-sm text-primary-400">{industry.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="card p-8 border-accent-500/30">
-              <h3 className="text-xl font-semibold text-white mb-4">Content Types</h3>
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
-                    <Image className="w-4 h-4 text-primary-300" />
-                  </div>
-                  <span className="text-primary-200">Static images & carousels</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
-                    <Video className="w-4 h-4 text-primary-300" />
-                  </div>
-                  <span className="text-primary-200">Reels, TikTok & Shorts videos</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
-                    <Share2 className="w-4 h-4 text-primary-300" />
-                  </div>
-                  <span className="text-primary-200">Stories & interactive content</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-green-500/20 flex items-center justify-center">
-                    <PenTool className="w-4 h-4 text-green-400" />
-                  </div>
-                  <span className="text-primary-200">Long-form content (LinkedIn, Blog)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Me */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Why <span className="text-gradient">Work With Me?</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              Advantages I offer compared to standard social media agencies.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {advantages.map((adv, i) => (
-              <div key={i} className="card p-6">
-                <h3 className="text-xl font-semibold text-white mb-3">{adv.title}</h3>
-                <p className="text-primary-300">{adv.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 card p-8 border-accent-500/30">
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-semibold text-white mb-2">Advertising-Integrated Strategy</h3>
-                <p className="text-primary-300">
-                  Combined with my <Link href="/en/services/online-advertising" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">online advertising</Link> services, I integrate organic and paid strategies. Organic content supports ads, ads support organic growth.
-                </p>
-              </div>
-              <Link href="/en/services/online-advertising" className="btn-secondary flex-shrink-0">
-                Online Advertising
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
-            </h2>
-          </div>
-          
-          <div className="max-w-3xl mx-auto space-y-4">
-            {faqs.map((faq, i) => (
-              <details key={i} className="card p-6 group">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
-                  <span className="text-accent-500 group-open:rotate-180 transition-transform flex-shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-4 text-primary-300 leading-relaxed">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-            Let's Build Your Social Media Strategy
-          </h2>
-          <p className="text-primary-300 mb-8 max-w-xl">
-            Schedule a free strategy session to discuss how we can strengthen your social presence.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-start gap-4">
-            <Link href="/en/contact" className="btn-primary group text-lg">
-              Free Strategy Session
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Link>
-            <a href="mailto:info@tonguckaracay.com" className="btn-secondary text-lg">
-              Send Email
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Schema.org FAQ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          })
-        }}
-      />
-
-      {/* Schema.org Service */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "url": "https://tonguckaracay.com/en/services/social-media-management",
-            "name": "Social Media Management",
-            "description": "Professional social media management to grow your brand. Content strategy, organic growth, community management.",
-            "provider": {
-              "@type": "Person",
-              "name": "Tonguç Karaçay",
-              "url": "https://tonguckaracay.com"
-            },
-            "areaServed": "Worldwide",
-            "serviceType": "Social Media Management"
-          })
-        }}
-      />
-    </div>
-  );
+  return <ServicePage content={content} />;
 }
