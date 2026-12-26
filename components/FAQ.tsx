@@ -23,12 +23,12 @@ export default function FAQ({ items, title }: FAQProps) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="mt-16 pt-8 border-t border-line">
-      <h2 className="font-display text-2xl font-bold text-ink mb-8">
+    <div className="mt-8 pt-6 border-t md:mt-16 md:pt-8 border-line">
+      <h2 className="font-display text-2xl font-bold text-ink mb-4 md:mb-8">
         {title || 'Sıkça Sorulan Sorular'}
       </h2>
       
-      <div className="space-y-4">
+      <div className="space-y-2.5 md:space-y-4">
         {items.map((item, index) => (
           <div
             key={index}
@@ -36,7 +36,7 @@ export default function FAQ({ items, title }: FAQProps) {
           >
             <button
               onClick={() => toggleItem(index)}
-              className="w-full flex items-center justify-between p-5 text-left hover:bg-panel/80 transition-colors"
+              className="w-full flex items-center justify-between p-3.5 text-left md:p-5 hover:bg-panel/80 transition-colors"
               aria-expanded={openIndex === index}
             >
               <span className="font-semibold text-ink pr-4">{item.question}</span>
@@ -52,7 +52,7 @@ export default function FAQ({ items, title }: FAQProps) {
                 openIndex === index ? 'max-h-96' : 'max-h-0'
               }`}
             >
-              <div className="p-5 pt-0 text-ink-body leading-relaxed">
+              <div className="p-3.5 pt-0 md:p-5 md:pt-0 text-ink-body leading-relaxed">
                 {item.answer}
               </div>
             </div>
