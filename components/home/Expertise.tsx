@@ -84,14 +84,14 @@ export default function Expertise({ locale }: Props) {
                 href={c.href}
                 className="card group relative flex flex-col overflow-hidden p-7 md:p-9"
               >
-                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-md bg-accent-500/10 text-accent-500 transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-500/20">
+                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-md bg-accent-500/10 text-accent-ink transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-500/20">
                   <Icon className="h-7 w-7" />
                 </div>
-                <h3 className="relative z-10 mt-5 font-display text-xl font-bold text-white transition-colors group-hover:text-accent-400 md:text-2xl">
+                <h3 className="relative z-10 mt-5 font-display text-xl font-bold text-ink transition-colors group-hover:text-accent-ink md:text-2xl">
                   {c.title}
                 </h3>
-                <p className="relative z-10 mt-3 flex-1 text-primary-300">{c.outcome}</p>
-                <span className="relative z-10 mt-6 inline-flex items-center gap-1.5 font-semibold text-accent-400">
+                <p className="relative z-10 mt-3 flex-1 text-ink-body">{c.outcome}</p>
+                <span className="relative z-10 mt-6 inline-flex items-center gap-1.5 font-semibold text-accent-ink">
                   {isTr ? "Detaylar" : "Learn more"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>

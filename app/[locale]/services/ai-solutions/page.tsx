@@ -49,7 +49,7 @@ const content: ServicePageContent = {
           A typical result is modest and useful: incoming emails are sorted, a reply is drafted from your own documents, and a person reviews it before it goes out.
         </p>
         <p>
-          <strong className="font-semibold text-white">Consulting or AI training?</strong> Choose consulting if you want a workflow analyzed and built with you. If your team wants to do the building, start with <Link href="/en/ai-training" className={inlineLink}>AI training</Link>.
+          <strong className="font-semibold text-ink">Consulting or AI training?</strong> Choose consulting if you want a workflow analyzed and built with you. If your team wants to do the building, start with <Link href="/en/ai-training" className={inlineLink}>AI training</Link>.
         </p>
       </>
     ),

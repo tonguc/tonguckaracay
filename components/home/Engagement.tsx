@@ -29,23 +29,23 @@ export default function Engagement({ locale }: Props) {
       ];
 
   return (
-    <section id="how-i-work" className="py-20 md:py-28">
+    <section id="how-i-work" className="bg-band py-16 md:py-24">
       <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <h2 className="section-title">{isTr ? "Nasıl çalışıyorum" : "How I work"}</h2>
-          <p className="max-w-md text-[17px] leading-relaxed text-primary-300">
+          <p className="max-w-md text-[17px] leading-relaxed text-ink-body">
             {isTr
               ? "Kurumsal ve uluslararası projelerden gelen ürün, tasarım ve teknoloji deneyimini tek süreçte birleştiriyorum. Çalışma modeli ve kapsam, ürünün ihtiyacına ve ekibinizin yapısına göre belirlenir."
               : "I bring product, design and technology experience from enterprise and international projects into one process. The collaboration model and scope adapt to your product and team."}
           </p>
         </div>
-        <ol className="border-b border-surface-border">
+        <ol className="border-b border-line">
           {steps.map((s) => (
-            <li key={s.num} className="grid grid-cols-[48px_1fr] gap-4 border-t border-surface-border py-6">
-              <span className="pt-0.5 text-sm text-primary-400">{s.num}</span>
+            <li key={s.num} className="grid grid-cols-[48px_1fr] gap-4 border-t border-line py-6">
+              <span className="pt-0.5 text-sm text-ink-muted">{s.num}</span>
               <div>
-                <h3 className="text-lg font-semibold text-white">{s.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-primary-300">{s.desc}</p>
+                <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-body">{s.desc}</p>
               </div>
             </li>
           ))}

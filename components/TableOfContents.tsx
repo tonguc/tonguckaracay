@@ -43,7 +43,7 @@ export default function TableOfContents({ headings, locale, variant }: Props) {
   const label = locale === 'tr' ? 'İçindekiler' : 'Contents';
 
   const NavLinks = () => (
-    <nav aria-label={locale === "tr" ? "İçindekiler" : "Table of contents"} className="space-y-1 border-l border-surface-border mt-3">
+    <nav aria-label={locale === "tr" ? "İçindekiler" : "Table of contents"} className="space-y-1 border-l border-line mt-3">
       {headings.map((h) => (
         <a
           key={h.id}
@@ -55,10 +55,10 @@ export default function TableOfContents({ headings, locale, variant }: Props) {
           }}
           className={`block py-1 text-sm transition-all duration-150 border-l-2 -ml-px ${h.level === 3 ? 'pl-5' : 'pl-2'}
             ${activeId === h.id
-              ? 'border-accent-500 text-accent-400 font-medium'
+              ? 'border-accent-500 text-accent-ink font-medium'
               : h.level === 3
-                ? 'border-transparent text-primary-500 hover:text-primary-300 hover:border-primary-500'
-                : 'border-transparent text-primary-300 font-medium hover:text-white hover:border-primary-400'
+                ? 'border-transparent text-ink-muted hover:text-ink-body hover:border-primary-400'
+                : 'border-transparent text-ink-body font-medium hover:text-ink hover:border-primary-400'
             }`}
         >
           {h.text}
@@ -70,13 +70,13 @@ export default function TableOfContents({ headings, locale, variant }: Props) {
   // Mobil: katlanabilir accordion
   if (variant === 'mobile') {
     return (
-      <div className="mb-8 bg-surface-card/50 border border-surface-border rounded-md overflow-hidden">
+      <div className="mb-8 bg-panel/50 border border-line rounded-md overflow-hidden">
         <button
           onClick={() => setOpen(!open)}
-          className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold text-primary-300 hover:text-white transition-colors"
+          className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold text-ink-body hover:text-ink transition-colors"
         >
           <span className="flex items-center gap-2">
-            <List className="w-4 h-4 text-accent-500" />
+            <List className="w-4 h-4 text-accent-ink" />
             {label}
           </span>
           <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -94,8 +94,8 @@ export default function TableOfContents({ headings, locale, variant }: Props) {
   return (
     <aside className="w-64 shrink-0 h-full">
       <div className="sticky top-32">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary-400 mb-4 flex items-center gap-2">
-          <List className="w-3.5 h-3.5 text-accent-500" />
+        <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted mb-4 flex items-center gap-2">
+          <List className="w-3.5 h-3.5 text-accent-ink" />
           {label}
         </p>
         <NavLinks />

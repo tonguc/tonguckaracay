@@ -1,16 +1,16 @@
 const css = `
-.nf{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;max-width:80rem;min-height:80vh;margin:0 auto;padding:8rem 1rem;font-family:Poppins,system-ui,sans-serif;color:#fff}
+.nf{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;max-width:80rem;min-height:80vh;margin:0 auto;padding:8rem 1rem;font-family:Poppins,system-ui,sans-serif;color:#0c0c0c}
 @media(min-width:640px){.nf{padding-inline:1.5rem}}
 @media(min-width:1024px){.nf{padding-inline:2rem}}
-.nf-code{margin:0;font-size:clamp(6rem,14vw,8rem);line-height:1;font-weight:600;letter-spacing:-.035em;color:#8a877f}
+.nf-code{margin:0;font-size:clamp(6rem,14vw,8rem);line-height:1;font-weight:600;letter-spacing:-.035em;color:#6b6862}
 .nf h1{margin:1.5rem 0 0;font-size:clamp(2.25rem,6vw,3.75rem);line-height:1.08;font-weight:600;letter-spacing:-.03em}
-.nf-body{margin:1.25rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.6;color:#c8c5be}
+.nf-body{margin:1.25rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.6;color:#45433f}
 .nf-links{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
 .nf-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:4px;background:#db7420;color:#0c0c0c;font-weight:600;text-decoration:none;transition:background-color .2s}
 .nf-primary:hover{background:#ec8f3f}
-.nf-secondary{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:#6b6862;text-underline-offset:6px;transition:text-decoration-color .2s}
+.nf-secondary{display:inline-flex;align-items:center;min-height:44px;color:#0c0c0c;font-weight:500;text-decoration:underline;text-decoration-color:#a8a59d;text-underline-offset:6px;transition:text-decoration-color .2s}
 .nf-secondary:hover{text-decoration-color:#ec8f3f}
-.nf a:focus-visible{outline:2px solid #ec8f3f;outline-offset:4px}
+.nf a:focus-visible{outline:2px solid #0c0c0c;outline-offset:4px}
 `;
 
 const copy = {

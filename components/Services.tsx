@@ -37,13 +37,13 @@ export default function Services() {
                 href={service.href}
                 className="card p-5 md:p-6 text-center group hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 md:mb-4 rounded-md bg-white/5 flex items-center justify-center group-hover:scale-110 group-hover:bg-white/5 transition-all duration-300">
-                  <Icon className="w-6 h-6 md:w-7 md:h-7 text-primary-400" />
+                <div className="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 md:mb-4 rounded-md bg-ink/5 flex items-center justify-center group-hover:scale-110 group-hover:bg-ink/5 transition-all duration-300">
+                  <Icon className="w-6 h-6 md:w-7 md:h-7 text-ink-muted" />
                 </div>
-                <h3 className="font-semibold text-white mb-2 group-hover:text-primary-400 transition-colors">
+                <h3 className="font-semibold text-ink mb-2 group-hover:text-ink-muted transition-colors">
                   {title}
                 </h3>
-                <p className="text-sm text-primary-400 line-clamp-3">
+                <p className="text-sm text-ink-muted line-clamp-3">
                   {description}
                 </p>
               </Link>

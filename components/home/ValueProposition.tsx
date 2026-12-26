@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { portfolio, type PortfolioItem } from "@/lib/portfolio";
 import { countriesWithProjectsCount } from "@/lib/geography";
 
 interface Props {
@@ -9,45 +8,9 @@ interface Props {
 }
 
 /**
- * Hero (2026-11 yeniden tasarım).
- * Sol: tek H1 + değer önermesi + KOBİ satırı + CTA'lar + tek satır kanıt (sayaç kutuları yok).
- * Sağ: gerçek işlerden iki kolonlu, zıt yönde yavaşça kayan kolaj (Behance kapakları).
- * Kolaj fareyle durur, prefers-reduced-motion'da hareket etmez; ikinci kopya ekran okuyucudan gizli.
- * Turuncu yalnızca butonda — başlıkta vurgu/gradient kelime YOK.
- * Altında FeaturedPost: en yeni blog yazısı, tam genişlik büyük bant.
+ * Hero (2026-12, K-25): beyaz zemin; solda ne yaptığımı söyleyen tek H1, sağda turuncu panelde Tonguç'un portresi.
+ * Sayfa kişiyi tanıtır; markalar ve işler hizmetlerin altında kalır.
  */
-const colA = ["139240279", "73080587", "83025545", "68080669", "251295211"];
-const colB = ["125628811", "73080939", "83026773", "73081745", "83025685"];
-
-const pick = (ids: string[]) =>
-  ids
-    .map((id) => portfolio.find((p) => p.id === id))
-    .filter((p): p is PortfolioItem => Boolean(p));
-
-function Column({ items, loc, direction }: { items: PortfolioItem[]; loc: "tr" | "en"; direction: "up" | "down" }) {
-  const tile = (p: PortfolioItem, hidden: boolean) => (
-    <div
-      key={`${hidden ? "b" : "a"}-${p.id}`}
-      className="relative aspect-[640/501] w-full overflow-hidden rounded bg-surface-card"
-      aria-hidden={hidden || undefined}
-    >
-      <Image src={`/portfolio/${p.id}.webp`} alt={hidden ? "" : p.title[loc]} fill sizes="(max-width: 1024px) 45vw, 260px" className="object-cover" />
-    </div>
-  );
-  return (
-    <div className="overflow-hidden">
-      <div
-        className={`flex flex-col gap-3.5 motion-reduce:animate-none group-hover/collage:[animation-play-state:paused] ${
-          direction === "up" ? "animate-tk-up" : "animate-tk-down"
-        }`}
-      >
-        {items.map((p) => tile(p, false))}
-        {items.map((p) => tile(p, true))}
-      </div>
-    </div>
-  );
-}
-
 export default function ValueProposition({ locale }: Props) {
   const loc = locale === "tr" ? "tr" : "en";
   const isTr = loc === "tr";
@@ -61,49 +24,38 @@ export default function ValueProposition({ locale }: Props) {
   ];
 
   return (
-    <section className="pb-16 pt-28 md:pb-24 md:pt-36">
-      <div className="container-custom grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <section className="pb-14 pt-32 md:pb-20 md:pt-40">
+      <div className="container-custom grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
-          <p className="mb-6 text-[15px] text-primary-400">
-            {isTr ? "Tonguç Karaçay — dijital ürün, UX ve yapay zeka" : "Tonguç Karaçay — digital product, UX and AI"}
-          </p>
-          <h1 className="font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
-            {isTr ? "THY’den BMW’ye 200+ dijital ürün. Şimdi sıra yapay zekada." : "200+ digital products, from Turkish Airlines to BMW. Now it’s AI’s turn."}
+          <h1 className="font-display text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl xl:text-[4rem]">
+            {isTr ? "Web sitenizi, görünürlüğünüzü ve yapay zeka sistemlerinizi kuruyorum." : "I build your website, your search visibility and your AI systems."}
           </h1>
-          <p className="mt-7 max-w-[34em] text-[17px] leading-relaxed text-primary-300 md:text-lg">
+          <p className="mt-7 max-w-[34em] text-[17px] leading-relaxed text-ink-body md:text-lg">
             {isTr
-              ? "Ürün stratejisini, kullanıcı deneyimini ve yapay zeka otomasyonunu fikirden yayına taşıyorum. 26 yıldır kurumsal platformlarda; Türkiye, ABD, Kanada ve Almanya’daki ekiplerle."
-              : "I take product strategy, user experience and AI automation from idea to launch. 26 years on enterprise platforms, with teams in Türkiye, the US, Canada and Germany."}
-          </p>
-          <p className="mt-3 max-w-[34em] text-[17px] leading-relaxed text-white md:text-lg">
-            {isTr
-              ? "Kurumsal markalardan KOBİ’lere, kliniklerden e-ticarete: işinizi anlayan tek bir muhatap."
-              : "From global brands to small businesses, clinics to e-commerce: one partner who understands your business."}
+              ? "Ben Tonguç Karaçay. 26 yılı aşkın süredir dijital ürün, kullanıcı deneyimi ve dijital pazarlama alanlarında çalışıyorum. KOBİ'lerden kurumsal markalara, işinizi anlayan tek bir muhatabınız olur."
+              : "I'm Tonguç Karaçay. For over 26 years I have worked in digital product, user experience and digital marketing. From small businesses to enterprise brands, you get one partner who understands your business."}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link href={contactPath} className="btn-primary group gap-2 text-base">
-              {isTr ? "İş birliğini konuşalım" : "Let’s talk about your project"}
+              {isTr ? "Projenizi konuşalım" : "Let’s talk"}
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="#projeler" className="link-rest font-medium text-white">
-              {isTr ? "Projeleri incele" : "See the work"}
+            <Link href="#services" className="link-rest font-medium text-ink">
+              {isTr ? "Hizmetleri görün" : "See the services"}
             </Link>
           </div>
-          <p className="mt-12 flex flex-wrap border-t border-surface-border pt-5 text-[15px] leading-loose text-primary-400">
+          <p className="mt-10 flex flex-wrap border-t border-line pt-5 text-[15px] leading-loose text-ink-muted">
             {facts.map((f, i) => (
               <span key={f.l}>
-                <span className="whitespace-nowrap"><span className="font-semibold text-white">{f.v}</span> {f.l}</span>
-                {i < facts.length - 1 && <span className="mx-2.5 text-primary-600">·</span>}
+                <span className="whitespace-nowrap"><span className="font-semibold text-ink">{f.v}</span> {f.l}</span>
+                {i < facts.length - 1 && <span className="mx-2.5 text-ink-muted">·</span>}
               </span>
             ))}
           </p>
         </div>
 
-        <div
-          className="group/collage fade-y grid h-[420px] grid-cols-2 gap-3.5 overflow-hidden sm:h-[520px] lg:h-[640px]"
-        >
-          <Column items={pick(colA)} loc={loc} direction="up" />
-          <Column items={pick(colB)} loc={loc} direction="down" />
+        <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-md bg-accent-500 lg:max-w-none">
+          <Image src="/tonguckaracay-ux-seo-ai.png" alt="Tonguç Karaçay" fill priority sizes="(max-width: 1024px) 90vw, 560px" className="origin-bottom-left scale-[1.04] object-cover object-bottom" />
         </div>
       </div>
     </section>

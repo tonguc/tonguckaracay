@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const v = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: 'class',
   content: [
@@ -10,19 +12,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary palette - Deep navy to slate
-        // Primary palette — nötr, sıcak gri (2026-11: lacivert ton kaldırıldı; marka = siyah + turuncu)
+        // Gri skala: sabit değerler (temadan etkilenmez). Marka = siyah + turuncu + gri, zemin beyaz (K-25).
         primary: {
-          50: '#f7f6f3',
-          100: '#f2f0eb',
-          200: '#dedbd4',
-          300: '#c8c5be',
-          400: '#a6a39c',
-          500: '#8a877f',
-          600: '#6b6862',
-          700: '#4a4844',
-          800: '#2e2d2a',
-          900: '#1c1b19',
+          50: '#f8f8f7',
+          100: '#f3f3f1',
+          200: '#dededb',
+          300: '#c7c7c4',
+          400: '#a3a3a0',
+          500: '#858582',
+          600: '#666664',
+          700: '#484846',
+          800: '#2d2d2c',
+          900: '#1b1b1a',
           950: '#0c0c0c',
         },
         // Accent - Warm orange (custom ramp, not stock Tailwind amber)
@@ -37,15 +38,15 @@ const config: Config = {
           700: '#944813',
           800: '#783a14',
           900: '#632f13',
+          ink: v('accent-ink'), // turuncu yazı: zemine göre okunur ton
         },
-        // Surface colors
-        surface: {
-          dark: '#121212',
-          darker: '#0c0c0c',
-          card: '#161616',
-          border: '#2a2a2a',
-          paper: '#f2f0eb',
-        }
+        // Role göre renkler: değerleri app/globals.css (:root açık, .on-dark siyah alanlar)
+        page: v('page'),
+        band: v('band'),
+        panel: v('panel'),
+        line: v('line'),
+        ink: { DEFAULT: v('ink'), soft: v('ink-soft'), body: v('ink-body'), muted: v('ink-muted') },
+        surface: { paper: '#f4f4f2' },
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],

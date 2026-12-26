@@ -13,9 +13,9 @@ export function ProjectCover({ item, locale, sizes = "(min-width: 1024px) 360px,
   useEffect(() => setImageFailed(false), [item.slug, item.image]);
   if (imageFailed || !item.image) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#0e1726] p-5 text-center">
-        <span className="text-xl font-bold text-white">{item.name}</span>
-        <span className="text-xs text-primary-300">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-band p-5 text-center">
+        <span className="text-xl font-bold text-ink">{item.name}</span>
+        <span className="text-xs text-ink-body">
           {locale === "tr" ? "Görsel yüklenemedi. Ürün bağlantısından inceleyebilirsiniz." : "Image unavailable. View the original listing."}
         </span>
       </div>
@@ -24,14 +24,14 @@ export function ProjectCover({ item, locale, sizes = "(min-width: 1024px) 360px,
   if (item.source === "etsy") {
     return <img src={item.image} alt={item.name + " Etsy ürün görseli"} loading="lazy"
       decoding="async" referrerPolicy="no-referrer" onError={() => setImageFailed(true)}
-      className="h-full w-full object-contain bg-[#121b2b]" />;
+      className="h-full w-full object-contain bg-band" />;
   }
   if (item.image.endsWith(".svg")) {
     return <img src={item.image} alt={item.name} loading="lazy" decoding="async"
-      onError={() => setImageFailed(true)} className="h-full w-full object-contain bg-[#0b1326]" />;
+      onError={() => setImageFailed(true)} className="h-full w-full object-contain bg-band" />;
   }
   return <Image src={item.image} alt={item.name} fill sizes={sizes}
-    className="object-contain bg-[#10182a] p-1.5" />;
+    className="object-contain bg-band p-1.5" />;
 }
 
 export default function AiProjectsGallery({ locale }: { locale: ProjectLocale }) {
@@ -50,26 +50,26 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
   const card = (p: AiProject, i: number, all: AiProject[]) => (
     <li key={p.slug} data-vt-group className={`card group flex h-full flex-col overflow-hidden ${fill(i, all.length).li}`}>
       <Link href={aiProjectHref(locale,p.slug)} className={`block shrink-0 ${fill(i, all.length).media}`} tabIndex={-1} aria-hidden="true">
-        <div data-vt={p.slug} className="relative aspect-[4/3] overflow-hidden bg-surface-darker">
+        <div data-vt={p.slug} className="relative aspect-[4/3] overflow-hidden bg-page">
           <ProjectCover item={p} locale={locale} />
-          <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-surface-darker/90 px-3 py-1 text-xs font-semibold text-accent-200">
+          <span className="absolute bottom-3 left-3 rounded-full border border-line bg-page/90 px-3 py-1 text-xs font-semibold text-accent-ink">
             {p.status==="ai-product" ? (isTr?"Yapay Zeka / Ajan Sistemi":"AI / Agent Product") : (isTr?"Yapay Zeka ile Geliştirildi":"AI-Assisted Build")}
           </span>
         </div>
       </Link>
       <div className="flex flex-1 flex-col px-5 py-5">
-        <span className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-400">{p.name}</span>
-        <h3 className="font-display text-lg font-bold leading-snug text-white">
+        <span className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-ink">{p.name}</span>
+        <h3 className="font-display text-lg font-bold leading-snug text-ink">
           <Link href={aiProjectHref(locale,p.slug)} className="link-draw">{p.title[locale]}</Link>
         </h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-primary-300">{p.summary[locale]}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-body">{p.summary[locale]}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href={aiProjectHref(locale,p.slug)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400 link-draw">
+          <Link href={aiProjectHref(locale,p.slug)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink link-draw">
             {isTr?"Proje Detayı":"Project Details"} <ArrowUpRight className="h-4 w-4" />
           </Link>
           {p.source==="etsy" && p.externalUrl && (
             <a href={p.externalUrl} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white link-draw">
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink link-draw">
               {isTr?"Etsy'de Ürünü Gör":"View on Etsy"} <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
@@ -83,26 +83,26 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
         <h2 id="ai-projects-title" className="section-title">
           {isTr?"Yapay Zeka ile " :"Built with "}<span className="text-gradient">{isTr?"Geliştirdiğim Projeler":"AI-Assisted Workflows"}</span>
         </h2>
-        <p className="mt-4 text-sm leading-relaxed text-primary-300 md:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-ink-body md:text-base">
           {isTr
             ? "Ürün stratejisi, ekip ve proje yönetimi, kullanıcı deneyimi ve yazılım geliştirme süreçlerinde yapay zekayı iş akışına entegre ettiğim seçili projeler. Claude, OpenAI Codex, MiMo, Qwen ve yapay zeka ajanı yaklaşımları genel geliştirme araç setimin parçasıdır."
             : "Selected work integrating AI into product strategy, project delivery, UX and software development. My broader development toolkit includes Claude, OpenAI Codex, MiMo, Qwen and AI agent workflows."}
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-primary-400">
+        <p className="mt-2 text-xs leading-relaxed text-ink-muted">
           {isTr
             ? "Etsy kartlarındaki görseller gerçek ilan kapaklarına bağlıdır. Yapay zeka ile geliştirilmiş her ürün kendi içinde canlı bir yapay zeka modeli çalıştırmaz."
             : "AI-assisted builds do not necessarily run AI models at runtime. The tool names describe my portfolio-wide workflow, not verified per-project use of every model."}
         </p>
       </div>
 
-      <div className="mb-8 flex items-center gap-2 text-white">
-        <Sparkles className="h-5 w-5 text-accent-400"/>
+      <div className="mb-8 flex items-center gap-2 text-ink">
+        <Sparkles className="h-5 w-5 text-accent-ink"/>
         <h3 className="font-display text-xl font-semibold">{isTr?"SnapixDesign · Etsy'deki Dijital Ürünler":"SnapixDesign · Etsy Digital Products"}</h3>
       </div>
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{etsyProducts.map(card)}</ul>
 
-      <div className="mb-8 mt-12 flex items-center gap-2 text-white">
-        <Bot className="h-5 w-5 text-accent-400"/>
+      <div className="mb-8 mt-12 flex items-center gap-2 text-ink">
+        <Bot className="h-5 w-5 text-accent-ink"/>
         <h3 className="font-display text-xl font-semibold">{isTr?"Diğer Dijital Projeler ve Otomasyonlar":"Other Digital Products & Automations"}</h3>
       </div>
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{other.map(card)}</ul>

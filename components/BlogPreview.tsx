@@ -27,7 +27,7 @@ export default async function BlogPreview({ locale }: BlogPreviewProps) {
             </h2>
             <p className="section-subtitle">{t('subtitle')}</p>
           </div>
-          <Link href={blogPath} className="hidden md:flex items-center gap-2 text-accent-400 hover:text-accent-300 transition-colors">
+          <Link href={blogPath} className="hidden md:flex items-center gap-2 text-accent-ink hover:text-accent-ink transition-colors">
             {t('viewAll')}
             <ArrowRight className="w-4 h-4" />
           </Link>
@@ -45,7 +45,7 @@ export default async function BlogPreview({ locale }: BlogPreviewProps) {
                 />
               </div>
               <div className="p-4 md:p-6">
-                <div className="flex items-center gap-3 md:gap-4 text-xs md:text-sm text-primary-400 mb-2 md:mb-3">
+                <div className="flex items-center gap-3 md:gap-4 text-xs md:text-sm text-ink-muted mb-2 md:mb-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3 md:w-4 md:h-4" />
                     {new Date(post.date).toLocaleDateString(locale === 'tr' ? 'tr-TR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
@@ -55,10 +55,10 @@ export default async function BlogPreview({ locale }: BlogPreviewProps) {
                     {post.readTime}
                   </span>
                 </div>
-                <h3 className="text-base md:text-lg font-semibold text-white mb-2 group-hover:text-accent-400 transition-colors line-clamp-2">
+                <h3 className="text-base md:text-lg font-semibold text-ink mb-2 group-hover:text-accent-ink transition-colors line-clamp-2">
                   {post.title}
                 </h3>
-                <p className="text-primary-400 text-xs md:text-sm line-clamp-2">
+                <p className="text-ink-muted text-xs md:text-sm line-clamp-2">
                   {post.description}
                 </p>
               </div>

@@ -41,19 +41,19 @@ export default function PreAudit({ locale }: { locale: string }) {
       <div className="container-custom">
         <div className="card grid gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-10">
           <div>
-            <h2 className="font-display text-2xl font-bold leading-tight text-white md:text-4xl">
+            <h2 className="font-display text-2xl font-bold leading-tight text-ink md:text-4xl">
               {isTr ? "Dijital Ürün ve AI " : "Digital Product & AI "}
               <span className="text-gradient">{isTr ? "Ön Değerlendirme" : "Initial Review"}</span>
             </h2>
-            <p className="mt-3 leading-relaxed text-primary-300">
+            <p className="mt-3 leading-relaxed text-ink-body">
               {isTr
                 ? "Dijital ürün, kullanıcı deneyimi veya AI dönüşümü ihtiyacınızı paylaşın; uygulanabilir fırsatları birlikte netleştirelim."
                 : "Share your digital product, UX or AI needs. We can start by clarifying goals and evaluating practical opportunities together."}
             </p>
             <ul className="mt-5 space-y-2.5">
               {includes.map((i) => (
-                <li key={i} className="flex gap-2.5 text-primary-200">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-300" />
+                <li key={i} className="flex gap-2.5 text-ink-soft">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ink-body" />
                   {i}
                 </li>
               ))}
@@ -64,19 +64,19 @@ export default function PreAudit({ locale }: { locale: string }) {
             </Link>
           </div>
 
-          <div className="border-t border-surface-border/40 pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-400">
+          <div className="border-t border-line/40 pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
               {isTr ? "Nasıl Başlıyoruz" : "How We Start"}
             </p>
             <ol className="mt-5 space-y-6">
               {model.map((m) => (
                 <li key={m.step} className="flex gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-500/10 font-display font-bold text-accent-400 ring-1 ring-accent-500/30">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-500/10 font-display font-bold text-accent-ink ring-1 ring-accent-500/30">
                     {m.step}
                   </span>
                   <div>
-                    <h3 className="font-display font-semibold text-white">{m.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-primary-300">{m.desc}</p>
+                    <h3 className="font-display font-semibold text-ink">{m.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-body">{m.desc}</p>
                   </div>
                 </li>
               ))}

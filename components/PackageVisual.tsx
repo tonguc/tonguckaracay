@@ -95,5 +95,5 @@ const visuals: Record<string, () => JSX.Element> = { ofis: Office, icerik: Studi
 
 export default function PackageVisual({ id }: { id: string }) {
   const V = visuals[id];
-  return <div aria-hidden="true" className="relative h-[216px] overflow-hidden bg-surface-card"><V /></div>;
+  return <div aria-hidden="true" className="relative h-[216px] overflow-hidden bg-primary-950"><V /></div>;
 }

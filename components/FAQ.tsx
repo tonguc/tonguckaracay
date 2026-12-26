@@ -23,8 +23,8 @@ export default function FAQ({ items, title }: FAQProps) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="mt-16 pt-8 border-t border-surface-border">
-      <h2 className="font-display text-2xl font-bold text-white mb-8">
+    <div className="mt-16 pt-8 border-t border-line">
+      <h2 className="font-display text-2xl font-bold text-ink mb-8">
         {title || 'Sıkça Sorulan Sorular'}
       </h2>
       
@@ -32,16 +32,16 @@ export default function FAQ({ items, title }: FAQProps) {
         {items.map((item, index) => (
           <div
             key={index}
-            className="bg-surface-card border border-surface-border rounded-md overflow-hidden"
+            className="bg-panel border border-line rounded-md overflow-hidden"
           >
             <button
               onClick={() => toggleItem(index)}
-              className="w-full flex items-center justify-between p-5 text-left hover:bg-surface-card/80 transition-colors"
+              className="w-full flex items-center justify-between p-5 text-left hover:bg-panel/80 transition-colors"
               aria-expanded={openIndex === index}
             >
-              <span className="font-semibold text-white pr-4">{item.question}</span>
+              <span className="font-semibold text-ink pr-4">{item.question}</span>
               <ChevronDown 
-                className={`w-5 h-5 text-accent-500 flex-shrink-0 transition-transform duration-300 ${
+                className={`w-5 h-5 text-accent-ink flex-shrink-0 transition-transform duration-300 ${
                   openIndex === index ? 'rotate-180' : ''
                 }`} 
               />
@@ -52,7 +52,7 @@ export default function FAQ({ items, title }: FAQProps) {
                 openIndex === index ? 'max-h-96' : 'max-h-0'
               }`}
             >
-              <div className="p-5 pt-0 text-primary-300 leading-relaxed">
+              <div className="p-5 pt-0 text-ink-body leading-relaxed">
                 {item.answer}
               </div>
             </div>

@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import FeaturedPost from "@/components/home/FeaturedPost";
 import ValueProposition from "@/components/home/ValueProposition";
 import TrustedBy from "@/components/home/TrustedBy";
-import CaseHighlights from "@/components/home/CaseHighlights";
+import TrainingBand from "@/components/home/TrainingBand";
 import Insights from "@/components/home/Insights";
 import PersonalStory from "@/components/home/PersonalStory";
 import Offers from "@/components/home/Offers";
@@ -38,16 +38,15 @@ export default async function Home({ params: { locale } }: Props) {
 
   return (
     <>
-      {/* 2026-11 yeniden tasarım: siyah/koyu gri/açık/turuncu bölüm ritmi.
-          WhyMe ve PreAudit dosyaları duruyor; içerikleri Engagement ve FinalCTASection'a katıldı. */}
+      {/* 2026-12 beyaz tasarım (K-25): kişi → hizmetler → markalar → eğitim → projeler → süreç → hikaye → yazılar → iletişim. */}
       <ValueProposition locale={locale} />
-      <FeaturedPost locale={locale} />
-      <TrustedBy locale={locale} />
-      <PortfolioMarquee locale={locale} />
-      <CaseHighlights locale={locale} />
       <Offers locale={locale} />
+      <TrustedBy locale={locale} />
+      <TrainingBand locale={locale} />
+      <PortfolioMarquee locale={locale} />
       <Engagement locale={locale} />
       <PersonalStory locale={locale} />
+      <FeaturedPost locale={locale} />
       <Insights locale={locale} />
       <FinalCTASection locale={locale} />
     </>

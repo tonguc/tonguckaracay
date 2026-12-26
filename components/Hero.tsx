@@ -20,21 +20,21 @@ export default function Hero() {
       {/* Animated Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-accent-500/10 rounded-full animate-pulse" style={{ animationDuration: '4s' }} />
-        <div className="absolute bottom-1/4 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-white/5 rounded-full animate-pulse" style={{ animationDuration: '5s', animationDelay: '1s' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-ink/5 rounded-full animate-pulse" style={{ animationDuration: '5s', animationDelay: '1s' }} />
       </div>
 
       <div className="container-custom relative z-10">
         <div className="max-w-4xl">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-accent-500/10 border border-accent-500/20 rounded-full mb-6 md:mb-8">
-            <Sparkles className="w-4 h-4 text-accent-500" />
-            <span className="text-xs md:text-sm text-accent-400 font-medium">
+            <Sparkles className="w-4 h-4 text-accent-ink" />
+            <span className="text-xs md:text-sm text-accent-ink font-medium">
               {hasFeatured ? t('featuredLabel') : t('badge')}
             </span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight">
+          <h1 className="font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-ink mb-4 md:mb-6 leading-tight">
             {hasFeatured ? (
               featuredPost.title
             ) : (
@@ -47,7 +47,7 @@ export default function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base md:text-xl text-primary-300 mb-8 md:mb-10 leading-relaxed max-w-2xl mx-auto px-4 md:px-0">
+          <p className="text-base md:text-xl text-ink-body mb-8 md:mb-10 leading-relaxed max-w-2xl mx-auto px-4 md:px-0">
             {hasFeatured ? featuredPost.description : t('subtitle')}
           </p>
 
@@ -99,22 +99,22 @@ export default function Hero() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="flex flex-wrap justify-start items-center gap-4 md:gap-8 pt-6 md:pt-8 border-t border-primary-800">
+          <div className="flex flex-wrap justify-start items-center gap-4 md:gap-8 pt-6 md:pt-8 border-t border-line">
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-500" />
-              <span className="text-sm md:text-base text-primary-300">26+ {t('experience')}</span>
+              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-ink" />
+              <span className="text-sm md:text-base text-ink-body">26+ {t('experience')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-500" />
-              <span className="text-sm md:text-base text-primary-300">100+ {locale === 'tr' ? 'Marka' : 'Brands'}</span>
+              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-ink" />
+              <span className="text-sm md:text-base text-ink-body">100+ {locale === 'tr' ? 'Marka' : 'Brands'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-500" />
-              <span className="text-sm md:text-base text-primary-300">{t('resultOriented')}</span>
+              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-ink" />
+              <span className="text-sm md:text-base text-ink-body">{t('resultOriented')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-500" />
-              <span className="text-sm md:text-base text-primary-300">{t('personalizedStrategy')}</span>
+              <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-accent-ink" />
+              <span className="text-sm md:text-base text-ink-body">{t('personalizedStrategy')}</span>
             </div>
           </div>
         </div>

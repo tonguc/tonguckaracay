@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -7,7 +6,7 @@ interface Props {
 }
 
 /**
- * Kişisel hikaye (2026-11): gerçek fotoğraf (public/tonguc-karacay-portre.jpg, kesik/cutout değil) + sade liste.
+ * Kişisel hikaye (2026-11): sade liste. Fotoğraf hero'da olduğu için burada tekrarlanmaz (2026-12).
  * Önceki: Bölüm 8 — Kişisel Hikaye. Büyük portre + timeline.
  */
 export default function PersonalStory({ locale }: Props) {
@@ -30,37 +29,28 @@ export default function PersonalStory({ locale }: Props) {
       ];
 
   return (
-    <section id="hakkimda" className="bg-surface-dark py-20 md:py-28">
-      <div className="container-custom grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded bg-surface-card lg:max-w-none">
-          <Image
-            src="/tonguc-karacay-portre.jpg"
-            alt={isTr ? "Tonguç Karaçay" : "Tonguç Karaçay"}
-            fill
-            sizes="(max-width: 1024px) 90vw, 520px"
-            className="object-cover object-[50%_35%] saturate-[0.85]"
-          />
-        </div>
+    <section id="hakkimda" className="py-16 md:py-24">
+      <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <h2 className="section-title">Tonguç Karaçay</h2>
-          <p className="max-w-xl text-[17px] leading-relaxed text-primary-300 md:text-lg">
+          <p className="max-w-xl text-[17px] leading-relaxed text-ink-body md:text-lg">
             {isTr
               ? "26 yılı aşkın süredir dijital ürün, UX ve büyüme işlerini yönetiyorum. Türkiye’nin önde gelen kurumsal şirketlerinin yanı sıra ABD, Kanada ve Almanya’daki firmalarla çalıştım. Bugün aynı deneyimi yapay zeka ürünlerine ve otomasyonlarına taşıyorum."
               : "For over 26 years I have led digital product, UX and growth work, for leading Turkish enterprises as well as companies in the US, Canada and Germany. Today I bring the same experience to AI products and automation."}
           </p>
-          <ul className="mt-8 border-b border-surface-border">
-            {timeline.map((t) => (
-              <li key={t.period} className="border-t border-surface-border py-4">
-                <h3 className="font-semibold text-white">{t.period}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-primary-300">{t.desc}</p>
-              </li>
-            ))}
-          </ul>
-          <Link href={aboutPath} className="mt-7 inline-flex items-center gap-1.5 border-b border-accent-500 pb-0.5 font-semibold text-white">
+          <Link href={aboutPath} className="mt-7 inline-flex items-center gap-1.5 border-b border-accent-500 pb-0.5 font-semibold text-ink">
             {isTr ? "Kariyerimi incele" : "Explore my background"}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+        <ul className="border-b border-line">
+          {timeline.map((t) => (
+            <li key={t.period} className="border-t border-line py-5">
+              <h3 className="text-lg font-semibold text-ink">{t.period}</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-body">{t.desc}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

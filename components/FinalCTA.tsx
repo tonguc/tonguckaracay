@@ -15,11 +15,11 @@ export default function FinalCTA() {
         <div className="card p-6 md:p-12 relative overflow-hidden">
           <div className="absolute inset-0" />
           <div className="relative z-10">
-            <Mail className="w-10 h-10 md:w-12 md:h-12 text-accent-500 mb-4 md:mb-6" />
-            <h2 className="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4">
+            <Mail className="w-10 h-10 md:w-12 md:h-12 text-accent-ink mb-4 md:mb-6" />
+            <h2 className="text-2xl md:text-4xl font-bold text-ink mb-3 md:mb-4">
               {t('title')}
             </h2>
-            <p className="text-sm md:text-base text-primary-300 mb-6 md:mb-8 max-w-2xl">
+            <p className="text-sm md:text-base text-ink-body mb-6 md:mb-8 max-w-2xl">
               {t('description')}
             </p>
             <Link href={contactPath} className="btn-primary group">

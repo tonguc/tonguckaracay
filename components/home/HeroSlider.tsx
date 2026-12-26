@@ -72,16 +72,16 @@ export default function HeroSlider({ locale, posts }: Props) {
               sizes="100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-surface-darker via-surface-darker/50 to-surface-darker/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-page via-page/50 to-page/10" />
 
             <div className="container-custom relative z-10 flex h-full flex-col justify-end pb-16 md:pb-20">
-              <h2 className="max-w-3xl font-display text-3xl font-bold leading-[1.15] text-white drop-shadow-sm sm:text-4xl md:text-5xl">
+              <h2 className="max-w-3xl font-display text-3xl font-bold leading-[1.15] text-ink drop-shadow-sm sm:text-4xl md:text-5xl">
                 {post.title}
               </h2>
-              <p className="mt-4 max-w-2xl line-clamp-2 text-base leading-relaxed text-primary-200 md:text-lg">
+              <p className="mt-4 max-w-2xl line-clamp-2 text-base leading-relaxed text-ink-soft md:text-lg">
                 {post.description}
               </p>
-              <span className="mt-5 inline-flex w-fit items-center gap-1.5 font-semibold text-accent-300">
+              <span className="mt-5 inline-flex w-fit items-center gap-1.5 font-semibold text-accent-ink">
                 {isTr ? "Yazıyı Oku" : "Read Article"}
                 <ChevronRight className="h-4 w-4" />
               </span>
@@ -95,7 +95,7 @@ export default function HeroSlider({ locale, posts }: Props) {
               type="button"
               aria-label={isTr ? "Önceki" : "Previous"}
               onClick={prev}
-              className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-surface-darker/50 p-2 text-white transition-colors hover:bg-surface-darker/80 md:left-6 md:block md:p-3"
+              className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-page/50 p-2 text-ink transition-colors hover:bg-page/80 md:left-6 md:block md:p-3"
             >
               <ChevronLeft className="h-5 w-5 md:h-6 md:w-6" />
             </button>
@@ -103,7 +103,7 @@ export default function HeroSlider({ locale, posts }: Props) {
               type="button"
               aria-label={isTr ? "Sonraki" : "Next"}
               onClick={next}
-              className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-surface-darker/50 p-2 text-white transition-colors hover:bg-surface-darker/80 md:right-6 md:block md:p-3"
+              className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-page/50 p-2 text-ink transition-colors hover:bg-page/80 md:right-6 md:block md:p-3"
             >
               <ChevronRight className="h-5 w-5 md:h-6 md:w-6" />
             </button>

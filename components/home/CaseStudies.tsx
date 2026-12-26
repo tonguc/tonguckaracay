@@ -82,7 +82,7 @@ export default function CaseStudies({ locale }: Props) {
             {isTr ? "Öne Çıkan " : "Featured "}
             <span className="text-gradient">{isTr ? "Vaka Çalışmaları" : "Case Studies"}</span>
           </h2>
-          <p className=" mt-3 max-w-2xl text-primary-300">
+          <p className=" mt-3 max-w-2xl text-ink-body">
             {isTr
               ? "Strateji değil, sonuç. İşte tipik proje etkilerinden bazıları — her işletmenin hedefine göre uyarlanır."
               : "Outcomes, not just strategy. A few of the typical project impacts — tailored to each business's goals."}
@@ -95,10 +95,10 @@ export default function CaseStudies({ locale }: Props) {
             return (
               <div key={c.result} className="card group flex flex-col p-6 md:p-8">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-surface-card/70 px-3 py-1 text-xs font-medium text-primary-300">
+                  <span className="rounded-full bg-panel/70 px-3 py-1 text-xs font-medium text-ink-body">
                     {c.industry}
                   </span>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-md bg-accent-500/20 text-accent-300 ring-1 ring-accent-500/30 transition-all group-hover:bg-accent-500/30 group-hover:text-accent-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-md bg-accent-500/20 text-accent-ink ring-1 ring-accent-500/30 transition-all group-hover:bg-accent-500/30 group-hover:text-accent-ink">
                     <Icon className="h-6 w-6" strokeWidth={2.25} />
                   </div>
                 </div>
@@ -107,27 +107,27 @@ export default function CaseStudies({ locale }: Props) {
                   <div className="text-gradient inline-block font-display text-2xl font-bold leading-tight md:text-[28px]">
                     {c.result}
                   </div>
-                  <div className="mt-2 text-sm text-primary-400">{c.resultNote}</div>
+                  <div className="mt-2 text-sm text-ink-muted">{c.resultNote}</div>
                 </div>
 
                 <dl className="mt-6 space-y-4 text-sm">
                   <div>
-                    <dt className="font-semibold text-white">{isTr ? "Zorluk" : "Challenge"}</dt>
-                    <dd className="mt-1 text-primary-400">{c.challenge}</dd>
+                    <dt className="font-semibold text-ink">{isTr ? "Zorluk" : "Challenge"}</dt>
+                    <dd className="mt-1 text-ink-muted">{c.challenge}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-white">{isTr ? "Çözüm" : "Solution"}</dt>
-                    <dd className="mt-1 text-primary-400">{c.solution}</dd>
+                    <dt className="font-semibold text-ink">{isTr ? "Çözüm" : "Solution"}</dt>
+                    <dd className="mt-1 text-ink-muted">{c.solution}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-white">{isTr ? "İş Etkisi" : "Business Impact"}</dt>
-                    <dd className="mt-1 text-primary-400">{c.impact}</dd>
+                    <dt className="font-semibold text-ink">{isTr ? "İş Etkisi" : "Business Impact"}</dt>
+                    <dd className="mt-1 text-ink-muted">{c.impact}</dd>
                   </div>
                 </dl>
 
                 <Link
                   href={contactPath}
-                  className="mt-7 inline-flex items-center gap-1.5 font-semibold text-accent-400 transition-colors hover:text-accent-300"
+                  className="mt-7 inline-flex items-center gap-1.5 font-semibold text-accent-ink transition-colors hover:text-accent-ink"
                 >
                   {isTr ? "Benzer Bir Proje İçin Görüşelim" : "Discuss a Similar Project"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

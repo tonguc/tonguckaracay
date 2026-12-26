@@ -49,7 +49,7 @@ const content: ServicePageContent = {
           Yapay zeka otomasyonu ise bu çalışmanın çıktısıdır: örneğin gelen e-postayı sınıflandırıp yanıt taslağı hazırlayan ve göndermeden önce çalışanın onayını bekleyen bir akış.
         </p>
         <p>
-          <strong className="font-semibold text-white">Danışmanlık mı, AI eğitimi mi?</strong> Sürecin incelenip sizin için kurulmasını istiyorsanız danışmanlık uygundur. Ekibiniz araçları kendi kullanacaksa <Link href="/ai-egitimi" className={inlineLink}>yapay zeka eğitimi</Link> daha doğru başlangıçtır.
+          <strong className="font-semibold text-ink">Danışmanlık mı, AI eğitimi mi?</strong> Sürecin incelenip sizin için kurulmasını istiyorsanız danışmanlık uygundur. Ekibiniz araçları kendi kullanacaksa <Link href="/ai-egitimi" className={inlineLink}>yapay zeka eğitimi</Link> daha doğru başlangıçtır.
         </p>
       </>
     ),
