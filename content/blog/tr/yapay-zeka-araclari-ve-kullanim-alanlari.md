@@ -104,4 +104,6 @@ Test seti yalnız kolay örneklerden oluşmamalıdır. Belirsiz, uzun, eksik ve 
 
 Yayınlanabilir bir sonuç; araç ve sürümü, test tarihi, görev tanımı, payda, kabul kuralı, insan emeği ve sınırlamaları içerir. Bu alanlar yoksa kesin verimlilik yüzdesi yayımlamayın.
 
+Aracı seçtikten sonra daha tutarlı sonuç almak için [prompt mühendisliği rehberine](/prompt-muhendisligi-ile-para-kazanma) bakın.
+
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).

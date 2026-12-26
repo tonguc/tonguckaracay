@@ -107,4 +107,6 @@ uygulamalı bir başlangıç sunar. Ürün verisi, taslak üretimi, insan onayı
 ticaret sistemi entegrasyonunu pilot olarak yürütmek için [KOBİ'ler için AI otomasyon danışmanlığını](/hizmetler/yapay-zeka-cozumleri)
 inceleyin.
 
+Bu yaklaşımı başka işlere uygulamak için [prompt yazma ve test etme adımlarını](/prompt-muhendisligi-ile-para-kazanma) okuyun.
+
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
