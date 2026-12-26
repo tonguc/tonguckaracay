@@ -28,6 +28,12 @@ export default function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // /en/audit answers exactly like /audit: not found. The prototype screen is
+  // gone, and its API must stay unreachable because each call is billed.
+  if (pathname === '/en/audit' || pathname.startsWith('/en/audit/')) {
+    return NextResponse.rewrite(new URL(pathname.slice(3), request.url));
+  }
+
   // Raw static demo apps under public/demos/* must be served as-is, same
   // reasoning as /audit above - the intl middleware's geo-redirect would
   // otherwise rewrite e.g. /demos/finance-os/ to /en/demos/finance-os/,

@@ -330,7 +330,7 @@ document.execCommand('insertText', false, content);
 - [ ] **Ana sayfa vaka çalışması metrikleri:** gerçek verilerle güncelle
 - [ ] Kullanılmayan eski homepage component'lerini temizle (Hero/Services/About/BlogPreview/FinalCTA/Expertise) + `claude/homepage-redesign` branch'i sil
 - [ ] **whattime-city kalıcı çözüm:** eski hesapta kalan whattime + auditpro + agencyos, ay başı reset olunca whattime'ın bot trafiği yüzünden yine paused olur. whattime'ı kendi ayrı hesabına veya DigitalOcean VPS'ine (`clawdbot`, 134.209.202.253) taşı; metered olmayan yerde bot trafiği faturayı/paused'u tetiklemez. (auditpro/agencyos önemliyse onları da ayır.)
-- [ ] tonguckaracay yeni hesabında `RESEND_API_KEY` + `ANTHROPIC_API_KEY` env'lerinin dolu olduğunu ve iletişim formu + /audit'in çalıştığını doğrula
+- [ ] tonguckaracay yeni hesabında `RESEND_API_KEY` + `ANTHROPIC_API_KEY` env'lerinin dolu olduğunu ve iletişim formunun çalıştığını doğrula (`/audit` ve `/en/audit` bilerek kapalı: 404)
 
 ## AuditPro sales funnel (paid-ad landing pages)
 
