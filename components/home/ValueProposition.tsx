@@ -55,7 +55,7 @@ export default function ValueProposition({ locale }: Props) {
         </div>
 
         <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-md bg-accent-500 lg:max-w-none">
-          <Image src="/tonguckaracay-ux-seo-ai.png" alt="Tonguç Karaçay" fill priority sizes="(max-width: 1024px) 90vw, 560px" className="origin-bottom-left scale-[1.04] object-cover object-bottom" />
+          <Image src="/tonguc-karacay-portre-2.webp" alt="Tonguç Karaçay" fill priority sizes="(max-width: 1024px) 90vw, 560px" className="origin-top scale-[1.015] object-cover object-bottom" />
         </div>
       </div>
     </section>
