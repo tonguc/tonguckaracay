@@ -6,6 +6,12 @@ import { calculateScore, getTopIssues } from '@/lib/scoring'
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
 export async function POST(req: NextRequest) {
+  // Closed by default: every call is billed and there is no login or rate limit.
+  // Add both before setting AUDIT_API_ENABLED.
+  if (process.env.AUDIT_API_ENABLED !== 'true') {
+    return new NextResponse(null, { status: 404 })
+  }
+
   try {
     const { url } = await req.json()
     if (!url) return NextResponse.json({ error: 'URL required' }, { status: 400 })
