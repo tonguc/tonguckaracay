@@ -2,6 +2,27 @@ const createNextIntlPlugin = require('next-intl/plugin');
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
+// Birleştirilen yazıların eski slug'ları → [öneksiz/TR adresin hedefi, /en altındaki adresin hedefi].
+// Eski slug'ın bütün adres biçimleri tek adımda hedefe gider; slug-mappings'te kaydı kalmadığı için
+// yanlış dildeki biçimleri middleware artık yakalamaz.
+const mergedPosts = {
+  'seo-ile-organik-trafigi-artirmanin-yontemleri': ['/seo-nedir-nasil-yapilir', '/en/what-is-seo-how-does-it-work'],
+  'seo-ile-organik-trafigi-artirmanin-yontemleri-old': ['/seo-nedir-nasil-yapilir', '/en/what-is-seo-how-does-it-work'],
+  'seoda-organik-trafigi-arttirmanin-yontemleri': ['/seo-nedir-nasil-yapilir', '/en/what-is-seo-how-does-it-work'],
+  'how-to-increase-organic-traffic-with-seo': ['/en/what-is-seo-how-does-it-work', '/en/what-is-seo-how-does-it-work'],
+  'kaliteli-ve-ozgun-icerigin-seo-icin-onemi': ['/icerik-pazarlamasi-ve-seo-optimizasyonu', '/en/importance-of-quality-original-content-for-seo'],
+  'kaliteli-ve-ozgun-icerigin-seo-icin-onemi-old': ['/icerik-pazarlamasi-ve-seo-optimizasyonu', '/en/importance-of-quality-original-content-for-seo'],
+  'most-effective-digital-marketing-methods': ['/en/digital-marketing-strategies-and-tools', '/en/digital-marketing-strategies-and-tools'],
+  // Yayında kalan ama öbür dildeki eşi birleştirilen yazılar: yalnızca yanlış dildeki adresleri yönlenir.
+  'importance-of-quality-original-content-for-seo': ['/en/importance-of-quality-original-content-for-seo', null],
+  'en-etkili-dijital-pazarlama-yontemleri': [null, '/en/digital-marketing-strategies-and-tools'],
+};
+
+const mergedPostRedirects = Object.entries(mergedPosts).flatMap(([slug, [root, en]]) => [
+  ...(root ? ['', '/blog', '/tr', '/tr/blog'].map((prefix) => ({ source: `${prefix}/${slug}`, destination: root, permanent: true })) : []),
+  ...(en ? ['/en', '/en/blog'].map((prefix) => ({ source: `${prefix}/${slug}`, destination: en, permanent: true })) : []),
+]);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
@@ -43,6 +64,9 @@ const nextConfig = {
   // 301 Redirects - Eski URL'lerden yeni URL'lere
   async redirects() {
     return [
+      // Birleştirilen yazılar (R-38). Genel /blog/* ve /tr/* kurallarından önce gelmeli.
+      ...mergedPostRedirects,
+
       // The old unprefixed English on-page SEO URL is Google's historical
       // selected canonical. Preserve EN content by redirecting to its EN URL,
       // rather than the generic wrong-locale middleware redirect to TR.
@@ -59,11 +83,8 @@ const nextConfig = {
       { source: '/dijital-pazarlama-stratejileri-ve-araclari-old', destination: '/dijital-pazarlama-stratejileri-ve-araclari', permanent: true },
       { source: '/inbound-marketing-nedir-nasil-yapilir-old', destination: '/inbound-marketing-nedir-nasil-yapilir', permanent: true },
       { source: '/kullanmaniz-gereken-seo-araclari-nelerdir-nasil-kullanilir', destination: '/kullanmaniz-gereken-seo-araclari', permanent: true },
-      { source: '/seo-ile-organik-trafigi-artirmanin-yontemleri-old', destination: '/seo-ile-organik-trafigi-artirmanin-yontemleri', permanent: true },
-      { source: '/seoda-organik-trafigi-arttirmanin-yontemleri', destination: '/seo-ile-organik-trafigi-artirmanin-yontemleri', permanent: true },
       { source: '/serp-nedir-old', destination: '/serp-nedir-google-icin-neden-onemlidir', permanent: true },
       { source: '/heading-tags-nedir', destination: '/heading-tags-nedir-h1-etiketi-nasil-kullanilir', permanent: true },
-      { source: '/kaliteli-ve-ozgun-icerigin-seo-icin-onemi-old', destination: '/kaliteli-ve-ozgun-icerigin-seo-icin-onemi', permanent: true },
       { source: '/profesyonel-seo-uzmani-nedir-nasil-olunur-old', destination: '/profesyonel-seo-uzmani-nedir-nasil-olunur', permanent: true },
       { source: '/dropshipping-ile-dijital-pazarlama-old', destination: '/dropshipping-ile-dijital-pazarlama', permanent: true },
       { source: '/icerik-pazarlamasinda-kalite-ozgunluk-ve-seo-optimizasyonu', destination: '/icerik-pazarlamasi-ve-seo-optimizasyonu', permanent: true },

@@ -151,6 +151,8 @@ Dil switcher buna bağlı — güncellenmezse dil geçişi kırılır.
 "en-slug": "tr-slug",
 ```
 
+**Yazı birleştirme (Aralık 2026, R-38):** Birleştirilen yazının dosyası ve eşleme satırı silinir; eski slug `next.config.js` içindeki `mergedPosts` listesine eklenir (bütün adres biçimleri tek adımda yönlenir). Eşi birleştirildiği için bilerek tek dilli kalan yazılar: TR `en-etkili-dijital-pazarlama-yontemleri`, EN `importance-of-quality-original-content-for-seo` — `translationSlug` yazma, eşleme ekleme.
+
 ### Blog Frontmatter Şablonu
 
 ```yaml

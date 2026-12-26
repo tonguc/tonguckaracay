@@ -7,7 +7,6 @@ category: "SEO"
 tags: ["Quality Content", "Original Content", "SEO", "Content Strategy"]
 readTime: "10 min"
 image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&auto=format&fit=crop&q=80"
-translationSlug: "kaliteli-ve-ozgun-icerigin-seo-icin-onemi"
 ---
 
 ## The Importance of Quality Content in SEO
