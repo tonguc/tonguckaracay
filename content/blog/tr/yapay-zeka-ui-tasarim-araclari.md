@@ -1,220 +1,87 @@
 ---
-title: "UI Tasarım Süreçlerinde Yapay Zeka Araçları Rehberi"
+title: "Yapay Zeka UI Tasarım Araçları: Hangisi Ne İşe Yarar?"
 slug: "yapay-zeka-ui-tasarim-araclari"
-description: "UI tasarım süreçlerini dönüştüren AI araçlarını keşfedin. Figma AI, Uizard, Google Stitch özellikleri, pratik stratejiler ve güncel istatistikler."
+description: "Figma Make, Google Stitch, Uizard, v0 ve Claude Design'ı ne işe yaradığına ve fiyatına göre karşılaştırın. Örnek istem ve Türkçe arayüz kontrolleriyle."
 date: "2026-01-12"
 category: "UI/UX"
-tags: ["Yapay Zeka", "UI Tasarım", "Figma AI", "Uizard", "UX Araçları", "Prompt-to-UI", "Tasarım Otomasyonu", "AI Design Tools"]
-readTime: "12 dk"
+tags: ["Yapay Zeka", "UI Tasarım", "Figma AI", "Uizard", "UX Araçları", "AI Design Tools"]
+readTime: "5 dk"
 image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "ai-ui-design-tools"
 faq:
-  - question: "AI tasarım araçları ücretsiz mi?"
-    answer: "Çoğu araç freemium model sunuyor. Figma AI özellikleri ücretli planlarda, Uizard ücretsiz planı 5 ekranla sınırlı. Profesyonel kullanım için aylık 12-50 dolar arası bütçe ayırmanız gerekebilir."
-  - question: "Hangi AI aracı wireframe için en iyi?"
-    answer: "Figma içinde çalışanlar için Wireframe Designer ve UX Pilot eklentileri ideal. Bağımsız araç arayanlar için Uizard, hızlı prototipleme için Google Stitch önerilir."
-  - question: "AI tasarımcıların işini alacak mı?"
-    answer: "Hayır, ancak AI kullanan tasarımcılar kullanmayanlara göre avantajlı olacak. Stratejik düşünme, kullanıcı empatisi ve yaratıcı problem çözme becerileri hâlâ insana özgü."
-  - question: "Prompt yazarken nelere dikkat etmeliyim?"
-    answer: "Bağlam (platform, sektör), stil (minimalist, canlı), işlev (login, dashboard) ve kısıtlamalar belirtin. Spesifik promptlar daha etkili sonuçlar verir."
-  - question: "Figma AI özellikleri hangi planlarda var?"
-    answer: "Figma AI özellikleri Organization ve Enterprise planlarında tam erişimle sunuluyor. Starter planlar sınırlı kullanım hakkına sahip."
+  - question: "Ücretsiz yapay zeka arayüz tasarım aracı var mı?"
+    answer: "Evet. Figma, Uizard, v0 ve Claude Design'ın 26 Aralık 2026'da sınırlı ücretsiz planı vardı. Uizard'ın ücretsiz planı ayda üç yapay zeka üretimine izin veriyordu; denemeye yeter, proje yürütmeye yetmez."
+  - question: "Kodlama ya da tasarım bilmeden arayüz çizebilir miyim?"
+    answer: "İlk taslağı çıkarabilirsiniz. Taslağın işe yarayıp yaramadığını anlamak için yine gerçek kullanıcıyla denemek ve yayından önce bir uzmana baktırmak gerekir."
+  - question: "Yapay zeka tasarımcının yerini alır mı?"
+    answer: "Bu araçlar ilk taslağı hızlandırır. Ekranın hangi işe yarayacağına karar vermek, kullanıcıyla denemek ve sonucun sorumluluğunu almak insanda kalır."
+  - question: "Araçlara Türkçe istem yazabilir miyim?"
+    answer: "Deneyebilirsiniz; sonuç araca göre değişir. Türkçe istem yetersiz kalırsa isteği İngilizce yazın, ekranda görünecek metinleri Türkçe olarak ayrıca verin."
 ---
 
-UI tasarım süreçlerinde yapay zeka araçları, tasarımcıların wireframe'den prototipe kadar tüm aşamalarda daha hızlı ve verimli çalışmasını sağlayan teknolojilerdir. 2025 yılında AI destekli tasarım araçları pazarı 6.77 milyar dolara ulaştı ve tasarımcıların yüzde 69'u bu araçları aktif olarak kullanıyor.
+Yapay zeka UI tasarım araçları, yazdığınız bir istemden, çizimden ya da ekran görüntüsünden düzenlenebilir arayüz taslağı üretir. Figma kullanıyorsanız Figma Make, hızlı fikir denemek için Google Stitch, kâğıttaki çizim için Uizard, çalışan web kodu için v0, sohbet ederek taslak çıkarmak için Claude Design ile başlayın.
 
-Bu yazıda, UI tasarım iş akışınızı dönüştürecek en etkili AI araçlarını, pratik kullanım stratejilerini ve verimlilik artırma yöntemlerini inceleyeceğiz.
+*26 Aralık 2026'da yeniden yazıldı. Özellikler ve fiyatlar o gün şirketlerin kendi sayfalarından alındı. Bu bir masa başı karşılaştırmasıdır, uygulamalı test değildir.*
 
-## UI Tasarımda Yapay Zeka Nedir?
+## Araçların kısa karşılaştırması
 
-UI tasarımda yapay zeka, kullanıcı arayüzü oluşturma süreçlerini otomatikleştiren ve hızlandıran akıllı sistemleri ifade eder. Bu sistemler üç temel teknoloji üzerine kuruludur:
+| Araç | Neyle başlarsınız? | Ne elde edersiniz? | Ücretsiz seçenek |
+|---|---|---|---|
+| [Figma Make](https://www.figma.com/make/) | Figma tasarımı ya da istem | Kod tabanlı prototip | Sınırlı kredili Starter planı |
+| [Google Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/) | Metin, görsel ya da kod | Ekranlar ve tıklanabilir prototip | Güncel sınırı uygulamada kontrol edin |
+| [Uizard](https://uizard.io/pricing/) | Çizim, ekran görüntüsü ya da metin | Düzenlenebilir taslak | Ayda 3 üretim |
+| [v0](https://v0.app/pricing) | Metin | Yayınlanabilir web arayüzü | Mesaj sınırlı ücretsiz plan |
+| [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) | Sohbet ya da belge | Taslak ya da etkileşimli prototip | Claude'un ücretsiz planında var |
 
-**Machine Learning (ML):** Tasarım kalıplarını öğrenerek layout önerileri, renk kombinasyonları ve tipografi eşleştirmeleri sunar. Örneğin, Khroma gibi araçlar kullanıcının renk tercihlerini öğrenerek kişiselleştirilmiş paletler oluşturur.
+## Fiyatlar ne kadar?
 
-**Natural Language Processing (NLP):** Metin promptlarını görsel tasarımlara dönüştürür. E-ticaret uygulaması için minimalist checkout sayfası gibi bir açıklamadan tam ekran tasarımı üretebilir.
+Fiyatlar dolar üzerinden yayınlanıyor; kur, vergi ve kart masrafı ayrıca eklenebilir.
 
-**Generative AI:** Sıfırdan wireframe, mockup ve hatta interaktif prototip oluşturur. Figma Make ve Uizard gibi araçlar bu kategorinin öncüleridir.
+| Araç | 26 Aralık 2026 fiyatı |
+|---|---|
+| Figma | Starter ücretsiz; Professional tam koltuk ayda 16 dolar (yıllık ödemede) |
+| Uizard | Ücretsiz; Pro ayda 12 dolar (yıllık ödemede) |
+| v0 | Ücretsiz; Plus kullanıcı başına ayda 30 dolar (liste fiyatı 90 dolar, indirimli) |
 
-## Yapay Zeka UI Tasarım Araçları Nasıl Çalışır?
+Kredi sınırına da bakın. Yeniden üretim genellikle kredi ya da mesaj hakkı harcar; bu yüzden belirsiz istem daha pahalıya gelebilir.
 
-AI tasarım araçları, geleneksel tasarım sürecinin farklı aşamalarında devreye girer:
+## İşinize göre hangisini seçmelisiniz?
 
-### Ideation ve Wireframing
+- **Ekibiniz Figma'da çalışıyor:** Figma Make. Tasarım sisteminizi ve mevcut ekranlarınızı kullanabilir.
+- **Birkaç farklı yön görmek istiyorsunuz:** Google Stitch. Ekranları birbirine bağlayıp tıklanabilir hâle getirebilir.
+- **Elinizde kâğıt çizim var:** Uizard. Çizimi düzenlenebilir taslağa çevirir.
+- **Yazılımcınız devralacak:** v0. Sonucu kod olarak verir ve GitHub'a bağlanır.
+- **Ne istediğiniz henüz net değil:** Claude Design. Sohbet ederek taslağı netleştirirsiniz.
 
-Metin veya eskiz girişinden wireframe oluşturur. UX Pilot ve Wireframe Designer gibi Figma eklentileri, kullanıcı profil sayfası gibi basit bir prompttan düşük sadakatli wireframe'ler üretir.
+## İyi bir istem nasıl yazılır?
 
-### Prompt-to-UI Dönüşümü
+"Güzel bir randevu ekranı yap" yazarsanız sıradan bir ekran alırsınız. Kullanıcıyı, işi, içeriği ve hata durumunu yazın.
 
-Galileo AI (artık Google Stitch), Uizard ve Figma Make gibi araçlar, doğal dil açıklamalarından yüksek sadakatli UI tasarımları oluşturur. Bu süreç şöyle işler:
+*Kurgu örnek: İzmir'de bir kuaför salonu.*
 
-1. Kullanıcı metin promptu girer
-2. AI, promptu analiz ederek tasarım gereksinimlerini çıkarır
-3. Layout, renkler, tipografi ve bileşenler otomatik oluşturulur
-4. Sonuç düzenlenebilir formatta sunulur
+> Kuaför salonu için mobil randevu ekranı tasarla. Kullanıcı daha önce gelmiş bir müşteri, yarına randevu alacak. Hizmet, çalışan, saat, fiyat ve tek bir ana düğme olsun. Seçilen saat doluysa ne göstereceğini de çiz. Ekrandaki bütün metinler Türkçe olsun. Sade görünüm, büyük yazı.
 
-### Görsel Düzenleme ve İyileştirme
+Aynı istemi iki araca verin. Güzel görünene değil, müşteriye gösterecek hâle daha kısa sürede gelene bakın.
 
-Figma AI yeni özellikleri arasında arka plan kaldırma, nesne silme, görsel genişletme ve AI destekli görsel üretimi yer alır. Bu araçlar Photoshop'a geçmeden hızlı düzenlemeler yapmanızı sağlar.
+## Türkçe arayüzde neleri kontrol etmelisiniz?
 
-## UI Tasarımda Yapay Zeka Neden Önemli?
+- **Karakterler:** Seçilen yazı tipi ğ, ş, ı ve İ harflerini doğru gösteriyor mu?
+- **Büyük harf:** "iletişim" sözcüğü "İLETİŞİM" oluyor mu, yoksa "ILETIŞIM" mi?
+- **Uzun metin:** "Randevuyu onayla" düğmeye sığıyor mu?
+- **Biçim:** Tarih 26.12.2026, fiyat 1.250 TL gibi mi yazılıyor?
+- **Kontrast:** Normal boy metinde oran [en az 4,5:1](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) olmalı (WCAG AA düzeyi).
+- **Durumlar:** Yükleniyor, boş, hata ve başarı ekranları var mı?
 
-### Verimlilik ve Zaman Tasarrufu
+Müşteri bilgisi ya da gizli ekran görüntüsü yüklemeden önce aracın veri koşullarını okuyun.
 
-Figma 2025 AI Raporuna göre:
+## Bu araçlar nerede yetersiz kalır?
 
-- Kullanıcıların yüzde 78'i AI'ın iş verimliliğini önemli ölçüde artırdığını düşünüyor
-- Ortalama yüzde 40 verimlilik artışı raporlanıyor
-- Tasarım ekipleri rutin görevlerde yüzde 50'ye varan zaman tasarrufu sağlıyor
+Müşterinizi tanımazlar. Düzgün görünen bir ödeme ekranı, insanların vermek istemediği bir bilgiyi isteyebilir. Figma'nın 2025'te 2.500 kullanıcısıyla yaptığı ankette katılımcıların [yüzde 78'i yapay zekanın iş verimini belirgin biçimde artırdığını, yalnızca yüzde 32'si çıktıya güvenebildiğini](https://www.figma.com/blog/figma-2025-ai-report-perspectives/) söyledi.
 
-### Erişilebilirlik
+Bu yüzden taslağı birkaç gerçek müşteriye gösterin ve onlardan işi bitirmelerini isteyin. Takıldıkları yer, bir sonraki isteminizdir.
 
-Kod bilgisi gerektirmeyen araçlar, teknik olmayan ekip üyelerinin de tasarım sürecine katkıda bulunmasını sağlar. Figma verilerine göre aylık aktif kullanıcıların yaklaşık üçte ikisi geleneksel tasarımcı rolü dışından geliyor.
+## Sıradaki adım
 
-### Kalite Standartları
+Sitenizden tek bir ekran seçin, yukarıdaki istemi ona uyarlayın ve iki ücretsiz planda deneyin.
 
-AI araçları, design system kurallarına uyumu otomatik olarak kontrol eder. Figma yeni MCP (Model Context Protocol) sunucusu, AI modellerinin tasarım sistemi kurallarına nasıl uyması gerektiğini belirleyen yönergeler eklemenizi sağlar.
-
-## 2025'te Öne Çıkan UI Tasarım AI Araçları
-
-### Figma AI ve Eklentileri
-
-Figma, Config 2025'te kapsamlı AI güncellemeleri duyurdu:
-
-**Figma Make:** Statik tasarımları doğal dil promptlarıyla interaktif prototiplere dönüştürür. Claude 3.7 modeli kullanır ve Figma dosyanızdaki tüm yapılandırılmış veriyi (katmanlar, metadata) anlayarak çalışır.
-
-**Figma AI Görsel Düzenleme:** Yeni Erase Object, Isolate Object ve Expand Image özellikleri hassas görsel düzenleme imkanı sunar.
-
-**Figma Buzz:** Marka ve pazarlama ekipleri için tutarlı görsel içerik üretimi.
-
-**Öne Çıkan Figma AI Eklentileri:**
-
-- Magician: UX copy, ikon ve görsel üretimi
-- Attention Insight: AI destekli göz izleme simülasyonu
-- QoQo.ai: UX araştırma ve persona oluşturma
-- Content Reel: Gerçekçi placeholder içerik
-
-### Prompt-to-UI Platformları
-
-**Uizard:** Çizim taramadan UI'a dönüşüm özelliğiyle öne çıkar. El çizimleri veya metin promptlarından mobil ve web arayüzleri oluşturur. Freemium model, Pro plan aylık 12 dolardan başlar.
-
-**Google Stitch (eski Galileo AI):** Gemini 2.5 Pro kullanarak yüksek kaliteli UI üretir. Standart mod aylık 350, deneysel mod 50 ekran sınırı sunar.
-
-**UX Pilot:** Figma entegrasyonu ve prompt geliştirme özelliğiyle dikkat çeker. Düşük ve yüksek sadakatli tasarımlar arasında geçiş yapabilirsiniz.
-
-### Renk ve Görsel Araçları
-
-- Khroma: Kişiselleştirilmiş renk paleti önerileri
-- Colormind: AI destekli renk şemaları
-- Midjourney: Konsept görsel ve illüstrasyon üretimi
-- Adobe Firefly: Photoshop entegrasyonlu görsel düzenleme
-
-## Tasarımcılar vs Geliştiriciler: AI Deneyimi Farkı
-
-Figma 2025 raporundaki en çarpıcı bulgu, tasarımcılar ve geliştiriciler arasındaki AI memnuniyet farkı:
-
-| Metrik | Geliştiriciler | Tasarımcılar |
-|--------|---------------|--------------|
-| AI memnuniyeti | yüzde 82 | yüzde 69 |
-| Kalite artışı hissedilen | yüzde 68 | yüzde 54 |
-| Temel işlerde AI kullanımı | yüzde 59 | yüzde 31 |
-| Pozitif ROI bildiren | yüzde 78 | yüzde 45 |
-
-Bu fark nereden kaynaklanıyor?
-
-**Kod üretimi daha somut:** Geliştiricilerin yüzde 68'i kod üretimi için AI kullanıyor ve çıktılar direkt uygulanabilir durumda.
-
-**Tasarım daha sübjektif:** Görsel tasarım kararları genellikle bağlama, markaya ve kullanıcı beklentilerine göre değişir. AI çıktıları genellikle rafine edilmeyi gerektirir.
-
-**Araç olgunluğu:** Kod asistanları (GitHub Copilot, Cursor) daha uzun süredir piyasada ve daha olgun.
-
-## AI Destekli Tasarım İş Akışı Nasıl Kurulur?
-
-### Aşama 1: Düşük Riskli Görevlerle Başlayın
-
-- Layout fikirleri oluşturma
-- Renk paleti denemeleri
-- Placeholder içerik üretimi
-- Katman isimlendirme
-
-### Aşama 2: İteratif Süreç Benimseyin
-
-AI çıktısı, insan değerlendirmesi, rafine etme ve tekrar AI desteği şeklinde ilerler.
-
-### Aşama 3: Design System Entegrasyonu
-
-Figma Code Connect ve MCP özellikleri, design system'ınızı AI araçlarıyla senkronize eder. AI modelleri, bileşenlerinizi ve stil kurallarınızı anlayarak daha tutarlı çıktılar üretir.
-
-### Aşama 4: Ölçüm ve İyileştirme
-
-- Tasarruf edilen zaman
-- Hata oranları
-- Revizyon sayısı
-- Ekip memnuniyeti
-
-## Sık Yapılan AI Tasarım Hataları
-
-### Hata 1: AI Çıktısını Sorgulamadan Kullanmak
-
-AI, yüzde 100 doğru çıktı üretmez. Figma raporuna göre kullanıcıların sadece yüzde 32'si AI çıktısına güvenebileceğini söylüyor. Her zaman insan değerlendirmesi yapın.
-
-**Çözüm:** AI'ı fikir üreteci olarak kullanın, son karar verici olarak değil.
-
-### Hata 2: Tek Araca Bağımlılık
-
-Her araç farklı güçlere sahip. Wireframe için UX Pilot, görsel üretim için Midjourney, prototip için Figma Make gibi kombinasyonlar daha etkili.
-
-**Çözüm:** Görev bazlı araç seçimi yapın.
-
-### Hata 3: Bağlam Vermeden Prompt Yazmak
-
-Güzel bir login sayfası yap yerine iOS, koyu tema, sosyal medya girişi olan, minimalist login sayfası gibi detaylı promptlar çok daha iyi sonuç verir.
-
-**Çözüm:** Platform, stil, işlev ve kısıtlamaları belirtin.
-
-### Hata 4: Tasarım Temellerini Atlamak
-
-AI araçları, tasarım prensiplerini bilmeyen kullanıcıları uzman yapmaz. Hiyerarşi, kontrast, boşluk gibi temel kavramlar hâlâ önemli.
-
-**Çözüm:** AI'ı öğrenme aracı olarak da kullanın, sadece üretim için değil.
-
-## Gerçek Dünya Örnekleri
-
-### Örnek 1: Hızlı MVP Prototipleme
-
-Bir startup, Uizard kullanarak 3 günde 15 ekranlık MVP prototipi oluşturdu. Geleneksel süreçte bu 2-3 hafta sürerdi.
-
-### Örnek 2: Design System Tutarlılığı
-
-Kurumsal bir ekip, Figma MCP ile AI kod editörlerini (Cursor, VS Code) design system'a bağladı. AI üretilen kodun yüzde 90'ı design system bileşenlerini doğru kullanıyordu.
-
-### Örnek 3: Kullanıcı Araştırması Sentezi
-
-UX Pilot araştırma sentez özelliği, 20 kullanıcı mülakatından ana temaları 10 dakikada çıkardı.
-
-## 2025 ve Sonrası: AI Tasarım Trendleri
-
-### Agentic AI Yükselişi
-
-Figma kullanıcılarının yüzde 51'i agentic AI ürünleri geliştiriyor (geçen yıl yüzde 21'di). Çok adımlı, otonom görev tamamlama özellikli araçlar artıyor.
-
-### Design-to-Code Entegrasyonu
-
-Figma Sites gibi araçlar, tasarımdan canlı web sitesine geçişi mümkün kılıyor. Code Connect ile design system bileşenleri direkt koda bağlanıyor.
-
-### Kişiselleştirilmiş AI Modelleri
-
-Şirketlerin kendi tasarım dilleri ve kurallarıyla eğitilmiş özel AI modelleri yaygınlaşacak.
-
-## Sonuç
-
-AI araçları, UI tasarım süreçlerini dönüştürüyor ancak tasarımcının yerini almıyor. Figma raporundaki en önemli bulgu: Verimlilik artışı net (yüzde 78) ama güvenilirlik henüz düşük (yüzde 32). Başarılı entegrasyon için düşük riskli görevlerle başlayın, iş akışınıza kademeli olarak entegre edin ve insan değerlendirmesini asla atlamayın.
-
----
-
-Profesyonel UI/UX tasarım desteği ve AI entegrasyon stratejileri için [iletişime geçin](/iletisim).
-
-**Kaynaklar:**
-- Figma 2025 AI Report
-- Figma Config 2025 ve Schema 2025 Announcements
-- Lenny Newsletter AI Productivity Survey (2025)
-- AI Design Tools Market Report, Bay Tech Consulting (2025)
+Arayüz ve deneyim tasarımının ne olduğunu [UI/UX nedir](/ui-ux-designer-nedir-nasil-calisirlar) yazısında anlattım. Taslağınızı bir tasarımcıyla geliştirmek isterseniz [UI/UX tasarım hizmetine](/hizmetler/ui-ux-tasarim) bakın ya da [iletişime geçin](/iletisim).

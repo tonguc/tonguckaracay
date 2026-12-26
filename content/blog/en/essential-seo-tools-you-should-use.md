@@ -73,4 +73,6 @@ New to the subject? Read [what SEO is and how it works](/en/what-is-seo-how-does
 
 Open Search Console today and check which pages are not indexed. If an important one is on the list, start there.
 
+To judge a keyword without any tool, learn [how to read a SERP](/en/what-is-serp-why-it-matters-for-google).
+
 If you want that data turned into a work plan, see [SEO consulting](/en/services/seo-consulting) or [get in touch](/en/contact).

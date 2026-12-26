@@ -1,7 +1,7 @@
 ---
-title: "GEO Content Optimization Checklist: Evidence-First Guide"
+title: "Generative Engine Optimization (GEO) Checklist: 10 Checks"
 slug: "geo-targeted-content-optimization-checklist"
-description: "A practical GEO checklist for crawl access, answer-ready content, source quality, structured data, and reproducible AI-search measurement."
+description: "A 10-point GEO checklist for AI search: crawler access, a direct answer, sources, internal links and measurement, with the evidence behind each check."
 date: "2026-09-21"
 category: "SEO"
 readTime: "11 min"
@@ -12,7 +12,7 @@ faq:
   - question: "What is GEO content optimization?"
     answer: "GEO content optimization is the practice of making useful web content accessible, understandable, and supportable for search and answer systems. It starts with ordinary SEO: crawl access, indexable pages, clear text, accurate sources, and a strong user experience. It can improve eligibility, but it cannot guarantee a mention or citation."
   - question: "Does Google require special GEO markup or an llms.txt file?"
-    answer: "No. Google's current guidance says that no special schema, AI text file, or additional technical requirement is needed for its generative search features. Structured data can still help Google understand a page, but it must match visible content and does not guarantee inclusion."
+    answer: "No. Google's current guidance says that no special schema or AI text file is needed for its generative search features. The page must be indexed and eligible for a snippet, and the site must be included under Search generative AI in Search Console, which is the default. Structured data can still help Google understand a page, but it must match visible content and does not guarantee inclusion."
   - question: "Should every city or query variation have its own page?"
     answer: "Only when the page represents a real location, service difference, or independently useful body of evidence. Creating near-duplicate pages for query variations can produce thin or scaled content. One strong page can cover several related intents when the underlying offer and evidence are the same."
   - question: "How should AI-search visibility be measured?"
@@ -23,18 +23,34 @@ faq:
     answer: "Use event-based review rather than a universal calendar. Recheck a page when a source changes, an offer or location changes, a factual claim becomes stale, a crawler is blocked, or the measurement protocol changes. Keep the visible review date truthful."
 ---
 
-**Last reviewed: September 21, 2026.** This checklist separates documented platform requirements from testable optimization hypotheses. It does not promise rankings, mentions, traffic, or citations.
+**Updated September 21, 2026; checklist simplified and sources rechecked December 26, 2026.** GEO here means generative engine optimization, not geographic targeting. This checklist separates documented platform requirements from testable optimization hypotheses. It does not promise rankings, mentions, traffic, or citations.
 
 ## Quick answer
 
 GEO content optimization begins with a page that people can use and authorized crawlers can access. The page should answer a real question, identify its sources, distinguish fact from opinion, and render important information as text in the initial HTML. These steps create eligibility and clarity; no checklist can guarantee selection by a generative system.
 
+## The 10-point GEO checklist
+
+Run these before you publish a page or update an old one. The sections below explain each group.
+
+1. **Open to crawlers:** the page loads without a login and your robots.txt does not block the crawlers you want.
+2. **Indexable:** there is no accidental `noindex` or `nosnippet`, and the canonical points to this page.
+3. **Included in Google's AI features:** in Search Console, Settings > [Search generative AI](https://support.google.com/webmasters/answer/16908024?hl=en) is set to include your site.
+4. **Readable without scripts:** the main answer is in the initial HTML as text, not only in an image or a widget.
+5. **Answer first:** the opening sentences answer the main question.
+6. **One reader, one job:** you can say in one sentence who the page is for and what they will do with it.
+7. **Sources:** every number and important claim links to its primary source, with a date.
+8. **Something of your own:** the page has an example, table or method that other pages lack.
+9. **Internal links:** at least one related page links here, and this page links to the next step.
+10. **Baseline:** you saved your test questions and today's results before changing anything.
+
+If you only have ten minutes, start with 1, 2 and 4. A page that cannot be fetched or indexed gains nothing from better wording.
+
 ## What the primary sources actually support
 
 | Source | Supported conclusion | What it does not prove |
 |---|---|---|
-| [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) | Standard SEO fundamentals apply; pages must be indexed and eligible for a snippet | That a compliant page will appear in an AI response |
-| [Google: succeeding in AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en) | Create unique, people-first content; keep important content in text; special AI markup is not required | An ideal word count, chunk size, or guaranteed GEO tactic |
+| [Google: optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en) | Standard SEO fundamentals still apply; create unique, people-first content; no llms.txt file, content chunking or special markup is required | That a compliant page will appear in an AI response, or that any word count guarantees it |
 | [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots) | Site owners can identify documented OpenAI user agents and choose crawler access | That allowing a crawler forces retrieval, use, or citation |
 | [Perplexity crawler documentation](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity publishes crawler identities and verification guidance | That crawler access guarantees answer inclusion |
 | [GEO research paper](https://arxiv.org/abs/2311.09735) | The paper introduces GEO and evaluates methods on a 10,000-query benchmark | A universal uplift for every site, language, engine, or live deployment |
@@ -68,8 +84,6 @@ Write one sentence for the audience, task, scope, and exclusions before drafting
 | Evidence standard | Primary source, documented observation, or labeled opinion | Unsourced numbers and anonymous results |
 | Exclusions | What the page deliberately does not answer | Implied completeness without limits |
 
-For local or geo-targeted pages, create a separate URL only when you can document a real operational difference: an address, service area, team, regulation, delivery constraint, inventory, price basis, or local case with permission. Do not manufacture city pages by swapping place names.
-
 ## Checklist 3: build answer-ready evidence blocks
 
 An answer-ready block is understandable outside the surrounding prose and still states its limits. It usually contains a direct answer, the entity involved, a source or method, and the relevant time or geography.
@@ -98,7 +112,7 @@ Headings, lists, and tables help readers scan a page and can clarify relationshi
 | Images | Add explanatory alt text and nearby context | Putting essential facts only inside images |
 | Structured data | Use a supported type that matches visible content | Hidden, misleading, or invented properties |
 
-Google explicitly says no special schema is required for its AI features. Add Article, Organization, LocalBusiness, Product, or other supported structured data only when it accurately describes the visible page and serves its documented search purpose. FAQ content should be real, visible, and useful even if no rich result is shown.
+Google explicitly says [no special schema is required](https://developers.google.com/search/docs/appearance/ai-features) for its AI features. Add Article, Organization, LocalBusiness, Product, or other supported structured data only when it accurately describes the visible page and serves its documented search purpose. FAQ content should be real, visible, and useful even if no rich result is shown.
 
 ## Checklist 5: separate platform controls
 
@@ -142,19 +156,6 @@ Use Google Search Console's documented reporting for Google surfaces and web ana
 | Review | Trigger, owner, source changes, decision | Evidence no longer supports the copy |
 
 Review when the facts change, not merely because a fixed interval elapsed. Relevant triggers include a changed product, address, policy, crawler identity, source document, search feature, or measurement method.
-
-## Practical pre-publish checklist
-
-- [ ] The page solves one defined task for one primary audience.
-- [ ] Important content is available as text in the initial HTML.
-- [ ] Intended crawlers are allowed; access was verified, not assumed.
-- [ ] Every material factual claim has a primary source or a disclosed method.
-- [ ] Dates, geography, sample, and exclusions accompany bounded claims.
-- [ ] Structured data matches visible content and uses supported properties.
-- [ ] Canonical, language alternates, index controls, and internal links are correct.
-- [ ] The prompt set and testing context were saved before the change.
-- [ ] Mentions, direct citations, referrals, and conversions are reported separately.
-- [ ] The page shows a truthful review date and has an event-based review trigger.
 
 ## About the author and editorial method
 

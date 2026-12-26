@@ -1,106 +1,114 @@
 ---
-title: "E-Ticaret İçin Yerel SEO: Uygunluk, Mağaza Sayfaları ve Ölçüm"
-seoTitle: "E-Ticaret İçin Yerel SEO: Mağaza Sayfaları ve Ölçüm"
+title: "Yerel SEO Nedir, Nasıl Yapılır? Adım Adım Rehber"
 slug: "e-ticaret-yerel-seo-rehberi"
-description: "Doğrulanmış konum, ürün verisi, mağaza sayfası ve ölçülebilir sonuçlarla e-ticaret için politika uyumlu yerel SEO rehberi."
+description: "Yerel SEO, yakınınızdaki müşterilerin sizi Google Arama ve Haritalar'da bulmasını sağlar. İşletme Profili, yorumlar, mağaza sayfası ve ölçüm adımlarını okuyun."
 date: "2026-09-21"
 category: "SEO"
-readTime: "12 dk"
+readTime: "7 dk"
 image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "local-seo-for-ecommerce-guide"
-tags: ["yerel seo", "e-ticaret seo", "google işletme profili", "lokal seo"]
+tags: ["yerel seo", "google işletme profili", "e-ticaret seo", "lokal seo"]
 faq:
+  - question: "Yerel SEO ile normal SEO arasındaki fark nedir?"
+    answer: "Normal SEO, web sayfalarınızın arama sonuçlarında çıkmasıyla ilgilenir. Yerel SEO buna Google İşletme Profili, harita sonuçları, yorumlar ve konum bilgisini ekler. Müşterisi belli bir bölgede olan işletme ikisini birlikte yürütür."
   - question: "Yalnız internetten satış yapan mağaza Google İşletme Profili açabilir mi?"
-    answer: "Genellikle hayır. Google, belirtilen istisnalar dışında işletmenin çalışma saatlerinde müşterilerle yüz yüze temas kurmasını ister. Yalnız çevrim içi markalar sahte mağaza veya hizmet bölgesi oluşturmamalıdır."
-  - question: "Her şehir için ayrı açılış sayfası gerekir mi?"
-    answer: "Hayır. Yalnız gerçek mağaza, teslim alma noktası veya ayrı işletilen konum için benzersiz ve doğrulanabilir bilgiler içeren sayfa oluşturun. Aynı teklifi tekrarlayan ince şehir sayfaları açmayın."
-  - question: "E-ticaret mağaza sayfasında hangi yapılandırılmış veri kullanılmalı?"
-    answer: "Gerçek konum sayfasında LocalBusiness, satın alınabilir tek ürün sayfasında Product ve Offer kullanın. İşaretleme görünür içerikle eşleşmelidir ve zengin sonuç garantisi vermez."
+    answer: "Genellikle hayır. Google, listelediği istisnalar dışında işletmenin çalışma saatlerinde müşterilerle yüz yüze temas kurmasını ister. Yalnız çevrim içi satış yapan markalar sahte adres ya da hizmet bölgesi oluşturmamalıdır."
+  - question: "Google'da yerel sıralama satın alınabilir mi?"
+    answer: "Hayır. Google, daha iyi bir yerel sıralama için ödeme yapmanın ya da istekte bulunmanın yolu olmadığını açıkça belirtir. Reklam verebilirsiniz; reklamlar 'Sponsorlu' etiketiyle gösterilir ve organik yerel sıralamanızı yükseltmez."
+  - question: "Her ilçe için ayrı sayfa açmalı mıyım?"
+    answer: "Yalnızca o ilçede gerçek bir şubeniz ya da teslim noktanız varsa. Sadece ilçe adı değişen sayfalar Google'ın spam politikalarındaki kapı sayfası tanımına girebilir."
   - question: "Yerel SEO ne kadar sürede sonuç verir?"
-    answer: "Evrensel bir süre yoktur. Uygulama tarihini kaydedin; doğrulanmış gösterim, etkileşim, nitelikli sipariş ve marjı uygun gözlem döneminde karşılaştırın. Sıralama garantisi vermeyin."
-  - question: "Birden fazla mağaza nasıl temsil edilmeli?"
-    answer: "Her gerçek ve personelli konum için doğru bilgileri kullanın; Google'ın zincir ve departman kurallarına uyun. Gerçek dünyada aynı olan ad ve ana kategorileri tutarlı tutun."
+    answer: "Kesin bir süre yoktur; rekabete, mesafeye ve profilinizin bugünkü durumuna bağlıdır. Başlangıç tarihini kaydedin, arama, yol tarifi ve sipariş sayılarını aydan aya karşılaştırın."
 ---
 
-## 21 Eylül 2026 güncellemesi
+Yerel SEO, yakınınızdaki müşteriler arama yaptığında işletmenizin Google Arama ve Haritalar'da görünmesi için yapılan çalışmadır. "Kadıköy çiçekçi" ya da "yakınımdaki diş hekimi" gibi aramaları hedefler. Temelinde üç şey vardır: doğru doldurulmuş bir Google İşletme Profili, gerçek müşteri yorumları ve konumunuzu anlatan bir web sayfası.
 
-Bu rehberdeki kaynaksız sıralama süreleri, trafik artışları, yorum eşikleri ve müşteri anekdotları kaldırıldı. Yeni sürüm önce İşletme Profili uygunluğunu, ardından gerçek konum, mağaza sayfası, ürün verisi ve ölçüm sözleşmesini ele alır.
+*21 Eylül 2026'da güncellendi, 26 Aralık 2026'da yeniden yazıldı. Kurallar Google'ın yardım sayfalarından kontrol edildi. İşletme örnekleri kurgudur.*
 
-## Kısa cevap
+## Yerel SEO kimler için gerekli?
 
-E-ticarette yerel SEO; doğrulanabilir mağazası, teslim alma noktası veya platform kurallarına uyan hizmet bölgesi operasyonu bulunan işletmeler içindir. Yalnız çevrim içi bir mağaza, şehir adı taşıyan sayfalar ya da sanal adres ekleyerek yerel işletmeye dönüşmez. Her gerçek konumu doğru işletme verisi, yararlı mağaza içeriği ve müşterinin kullanabileceği ürün bilgisiyle eşleştirin.
-
-## Önce İşletme Profili uygunluğunu kontrol edin
-
-Google'ın [İşletme Profili uygunluk rehberi](https://support.google.com/business/answer/13763036?hl=tr), uygun işletmelerin genel olarak belirtilen saatlerde müşterilerle yüz yüze temas kurmasını ister ve yalnız çevrim içi işletmeleri uygun olmayan örnekler arasında sayar. [İşletmeyi temsil etme kuralları](https://support.google.com/business/answer/3038177?hl=tr) gerçek ad, doğru adres veya hizmet bölgesi ve işletmeyi temsil eden az sayıda kategori kullanılmasını ister.
-
-| İş modeli | Profil kararı | Web sitesi odağı |
+| İşletme türü | Profil açabilir mi? | Önceliği |
 |---|---|---|
-| Yalnız çevrim içi mağaza | Sadece internet satışı için profil açmayın | Ürün, kategori, kuruluş ve politika sayfaları |
-| Personelli fiziksel mağaza | Gerçek konum için doğru tek profil | Mağaza sayfası ve ürün bulunabilirliği |
-| İşletmenin yönettiği teslim noktası | Uygunluğu ve müşteri erişimini doğrulayın | Teslim talimatı, saatler ve stok kapsamı |
-| Müşteriye giden hizmet işletmesi | İzin verilen hizmet bölgesi düzenini kullanın | Gerçek sınırlar ve iletişim bilgileri |
-| Sanal ofis veya posta kutusu | Konum olarak kullanmayın | Gerçek çevrim içi veya hizmet modelini açıklayın |
+| Dükkân, klinik, restoran | Evet | İşletme Profili ve yorumlar |
+| Müşteriye giden hizmet (tesisatçı, temizlik) | Evet, hizmet bölgesiyle | Doğru bölge ve hizmet listesi |
+| Mağazası olan e-ticaret sitesi | Evet, gerçek mağaza için | Mağaza sayfası ve stok bilgisi |
+| Yalnız çevrim içi mağaza | Genellikle hayır | Ürün ve kategori sayfaları |
 
-Uygunluk bir SEO taktiği değil, platform kuralıdır. Sahte adres veya yinelenen profil askıya alma riski doğurur.
+Google'ın temel kuralı şu: birkaç istisna dışında, profil açmak için [çalışma saatlerinde müşteriyle yüz yüze temas](https://support.google.com/business/answer/13763036?hl=tr) kurmanız gerekir. Sanal ofis ya da posta kutusu adresiyle açılan profil askıya alınabilir.
 
-## Her gerçek konum için yararlı sayfa oluşturun
+## Google yerel sıralamayı neye göre belirler?
 
-| Mağaza sayfası alanı | Gerekli kanıt | Müşteri amacı |
+Google, yerel sonuçların [temelde üç etkene](https://support.google.com/business/answer/7091?hl=tr) dayandığını söylüyor:
+
+- **Alaka:** Profiliniz aranan şeyle ne kadar örtüşüyor?
+- **Mesafe:** Arama yapan kişiye ne kadar yakınsınız?
+- **Bilinirlik:** İşletmeniz ne kadar tanınıyor? Size bağlantı veren siteler ve yorum sayısı burada etkili olur.
+
+Mesafeyi değiştiremezsiniz. Bu yüzden şehrin öbür ucundaki aramada çıkmamanız normaldir. Çalışabileceğiniz alan, alaka ve bilinirliktir.
+
+## Yerel SEO nasıl yapılır? 6 adım
+
+### 1. İşletme Profilinizi doğrulayın
+
+Profilinizi Google'da bulun, yoksa oluşturun ve sahipliğini doğrulayın. İşletmenizin zaten bir profili varsa yenisini açmayın; onun sahipliğini isteyin ve bilgilerini düzeltin.
+
+### 2. Bilgileri eksiksiz doldurun
+
+[Gerçek işletme adınızı](https://support.google.com/business/answer/3038177?hl=tr) kullanın. Tabelada "Yıldız Çiçekçilik" yazıyorsa profile "Yıldız Çiçekçilik Kadıköy En Ucuz Çiçek" yazmayın. Ana kategoriyi işinizi en iyi anlatan seçenekten seçin. Adres, telefon, çalışma saatleri ve tatil saatleri doğru olsun. Müşteriyi adresinizde kabul etmiyorsanız adresi gizleyin, yalnızca hizmet bölgesini gösterin.
+
+### 3. Gerçek fotoğraf ekleyin
+
+Dış cepheyi, içeriyi, ürünleri ve ekibi gösterin. Dış cephe fotoğrafı, müşterinin dükkânı bulmasını kolaylaştırır.
+
+### 4. Yorum isteyin ve yanıtlayın
+
+İşini bitirdiğiniz müşteriye yorum bağlantınızı gönderin. Yalnızca memnun müşterilerden değil, hepsinden isteyin. Karşılığında indirim ya da hediye vermeyin; Google [yorum için teşvik sunulmasını yasaklıyor](https://support.google.com/business/answer/3474122?hl=tr). Olumsuz yoruma sakin, kısa ve kişisel bilgi vermeden yanıt yazın.
+
+### 5. Her gerçek konum için bir sayfa hazırlayın
+
+Sayfada adres, harita, telefon, çalışma saatleri, park ya da ulaşım bilgisi ve o konumda sunulan hizmetler bulunsun. Bilgiler profildekiyle aynı olmalı.
+
+Yalnızca ilçe adını değiştirerek onlarca sayfa üretmeyin. Google bunu [kapı sayfası](https://developers.google.com/search/docs/essentials/spam-policies?hl=tr) olarak görebilir.
+
+### 6. Yerel sitelerde yer alın
+
+Meslek odası, tedarikçi ve yerel haber siteleri doğal kaynaklardır. Sponsor olduğunuz etkinliğin sitesi de size yer verebilir; ücret karşılığı verilen bağlantının `sponsored` ya da `nofollow` olarak işaretlenmesini isteyin. Satın alınan bağlantıdan uzak durun; nedenini [backlink yazısında](/kaliteli-backlink-nedir-nasil-alinir) anlattım. Yandex Haritalar ve Apple Haritalar'daki bilgilerinizi de kontrol edin.
+
+## E-ticaret sitesi yerel SEO'yu nasıl kullanır?
+
+Fiziksel mağazanız ya da müşterinin geldiği bir teslim noktanız varsa yerel SEO işinize yarar.
+
+| Sayfa | Ne içermeli? | Yapılandırılmış veri |
 |---|---|---|
-| Kimlik | Gerçek mağaza adı ve canonical URL | İşletmeyi doğrular |
-| Erişim | Adres, harita, saat ve erişilebilirlik bilgisi | Ziyareti planlatır |
-| İletişim | Konuma özel veya onaylı merkezi iletişim | Doğru ekibe ulaştırır |
-| Teslimat | Teslim alma, gönderim ve iade kuralları | İşlem beklentisini açıklar |
-| Stok | Güncelleme tarihli kapsam | Boşuna ziyareti azaltır |
+| Mağaza sayfası | Adres, saat, telefon, mağazadan teslim kuralları | [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=tr) |
+| Ürün sayfası | Fiyat, stok, teslimat ve iade | [Product ve Offer](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing?hl=tr) |
+| Teslimat sayfası | Bölgeler, süreler, ücretler | Zorunlu değil |
 
-Yalnız arama talebi var diye şehir sayfası açmayın. Yararlı konum sayfası o operasyona özgü gerçekleri içerir ve ilgili ürünlere doğrudan bağlanır.
+Yapılandırılmış veri, Google'ın sayfayı anlamasına yardım eder. Zengin sonuç ya da sıralama garantisi vermez. Verdiğiniz bilgi, sayfada görünen bilgiyle aynı olmalıdır.
 
-## Yerel veriyi ve ürün verisini doğru bağlayın
+## Örnek: Bir çiçekçinin ilk ayı
 
-Google'ın [LocalBusiness yapılandırılmış veri belgesi](https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=tr), konum bilgilerinin nasıl tanımlanacağını açıklar. [Satıcı listeleme belgesi](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing?hl=tr), satın alınabilir belirli ürün sayfalarının uygunluğunu ve Product verisinin ilk HTML'de bulunmasını önerir.
+*Kurgu örnek.* Üsküdar'da dükkânı olan bir çiçekçi, internetten de sipariş alıyor.
 
-| Sayfa türü | Ana işaretleme | Doğrulama kuralı |
+1. **Birinci hafta:** Profildeki eski telefonu ve pazar günü saatlerini düzeltir.
+2. **İkinci hafta:** Dükkânın, buketlerin ve teslimat aracının gerçek fotoğraflarını ekler.
+3. **Üçüncü hafta:** Siteye "Üsküdar mağazamız" sayfası açar; adresi, yol tarifini ve aynı gün teslimat bölgelerini yazar.
+4. **Dördüncü hafta:** Teslim edilen her siparişten sonra müşteriye yorum bağlantısı gönderir.
+
+Teslimat yaptığı komşu ilçeler için ayrı sayfa açmaz. Hepsini tek teslimat sayfasında listeler.
+
+## Sonucu nasıl ölçersiniz?
+
+| Neyi ölçersiniz? | Nereden bakarsınız? | Dikkat |
 |---|---|---|
-| Mağaza sayfası | Uygun LocalBusiness alt türü | Görünür ad, adres, saat ve iletişim eşleşmeli |
-| Ürün sayfası | Product ve Offer | Fiyat, para birimi, stok ve satıcı güncel olmalı |
-| Ürün varyantı | ProductGroup veya desteklenen varyant düzeni | Varyant URL'leri ve özellikleri açık olmalı |
-| Kuruluş politika sayfası | Desteklenen politika verileriyle Organization | Politika görünür ve doğru olmalı |
+| Arama, yol tarifi, site tıklaması | İşletme Profili performansı | Etkileşim satış değildir |
+| Mağaza sayfasının gösterimi | [Search Console](/kullanmaniz-gereken-seo-araclari) | Marka adı aramalarını ayırın |
+| Gerçek müşteri | "Bizi nereden buldunuz?" sorusu, sipariş kaydı | Her ay aynı yöntemi kullanın |
 
-Yapılandırılmış veri, sistemin sayfayı anlamasına yardım eder. Zengin sonuç, yerel paket sırası veya satış garantisi vermez.
+Kendi telefonunuzdan yaptığınız aramaya güvenmeyin. Dükkânın içindeyken arama yaparsanız mesafe etkisi yüzünden kendinizi olduğundan yukarıda görebilirsiniz.
 
-## Profil ve mağaza sayfasını birlikte güncelleyin
+## Rehberden uygulamaya
 
-| Değişiklik | Güncellenecek yüzey | Doğrulama |
-|---|---|---|
-| Tatil saatleri | Profil ve mağaza sayfası | Açık görünüm operasyonla eşleşiyor mu? |
-| Taşınma | Profil, mağaza sayfası ve iç linkler | Eski adres doğru kapatıldı mı? |
-| Kapanış | Profil durumu ve web sitesi | Müşteri geçerli seçeneğe yönleniyor mu? |
-| Kategori değişimi | Profil kategorisi ve sayfa açıklaması | Ana faaliyetle eşleşiyor mu? |
-| Teslim alma kuralı | Ürün/mağaza sayfası ve mesajlar | Sipariş akışı vaadi karşılıyor mu? |
+Bugün kendi işletme adınızı Google'da aratın. Telefon, saat ve adres doğru mu bakın. Yanlış bir bilgi varsa ilk işiniz odur.
 
-Tutarlılık, anahtar kelimeyi tekrar etmek değil gerçeklerin aynı olmasıdır. Gerçek marka adında yoksa işletme adına promosyon veya hizmet kelimesi eklemeyin.
-
-## Sıralama vaadi yerine iş sonucunu ölçün
-
-| Metrik | Kaynak | Kontrol |
-|---|---|---|
-| Arama gösterimi ve tıklama | Search Console | Markalı ve markasız sorguları ayırın |
-| Profil etkileşimi | İşletme Profili performansı | Etkileşimi satış saymayın |
-| Mağaza sayfası oturumu | İzin kontrollü analitik | Konum ve cihazı ayırın |
-| Teslim alma veya yerel sipariş | Sipariş sistemi | Tekilleştirin, iptal ve iadeyi çıkarın |
-| Nitelikli marj | Ticaret kayıtları | Teslimat ve promosyon maliyetini ekleyin |
-
-Uygulama tarihi ve değişiklik günlüğü tutun. Aynı konumları ve sonuç tanımlarını karşılaştırın. Sezon, kampanya, yeni mağaza ve eşzamanlı reklamları sınırlama olarak raporlayın.
-
-## Yalnız sınırları belli kanıt yayımlayın
-
-1. Konum uygunluğunu ve sahipliğini doğrulayın.
-2. Yeni içerikten önce açık işletme bilgilerini düzeltin.
-3. Yalnız gerçek müşteri operasyonları için sayfa açın.
-4. Görünür içerik ile yapılandırılmış veriyi birlikte test edin.
-5. Tek başına sıralama ekranı yerine doğrulanmış iş sonucunu ölçün.
-
-Savunulabilir yerel SEO sonucu; konumları, tarihleri, değişiklikleri, paydayı ve iş sonucunu açıklar. Sıra, trafik artışı veya tamamlanma süresi vaat etmez.
-
-Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+Arama sonuç sayfasındaki harita ve diğer alanları [SERP nedir](/serp-nedir-google-icin-neden-onemlidir) yazısında anlattım. Yerel SEO'yu birlikte planlamak isterseniz [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakın ya da [iletişime geçin](/iletisim).

@@ -101,6 +101,8 @@ Yes, though some questions are now answered on the results page, so fewer people
 4. Link to that page from your homepage and one related page.
 5. Come back in a few weeks and compare impressions, clicks and inquiries.
 
+To see what a search results page is made of, read [what a SERP is](/en/what-is-serp-why-it-matters-for-google).
+
 If your break-even number looks realistic and you want help reaching it, see how my [SEO consulting](/en/services/seo-consulting) works or [get in touch](/en/contact).
 
 **Sources:**

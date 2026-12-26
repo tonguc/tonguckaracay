@@ -114,6 +114,8 @@ Google, küçük ve yerel işletmelerin [işin önemli bir kısmını muhtemelen
 
 Bu adımlarda hangi aracın işe yaradığını [ücretsiz ve ücretli SEO araçları](/kullanmaniz-gereken-seo-araclari) yazısında karşılaştırdım.
 
+Dükkânınız ya da hizmet bölgeniz varsa [yerel SEO nedir ve nasıl yapılır](/e-ticaret-yerel-seo-rehberi) yazısıyla devam edin.
+
 Sitenizi taşıyorsanız, birden fazla dilde yayın yapıyorsanız ya da sorunun nerede olduğunu bulamıyorsanız destek almak daha güvenlidir. Nasıl çalıştığımı [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasında görebilir ya da [iletişime geçebilirsiniz](/iletisim).
 
 **Kaynaklar:**

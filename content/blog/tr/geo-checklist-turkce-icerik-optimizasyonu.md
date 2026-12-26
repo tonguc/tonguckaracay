@@ -1,7 +1,7 @@
 ---
-title: "GEO Checklist: Kanıt Odaklı Türkçe İçerik Rehberi"
+title: "GEO Checklist: Yayından Önce 10 Kontrol"
 slug: "geo-checklist-turkce-icerik-optimizasyonu"
-description: "Tarama erişimi, kaynak kalitesi, semantik yapı, yapılandırılmış veri ve tekrarlanabilir AI arama ölçümü için uygulanabilir GEO checklist."
+description: "İçeriğinizi yapay zeka aramasına hazırlamak için 10 maddelik GEO kontrol listesi: erişim, doğrudan cevap, kaynak, iç bağlantı ve ölçüm adımları."
 date: "2026-09-21"
 category: "SEO"
 readTime: "11 dk"
@@ -12,7 +12,7 @@ faq:
   - question: "GEO içerik optimizasyonu nedir?"
     answer: "GEO içerik optimizasyonu, yararlı web içeriğini arama ve cevap sistemleri için erişilebilir, anlaşılabilir ve kanıtlanabilir hale getirme çalışmasıdır. Olağan SEO temelleriyle başlar: tarama erişimi, indekslenebilir sayfalar, açık metin, doğru kaynaklar ve iyi kullanıcı deneyimi. Uygunluğu destekleyebilir; anılma veya kaynak gösterilme garantisi vermez."
   - question: "Google özel GEO işaretlemesi veya llms.txt dosyası istiyor mu?"
-    answer: "Hayır. Google'ın güncel rehberi, üretken arama özellikleri için özel schema, AI metin dosyası veya ek teknik gereksinim olmadığını söylüyor. Yapılandırılmış veri sayfanın anlaşılmasına yardımcı olabilir; ancak görünür içerikle eşleşmeli ve gösterim garantisi vermez."
+    answer: "Hayır. Google'ın güncel rehberi, üretken arama özellikleri için özel schema veya AI metin dosyası gerekmediğini söylüyor. Sayfanın dizinde ve snippet gösterimine uygun olması, sitenin de Search Console'daki Search generative AI ayarında dahil olması gerekir; varsayılan ayar budur. Yapılandırılmış veri sayfanın anlaşılmasına yardımcı olabilir; ancak görünür içerikle eşleşmeli ve gösterim garantisi vermez."
   - question: "Her şehir veya sorgu varyasyonu için ayrı sayfa açılmalı mı?"
     answer: "Yalnızca sayfa gerçek bir konum, hizmet farkı veya bağımsız yarar sağlayan kanıt sunuyorsa ayrı URL açın. Sorgu varyasyonları için birbirine yakın sayfalar üretmek, ince ya da ölçeklenmiş içeriğe dönüşebilir. Teklif ve kanıt aynıysa güçlü bir sayfa birden çok ilgili niyeti karşılayabilir."
   - question: "AI arama görünürlüğü nasıl ölçülmeli?"
@@ -23,18 +23,34 @@ faq:
     answer: "Evrensel bir takvim yerine olay bazlı inceleme kullanın. Kaynak, teklif, konum veya olgusal iddia değiştiğinde; tarayıcı engellendiğinde ya da ölçüm protokolü yenilendiğinde sayfayı tekrar inceleyin. Görünür inceleme tarihini gerçeğe uygun tutun."
 ---
 
-**Son inceleme: 21 Eylül 2026.** Bu checklist, belgelenmiş platform gereksinimlerini test edilebilir optimizasyon hipotezlerinden ayırır. Sıralama, anılma, trafik veya kaynak gösterimi vaat etmez.
+**21 Eylül 2026'da güncellendi; liste 26 Aralık 2026'da sadeleştirildi ve kaynaklar yeniden kontrol edildi.** Bu checklist, belgelenmiş platform gereksinimlerini test edilebilir optimizasyon hipotezlerinden ayırır. Sıralama, anılma, trafik veya kaynak gösterimi vaat etmez.
 
 ## Kısa cevap
 
 GEO içerik optimizasyonu, insanların kullanabildiği ve izin verilen tarayıcıların erişebildiği bir sayfayla başlar. Sayfa gerçek bir soruyu yanıtlamalı, kaynaklarını belirtmeli, olguyu görüşten ayırmalı ve önemli bilgiyi ilk HTML içinde metin olarak sunmalıdır. Bu adımlar uygunluk ve netlik sağlar; hiçbir checklist üretken bir sistem tarafından seçilmeyi garanti edemez.
 
+## 10 maddelik GEO checklist
+
+GEO checklist, bir sayfayı yapay zeka aramasına hazırlarken bakacağınız kontrol listesidir. Yeni yazıyı yayınlamadan ya da eskisini güncellemeden önce uygulayın.
+
+1. **Erişim:** Sayfa giriş istemeden açılıyor ve robots.txt istediğiniz tarayıcıları engellemiyor.
+2. **Dizin:** Yanlışlıkla `noindex` ya da `nosnippet` konmamış, canonical bu sayfayı gösteriyor.
+3. **Google ayarı:** Search Console'da Ayarlar > [Search generative AI](https://support.google.com/webmasters/answer/16908024?hl=tr) sitenizi dahil edecek şekilde seçili.
+4. **Metin:** Ana cevap yalnızca görselde değil, sayfanın ilk HTML'inde yazı olarak var.
+5. **Önce cevap:** İlk cümleler asıl soruyu yanıtlıyor.
+6. **Tek okur, tek iş:** Sayfanın kime ne yaptıracağını bir cümleyle söyleyebiliyorsunuz.
+7. **Kaynak:** Her rakam ve önemli iddia, tarihiyle birlikte ilk kaynağına bağlanıyor.
+8. **Size ait bir şey:** Başka sayfalarda olmayan bir örnek, tablo ya da yöntem var.
+9. **İç bağlantı:** En az bir ilgili sayfa buraya bağlantı veriyor, bu sayfa da okuru sonraki adıma götürüyor.
+10. **Başlangıç ölçümü:** Değişiklikten önce test sorularınızı ve bugünkü sonuçları kaydettiniz.
+
+Yalnızca on dakikanız varsa 1, 2 ve 4 ile başlayın. Açılamayan ya da dizine giremeyen sayfaya daha iyi bir metin fayda etmez.
+
 ## Birincil kaynaklar gerçekte neyi destekliyor?
 
 | Kaynak | Desteklenen sonuç | Kanıtlamadığı konu |
 |---|---|---|
-| [Google: AI özellikleri ve web siteniz](https://developers.google.com/search/docs/appearance/ai-features) | Olağan SEO temelleri geçerlidir; sayfa indekslenmiş ve snippet için uygun olmalıdır | Kurallara uyan bir sayfanın AI yanıtında görüneceği |
-| [Google: AI aramada başarı](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=tr) | Özgün, insan odaklı içerik üretin; önemli bilgiyi metin olarak sunun; özel AI işaretlemesi gerekmez | İdeal kelime sayısı, parça boyutu veya garantili GEO taktiği |
+| [Google: üretken yapay zeka özellikleri rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=tr) | Olağan SEO temelleri geçerlidir; özgün ve insan odaklı içerik üretin; llms.txt, içeriği parçalama ya da özel işaretleme gerekmez | Kurallara uyan sayfanın yanıtta görüneceği ya da bir kelime sayısının bunu garanti ettiği |
 | [OpenAI tarayıcı belgeleri](https://developers.openai.com/api/docs/bots) | Site sahipleri belgelenmiş OpenAI user-agent'larını tanıyıp erişim kararı verebilir | Tarayıcıya izin vermenin getirme, kullanma veya kaynak gösterimi zorunlu kıldığı |
 | [Perplexity tarayıcı belgeleri](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | Perplexity tarayıcı kimliklerini ve doğrulama yöntemini yayınlar | Tarama erişiminin yanıta dahil edilmeyi garanti ettiği |
 | [GEO araştırma makalesi](https://arxiv.org/abs/2311.09735) | Makale GEO kavramını tanıtır ve yöntemleri 10.000 sorguluk bir benchmark üzerinde değerlendirir | Her site, dil, motor veya canlı uygulama için evrensel artış |
@@ -68,8 +84,6 @@ Taslağa başlamadan önce hedef kitle, iş, kapsam ve kapsam dışı konular i�
 | Kanıt standardı | Birincil kaynak, belgelenmiş gözlem veya etiketli görüş | Kaynaksız sayılar ve anonim sonuçlar |
 | Kapsam dışı | Sayfanın bilerek yanıtlamadığı konular | Sınırsız tamlık izlenimi |
 
-Yerel veya coğrafi hedefli sayfada yalnızca gerçek bir operasyon farkını belgeleyebiliyorsanız ayrı URL açın: adres, hizmet bölgesi, ekip, mevzuat, teslimat kısıtı, stok, fiyat temeli veya izinli yerel vaka. Sadece yer adını değiştirerek şehir sayfaları üretmeyin.
-
 ## Checklist 3: yanıta hazır kanıt blokları oluşturun
 
 Yanıta hazır blok, çevresindeki metin olmadan anlaşılır ve yine de sınırlarını belirtir. Genellikle doğrudan cevap, ilgili varlık, kaynak veya yöntem ve geçerli tarih ya da coğrafyayı içerir.
@@ -98,7 +112,7 @@ Başlıklar, listeler ve tablolar okurun sayfayı taramasına yardımcı olur ve
 | Görseller | Açıklayıcı alt metin ve yakın bağlam kullanır | Temel bilgiyi yalnızca görselin içine koyar |
 | Yapılandırılmış veri | Görünür içerikle eşleşen desteklenen türü kullanır | Gizli, yanıltıcı veya uydurma özellikler |
 
-Google, AI özellikleri için özel schema gerekmediğini açıkça belirtiyor. Article, Organization, LocalBusiness, Product veya başka desteklenen verileri yalnızca görünür sayfayı doğru tanımladığında ve belgelenmiş arama amacına hizmet ettiğinde ekleyin. FAQ içeriği, rich result gösterilmese bile gerçek, görünür ve yararlı olmalıdır.
+Google, AI özellikleri için [özel schema gerekmediğini](https://developers.google.com/search/docs/appearance/ai-features?hl=tr) açıkça belirtiyor. Article, Organization, LocalBusiness, Product veya başka desteklenen verileri yalnızca görünür sayfayı doğru tanımladığında ve belgelenmiş arama amacına hizmet ettiğinde ekleyin. FAQ içeriği, rich result gösterilmese bile gerçek, görünür ve yararlı olmalıdır.
 
 ## Checklist 5: platform kontrollerini ayırın
 
@@ -142,19 +156,6 @@ Google yüzeyleri için Google Search Console'un belgelenmiş raporlamasını, i
 | İnceleme | Tetikleyici, sorumlu, kaynak değişiklikleri, karar | Kanıtın metni artık desteklememesi |
 
 Sabit bir süre geçtiği için değil, olgular değiştiğinde inceleyin. Ürün, adres, politika, tarayıcı kimliği, kaynak belge, arama özelliği veya ölçüm yöntemi değişikliği ilgili tetikleyicilerdir.
-
-## Uygulanabilir yayın öncesi checklist
-
-- [ ] Sayfa, tek bir ana hedef kitle için tanımlı bir işi çözüyor.
-- [ ] Önemli içerik ilk HTML içinde metin olarak mevcut.
-- [ ] Amaçlanan tarayıcılara izin veriliyor; erişim varsayılmadı, doğrulandı.
-- [ ] Her önemli olgusal iddianın birincil kaynağı veya açıklanmış yöntemi var.
-- [ ] Sınırlı iddialara tarih, coğrafya, örneklem ve hariç tutulanlar eşlik ediyor.
-- [ ] Yapılandırılmış veri görünür içerikle eşleşiyor ve desteklenen özellikleri kullanıyor.
-- [ ] Canonical, dil alternatifleri, indeks kontrolleri ve iç bağlantılar doğru.
-- [ ] Prompt seti ve test bağlamı değişiklikten önce kaydedildi.
-- [ ] Anılma, doğrudan kaynak, yönlendirme ve dönüşüm ayrı raporlanıyor.
-- [ ] Sayfada gerçek bir inceleme tarihi ve olay bazlı inceleme tetikleyicisi bulunuyor.
 
 ## Yazar ve editoryal yöntem
 

@@ -117,4 +117,6 @@ Temel kavramlara hakim değilseniz önce [SEO nedir ve nasıl yapılır](/seo-ne
 
 Bugün Search Console'u açın ve dizinde olmayan sayfaların listesine bakın. Önemli bir sayfanız oradaysa ilk işiniz odur.
 
+Müşteriniz belli bir bölgedeyse listeye Google İşletme Profili de girer; kurulumunu [yerel SEO](/e-ticaret-yerel-seo-rehberi) yazısında anlattım.
+
 Araçların gösterdiklerini iş planına çevirmek için [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakabilir ya da [iletişime geçebilirsiniz](/iletisim).
