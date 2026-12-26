@@ -1,950 +1,255 @@
-import { Metadata } from "next";
-import { ogImage } from "@/lib/og-image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import TrainingFlow from "@/components/TrainingFlow";
-import { setRequestLocale } from 'next-intl/server';
-import { aiProjects, findAiProject, type AiProject } from "@/lib/ai-projects";
-import {
-  ArrowRight,
-  Sparkles,
-  Stethoscope,
-  Home,
-  ShoppingBag,
-  Megaphone,
-  Scissors,
-  Rocket,
-  CheckCircle2,
-  XCircle,
-  Users,
-  Building2,
-  Brain,
-  Workflow,
-  Database,
-  Shield,
-  Target,
-  Lightbulb,
-} from "lucide-react";
+import { setRequestLocale } from "next-intl/server";
+import type { FinderRow } from "@/components/PackageFinder";
+import type { TrainingModule } from "@/components/TrainingCards";
+import TrainingPage, { body, Fold, Rows, waLink, type TrainingContent } from "@/components/TrainingPage";
+import { inlineLink } from "@/components/services/ServicePage";
+import { trainingPackagesEn } from "@/lib/training";
+import { ogImage } from "@/lib/og-image";
 
-const WHATSAPP_NUMBER = "905323824838";
+const URL_TR = "https://tonguckaracay.com/ai-egitimi";
+const URL_EN = "https://tonguckaracay.com/en/ai-training";
+const CONTACT = "/en/contact?topic=ai-training";
 
-const waLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-const WhatsAppIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-  </svg>
-);
+const title = "AI Training for Employees & Teams | Tonguç Karaçay";
+const description =
+  "Hands-on AI training for employees, teams and solo professionals. Four standalone packages, taught on your own work, live online or on site. No coding needed.";
 
 export const metadata: Metadata = {
-  title: "AI Training for Teams & Individuals | Tonguç Karaçay",
-  description: "Hands-on AI training for teams and individuals: learn to build ChatGPT, Claude and automation systems that speed up your content, ads and operations.",
-  keywords: ["AI training", "ChatGPT training", "corporate AI training", "AI for business", "AI workflow automation", "learn to build AI systems"],
+  title,
+  description,
   alternates: {
-    canonical: 'https://tonguckaracay.com/en/ai-training',
-    languages: {
-      'tr': 'https://tonguckaracay.com/ai-egitimi',
-      'en': 'https://tonguckaracay.com/en/ai-training',
-      'x-default': 'https://tonguckaracay.com/en/ai-training',
-    },
+    canonical: URL_EN,
+    languages: { tr: URL_TR, en: URL_EN, "x-default": URL_EN },
   },
-  openGraph: {
-    images: [ogImage.en],
-    title: "AI Training for Teams & Individuals | Tonguç Karaçay",
-    description: "Hands-on AI training for teams and individuals: learn to build ChatGPT, Claude and automation systems that speed up your content, ads and operations.",
-    url: 'https://tonguckaracay.com/en/ai-training',
-    type: 'website',
-  },
+  openGraph: { images: [ogImage.en], title, description, url: URL_EN, type: "website" },
 };
 
-const sectors = [
-  {
-    icon: Stethoscope,
-    name: "Doctors & Clinics",
-    output: "Learn to build weekly content, patient education videos, and visual production systems.",
-    anchor: "doctors",
-  },
-  {
-    icon: Home,
-    name: "Real Estate",
-    output: "Learn to make listing copy, virtual staging, and follow-up flows semi-automated.",
-    anchor: "real-estate",
-  },
-  {
-    icon: ShoppingBag,
-    name: "E-commerce SMB",
-    output: "Learn to make product descriptions and ad creatives produceable at scale.",
-    anchor: "ecommerce",
-  },
-  {
-    icon: Megaphone,
-    name: "Marketing Agencies",
-    output: "Learn to build a workflow from brief to campaign, pitch deck to ad variant.",
-    anchor: "agencies",
-  },
-  {
-    icon: Scissors,
-    name: "Beauty & Aesthetic Clinics",
-    output: "Learn to build before/after edits, content calendars, and review analysis flows.",
-    anchor: "beauty",
-  },
-  {
-    icon: Rocket,
-    name: "SaaS Founders",
-    output: "Learn to make landing copy, blog posts, and support drafts semi-automated.",
-    anchor: "saas",
-  },
+// Hours are estimates; to be measured with the first group (docs/seo/ROADMAP.md, R-44).
+const modules: Record<string, TrainingModule[]> = {
+  ofis: [
+    { title: "From meeting notes to a proposal", desc: "Turn rough notes into a summary and a task list, then into a proposal, a slide deck or a client email, one section at a time.", result: "a draft proposal or deck from your own work" },
+    { title: "Competitor research you can trust", desc: "Have AI compare what your competitors offer, then check every line against the page it came from.", result: "a comparison table with a source for each claim" },
+    { title: "Spreadsheets, reports and invoices", desc: "Clean up a messy sheet, pull line items from sample invoices and catch the rows AI misread.", result: "a report template you can refresh each month" },
+  ],
+  icerik: [
+    { title: "A month of social posts", desc: "Write a one-page brand sheet, then turn a single topic into posts for the channels you use.", result: "a one-month calendar with draft copy" },
+    { title: "Product photos and ad creative", desc: "Clean up a phone photo and prepare several image and copy options for an ad. The product is never shown as something it is not.", result: "ad drafts you can compare side by side" },
+    { title: "Promo video, voiceover and Reels", desc: "Make a short video from text or photos, cut clips from a longer recording and add captions.", result: "your first video, ready to post" },
+  ],
+  otomasyon: [
+    {
+      title: "Drafting customer replies",
+      desc: (
+        <>
+          Sort incoming questions by type and draft answers from information you have approved. The <Link href="/en/ai-agent-customer-service-automation" className={inlineLink}>AI customer service guide</Link> covers the details.
+        </>
+      ),
+      result: "reply templates and a drafting workflow",
+    },
+    { title: "An assistant that knows your business", desc: "Load approved documents, then teach the assistant to say so when it does not know the answer.", result: "an assistant tested with your own questions" },
+    { title: "Automating a weekly task", desc: "Break one job you repeat every week into steps that pause for your approval, and connect them to the tools you already use.", result: "a workflow you start with one command" },
+  ],
+  web: [
+    { title: "Build a site and update it by chat", desc: "Have AI build your website and check it on a phone. Then set up a flow that changes the text when you send a Telegram message. Nothing goes live until you approve it.", result: "a website that is ready to publish" },
+    { title: "Getting found on Google and in ChatGPT", desc: "Write a sourced article, then turn your rules for search (SEO) and AI answers (GEO) into a skill: an instruction file that makes AI follow the same rules every time.", result: "a checked article and your own SEO and GEO skill" },
+    { title: "A small app without code", desc: "Describe what you want in plain English, an approach known as vibe coding, and get a simple tool such as a quote calculator or an intake form.", result: "a simple tool that works" },
+  ],
+};
+const totalHours = trainingPackagesEn.reduce((sum, p) => sum + p.hours, 0);
+
+const pick = (...ids: string[]) => ids.map((id) => {
+  const { title: name, result, hours } = trainingPackagesEn.find((p) => p.id === id)!;
+  return { id, title: name, result, hours };
+});
+
+const finder: FinderRow[] = [
+  { who: "Local shop, café or salon", packs: pick("icerik"), note: "Add Website Workshop if you also need a site you can update yourself.", check: "product and service claims, and that photos match what customers get" },
+  { who: "Online store", packs: pick("icerik", "otomasyon"), check: "product specs, shipping promises and customer replies" },
+  { who: "Real estate agency", packs: pick("icerik", "otomasyon"), check: "listing facts, fair wording and client data" },
+  { who: "Accounting or consulting firm", packs: pick("ofis"), check: "every figure; we work with sample files, not client documents" },
+  { who: "Clinic or healthcare practice", packs: pick("ofis", "otomasyon"), check: "a clinician approves medical content and patient data stays out of the tools" },
+  { who: "Agency or software company", packs: pick("web", "otomasyon"), check: "sources and client sign-off" },
+  { who: "Freelancer", packs: [], note: "Think of the task that took most of your time this week and start with the package that teaches it.", check: "your own final read before anything goes out" },
 ];
 
-const curriculum = [
-  {
-    icon: Brain,
-    title: "AI tools and selection logic",
-    desc: "ChatGPT, Claude, Gemini, Midjourney, Runway, ElevenLabs — which tool for which job.",
-  },
-  {
-    icon: Sparkles,
-    title: "Content production system",
-    desc: "Learn to consolidate blog, social, video script, and visual production into one flow.",
-  },
-  {
-    icon: Target,
-    title: "Ad creative system",
-    desc: "Learn to build a copy, visual, and A/B variant pipeline for Meta and Google.",
-  },
-  {
-    icon: Workflow,
-    title: "Semi-automated workflows",
-    desc: "Learn to connect AI tools to email, CRM, calendar, and messaging systems.",
-  },
-  {
-    icon: Database,
-    title: "Prompt library",
-    desc: "Learn to build reusable prompt systems tailored to your sector.",
-  },
-  {
-    icon: Shield,
-    title: "Data safety & human review",
-    desc: "Learn what data goes to AI and what output needs human approval.",
-  },
+const faqs = [
+  { question: "Do employees need technical skills?", answer: "No. The training starts from zero and needs no coding. Being comfortable with a computer and having time to practice between sessions is enough." },
+  { question: "How long does the training take?", answer: "Office Essentials takes about 4 hours, Content Studio 6, AI Assistant 6 and Website Workshop 8, so all four take about 24 hours. For a team program, the length depends on group size and the tasks you choose, and we set it after the first call." },
+  { question: "Is it online or in person?", answer: "Both are possible. Individual sessions run live online or in person and are recorded. Team programs are scheduled around how your company works." },
+  { question: "Who from the company should attend?", answer: "The people who do the chosen task every day, together with the manager who signs off the result. A session for managers alone does not show how the daily work will change." },
+  { question: "Do we need paid AI subscriptions?", answer: "For some modules, yes. Most writing, slide and planning work can be tried on free plans. Some website, video and automation tools need a paid plan, and subscriptions are not included in the training. Working with company data may call for a business account. We agree on what you actually need before the start." },
+  { question: "Our industry is not on the list. Can we still join?", answer: "Yes. The core of the program does not depend on the industry, because the examples come from your own work. We check the fit together on the first call." },
+  { question: "What do we keep after the training?", answer: "The work you produced in the modules, a prompt library built around your tasks, tested workflow drafts and written rules for data and review that the team can follow." },
 ];
 
-const sectorDetails = [
+const schemas = [
   {
-    anchor: "doctors",
-    icon: Stethoscope,
-    name: "Doctors & Clinics",
-    produce: [
-      "Weekly 3–5 social posts (copy + visual)",
-      "Patient education video (script + voiceover draft)",
-      "Pre-appointment message templates",
+    "@context": "https://schema.org",
+    "@type": "Service",
+    url: URL_EN,
+    name: "AI Training for Employees and Teams",
+    description: "Hands-on AI training and mentoring for teams of five or more, taught on each department's own tasks.",
+    serviceType: "Corporate AI training",
+    provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    url: `${URL_EN}#individual`,
+    name: "AI Training for Individuals",
+    description: "Four standalone packages of hands-on AI training for freelancers and business owners, about 24 hours in total.",
+    inLanguage: "en",
+    provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: ["Online", "Onsite"], courseWorkload: "PT24H", instructor: { "@type": "Person", name: "Tonguç Karaçay" } },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "en",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://tonguckaracay.com/en" },
+      { "@type": "ListItem", position: 2, name: "AI Training", item: URL_EN },
     ],
-    how: "Branding rules → prompt template → content calendar → review process.",
-  },
-  {
-    anchor: "ecommerce",
-    icon: ShoppingBag,
-    name: "E-commerce SMB",
-    produce: [
-      "Description variants for multiple SKUs",
-      "Ad copy and creative variants",
-      "Customer reply drafts (human-reviewed)",
-    ],
-    how: "Product info → prompt template → variant generation → edit → publish.",
-  },
-  {
-    anchor: "agencies",
-    icon: Megaphone,
-    name: "Marketing Agencies",
-    produce: [
-      "Strategy doc draft from brief",
-      "Presentation and pitch deck draft",
-      "Multiple creative variants per ad set",
-    ],
-    how: "Client brief → AI draft → human revision → final output.",
   },
 ];
 
-// All AI-assisted products sold on Etsy (single source: lib/ai-projects.ts)
-const showcase = aiProjects.filter(
-  (p): p is AiProject & { image: string } => p.source === "etsy" && Boolean(p.image),
-);
-
-// Featured clinic project — real screenshot (clinician name blurred)
-const hastaOnay = findAiProject("hastaonay");
-const HASTAONAY_IMAGE = "/showcase/hastaonay-dashboard.png";
-
-// Hero paneli: sectorDetails.how zinciri adımlara bölünür (tek kaynak)
-const flowSectors = sectorDetails.map((d) => ({
-  name: d.name,
-  steps: d.how
-    .replace(/\.$/, "")
-    .split(" → ")
-    .map((x) => x.charAt(0).toLocaleUpperCase("en") + x.slice(1)),
-  outputs: d.produce,
-}));
-
-const keyFacts = [
-  "4 weeks · 12 hours total",
-  "Online or in person",
-  "No coding required",
-  "Start anytime",
-];
-
-// Color palette for cards (Tailwind classes must stay static)
-const tones = [
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-  { card: "bg-panel border-line hover:border-primary-400", icon: "bg-ink/5 text-ink-soft", chip: "bg-ink/5 text-ink-soft border-line", text: "text-ink-body" },
-];
-const tone = (i: number) => tones[i % tones.length];
-
-const faq = [
-  {
-    q: "Do I need technical knowledge to join?",
-    a: "No. We start from zero. If you can use a computer and commit to consistent practice, you're set.",
+const content: TrainingContent = {
+  locale: "en",
+  contact: CONTACT,
+  home: { href: "/en", label: "Home", navLabel: "Breadcrumb" },
+  crumb: "AI Training",
+  h1: "Hands-on AI training for your employees",
+  lead: "Each module takes one real task and finishes it with AI, start to end. For teams and individuals, live online or on site.",
+  primaryCta: "Book a call",
+  whatsappCta: "Message on WhatsApp",
+  waGeneral: "Hi, I'd like to know more about the AI training.",
+  waPackage: (name) => `Hi, I'd like to know more about the ${name} package.`,
+  facts: ["4 standalone packages", "No coding needed", "Taught on your own work"],
+  heroAlt: "Tonguç Karaçay speaking at a microphone",
+  trainerAlt: "Tonguç Karaçay sketching on a tablet",
+  titles: { audience: "Who is it for?", packages: "Four AI training packages", finder: "Which package fits you?", steps: "How the training works", trainer: "Who runs the training?", faq: "Questions and answers", reading: "Read first" },
+  ids: { packages: "packages", finder: "find-a-package", steps: "how-it-works", faq: "details" },
+  audiences: [
+    {
+      id: "corporate", title: "For my team", lead: "When a whole group needs to change how it works.",
+      items: ["Teams of 5 or more", "Built on each department's own tasks", "Working sessions plus mentoring", "Written data and review rules for your company", "Length and format agreed with you"],
+      cta: "Ask about team training", href: CONTACT,
+    },
+    {
+      id: "individual", title: "For myself", lead: "When one person wants to get their own work done faster.",
+      items: ["Freelancers and business owners", "Any package, from 4 to 8 hours", "Live sessions, with recordings to keep", "Examples from your work and a prompt library", "No cohort dates; we pick the start together"],
+      cta: "Ask about individual training", href: waLink("Hi, I'd like to know more about individual AI training."),
+    },
+  ],
+  packagesLead: `Pick the one you need. There is no fixed order and no prerequisite. All four together take about ${totalHours} hours.`,
+  packagesNote: "Every package opens with a short introduction: writing clear prompts, spotting made-up answers and setting data rules. If you take more than one, we skip the repeat. Some tools need a paid plan, which is not included; you get the list in writing before we start.",
+  modules,
+  finderLead: "Choose the closest match to see where to start.",
+  finder,
+  steps: [
+    { title: "First call", photo: "1495474472287-4d71bcdd2085", desc: "We talk through your work and your goal. If training is not the answer, I will say so." },
+    { title: "Program", photo: "1585435465945-bef5a93f8849", desc: "Together we choose the tasks and examples to work on." },
+    { title: "Working sessions", photo: "1516387938699-a93567ec168e", desc: "You do not watch slides. You do your own work in the session." },
+    { title: "Mentoring", photo: "", desc: "When you get stuck in daily work, we solve it together." },
+  ],
+  trainer: (
+    <>
+      <p>
+        I do. I am Tonguç Karaçay, and I have worked in digital products, user experience and digital marketing for more than 26 years. At eva.guru I led the user experience work on an AI-powered advertising automation platform.
+      </p>
+      <p>
+        I use what I teach in my own products: <Link href="/en/ai-projects/auditpro" className={inlineLink}>AuditPro</Link> and <Link href="/en/ai-projects/hastaonay" className={inlineLink}>hastaOnay</Link>, a digital consent system for clinics, were built this way. You can read more <Link href="/en/about" className={inlineLink}>about me</Link> or see <Link href="/en/case-studies" className={inlineLink}>selected work</Link>.
+      </p>
+    </>
+  ),
+  reading: [
+    { href: "/en/ai-tools-small-business-owners-training", label: "AI tools and training for small business owners" },
+    { href: "/en/ai-tools-and-use-cases-complete-guide", label: "AI tools and what they are good for" },
+    { href: "/en/what-is-ai-agent-digital-marketing-guide", label: "What is an AI agent?" },
+  ],
+  faqs,
+  definition: (
+    <Fold title="What is AI training for employees?" open>
+      <div className={`space-y-4 ${body}`}>
+        <p>
+          AI training for employees teaches people to use AI tools safely in the job they already do. It differs from a general course because the examples, the tools and the rules come from the company itself.
+        </p>
+        <p>
+          A good program settles three questions: which tool is used for which task, what information never goes into it, and who checks the result.
+        </p>
+      </div>
+    </Fold>
+  ),
+  details: (
+    <>
+      <Fold title="What does each department work on?">
+        <Rows
+          items={[
+            { title: "Marketing", desc: "Blog, social and ad drafts, plus a content calendar. A person checks brand voice, product facts and ad claims." },
+            { title: "Sales", desc: "Call summaries, proposals and follow-up emails. A person checks prices, terms and promises." },
+            { title: "Customer support", desc: "Draft answers based on approved documents. A person checks accuracy, tone and personal data." },
+            { title: "HR", desc: "Job posts, onboarding documents and announcements. A person checks for biased wording, and hiring decisions are never left to AI." },
+            { title: "Operations", desc: "Meeting notes turned into task lists, and report summaries. A person checks owners, dates and figures." },
+            { title: "E-commerce", desc: "Product descriptions and category copy in several versions. A person checks specs and restricted claims." },
+          ]}
+        />
+      </Fold>
+      <Fold title="Can employees put company data into AI tools?">
+        <div className={`space-y-4 ${body}`}>
+          <p>
+            Not before there is a rule for it. Customer files, employee records and trade secrets should stay out until the company has decided which tool and which account are allowed. We write those limits with your team during the training, and the exercises use made-up or anonymized data.
+          </p>
+          <p>
+            The account type matters. <a href="https://openai.com/enterprise-privacy/" className={inlineLink}>OpenAI</a>, <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" className={inlineLink}>Anthropic</a> and <a href="https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub" className={inlineLink}>Google Workspace</a> state that they do not use business customers&apos; data to train their models without permission. Personal accounts have different terms.
+          </p>
+          <p>
+            The training is not legal advice. If you handle health records or personal data covered by privacy law, settle the rules with your own counsel first.
+          </p>
+        </div>
+      </Fold>
+      <Fold title="How do we know the training worked?">
+        <p className={body}>
+          Do the same kind of task before and after the training, with similar examples, and compare. Satisfaction scores alone do not show it.
+        </p>
+        <Rows
+          items={[
+            { title: "Time to finish", desc: "Including checking and corrections, compared with before." },
+            { title: "Edits needed", desc: "Which parts people had to change, and why." },
+            { title: "Errors", desc: "Wrong facts, missing sources or off-brand wording." },
+            { title: "Data rules", desc: "Whether anything was entered that should not have been." },
+          ]}
+        />
+      </Fold>
+      <Fold title="Training or consulting?">
+        <div className={`space-y-4 ${body}`}>
+          <p>
+            Choose training if your team will do the building. If you want the process set up, connected and maintained for you, <Link href="/en/services/ai-solutions" className={inlineLink}>AI automation consulting</Link> is the better fit.
+          </p>
+          <p>
+            If you only want the basics, try a free online course first. This training suits people who will make time to apply it at work, and it does not promise income or guaranteed results.
+          </p>
+        </div>
+      </Fold>
+    </>
+  ),
+  closing: {
+    title: "Let's start with your team's work",
+    text: "Tell me how many people would join, which departments they are in and which task takes the most time. We will work out together whether the training fits.",
+    cta: "Talk about your team",
+    wa: "Hi, I'd like to talk about AI training for our team.",
   },
-  {
-    q: "How long is the program?",
-    a: "The individual program runs 4 weeks, 12 hours in total. Between sessions you apply what you learn to your own business.",
-  },
-  {
-    q: "Is it online or in person?",
-    a: "Either works — whichever suits you. Individual sessions run live and are recorded. Corporate programs are scheduled around your team.",
-  },
-  {
-    q: "When can I start?",
-    a: "Anytime. There's no fixed cohort start date; we set your start date together.",
-  },
-  {
-    q: "My sector isn't in the list. Can I still join?",
-    a: "Yes. The core curriculum is sector-agnostic. Message on WhatsApp and we'll figure out the fit together.",
-  },
-  {
-    q: "Which tools require paid subscriptions?",
-    a: "Most tools work on free or low-cost tiers. We clarify which subscriptions are actually worth it in week one.",
-  },
-  {
-    q: "How is a corporate program planned?",
-    a: "We start with a short discovery call. I shape the curriculum around your team, goal, and existing workflow.",
-  },
-  {
-    q: "What do I walk away with?",
-    a: "A sector-specific prompt library, working workflow drafts, and a system foundation you can keep building on.",
-  },
-];
+  updated: "Last updated: December 26, 2026",
+  schemas,
+};
 
 export default function AiTrainingPage({ params }: { params: { locale: string } }) {
   setRequestLocale(params.locale);
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
-
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: "AI Training — Learn to Build AI Systems for Your Business",
-    description: "Individual and corporate AI training. Learn to make your content, ads, and operations semi-automated.",
-    provider: {
-      "@type": "Person",
-      name: "Tonguç Karaçay",
-      url: "https://tonguckaracay.com",
-    },
-    inLanguage: "en-US",
-    url: "https://tonguckaracay.com/en/ai-training",
-  };
-
-  return (
-    <div className="pt-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
-      />
-
-      {/* HERO */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-
-        <div className="container-custom relative z-10 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_440px] xl:gap-16">
-          <div className="max-w-4xl">
-            <nav aria-label="Breadcrumb" className="flex items-center justify-start gap-2 text-sm text-ink-muted mb-6">
-              <Link href="/en" className="hover:text-ink transition-colors">Home</Link>
-              <span>/</span>
-              <span className="text-ink">AI Training</span>
-            </nav>
-
-
-            <h1 className="font-display text-4xl md:text-6xl lg:text-[2.5rem] xl:text-[2.875rem] font-bold text-ink mb-6 leading-[1.1]">
-              Grow your business with AI.{" "}
-              <span className="block md:inline">Speed up your content, ads, and operations.</span>
-            </h1>
-
-            <p className="text-xl text-ink-body mb-8 leading-relaxed max-w-2xl">
-              This program isn't a tool tutorial. You'll learn to build systems that work in your business.
-            </p>
-
-            <ul className="flex flex-wrap justify-start gap-2 sm:gap-3 mb-10">
-              {keyFacts.map((fact, i) => (
-                <li
-                  key={fact}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium ${tone([1, 4, 2, 5][i]).chip}`}
-                >
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                  {fact}
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-start">
-              <a
-                href={waLink("Hi, I'd like to know more about the AI Training program.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md transition-all"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                Message on WhatsApp
-              </a>
-              <Link
-                href="#individual"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-panel border border-line hover:border-line text-ink font-semibold rounded-md transition-all"
-              >
-                <Users className="w-5 h-5" />
-                Individual
-              </Link>
-              <Link
-                href="#corporate"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-panel border border-line hover:border-line text-ink font-semibold rounded-md transition-all"
-              >
-                <Building2 className="w-5 h-5" />
-                For my company
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            <TrainingFlow
-              title="The workflow you'll build"
-              outputsLabel="What it produces"
-              sectors={flowSectors}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* CALLOUT — Positioning */}
-      <section className="py-12">
-        <div className="container-custom">
-          <div className="max-w-5xl border border-line rounded-md p-8 md:p-10">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-md bg-ink/5 flex items-center justify-center flex-shrink-0 mt-1">
-                <Sparkles className="w-5 h-5 text-ink-body" />
-              </div>
-              <div className="flex-1">
-                <h2 className="font-display text-xl md:text-2xl font-bold text-ink mb-3">
-                  This isn't just another AI course.
-                </h2>
-                <p className="text-ink-body leading-relaxed mb-6">
-                  26 years of UX experience, SEO expertise, digital advertising knowledge, and daily AI practice — in one program.
-                  Not teaching tools — teaching you to build systems that actually fit your existing business.
-                </p>
-                <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-3">
-                  Tools we use in the program
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {["ChatGPT", "Claude", "Google Gemini", "Midjourney", "Canva AI"].map((tool) => (
-                    <span
-                      key={tool}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink/5 border border-line rounded-lg text-xs text-ink-soft font-medium"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* COMPARISON — Casual use vs System building */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              What's the difference?
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Most AI use stays at the tool level and never produces results. This program builds systems.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div className="border border-line rounded-md p-8">
-              <h3 className="font-display text-lg font-bold text-ink-soft mb-6 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-ink/5 text-ink-soft flex items-center justify-center text-xs">✕</span>
-                Casual AI use
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Write prompts from scratch every time",
-                  "Inconsistent outputs, shifting tone",
-                  "Learns the tool, can't apply it to the job",
-                  "Stays in the curiosity phase, no real output",
-                  "No clear idea which tool does what",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-ink-soft text-sm">
-                    <XCircle className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border border-line rounded-md p-8">
-              <h3 className="font-display text-lg font-bold text-ink-soft mb-6 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-ink/5 text-ink-soft flex items-center justify-center text-xs">✓</span>
-                Building a system
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Reusable prompt library built for your work",
-                  "Consistent outputs aligned to your brand",
-                  "Workflow integrated into your business process",
-                  "Real production output every week",
-                  "Clear purpose for each tool",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-ink-soft text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SHOWCASE — Systems I've built */}
-      <section className="py-16 md:py-20 bg-page">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              Products I&apos;ve built with AI
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Real products built with the methods I teach: a clinic system and every digital product I sell on Etsy.
-            </p>
-          </div>
-
-          {hastaOnay && (
-            <div className="max-w-6xl mx-auto mb-8 grid lg:grid-cols-5 gap-0 rounded-md overflow-hidden border border-line">
-              <div className="lg:col-span-3 p-3 sm:p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={HASTAONAY_IMAGE}
-                  alt="hastaOnay clinic consent system dashboard screenshot"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto rounded-md border border-line"
-                />
-              </div>
-              <div className="lg:col-span-2 p-6 md:p-8 flex flex-col justify-center">
-                <span className="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-ink/5 border border-line text-ink-soft text-xs font-semibold mb-4">
-                  <Stethoscope className="w-3.5 h-3.5" />
-                  For clinics
-                </span>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-ink mb-3">
-                  hastaOnay — Digital patient consent system
-                </h3>
-                <p className="text-ink-soft leading-relaxed mb-5">{hastaOnay.summary.en}</p>
-                <ul className="space-y-2 mb-6">
-                  {hastaOnay.highlights.en.slice(0, 2).map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm text-ink-soft">
-                      <CheckCircle2 className="w-4 h-4 text-ink-body flex-shrink-0 mt-0.5" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-2">
-                  {hastaOnay.stack.map((tool) => (
-                    <span key={tool} className="px-2.5 py-1 text-xs bg-ink/5 text-ink-soft rounded-md border border-line">
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {showcase.map((item, i) => (
-              <div
-                key={item.slug}
-                className={`border rounded-md overflow-hidden transition-all group ${tone(i).card}`}
-              >
-                <a
-                  href={item.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block relative aspect-[4/3] bg-page overflow-hidden"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.image}
-                    alt={`${item.name} screenshot`}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top img-zoom"
-                  />
-                </a>
-
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-4 mb-2">
-                    <h3 className="font-display text-lg font-bold text-ink">{item.name}</h3>
-                    {item.externalUrl && (
-                      <a
-                        href={item.externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${item.name} on Etsy`}
-                        className={`${tone(i).text} hover:text-ink transition-colors flex-shrink-0`}
-                      >
-                        <ArrowRight className="w-5 h-5 -rotate-45" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-ink-soft text-sm leading-relaxed mb-4">{item.summary.en}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {item.stack.slice(0, 3).map((tool) => (
-                      <span
-                        key={tool}
-                        className={`px-2.5 py-1 text-xs rounded-md border ${tone(i).chip}`}
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-center text-ink-muted text-sm italic mt-8">
-            In the program, you'll learn how to adapt systems like these to your sector.
-          </p>
-        </div>
-      </section>
-
-      {/* SECTOR GRID */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              What sector are you in?
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Every sector has its own content language, ad logic, and operational rhythm. The program adapts to yours.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {sectors.map((sector, i) => {
-              const Icon = sector.icon;
-              return (
-                <Link
-                  key={sector.anchor}
-                  href={`#${sector.anchor}`}
-                  className={`group border rounded-md p-6 transition-all ${tone(i).card}`}
-                >
-                  <div className={`w-12 h-12 rounded-md flex items-center justify-center mb-4 ${tone(i).icon}`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-ink mb-2">{sector.name}</h3>
-                  <p className="text-ink-body text-sm leading-relaxed">{sector.output}</p>
-                </Link>
-              );
-            })}
-          </div>
-
-          <p className="text-center text-ink-muted text-sm italic mt-8">
-            These are just a few of the things you can build. Every sector's use cases are different.
-          </p>
-        </div>
-      </section>
-
-      {/* SEGMENT: Individual vs Corporate */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              Which one fits you?
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Two programs. Two audiences. Clear focus.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div id="individual" className="border border-line rounded-md p-8 flex flex-col scroll-mt-24">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-md bg-ink/5 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-ink-body" />
-                </div>
-                <h3 className="font-display text-2xl font-bold text-ink">Individual</h3>
-              </div>
-              <p className="text-ink-body mb-6">
-                For freelancers, solo operators, and professionals growing their own business.
-              </p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {[
-                  "Freelancer / solo operator",
-                  "4 weeks · 12 hours total",
-                  "Online or in person, live sessions + full recording access",
-                  "Start anytime",
-                  "Sector-specific prompt library",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-ink-body">
-                    <CheckCircle2 className="w-5 h-5 text-ink-body flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={waLink("Hi, I'd like to reserve a spot in the individual AI Training cohort.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-950 hover:bg-primary-800 text-white font-semibold rounded-md transition-all"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                Reserve your seat on WhatsApp
-              </a>
-            </div>
-
-            <div id="corporate" className="border border-line rounded-md p-8 flex flex-col scroll-mt-24">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-md bg-ink/5 flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-ink-body" />
-                </div>
-                <h3 className="font-display text-2xl font-bold text-ink">Corporate</h3>
-              </div>
-              <p className="text-ink-body mb-6">
-                Custom programs for teams of 5+. Workshop, mentoring, and systems built for your company.
-              </p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {[
-                  "Teams of 5+",
-                  "Workshop + mentoring",
-                  "Company-specific systems",
-                  "Curriculum tailored to your team",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-ink-body">
-                    <CheckCircle2 className="w-5 h-5 text-ink-body flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={waLink("Hi, I'd like a quote for corporate AI Training for my company.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-950 hover:bg-primary-800 text-white font-semibold rounded-md transition-all"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                Request a quote on WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CURRICULUM */}
-      <section className="py-16 md:py-20 bg-page">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              Curriculum
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Six modules — built around needs, not tools.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {curriculum.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div key={idx} className={`border rounded-md p-6 transition-all ${tone(idx + 2).card}`}>
-                  <div className={`w-11 h-11 rounded-md flex items-center justify-center mb-4 ${tone(idx + 2).icon}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-ink mb-2">{item.title}</h3>
-                  <p className="text-ink-body text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTOR DETAIL */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              Sector deep-dive
-            </h2>
-            <p className="text-lg text-ink-body max-w-2xl">
-              Three sectors — concrete examples. For other sectors, get in touch.
-            </p>
-          </div>
-
-          <div className="space-y-8 max-w-5xl mx-auto">
-            {sectorDetails.map((detail, i) => {
-              const Icon = detail.icon;
-              const t = tone([0, 2, 3][i] ?? i);
-              return (
-                <div
-                  key={detail.anchor}
-                  id={detail.anchor}
-                  className={`border rounded-md p-8 scroll-mt-24 ${t.card}`}
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`w-12 h-12 rounded-md flex items-center justify-center ${t.icon}`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="font-display text-2xl font-bold text-ink">{detail.name}</h3>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h4 className="text-sm font-semibold text-ink-body uppercase tracking-wider mb-3">
-                        What you can produce
-                      </h4>
-                      <ul className="space-y-2">
-                        {detail.produce.map((item) => (
-                          <li key={item} className="text-ink-body text-sm flex items-start gap-2">
-                            <span className="text-ink-body flex-shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-ink-body uppercase tracking-wider mb-3">
-                        How it's applied
-                      </h4>
-                      <p className="text-ink-body text-sm leading-relaxed">{detail.how}</p>
-                    </div>
-                  </div>
-                  <p className="text-ink-muted text-xs italic mt-6">
-                    These are just a few of the things you can build.
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT THIS PROGRAM ISN'T */}
-      <section className="py-16 md:py-20 bg-page">
-        <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
-            <div className="mb-10">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-                Let&apos;s set clear expectations
-              </h2>
-              <p className="text-lg text-ink-body max-w-2xl">
-                Start with the right expectations and you&apos;ll see results faster.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="border-line border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
-                <h3 className="font-display text-lg font-bold text-ink mb-2">
-                  Not a get-rich-quick scheme
-                </h3>
-                <p className="text-ink-soft text-sm">
-                  No passive income promises. This is an infrastructure program that increases production speed in your craft.
-                </p>
-              </div>
-              <div className="border-line border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
-                <h3 className="font-display text-lg font-bold text-ink mb-2">
-                  Not a one-click solution
-                </h3>
-                <p className="text-ink-soft text-sm">
-                  AI doesn't run your business by itself. You build the system, you operate it, you approve outputs.
-                </p>
-              </div>
-              <div className="border-line border rounded-md p-6">
-                <Lightbulb className="w-8 h-8 text-ink-body mb-3" />
-                <h3 className="font-display text-lg font-bold text-ink mb-2">
-                  Doesn't work without practice
-                </h3>
-                <p className="text-ink-soft text-sm">
-                  Watching alone won't cut it. Weekly application and adapting it to your own business is required.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INSTRUCTOR */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
-            <div className="relative border border-line rounded-md overflow-hidden">
-              <div
-                className="absolute inset-0 opacity-[0.04] pointer-events-none"
-                style={{ backgroundImage: "radial-gradient(circle, #0c0c0c 1px, transparent 1px)", backgroundSize: "20px 20px" }}
-              />
-              <div className="absolute inset-0 pointer-events-none" />
-
-              <div className="relative p-8 md:p-12">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10 pb-10 border-b border-line">
-                  <div className="w-16 h-16 rounded-md flex items-center justify-center flex-shrink-0">
-                    <span className="text-ink font-bold text-2xl font-display">TK</span>
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="font-display text-2xl font-bold text-ink">Tonguç Karaçay</h2>
-                    <p className="text-ink-body text-sm mt-0.5">AI-Driven UX & Growth Partner</p>
-                    <p className="text-ink-soft text-sm">Istanbul — Turkey, Europe, USA, Gulf markets</p>
-                  </div>
-                  <a
-                    href={waLink("Hi Tonguç, I have a question about the AI Training.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-line hover:border-primary-400 text-ink font-semibold rounded-md transition-all text-sm flex-shrink-0"
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    Message
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-                  {[
-                    { stat: "26+", label: "Years of experience" },
-                    { stat: "4", label: "Disciplines: UX · SEO · Ads · AI" },
-                    { stat: "TR + EN", label: "Content markets" },
-                    { stat: "Global", label: "Client portfolio" },
-                  ].map(({ stat, label }, i) => (
-                    <div key={label} className={`border rounded-md p-4 text-center ${tone([0, 1, 2, 5][i]).card}`}>
-                      <div className={`font-display text-2xl font-bold mb-1 ${tone([0, 1, 2, 5][i]).text}`}>
-                        {stat}
-                      </div>
-                      <p className="text-ink-soft text-xs leading-snug">{label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="text-ink-body leading-relaxed">
-                  Strategist combining 26 years of UX, SEO, and digital marketing with active AI practice.
-                  Builds and deploys AI systems across Turkey, Europe, and the US — and teaches you to do the same.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20 bg-page">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
-              Frequently asked questions
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3">
-            {faq.map((item, idx) => (
-              <details
-                key={idx}
-                className="group border border-line open:border-line rounded-md overflow-hidden transition-colors"
-              >
-                <summary className="cursor-pointer px-6 py-4 flex items-center justify-between gap-4 text-ink font-medium hover:bg-line/30 transition-colors">
-                  <span>{item.q}</span>
-                  <ArrowRight className="w-5 h-5 text-ink-body flex-shrink-0 group-open:rotate-90" />
-                </summary>
-                <div className="px-6 pb-5 text-ink-body leading-relaxed">{item.a}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONSULTING ALTERNATIVE */}
-      <section className="py-12">
-        <div className="container-custom">
-          <div className="max-w-3xl border border-line rounded-md p-6 md:p-8">
-            <h2 className="font-display text-2xl font-bold text-ink mb-3">
-              Training or consulting?
-            </h2>
-            <p className="text-ink-body leading-relaxed mb-5">
-              Training fits teams that will build the system themselves. If you
-              need process discovery, a controlled pilot, integration, and
-              maintenance delivered as a project, review AI automation
-              consulting instead.
-            </p>
-            <Link href="/en/services/ai-solutions" className="text-ink-body font-semibold hover:underline">
-              AI automation consulting for SMBs
-              <ArrowRight className="inline-block ml-2 w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* DISCLAIMER */}
-      <section className="py-8">
-        <div className="container-custom">
-          <p className="max-w-3xl mx-auto text-center text-ink-muted text-sm leading-relaxed border-t border-line pt-8">
-            Results vary by sector, application, and consistency. This program teaches you to build the system.
-          </p>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="py-16 md:py-24">
-        <div className="container-custom">
-          <div className="max-w-3xl border border-line rounded-md p-10 md:p-14">
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-ink mb-4">
-              Ready? Let's start.
-            </h2>
-            <p className="text-lg md:text-xl text-ink-body mb-8 leading-relaxed">
-              Seats are limited. Let's figure out the fit together.
-            </p>
-            <a
-              href={waLink("Hi, I want to join the AI Training. Writing to reserve a seat.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-primary-950 font-semibold rounded-md text-lg transition-all"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-              Message on WhatsApp & reserve your seat
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <TrainingPage c={content} />;
 }
