@@ -117,11 +117,11 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
     notFound();
   }
 
-  const relatedPosts = getRelatedPosts(slug, locale, 3);
+  const relatedPosts = getRelatedPosts(slug, locale, 6);
   const relatedSlugs = new Set([slug, ...relatedPosts.map(p => p.slug)]);
   const latestPosts = getAllPosts(locale)
     .filter(p => !relatedSlugs.has(p.slug))
-    .slice(0, 6);
+    .slice(0, 3);
 
   const headings = extractHeadings(post.content);
   const formattedDate = new Date(post.date).toLocaleDateString(
@@ -283,7 +283,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
           <div className="max-w-5xl mx-auto mt-20">
             <h2 className="font-display text-2xl font-bold text-white mb-8 text-center">{t('relatedPosts')}</h2>
             <div className="grid md:grid-cols-3 gap-6">
-              {relatedPosts.map((relatedPost) => (
+              {relatedPosts.slice(0, 3).map((relatedPost) => (
                 <Link
                   key={relatedPost.slug}
                   href={locale === 'tr' ? `/${relatedPost.slug}` : `/en/${relatedPost.slug}`}
@@ -306,26 +306,28 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                 </Link>
               ))}
             </div>
-            {latestPosts.length > 0 && (
-              <div className="mt-10 pt-8 border-t border-surface-border">
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-primary-400 mb-4">
-                  {locale === 'tr' ? 'Son Yazılar' : 'Latest Posts'}
-                </h3>
-                <ul className="space-y-2">
-                  {latestPosts.map((p) => (
-                    <li key={p.slug}>
-                      <Link
-                        href={locale === 'tr' ? `/${p.slug}` : `/en/${p.slug}`}
-                        className="flex items-center justify-between gap-4 py-2 border-b border-surface-border/50 group"
-                      >
-                        <span className="text-sm text-primary-300 group-hover:text-white transition-colors line-clamp-1">{p.title}</span>
-                        <span className="text-xs text-primary-500 shrink-0">{p.category}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className="mt-10 pt-8 border-t border-surface-border grid md:grid-cols-2 gap-x-10 gap-y-8">
+              {[
+                { title: locale === 'tr' ? 'Benzer Yazılar' : 'More on This Topic', posts: relatedPosts.slice(3) },
+                { title: locale === 'tr' ? 'Son Yazılar' : 'Latest Posts', posts: latestPosts },
+              ].filter((list) => list.posts.length > 0).map((list) => (
+                <div key={list.title}>
+                  <h3 className="text-base font-semibold text-white mb-4">{list.title}</h3>
+                  <ul className="space-y-2">
+                    {list.posts.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={locale === 'tr' ? `/${p.slug}` : `/en/${p.slug}`}
+                          className="block py-2 border-b border-surface-border/50 group"
+                        >
+                          <span className="text-sm text-primary-300 group-hover:text-white transition-colors line-clamp-2">{p.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
