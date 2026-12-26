@@ -1,53 +1,147 @@
 ---
-title: "Site İçi SEO Nasıl Yapılır? Tam On-Page SEO Rehberi"
+title: "Site İçi SEO Nedir, Nasıl Yapılır? 10 Adımlı Kontrol"
 slug: "site-ici-seo-nasil-yapilir"
-description: "On-Page SEO teknikleri, site içi optimizasyon stratejileri ve Google sıralamalarını yükseltmek için yapılması gerekenler."
+description: "Site içi SEO nedir, hangi sırayla yapılır? Başlık, URL, iç bağlantı, görsel ve hız için 10 adım, örnek sayfa düzeltmesi ve kontrol listesi."
 date: "2022-05-08"
 category: "SEO"
-tags: ["Site İçi SEO", "On-Page SEO", "SEO Optimizasyonu", "İç SEO"]
-readTime: "12 dk"
+tags: ["Site İçi SEO", "On-Page SEO", "Sayfa İçi SEO", "SEO Optimizasyonu"]
+readTime: "8 dk"
+featured: false
 image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "on-page-seo-complete-guide"
+faq:
+  - question: "Site içi SEO ile site dışı SEO arasındaki fark nedir?"
+    answer: "Site içi SEO kendi sayfalarınızda değiştirebildiğiniz her şeydir: metin, başlık, bağlantı, görsel ve hız. Site dışı SEO ise başka sitelerin size verdiği bağlantılar ve marka bahisleri gibi doğrudan yönetemediğiniz işaretlerdir."
+  - question: "Site içi SEO'nun etkisi ne zaman görülür?"
+    answer: "Kesin bir süre verilemez. Google'ın sayfayı yeniden taraması ve değerlendirmesi gerekir. Değişikliği yaptığınız tarihi not edin, Search Console'da aynı uzunlukta iki dönemi karşılaştırın."
+  - question: "Site içi SEO'yu kendim yapabilir miyim?"
+    answer: "Evet, metin, başlık, açıklama, iç bağlantı ve görsel düzenlemelerini çoğu site panelinden kendiniz yapabilirsiniz. Hız, JavaScript ve dizine ekleme sorunlarında genellikle bir geliştiricinin desteği gerekir."
+  - question: "Her sayfa için ayrı anahtar kelime gerekir mi?"
+    answer: "Her sayfanın karşıladığı ihtiyaç ayrı olmalı. Aynı ihtiyacı anlatan sorgular için tek güçlü sayfa yeterlidir; her kelime çeşidi için ayrı sayfa açmanız gerekmez."
 ---
 
-## Site İçi SEO Nedir?
+**Kısa Cevap:** Site içi SEO, kendi sayfalarınızı hem ziyaretçinin hem de arama motorunun kolayca anlayacağı hale getirme işidir. Sayfanın hangi soruyu cevapladığını belirler, başlığı ve metni buna göre yazar, sayfayı sitenin geri kalanına bağlar ve hızlı açılmasını sağlarsınız. Sayfa içi SEO ve on-page SEO da aynı anlamda kullanılır.
 
-Günümüzde organik aramada başarılı olmak istiyorsanız site içi SEO çalışmaları yaparak arama motorlarının sizi görmesini sağlayabilirsiniz.
+## Site içi SEO nedir, neleri kapsar?
 
-Bazı kişiler sadece backlink alarak arama motorlarında daha iyi verim alacağını düşünerek büyük hata yapmaktadır. Temeli düzgün atmazsanız sağlam bir omurga kuramazsınız. Sayfa içi SEO temellerine dikkat etmezseniz sayfa dışı SEO pek bir işe yaramayacaktır.
+Site içi SEO, sitenizde doğrudan değiştirebildiğiniz unsurların tamamıdır. Üç gruba ayırmak işi kolaylaştırır:
 
-Günümüzün gerçek SEO uzmanları, sayfa içi optimizasyona mutlaka ve sürekli olarak öncelik verilmesi gerektiğini bilir. Google algoritmasını sürekli değiştirdiği için sayfanızdaki site içi SEO durumunuzun güncel olduğundan emin olmanız gerekmektedir.
+| Grup | Neleri kapsar? | Kim yapar? |
+|---|---|---|
+| İçerik | Metin, alt başlıklar, örnekler, görseller | İşletme sahibi ya da yazar |
+| Sayfa etiketleri | Title, meta açıklama, H1, alt metin, URL | Site panelini kullanan kişi |
+| Yapı ve hız | İç bağlantılar, mobil görünüm, yüklenme, dizine ekleme | Geliştirici ile birlikte |
 
-Site içi SEO (Sayfa içi SEO olarak da bilinir), bir web sitesinin arama motoru sıralamalarını iyileştirmek, organik trafik kazanmak ve artırmak için web sayfalarını optimize edilmesidir. Site içi SEO, alakalı, yüksek kaliteli içerik yayınlamanın yanı sıra başlıklarınızı, HTML etiketlerinizi (başlık, meta ve başlık) ve resimleri optimize etmeyi içerir. Ayrıca, web sitenizin yüksek düzeyde uzmanlığa, yeterliliğe ve güvenilirliğe sahip olduğundan emin olmak anlamına gelir.
+Başka sitelerden gelen bağlantılar bu listede yoktur; onlar site dışı çalışmanın konusudur. Teknik, site içi ve site dışı SEO ayrımını [SEO nedir yazısında](/seo-nedir-nasil-yapilir) bulabilirsiniz; burada sitenizde değiştirebildiğiniz teknik işleri de ele alıyorum.
 
-## Sayfa İçi SEO Neden Önemlidir?
+## Site içi SEO nasıl yapılır? 10 adım
 
-Site içi SEO, arama motorlarının web sitenizi ve içeriğini anlamasına ve aynı zamanda bir aramanın sorgusuyla alakalı olup olmadığını belirlemesine yardımcı olduğu için önemlidir. Arama motorları daha sofistike hale geldikçe, arama motoru sonuç sayfalarında (SERP'ler) alaka düzeyine ve anlam katmasına daha fazla odaklanır.
+Sıra önemlidir. Dizine eklenmeyen bir sayfanın başlığını düzeltmek ya da yanlış soruyu cevaplayan bir metni hızlandırmak sonuç vermez.
 
-Google'ın arama kriterlerindeki en büyük silahı; kullanıcılar bir sorgu yazdıklarında gerçekte ne aradıklarını anlar ve kullanıcının amacını karşılayan arama sonuçlarını sunar. Backlink alırken her türlü sonuçla karşılaşabilirsiniz, ama site içi SEO'yu doğru verilere dayandırarak yaparsanız optimizasyonun tamamen sizin tarafınızdan gerçekleşecektir.
+### 1. Sayfanın Google'da olup olmadığına bakın
 
-## Site İçi SEO İçin 10 Önemli Madde
+Search Console'daki URL Denetleme aracına sayfanın adresini yazın. Sayfanın Google'da bulunduğunu söyleyen sonuç çıkmıyorsa önce nedenini çözün: yanlış bir noindex etiketi, robots.txt engeli ya da başka adresi gösteren bir canonical etiketi olabilir.
 
-**1. E-A-T (Uzmanlık, Yetki, Güvenilirlik):** Google, kaliteli içeriğe her zaman öncelik vermiştir. Yüksek kaliteli içerik üreten sitelerin daha iyi sıralamalarla ödüllendirilmesine karar verir. Sitenizde içerik oluştururken uzmanlık, yetki ve güvenilirlik prensiplerini kullanın.
+### 2. Her sayfaya tek bir iş verin
 
-**2. Başlık Etiketi:** Her web sayfasının baş bölümünde bulunan bir HTML etiketi olan başlık etiketi, sayfanın konusunun neyle ilgili olduğunu anlatan ve arama motorları tarafından indexlenen alandır. Eksik, yinelenen ve kötü yazılmış başlık etiketlerinin tümü SEO sonuçlarınızı olumsuz etkileyebilir.
+Sayfanın hangi soruyu cevapladığını tek cümleyle yazın. Yazamıyorsanız sayfa birden fazla işi yapmaya çalışıyordur. Hedef sorguyu seçerken [anahtar kelime araçlarından](/anahtar-kelime-analizi-yapan-seo-araclari) yararlanabilirsiniz.
 
-**3. Meta Açıklama:** SEO'nun ilk günlerinden beri, meta açıklamalar önemli bir optimizasyon noktası olmuştur. Meta açıklamayı doğru şekilde optimize etmek tıklama oranını ve web sitenizin algılanmasını iyileştirir.
+Aynı soruyu cevaplayan iki sayfanız varsa güçlü olanı geliştirip diğerini ona yönlendirmeyi değerlendirin. Ortak bir kelime tek başına sorun değildir; önemli olan iki sayfanın aynı ihtiyacı karşılamasıdır.
 
-**4. Kaliteli Başlıklar:** Web sitenizin içeriğinin aramada iyi performans göstermesini istiyorsanız ilgi çekici başlıklar yazmaya başlayın. Başlıklarınızın SERP'lerde öne çıkması için ilgiyi uyandırması gerekir.
+### 3. Cevabı en üste koyun
 
-**5. Başlık Etiketleri (H1-H6):** Başlık etiketleri, içeriğinizdeki başlıkları ve alt başlıkları diğer metin türlerinden tanımlamak için kullanılan HTML öğeleridir. İçeriğinizi ziyaretçilerin okuması için daha kolay ve daha keyifli hale getirir.
+Ziyaretçi aradığını ilk paragrafta görmeli. Fiyat arayan biri için fiyatı belirleyen etkenleri, "nasıl yapılır" diyen biri için ilk adımı başa alın. Şirket tarihçesi aşağıda durabilir.
 
-**6. SEO Temelli Yazım Dili:** SEO yazımı, hem arama motorları hem de kullanıcılar düşünülerek içerik yazmak anlamına gelir. İnsanlar için içerik yazdığınızı unutmayın, içeriğin yüksek kaliteli, önemli ve alakalı olması gerekir.
+### 4. Title etiketini sayfaya özel yazın
 
-**7. Anahtar Kelime Yanlışlığı:** Belirli bir terimi birden çok sayfada hedeflemek, "anahtar kelime yanlışlığına" neden olabilir. Aynı anahtar kelime için birden fazla sayfa sıralaması yaptığınızda, aslında kendinizle rekabet ediyorsunuz.
+Title, arama sonucundaki mavi başlığın ana kaynağıdır. Google [açıklayıcı ve kısa bir title](https://developers.google.com/search/docs/appearance/title-link) önerir. Uzunluk sınırı koymaz ama sığmayan başlığı keser. Google bazen H1'i ya da sayfadaki başka bir metni de kullanabilir; bu yüzden title ile H1 birbirini tutmalı.
 
-**8. İçerik Denetimi:** Mevcut içeriğinizi denetlemek önemlidir. İçeriğinizin hedeflerine ulaşıp ulaşmadığını değerlendirin, bilgilerin güncel olup olmadığını kontrol edin.
+### 5. Meta açıklamayı bir özet gibi yazın
 
-**9. Görüntü Optimizasyonu:** Resimleri doğru şekilde optimize etmek, ek sıralama fırsatları, daha iyi kullanıcı deneyimi ve daha hızlı sayfa yükleme süreleri sağlar.
+Açıklama, sayfada ne bulunacağını bir iki cümlede söylemeli. Google her zaman sizin yazdığınızı göstermez, sayfadan başka bir bölüm seçebilir. Yine de her önemli sayfanın kendi açıklaması olsun.
 
-**10. Kullanıcı Katılımı:** Web sitenizin sayfa içi SEO öğelerini geliştirmek savaşın yalnızca yarısıdır. Kullanıcıların hemen çıkmayacağından emin olmak için site hızı, kullanıcı deneyimi ve içerik optimizasyonuna odaklanın.
+### 6. Alt başlıkları okuyucu için kurun
 
-Site içi SEO, işin yalnızca bir parçası. Teknik ve site dışı çalışmalarla birlikte bütün resmi [SEO nedir](/seo-nedir-nasil-yapilir) yazısında bulabilirsiniz.
+H2 ve H3 başlıkları, sayfayı tarayan kişiye aradığı bölümü buldurur. Google'ın başlangıç rehberi [ideal bir başlık sayısı olmadığını](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) ve sıranın Arama açısından fark yaratmadığını söylüyor. Düzgün sıra yine de ekran okuyucu kullananlar için değerlidir. Etiketlerin nasıl yazıldığı [heading etiketleri yazısında](/heading-tags-nedir-h1-etiketi-nasil-kullanilir).
 
-Sayfalarınızın bir uzman tarafından incelenmesini isterseniz [SEO danışmanlığı sürecine](/hizmetler/seo-danismanligi) bakın ya da [iletişime geçin](/iletisim).
+### 7. İç bağlantı verin
+
+Google bir bağlantıyı güvenle izleyebilmek için [href özelliği olan bir a etiketi](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) arar. Bağlantı metni gidilecek sayfayı anlatmalı: "buraya tıklayın" yerine "salon halısı ölçüleri" yazın. Yeni bir sayfa yayımladığınızda ona eski ve ilgili sayfalardan da bağlantı verin.
+
+### 8. Görselleri açıklayın ve küçültün
+
+Alt metin, görseli göremeyen kişiye ne olduğunu anlatır. Google [bilgi veren alt metin](https://developers.google.com/search/docs/appearance/google-images) ister, anahtar kelimeyle doldurulmasını istemez. Fotoğrafı ekranda görüneceği boyuta indirip sıkıştırın; telefonla çekilmiş dev bir dosyayı olduğu gibi yüklemeyin.
+
+### 9. Hızı gerçek kullanıcı verisiyle ölçün
+
+Google üç ölçüm için ["iyi" sınırlarını](https://developers.google.com/search/docs/appearance/core-web-vitals) açıklıyor:
+
+| Ölçüm | Neyi gösterir? | İyi değer |
+|---|---|---|
+| LCP | Ana içeriğin yüklenmesi | İlk 2,5 saniye içinde |
+| INP | Dokunma ve tıklamaya yanıt | 200 milisaniyenin altında |
+| CLS | Sayfanın yüklenirken kayması | 0,1'in altında |
+
+Bu ölçümler [sıralama sistemlerinde kullanılır, ama iyi değerler üst sırayı garanti etmez](https://developers.google.com/search/docs/appearance/page-experience). İçeriği zayıf bir sayfayı hız tek başına kurtarmaz.
+
+### 10. Güveni görünür yapın
+
+Sayfayı kimin yazdığını, işletmenin adresini, iade ya da teslimat koşulunu ve son güncelleme bilgisini saklamayın. Google'ın rehberi deneyim, uzmanlık, yetkinlik ve güvenilirliğin (E-E-A-T) bir sıralama faktörü olmadığını açıkça yazıyor. Bunları puan toplamak için değil, okuyucu size güvenebilsin diye ekleyin.
+
+## Örnek: Bir hizmet sayfası nasıl düzelir?
+
+Aşağıdaki işletme bir örnek senaryodur, gerçek bir müşteri değildir. Eskişehir'de koltuk yıkama hizmeti veren bir firmanın sayfasını düşünün:
+
+| Unsur | Önce | Sonra |
+|---|---|---|
+| Title | Ana Sayfa - Firma Adı | Eskişehir Koltuk Yıkama: Süreç ve Fiyat Etkenleri |
+| H1 | Hoş Geldiniz | Eskişehir'de yerinde koltuk yıkama |
+| İlk paragraf | "Kaliteden ödün vermeyen firmamız…" | Hangi kumaşların yıkandığı, işlemin adımları, kuruma koşulları |
+| Bağlantı metni | Tıklayın | Halı yıkama hizmeti |
+| Alt metin | koltuk yıkama ucuz koltuk yıkama | Gri kumaş koltuğun yıkama makinesiyle temizlenmesi |
+
+Burada sihirli bir kelime eklenmedi. Sayfa, müşterinin telefonda soracağı soruları artık kendisi cevaplıyor.
+
+## Hangi sayfadan başlamalısınız?
+
+Bütün siteyi aynı anda düzeltmeye çalışmayın. Search Console'daki Performans raporunu açıp sayfaları şu sıraya koyun:
+
+1. **Para kazandıran ama dizinde olmayan sayfalar.** Önce bu engeli kaldırın.
+2. **Gösterim alan ama az tıklanan sayfalar.** Sıralamasına bakın; ilk sayfadaysa title ve açıklamayı gözden geçirin.
+3. **İkinci sayfada kalan sayfalar.** Eksik soruları cevaplayın, ilgili sayfalardan bağlantı verin.
+4. **Hiç gösterim almayan sayfalar.** Güncellemek, birleştirmek ya da kaldırmak arasında karar verin.
+
+Mümkünse değişiklikleri tek tek yapın ve tarihlerini not edin. Hepsini birden değiştirirseniz hangisinin işe yaradığını ayıramazsınız.
+
+## Site içi SEO'da sık yapılan hatalar
+
+- **Kelimeyi tekrar etmek.** Aynı ifadeyi her cümleye koymak metni okunmaz yapar ve Google'ın spam politikalarındaki anahtar kelime doldurmaya girer.
+- **Her ilçe için aynı sayfayı kopyalamak.** Yalnızca yer adı değişen sayfalar ziyaretçiye yeni bilgi vermez.
+- **Çalışan adresi değiştirmek.** URL'yi "daha SEO uyumlu" yapmak için değiştirirseniz eski adresi yenisine kalıcı olarak yönlendirin. Zorunlu değilse dokunmayın.
+- **Yalnızca eklenti puanına bakmak.** Yeşil ışık, sayfanın müşterinin sorusunu cevapladığını göstermez.
+
+## Yapay zeka aramaları için ayrı bir çalışma gerekir mi?
+
+Temel aynıdır: sayfa dizinde olmalı, soruya açık cevap vermeli ve bilgisinin kaynağını göstermeli. Google'ın yapay zeka özetlerinde yer almak için özel bir etiket yoktur. Farkları [GEO nedir yazısında](/geo-nedir-nasil-yapilir) bulabilirsiniz.
+
+## Yayın öncesi kontrol listesi
+
+- [ ] Sayfanın cevapladığı soru tek cümleyle yazılabiliyor
+- [ ] Cevap ilk paragrafta
+- [ ] Title ve meta açıklama bu sayfaya özel
+- [ ] Tek H1 var, alt başlıklar bölümü anlatıyor
+- [ ] En az bir ilgili sayfadan bağlantı alıyor
+- [ ] Görsellerin alt metni ve boyutu uygun
+- [ ] Telefonda taşma yok, form ve telefon düğmesi çalışıyor
+- [ ] noindex yok, canonical doğru adresi gösteriyor
+
+Sayfalarınızı birlikte incelemek isterseniz [SEO danışmanlığı sürecine](/hizmetler/seo-danismanligi) bakabilir ya da [bana yazabilirsiniz](/iletisim).
+
+**Kaynaklar:**
+- [Google Arama Merkezi, title bağlantıları](https://developers.google.com/search/docs/appearance/title-link)
+- [Google Arama Merkezi, SEO başlangıç rehberi](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Arama Merkezi, taranabilir bağlantılar](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [Google Arama Merkezi, görsel SEO](https://developers.google.com/search/docs/appearance/google-images)
+- [Google Arama Merkezi, Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
+
+*Bu yazı 26 Aralık 2026'da yeniden yazıldı.*
