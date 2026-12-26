@@ -102,7 +102,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - `app/[locale]/[slug]/page.tsx`: `dynamicParams = false` — bilinmeyen URL'ler 500 yerine 404 döner.
 
 ### Kurallar / notlar
-- **Mobil ana sayfa kısa kalır (kullanıcı isteği, 2026-12):** hizmet ve eğitim kartları lg altında yana kaydırılır (`.swipe-row`, `globals.css`), sonraki kartın kenarı görünür; kapanış portresi ve "ilk görüşmede" listesi mobilde gizli. 390 px'te yaklaşık 7.200 px; yeni bölüm eklerken telefonda ölç.
+- **Mobil ana sayfa kısa kalır (kullanıcı isteği, 2026-12):** hizmet ve eğitim kartları lg altında yana kaydırılır (`.swipe-row`, `globals.css`), sonraki kartın kenarı görünür; kapanış portresi ve "ilk görüşmede" listesi mobilde gizli. 390 px'te yaklaşık 7.200 px; yeni bölüm eklerken telefonda ölç. Eğitim sayfaları da aynı kurala uyar (paketler `.swipe-row`, kapanış portresi mobilde gizli).
 - **Portreler (kullanıcı seçimi, 2026-12):** `public/tonguc-karacay-portre-2.webp` = siyah polo, arka planı silinmiş; ana sayfa hero, son turuncu bant, /ai-egitimi mentorluk dairesi (yalnızca turuncu zeminde). `public/tonguc-karacay-egitim.webp` = mikrofonlu, /ai-egitimi "Eğitimi kim veriyor?". `public/tonguc-karacay.jpg` = tabletli, `PersonalStory`.
 - **Eğitim sayfaları ortak şablonu:** `components/TrainingPage.tsx`; /ai-egitimi ve /en/ai-training yalnızca metin (`content`) taşır. Kart görsellerindeki metinler `TrainingVisual` içindeki `copy`'de.
 - **/ai-egitimi sırası (K-26):** açılış → `#kurumsal` / `#bireysel` → `#paketler` (`TrainingCards modules`) → `#secim` (`components/PackageFinder.tsx`) → `#surec` → eğitmen → `#ayrintilar` (tek soru listesi) → turuncu kapanış. Soru değişirse `faqs` hem görünen listeyi hem FAQPage şemasını besler.
