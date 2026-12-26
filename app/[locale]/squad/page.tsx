@@ -46,6 +46,14 @@ interface Message {
   time: string;
 }
 
+const CHAT_ERRORS: Record<string, { TR: string; EN: string }> = {
+  credit: { TR: 'Anthropic hesabında bakiye kalmamış. Bakiye yükleyince Squad yeniden çalışır.', EN: 'The Anthropic account is out of credit. Squad works again once you add some.' },
+  key: { TR: 'Anthropic anahtarı geçersiz. Vercel ayarlarındaki ANTHROPIC_API_KEY yenilenmeli.', EN: 'The Anthropic key is not valid. Renew ANTHROPIC_API_KEY in the Vercel settings.' },
+  busy: { TR: 'Yapay zekâ şu an yanıt vermiyor. Birkaç dakika sonra tekrar gönderin.', EN: 'The AI is not responding right now. Send it again in a few minutes.' },
+  failed: { TR: 'Bu mesaja yanıt alınamadı. Mesajı değiştirip tekrar gönderin.', EN: 'No answer for this message. Change it and send it again.' },
+  offline: { TR: 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar gönderin.', EN: 'Could not connect. Check your internet connection and send it again.' },
+};
+
 export default function SquadMeetingPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [passwordInput, setPasswordInput] = useState('');
@@ -241,8 +249,8 @@ MEETING BEHAVIOR:
 - End every exchange with VEGA's decision or next action`;
   }
 
-  async function sendMessage() {
-    const text = input.trim();
+  async function sendMessage(spoken?: string) {
+    const text = (spoken ?? input).trim();
     if (!text || isLoading) return;
 
     setInput('');
@@ -279,9 +287,9 @@ MEETING BEHAVIOR:
       }
 
       const data = await res.json();
-      if (!data.content?.[0]) throw new Error('No response');
+      if (!data.text) throw new Error(data.error || 'failed');
 
-      const fullText: string = data.content[0].text;
+      const fullText: string = data.text;
       conversationRef.current.push({ role: 'assistant', content: fullText });
 
       const blocks = fullText.split(/\n(?=\*\*[A-Z]+:\*\*)/);
@@ -303,8 +311,12 @@ MEETING BEHAVIOR:
         addMessage({ agentId: primaryAgent, text: cleanText, isUser: false, isSystem: false });
         speakText(cleanText, primaryAgent, lang);
       }
-    } catch {
-      addMessage({ agentId: null, text: lang === 'TR' ? 'Bağlantı hatası oluştu.' : 'Connection error.', isUser: false, isSystem: true });
+    } catch (error) {
+      // Drop the unanswered message from the history and give it back for a retry.
+      conversationRef.current.pop();
+      setInput(text);
+      const code = error instanceof Error ? error.message : '';
+      addMessage({ agentId: null, text: (CHAT_ERRORS[code] ?? CHAT_ERRORS.offline)[lang], isUser: false, isSystem: true });
     }
 
     setSpeaking(null);
@@ -326,7 +338,7 @@ MEETING BEHAVIOR:
         else interim += e.results[i][0].transcript;
       }
       setLiveTranscript(final || interim);
-      if (final) { setInput(final); stopRecording(); setTimeout(() => sendMessage(), 200); }
+      if (final) { setInput(final); stopRecording(); sendMessage(final); }
     };
     rec.onerror = () => stopRecording();
     rec.onend = () => stopRecording();
@@ -347,7 +359,7 @@ MEETING BEHAVIOR:
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24 }}>
           <div style={{ width: 48, height: 48, background: '#7c6fff', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 700, color: 'white' }}>S</div>
           <div style={{ fontSize: 18, fontWeight: 500, color: '#e8e8f0' }}>AI SEO Squad</div>
-          <div style={{ fontSize: 13, color: '#6b6b80', marginTop: -12 }}>Meeting Room</div>
+          <div style={{ fontSize: 13, color: '#9292a6', marginTop: -12 }}>Meeting Room</div>
           <input
             autoFocus
             type="password"
@@ -355,7 +367,7 @@ MEETING BEHAVIOR:
             onChange={e => setPasswordInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handlePasswordSubmit()}
             placeholder="Şifre"
-            style={{ width: 220, padding: '12px 16px', borderRadius: 10, border: `1px solid ${passwordError ? '#ef4444' : 'rgba(255,255,255,0.1)'}`, background: '#111118', color: '#e8e8f0', fontSize: 15, outline: 'none', textAlign: 'center', letterSpacing: '0.2em', transition: 'border-color 0.2s' }}
+            style={{ width: 220, padding: '12px 16px', borderRadius: 10, border: `1px solid ${passwordError ? '#ef4444' : 'rgba(255,255,255,0.1)'}`, background: '#111118', color: '#e8e8f0', fontSize: 16, outline: 'none', textAlign: 'center', letterSpacing: '0.2em', transition: 'border-color 0.2s' }}
           />
           {passwordError && <div style={{ fontSize: 12, color: '#ef4444', marginTop: -16 }}>Hatalı şifre</div>}
           <button onClick={handlePasswordSubmit} style={{ width: 220, padding: '12px 0', borderRadius: 10, border: 'none', background: '#7c6fff', color: 'white', fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>Giriş</button>
@@ -366,14 +378,14 @@ MEETING BEHAVIOR:
 
   // MAIN MEETING ROOM
   return (
-    <div style={{ position: 'fixed', inset: 0, fontFamily: 'Inter, sans-serif', background: '#0a0a0f', color: '#e8e8f0', display: 'flex', flexDirection: 'column', overflow: 'hidden', zIndex: 9999 }}>
+    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '100dvh', fontFamily: 'Inter, sans-serif', background: '#0a0a0f', color: '#e8e8f0', display: 'flex', flexDirection: 'column', overflow: 'hidden', zIndex: 9999 }}>
 
       {/* TOP BAR */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px', height: 48, borderBottom: '1px solid rgba(255,255,255,0.07)', background: '#0a0a0f', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 24, height: 24, background: '#7c6fff', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white' }}>S</div>
           <span style={{ fontSize: 13, fontWeight: 500 }}>AI SEO Squad</span>
-          <span style={{ fontSize: 11, color: '#6b6b80', fontFamily: 'monospace' }}>— Meeting Room</span>
+          <span className="squad-sub" style={{ fontSize: 11, color: '#9292a6', fontFamily: 'monospace' }}>— Meeting Room</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           {speakingAgent && (
@@ -384,13 +396,13 @@ MEETING BEHAVIOR:
               {speakingAgent}
             </div>
           )}
-          <div style={{ fontSize: 11, color: '#6b6b80', fontFamily: 'monospace', display: 'flex', alignItems: 'center', gap: 5 }}>
+          <div style={{ fontSize: 11, color: '#9292a6', fontFamily: 'monospace', display: 'flex', alignItems: 'center', gap: 5 }}>
             <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#22c55e', display: 'inline-block', animation: 'pulse 2s infinite' }} />
             {timerDisplay}
           </div>
           <div style={{ display: 'flex', background: '#111118', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 7, padding: 2, gap: 2 }}>
             {(['TR','EN'] as Lang[]).map(l => (
-              <button key={l} onClick={() => setLang(l)} style={{ fontSize: 10, fontFamily: 'monospace', fontWeight: 600, padding: '2px 9px', borderRadius: 5, border: 'none', background: lang===l ? '#7c6fff' : 'transparent', color: lang===l ? 'white' : '#6b6b80', cursor: 'pointer' }}>{l}</button>
+              <button key={l} onClick={() => setLang(l)} style={{ fontSize: 10, fontFamily: 'monospace', fontWeight: 600, padding: '2px 9px', borderRadius: 5, border: 'none', background: lang===l ? '#7c6fff' : 'transparent', color: lang===l ? 'white' : '#9292a6', cursor: 'pointer' }}>{l}</button>
             ))}
           </div>
         </div>
@@ -400,8 +412,8 @@ MEETING BEHAVIOR:
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
 
         {/* CHAT — main area */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRight: '1px solid rgba(255,255,255,0.07)', minWidth: 0 }}>
-          <div ref={chatLogRef} style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="squad-chat" style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRight: '1px solid rgba(255,255,255,0.07)', minWidth: 0 }}>
+          <div ref={chatLogRef} className="squad-log" style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
             {messages.map(msg => <ChatMessage key={msg.id} msg={msg} agents={AGENTS} lang={lang} />)}
             {isLoading && (
               <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -413,13 +425,20 @@ MEETING BEHAVIOR:
             )}
           </div>
 
+          {/* AGENTS on phones — one swipe row instead of the side panel */}
+          <div className="squad-strip">
+            {AGENTS.map(agent => (
+              <button key={agent.id} type="button" onClick={() => mentionAgent(agent.id)} title={agent.desc} style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, minHeight: 40, padding: '0 12px', borderRadius: 20, border: `1px solid ${speakingAgent===agent.id ? agent.color : 'rgba(255,255,255,0.12)'}`, background: agent.bg, color: agent.color, fontSize: 12, fontWeight: 600, fontFamily: 'monospace' }}>{agent.id}</button>
+            ))}
+          </div>
+
           {/* INPUT */}
-          <div style={{ padding: '12px 20px 16px', borderTop: '1px solid rgba(255,255,255,0.07)', background: '#0a0a0f', flexShrink: 0 }}>
+          <div className="squad-input" style={{ padding: '12px 20px 16px', borderTop: '1px solid rgba(255,255,255,0.07)', background: '#0a0a0f', flexShrink: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-              <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#3a3a4a' }}>{lang==='TR' ? 'MOD:' : 'MODE:'}</span>
+              <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#9292a6' }}>{lang==='TR' ? 'MOD:' : 'MODE:'}</span>
               <div style={{ display: 'flex', background: '#111118', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 6, padding: 2, gap: 2 }}>
                 {(['text','voice'] as Mode[]).map(m => (
-                  <button key={m} onClick={() => setMode(m)} style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 9px', borderRadius: 4, border: 'none', background: mode===m ? 'rgba(124,111,255,0.15)' : 'transparent', color: mode===m ? '#7c6fff' : '#6b6b80', cursor: 'pointer' }}>
+                  <button key={m} onClick={() => setMode(m)} style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 9px', borderRadius: 4, border: 'none', background: mode===m ? 'rgba(124,111,255,0.15)' : 'transparent', color: mode===m ? '#7c6fff' : '#9292a6', cursor: 'pointer' }}>
                     {m==='text' ? '⌨' : '🎙'} {m==='text' ? (lang==='TR' ? 'metin' : 'text') : (lang==='TR' ? 'ses' : 'voice')}
                   </button>
                 ))}
@@ -432,25 +451,25 @@ MEETING BEHAVIOR:
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }}
-                placeholder={lang==='TR' ? 'Domain veya konu yazın... (@ATLAS gibi agent da mention edebilirsiniz)' : 'Type a domain or topic... (you can @mention agents)'}
+                placeholder={lang==='TR' ? 'Site adresi veya konu yazın' : 'Type a domain or topic'}
                 rows={2}
                 style={{ flex: 1, resize: 'none', fontFamily: 'Inter, sans-serif', fontSize: 14, minHeight: 48, maxHeight: 120, padding: '12px 16px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)', background: '#111118', color: '#e8e8f0', lineHeight: 1.5, outline: 'none' }}
               />
               {mode==='voice' && (
-                <button onClick={toggleMic} style={{ width: 44, height: 44, borderRadius: 10, border: `1px solid ${isRecording ? '#ef4444' : 'rgba(255,255,255,0.07)'}`, background: isRecording ? 'rgba(239,68,68,0.15)' : '#111118', color: isRecording ? '#ef4444' : '#6b6b80', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>
+                <button onClick={toggleMic} style={{ width: 44, height: 44, borderRadius: 10, border: `1px solid ${isRecording ? '#ef4444' : 'rgba(255,255,255,0.07)'}`, background: isRecording ? 'rgba(239,68,68,0.15)' : '#111118', color: isRecording ? '#ef4444' : '#9292a6', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>
                   {isRecording ? '⏹' : '🎙'}
                 </button>
               )}
-              <button onClick={sendMessage} disabled={isLoading} style={{ width: 44, height: 44, borderRadius: 10, border: 'none', background: '#7c6fff', color: 'white', cursor: isLoading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0, opacity: isLoading ? 0.5 : 1 }}>↑</button>
+              <button onClick={() => sendMessage()} aria-label={lang==='TR' ? 'Gönder' : 'Send'} disabled={isLoading} style={{ width: 44, height: 44, borderRadius: 10, border: 'none', background: '#7c6fff', color: 'white', cursor: isLoading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0, opacity: isLoading ? 0.5 : 1 }}>↑</button>
             </div>
           </div>
         </div>
 
-        {/* AGENT PANEL — right, compact */}
-        <div style={{ width: 200, minWidth: 200, overflowY: 'auto', padding: '12px 10px', background: '#0d0d14', display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <div style={{ fontSize: 9, fontFamily: 'monospace', color: '#2a2a3a', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '2px 6px 6px', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: 4 }}>SEO + AI</div>
+        {/* AGENT PANEL — right, compact (hidden on phones) */}
+        <div className="squad-panel" style={{ width: 200, minWidth: 200, overflowY: 'auto', padding: '12px 10px', background: '#0d0d14', display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div style={{ fontSize: 9, fontFamily: 'monospace', color: '#9292a6', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '2px 6px 6px', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: 4 }}>SEO + AI</div>
           {seoAgents.map(agent => <AgentRow key={agent.id} agent={agent} isSpeaking={speakingAgent===agent.id} onClick={() => mentionAgent(agent.id)} />)}
-          <div style={{ fontSize: 9, fontFamily: 'monospace', color: '#2a2a3a', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '8px 6px 6px', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: 4, marginTop: 6 }}>OPS</div>
+          <div style={{ fontSize: 9, fontFamily: 'monospace', color: '#9292a6', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '8px 6px 6px', borderBottom: '1px solid rgba(255,255,255,0.05)', marginBottom: 4, marginTop: 6 }}>OPS</div>
           {opsAgents.map(agent => <AgentRow key={agent.id} agent={agent} isSpeaking={speakingAgent===agent.id} onClick={() => mentionAgent(agent.id)} />)}
         </div>
       </div>
@@ -461,6 +480,17 @@ MEETING BEHAVIOR:
         @keyframes tdot { 0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-5px);opacity:1} }
         @keyframes speakGlow { 0%,100%{box-shadow:0 0 0 0 rgba(124,111,255,0)}50%{box-shadow:0 0 12px 2px rgba(124,111,255,0.3)} }
         * { box-sizing: border-box; }
+        .squad-strip { display: none; }
+        @media (max-width: 767px) {
+          .squad-panel, .squad-sub { display: none !important; }
+          .squad-chat { border-right: 0 !important; }
+          .squad-log { padding: 16px 14px !important; }
+          .squad-bubble { max-width: 88% !important; }
+          .squad-input { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)) !important; }
+          .squad-input textarea { font-size: 16px !important; }
+          .squad-strip { display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; padding: 10px 14px; scrollbar-width: none; }
+          .squad-strip::-webkit-scrollbar { display: none; }
+        }
         ::-webkit-scrollbar { width: 3px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 2px; }
@@ -475,7 +505,7 @@ function AgentRow({ agent, isSpeaking, onClick }: { agent: Agent; isSpeaking: bo
       <div style={{ width: 26, height: 26, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, fontWeight: 700, fontFamily: 'monospace', background: agent.bg, color: agent.color, flexShrink: 0 }}>{agent.label}</div>
       <div>
         <div style={{ fontSize: 11, fontWeight: 600, fontFamily: 'monospace', color: isSpeaking ? '#7c6fff' : '#e8e8f0', letterSpacing: '0.03em' }}>{agent.id}</div>
-        <div style={{ fontSize: 9, color: '#4a4a5a', lineHeight: 1.2 }}>{agent.desc}</div>
+        <div style={{ fontSize: 9, color: '#9292a6', lineHeight: 1.2 }}>{agent.desc}</div>
       </div>
       {isSpeaking && (
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'flex-end', gap: 1.5, height: 10 }}>
@@ -488,7 +518,7 @@ function AgentRow({ agent, isSpeaking, onClick }: { agent: Agent; isSpeaking: bo
 
 function ChatMessage({ msg, agents, lang }: { msg: Message; agents: typeof AGENTS; lang: Lang }) {
   if (msg.isSystem) {
-    return <div style={{ display: 'flex', justifyContent: 'center', padding: '2px 0' }}><div style={{ fontSize: 11, fontFamily: 'monospace', color: '#2a2a3a' }}>{msg.text}</div></div>;
+    return <div style={{ display: 'flex', justifyContent: 'center', padding: '2px 0' }}><div role="status" style={{ fontSize: 12, textAlign: 'center', fontFamily: 'monospace', color: '#9292a6' }}>{msg.text}</div></div>;
   }
   const agent = agents.find(a => a.id === msg.agentId);
   const isUser = msg.isUser;
@@ -497,10 +527,10 @@ function ChatMessage({ msg, agents, lang }: { msg: Message; agents: typeof AGENT
       <div style={{ width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, fontFamily: 'monospace', background: isUser ? 'rgba(124,111,255,0.15)' : (agent?.bg || 'rgba(255,255,255,0.08)'), color: isUser ? '#7c6fff' : (agent?.color || '#888'), flexShrink: 0, marginTop: 2 }}>
         {isUser ? (lang==='TR' ? 'SİZ' : 'YOU') : (agent?.label || msg.agentId?.slice(0,3) || '?')}
       </div>
-      <div style={{ flex: 1, minWidth: 0, maxWidth: '80%' }}>
+      <div className="squad-bubble" style={{ flex: 1, minWidth: 0, maxWidth: '80%' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 5, flexDirection: isUser ? 'row-reverse' : 'row' }}>
           <span style={{ fontSize: 11, fontWeight: 700, fontFamily: 'monospace', letterSpacing: '0.05em', color: isUser ? '#7c6fff' : (agent?.color || '#888') }}>{isUser ? (lang==='TR' ? 'Siz' : 'You') : msg.agentId}</span>
-          <span style={{ fontSize: 10, color: '#2a2a3a', fontFamily: 'monospace' }}>{msg.time}</span>
+          <span style={{ fontSize: 10, color: '#9292a6', fontFamily: 'monospace' }}>{msg.time}</span>
         </div>
         <div style={{ fontSize: 14, lineHeight: 1.65, padding: '12px 16px', borderRadius: 12, border: '1px solid', borderColor: isUser ? 'rgba(124,111,255,0.2)' : 'rgba(255,255,255,0.07)', background: isUser ? 'rgba(124,111,255,0.1)' : 'rgba(255,255,255,0.03)', color: isUser ? '#c4beff' : '#e8e8f0', whiteSpace: 'pre-wrap' }}>
           {msg.text}

@@ -15,3 +15,9 @@ test('squad login cookie is not readable by scripts or other sites', () => {
   assert.match(auth, /httpOnly: true/);
   assert.match(auth, /sameSite: 'strict'/);
 });
+
+test('squad chat sends a user message first and reads text blocks by type', () => {
+  assert.match(api, /messages: turns\.slice\(firstUser\)/);
+  assert.match(api, /block\.type === 'text'/);
+  assert.doesNotMatch(api, /content\[0\]|temperature|budget_tokens/);
+});
