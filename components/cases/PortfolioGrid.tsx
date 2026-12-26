@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { MoreButton } from "@/components/MobileMore";
 import { portfolio, portfolioKindLabel, type PortfolioKind } from "@/lib/portfolio";
 
 type Locale = "tr" | "en";
@@ -20,6 +21,7 @@ const closingSpan = (n: number) => `${base2[n % 2]} ${sm3[n % 3]} ${lg4[n % 4]}`
 export default function PortfolioGrid({ locale }: { locale: Locale }) {
   const isTr = locale === "tr";
   const [filter, setFilter] = useState<Filter>("all");
+  const [all, setAll] = useState(false);
 
   const kinds = (Object.keys(portfolioKindLabel) as PortfolioKind[]).filter((k) =>
     portfolio.some((p) => p.kind === k)
@@ -32,10 +34,12 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
     })),
   ];
   const items = filter === "all" ? portfolio : portfolio.filter((p) => p.kind === filter);
+  // Telefonda ilk 8 iş; gerisi düğmeyle açılır.
+  const short = !all && items.length > 8;
 
   return (
-    <section className="mt-16 md:mt-24" aria-labelledby="portfolio-title">
-      <div className="mb-8">
+    <section className="mt-12 md:mt-24" aria-labelledby="portfolio-title">
+      <div className="mb-5 md:mb-8">
         <h2 id="portfolio-title" className="section-title">
           {isTr ? "Seçili " : "Selected "}
           <span className="text-gradient">{isTr ? "Çalışmalar" : "Work"}</span>
@@ -47,12 +51,12 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
         </p>
       </div>
 
-      <div className="mb-8 flex flex-wrap justify-start gap-2" role="group" aria-label={isTr ? "Proje türü" : "Project type"}>
+      <div className="mb-5 flex flex-wrap justify-start md:mb-8 gap-2" role="group" aria-label={isTr ? "Proje türü" : "Project type"}>
         {filters.map((f) => (
           <button
             key={f.key}
             type="button"
-            onClick={() => setFilter(f.key)}
+            onClick={() => { setFilter(f.key); setAll(false); }}
             aria-pressed={filter === f.key}
             className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
               filter === f.key
@@ -65,7 +69,7 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 ${short ? "max-sm:[&>*:nth-child(n+9):not(:last-child)]:hidden" : ""}`}>
         {items.map((p) => (
           <li key={p.id}>
             <a
@@ -94,12 +98,12 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
           </li>
         ))}
         {/* Kapanış kutusu: son satırda kalan sütunları doldurur, her filtrede ve her genişlikte. */}
-        <li className={closingSpan(items.length)}>
+        <li className={`${closingSpan(items.length)} ${short ? "max-sm:!col-span-2" : ""}`}>
           <a
             href="https://www.behance.net/tonguc"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full min-h-[140px] flex-col justify-between gap-6 rounded-md border border-line bg-band p-4 transition-colors duration-300 hover:border-accent-500/50 sm:p-6"
+            className="group flex h-full min-h-[96px] sm:min-h-[140px] flex-col justify-between gap-6 rounded-md border border-line bg-band p-4 transition-colors duration-300 hover:border-accent-500/50 sm:p-6"
           >
             <ArrowUpRight className="h-7 w-7 self-end text-accent-ink sm:h-9 sm:w-9" strokeWidth={1.5} />
             <span className="font-display text-base font-semibold leading-snug text-ink sm:text-2xl lg:text-3xl">
@@ -108,6 +112,7 @@ export default function PortfolioGrid({ locale }: { locale: Locale }) {
           </a>
         </li>
       </ul>
+      {short && <MoreButton label={isTr ? `${items.length} işin tümünü gösterin` : `Show all ${items.length} projects`} onClick={() => setAll(true)} />}
     </section>
   );
 }

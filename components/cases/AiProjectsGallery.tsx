@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Bot, Sparkles } from "lucide-react";
+import MobileMore from "@/components/MobileMore";
 import { aiProjects, aiProjectHref, type AiProject, type ProjectLocale } from "@/lib/ai-projects";
 
 export function ProjectCover({ item, locale, sizes = "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" }: {
@@ -48,23 +49,23 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
     };
   };
   const card = (p: AiProject, i: number, all: AiProject[]) => (
-    <li key={p.slug} data-vt-group className={`card group flex h-full flex-col overflow-hidden ${fill(i, all.length).li}`}>
-      <Link href={aiProjectHref(locale,p.slug)} className={`block shrink-0 ${fill(i, all.length).media}`} tabIndex={-1} aria-hidden="true">
-        <div data-vt={p.slug} className="relative aspect-[4/3] overflow-hidden bg-page">
+    <li key={p.slug} data-vt-group className={`card group flex h-full flex-row overflow-hidden md:flex-col ${fill(i, all.length).li}`}>
+      <Link href={aiProjectHref(locale,p.slug)} className={`block w-[38%] shrink-0 md:w-auto ${fill(i, all.length).media}`} tabIndex={-1} aria-hidden="true">
+        <div data-vt={p.slug} className="relative h-full min-h-[104px] overflow-hidden bg-band md:aspect-[4/3] md:h-auto md:bg-page">
           <ProjectCover item={p} locale={locale} />
-          <span className="absolute bottom-3 left-3 rounded-full border border-line bg-page/90 px-3 py-1 text-xs font-semibold text-accent-ink">
+          <span className="absolute bottom-3 hidden md:inline left-3 rounded-full border border-line bg-page/90 px-3 py-1 text-xs font-semibold text-accent-ink">
             {p.status==="ai-product" ? (isTr?"Yapay Zeka / Ajan Sistemi":"AI / Agent Product") : (isTr?"Yapay Zeka ile Geliştirildi":"AI-Assisted Build")}
           </span>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col px-5 py-5">
-        <span className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent-ink">{p.name}</span>
-        <h3 className="font-display text-lg font-bold leading-snug text-ink">
+      <div className="flex min-w-0 flex-1 flex-col px-3.5 py-3 md:px-5 md:py-5">
+        <span className="mb-2 hidden text-xs font-semibold uppercase md:inline tracking-widest text-accent-ink">{p.name}</span>
+        <h3 className="font-display text-[15px] font-bold leading-snug text-ink md:text-lg">
           <Link href={aiProjectHref(locale,p.slug)} className="link-draw">{p.title[locale]}</Link>
         </h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-body">{p.summary[locale]}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href={aiProjectHref(locale,p.slug)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink link-draw">
+        <p className="mt-3 hidden flex-1 text-sm leading-relaxed text-ink-body md:block">{p.summary[locale]}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-5">
+          <Link href={aiProjectHref(locale,p.slug)} className="hidden items-center gap-1.5 text-sm font-semibold text-accent-ink link-draw md:inline-flex">
             {isTr?"Proje Detayı":"Project Details"} <ArrowUpRight className="h-4 w-4" />
           </Link>
           {p.source==="etsy" && p.externalUrl && (
@@ -78,8 +79,8 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
     </li>
   );
   return (
-    <section id="ai-projects" className="mt-16 md:mt-24" aria-labelledby="ai-projects-title">
-      <div className="mb-10 max-w-3xl">
+    <section id="ai-projects" className="mt-12 md:mt-24" aria-labelledby="ai-projects-title">
+      <div className="mb-6 max-w-3xl md:mb-10">
         <h2 id="ai-projects-title" className="section-title">
           {isTr?"Yapay Zeka ile " :"Built with "}<span className="text-gradient">{isTr?"Geliştirdiğim Projeler":"AI-Assisted Workflows"}</span>
         </h2>
@@ -95,17 +96,17 @@ export default function AiProjectsGallery({ locale }: { locale: ProjectLocale })
         </p>
       </div>
 
-      <div className="mb-8 flex items-center gap-2 text-ink">
+      <div className="mb-4 flex items-center md:mb-8 gap-2 text-ink">
         <Sparkles className="h-5 w-5 text-accent-ink"/>
         <h3 className="font-display text-xl font-semibold">{isTr?"SnapixDesign · Etsy'deki Dijital Ürünler":"SnapixDesign · Etsy Digital Products"}</h3>
       </div>
-      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{etsyProducts.map(card)}</ul>
+      <MobileMore className="grid gap-3 md:grid-cols-2 md:gap-5 xl:grid-cols-3" limit="max-sm:[&>*:nth-child(n+6)]:hidden" label={isTr ? `${etsyProducts.length} ürünün tümünü gösterin` : `Show all ${etsyProducts.length} products`}>{etsyProducts.map(card)}</MobileMore>
 
-      <div className="mb-8 mt-12 flex items-center gap-2 text-ink">
+      <div className="mb-4 mt-9 flex md:mb-8 md:mt-12 items-center gap-2 text-ink">
         <Bot className="h-5 w-5 text-accent-ink"/>
         <h3 className="font-display text-xl font-semibold">{isTr?"Diğer Dijital Projeler ve Otomasyonlar":"Other Digital Products & Automations"}</h3>
       </div>
-      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{other.map(card)}</ul>
+      <MobileMore className="grid gap-3 md:grid-cols-2 md:gap-5 xl:grid-cols-3" limit="max-sm:[&>*:nth-child(n+6)]:hidden" label={isTr ? `${other.length} projenin tümünü gösterin` : `Show all ${other.length} projects`}>{other.map(card)}</MobileMore>
     </section>
   );
 }

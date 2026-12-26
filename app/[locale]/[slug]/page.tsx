@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
   const blogPath = locale === 'tr' ? '/blog' : '/en/blog';
 
   return (
-    <article className="pt-28 pb-20">
+    <article className="pb-12 pt-24 md:pb-20 md:pt-28">
       <ReadingProgress />
 
       {/* BlogPosting Schema */}
@@ -206,13 +206,13 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
       }) }} />
 
       <div className="container-custom">
-        <Link href={blogPath} className="inline-flex items-center link-draw gap-2 text-ink-muted hover:text-ink mb-8">
+        <Link href={blogPath} className="inline-flex items-center link-draw gap-2 text-ink-muted hover:text-ink mb-5 md:mb-8">
           <ArrowLeft className="w-4 h-4" />
           {t('allPosts')}
         </Link>
 
-        <header className="max-w-3xl mx-auto text-center mb-12">
-          <div className="flex items-center justify-start gap-4 mb-6 flex-wrap">
+        <header className="max-w-3xl mx-auto md:text-center mb-7 md:mb-12">
+          <div className="flex items-center justify-start gap-4 mb-3 flex-wrap md:mb-6">
             <span className="flex items-center gap-1 text-sm text-ink-muted">
               <Calendar className="w-4 h-4" />{formattedDate}
             </span>
@@ -220,13 +220,13 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
               <Clock className="w-4 h-4" />{post.readTime}
             </span>
           </div>
-          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-6 leading-tight">
+          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-4 leading-tight md:mb-6">
             {post.title}
           </h1>
           <p className="text-lg text-ink-body">{post.description}</p>
         </header>
 
-        <div className="max-w-4xl mx-auto mb-12">
+        <div className="max-w-4xl mx-auto mb-6 md:mb-12">
           <div className="aspect-video rounded-md overflow-hidden border border-line">
             <BlogImage
               src={post.image}
@@ -246,7 +246,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
             <div className="prose prose-lg max-w-none">
               <MarkdownRenderer content={post.content} />
             </div>
-            <div className="mt-12 pt-8 border-t border-line">
+            <div className="mt-8 pt-5 border-t border-line md:mt-12 md:pt-8">
               <div className="flex items-center gap-2 flex-wrap">
                 <Hash className="w-4 h-4 text-ink-muted" />
                 {post.tags.map((tag) => (
@@ -256,7 +256,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                 ))}
               </div>
             </div>
-            <div className="mt-12 p-6 bg-panel border border-line rounded-md">
+            <div className="mt-6 p-4 bg-panel md:mt-12 md:p-6 border border-line rounded-md">
               <div className="flex items-center gap-4">
                 <img src="/tonguc-karacay.jpg" alt="Tonguç Karaçay" className="w-16 h-16 rounded-full object-cover" width={64} height={64} />
                 <div>
@@ -280,39 +280,39 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         </div>
 
         {relatedPosts.length >= 2 && (
-          <div className="max-w-5xl mx-auto mt-20">
-            <h2 className="font-display text-2xl font-bold text-ink mb-8 text-center">{t('relatedPosts')}</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+          <div className="max-w-5xl mx-auto mt-12 md:mt-20">
+            <h2 className="font-display text-2xl font-bold text-ink mb-5 md:mb-8 md:text-center">{t('relatedPosts')}</h2>
+            <div className="grid md:grid-cols-3 gap-3 md:gap-6">
               {relatedPosts.slice(0, 3).map((relatedPost) => (
                 <Link
                   key={relatedPost.slug}
                   href={locale === 'tr' ? `/${relatedPost.slug}` : `/en/${relatedPost.slug}`}
-                  className="group bg-panel/50 border border-line rounded-md overflow-hidden hover:border-accent-500/50 transition-colors"
+                  className="group flex bg-panel/50 border md:block border-line rounded-md overflow-hidden hover:border-accent-500/50 transition-colors"
                 >
-                  <div className="aspect-video overflow-hidden">
+                  <div className="relative w-[34%] shrink-0 overflow-hidden md:aspect-video md:w-auto">
                     <BlogImage
                       src={relatedPost.image}
                       alt={relatedPost.title}
-                      className="w-full h-full object-cover img-zoom"
-                      sizes="(min-width: 1024px) 330px, (min-width: 768px) 33vw, 100vw"
+                      className="absolute inset-0 w-full h-full object-cover img-zoom"
+                      sizes="(min-width: 1024px) 330px, (min-width: 768px) 33vw, 34vw"
                     />
                   </div>
-                  <div className="p-4">
+                  <div className="min-w-0 flex-1 p-3.5 md:p-4">
                     <span className="text-xs text-accent-ink uppercase tracking-wider">{relatedPost.category}</span>
-                    <h3 className="font-display font-semibold text-ink mt-2 line-clamp-2">
+                    <h3 className="font-display font-semibold text-ink mt-1 line-clamp-3 text-[15px] leading-snug md:mt-2 md:line-clamp-2 md:text-base md:leading-normal">
                       <span className="link-draw">{relatedPost.title}</span>
                     </h3>
                   </div>
                 </Link>
               ))}
             </div>
-            <div className="mt-10 pt-8 border-t border-line grid md:grid-cols-2 gap-x-10 gap-y-8">
+            <div className="mt-7 pt-6 border-t border-line grid md:mt-10 md:pt-8 md:grid-cols-2 gap-x-10 gap-y-6 md:gap-y-8">
               {[
                 { title: locale === 'tr' ? 'Benzer Yazılar' : 'More on This Topic', posts: relatedPosts.slice(3) },
                 { title: locale === 'tr' ? 'Son Yazılar' : 'Latest Posts', posts: latestPosts },
               ].filter((list) => list.posts.length > 0).map((list) => (
                 <div key={list.title}>
-                  <h3 className="text-base font-semibold text-ink mb-4">{list.title}</h3>
+                  <h3 className="text-base font-semibold text-ink mb-2 md:mb-4">{list.title}</h3>
                   <ul className="space-y-2">
                     {list.posts.map((p) => (
                       <li key={p.slug}>
