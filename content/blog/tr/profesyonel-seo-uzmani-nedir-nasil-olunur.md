@@ -62,4 +62,6 @@ Giderek yıldızı parlayan bir uzmanlık alanı olan SEO, dijital pazarlama sek
 
 Bu alana yeni giriyorsanız önce [SEO'nun ne olduğunu ve nasıl işlediğini](/seo-nedir-nasil-yapilir) örnekle okuyun.
 
+Backlink risk yönetiminin ne demek olduğunu görmek için [backlink satın almanın risklerine](/kaliteli-backlink-nedir-nasil-alinir) bakın.
+
 Bir uzmanla çalışmayı düşünüyorsanız [freelance SEO danışmanlığı hizmetinin](/hizmetler/seo-danismanligi) kapsamına ve danışmana sorabileceğiniz sorulara bakın ya da [iletişime geçin](/iletisim).

@@ -38,4 +38,6 @@ Elbette sadece özgün ve kaliteli içerik değil, hedeflenen anahtar kelime ça
 - Giriş – gelişme – sonuç biçiminde bir yapıyla içeriğinizin ziyaretçinin aklında kalmasını sağlayın.
 - Hazırladığınız kaliteli içeriklerin tanıtımı için sosyal medyayı, forumları etkin biçimde kullanın.
 
+Özgün içeriğin başka sitelerden nasıl bağlantı kazandırdığını [backlink nedir](/kaliteli-backlink-nedir-nasil-alinir) yazısında anlattım.
+
 Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).

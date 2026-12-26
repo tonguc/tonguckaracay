@@ -33,10 +33,12 @@ Sosyal medya hesapları ile SEO çalışmaları yapılırken; kullanıcı sayıs
 ## SEO Amaçlı Sosyal Medya Çalışmaları
 
 - Bu platformlarda; site, marka veya firma adında hesap ya da grup ile çalışmalar yapın. Bu durum, bilinirlik ve markalaşma açısından büyük önem taşır.
-- Fazla sayıda backlink alma yerine SEO açısından amaçlanan, sayfalarınızın hızlı index alabilecek duruma getirmek olmalıdır. Kaliteli içerik paylaşımlarını yüksek değerlere sahip olan sosyal medya sitelerinde yapmanızla bunu sağlayabilirsiniz.
+- Çok sayıda backlink toplamaya çalışmayın. Önce paylaşmaya değer içerik üretin, sonra bunu hedef kitlenizin bulunduğu sosyal medya kanallarında duyurun.
 - Topluluklara ve gruplara katılarak, yeni kullanıcıların sizi tanıması için aktif biçimde etkileşimde kalın.
 - Özenle seçilerek hazırlanmış, kullanıcı ilgisini çekecek, merak uyandıracak içerikler ve başlıklarla paylaşımlarınızı yapın.
 - Yeni kampanyaları ve önemli duyuruları bu platformlar üzerinde yaparak etkinliklerinizi artırmaya çalışın.
 - Resim ya da video içerikleriniz için marka, ürün ya da hizmeti en iyi biçimde tanıtacak içeriklere yer verin.
+
+Başka sitelerden bağlantı kazanmak istiyorsanız [backlink almanın doğru yollarını](/kaliteli-backlink-nedir-nasil-alinir) okuyun.
 
 Dijital pazarlama danışmanlığı için [iletişime geçin](/iletisim).

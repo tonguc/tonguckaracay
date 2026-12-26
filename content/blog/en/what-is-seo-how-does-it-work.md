@@ -41,7 +41,7 @@ SEO work maps onto those stages:
 | On-page | Does the page answer the search? | Content, titles, headings, internal links |
 | Off-page | Why should anyone trust it? | Links and mentions from relevant sites, reviews |
 
-Work in that order. A better headline won't help a page that isn't in the index. For the second row, see the [on-page SEO guide](/en/on-page-seo-complete-guide).
+Work in that order. A better headline won't help a page that isn't in the index. For the second row, see the [on-page SEO guide](/en/on-page-seo-complete-guide); for the third, [how backlinks work](/en/what-are-quality-backlinks-how-to-get-them).
 
 ## What does SEO look like in practice?
 

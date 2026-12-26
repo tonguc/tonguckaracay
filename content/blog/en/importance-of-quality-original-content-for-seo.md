@@ -38,4 +38,6 @@ Of course, not only original and quality content but also targeted keyword work 
 - Ensure your content stays in visitors' minds with an introduction-development-conclusion structure.
 - Use social media and forums effectively to promote the quality content you've prepared.
 
+Original content can also earn links. See [how to get backlinks without buying them](/en/what-are-quality-backlinks-how-to-get-them).
+
 For professional SEO consulting, [get in touch](/en/contact).
