@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import BlogImage from "@/components/BlogImage";
+import MobileMore from "@/components/MobileMore";
 import PackageFinder, { type FinderRow } from "@/components/PackageFinder";
 import TrainingCards, { type TrainingModule } from "@/components/TrainingCards";
 import { inlineLink } from "@/components/services/ServicePage";
@@ -205,12 +206,14 @@ export default function TrainingPage({ c }: { c: TrainingContent }) {
           </div>
           <div className="min-w-0 border-b border-line">
             {c.definition}
+            <MobileMore as="div" limit="max-sm:[&>*:nth-child(n+6)]:hidden" label={c.locale === "tr" ? "Tüm soruları gösterin" : "Show all questions"}>
             {c.faqs.map((f) => (
               <Fold key={f.question} title={f.question}>
                 <p className={body}>{f.answer}</p>
               </Fold>
             ))}
             {c.details}
+            </MobileMore>
           </div>
         </div>
       </section>

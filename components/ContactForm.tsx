@@ -171,8 +171,8 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         </a>
       )}
 
-      <form onSubmit={onSubmit} className="mt-4 space-y-5">
-        <div className="grid md:grid-cols-2 gap-5">
+      <form onSubmit={onSubmit} className="mt-4 space-y-4 md:space-y-5">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-5">
           <div>
             <label htmlFor="name" className={label}>{c.name}</label>
             <input type="text" id="name" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={field} placeholder={c.namePh} />
@@ -183,7 +183,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-5">
           <div>
             <label htmlFor="website" className={label}>{c.website}{isPre ? " *" : ""}</label>
             <input type="text" inputMode="url" id="website" name="website" required={isPre} autoComplete="url" value={form.website} onChange={onChange} className={field} placeholder={c.websitePh} />
@@ -191,7 +191,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           {select("service", c.service, c.services)}
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3 md:gap-5 max-md:[&>*:last-child]:col-span-2">
           {select("traffic", c.trafficL, c.traffic)}
           {select("goal", c.goalL, c.goals)}
           {select("budget", c.budgetL, c.budgets)}

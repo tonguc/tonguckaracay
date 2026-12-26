@@ -18,23 +18,23 @@ const InstagramIcon = () => (
 export default function IletisimPage() {
   return (
     <div className="pt-20">
-      <section className="relative py-12 md:py-28 overflow-hidden">
+      <section className="relative pb-2 pt-8 md:py-28 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
         </div>
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl">
-            <nav aria-label="Sayfa yolu" className="flex items-center justify-start gap-2 text-sm text-ink-muted mb-6">
+            <nav aria-label="Sayfa yolu" className="flex items-center justify-start gap-2 text-sm text-ink-muted mb-4 md:mb-6">
               <Link href="/" className="hover:text-ink transition-colors">Ana Sayfa</Link>
               <span>/</span>
               <span className="text-ink">İletişim</span>
             </nav>
 
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-ink mb-6 leading-tight">
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-ink mb-3 leading-tight md:mb-6">
               <span className="text-gradient">İletişime</span> Geçin
             </h1>
 
-            <p className="text-xl text-ink-body mb-8 leading-relaxed max-w-2xl">
+            <p className="text-lg text-ink-body mb-4 md:mb-8 md:text-xl leading-relaxed max-w-2xl">
               Projenizi konuşmak, fiyat teklifi almak veya sadece merhaba demek için
               aşağıdaki formu doldurun. Genellikle 24 saat içinde yanıt veriyorum.
             </p>
@@ -42,13 +42,13 @@ export default function IletisimPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="pb-12 pt-4 md:py-16">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid lg:grid-cols-3 gap-9 md:gap-12">
             <div className="lg:col-span-1">
               <h2 className="text-2xl font-display font-bold text-ink mb-6">İletişim Bilgileri</h2>
 
-              <div className="space-y-6">
+              <div className="space-y-4 md:space-y-6">
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-md bg-accent-500/20 flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 text-accent-ink" />
@@ -73,7 +73,7 @@ export default function IletisimPage() {
                 </div>
               </div>
 
-              <div className="mt-10">
+              <div className="mt-6 md:mt-10">
                 <h3 className="text-ink font-medium mb-4">Sosyal Medya</h3>
                 <div className="flex gap-3">
                   <a href="https://linkedin.com/in/tonguckaracay" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-lg bg-panel border border-line flex items-center justify-center text-ink-body hover:text-accent-ink hover:border-accent-500/50 transition-all">
