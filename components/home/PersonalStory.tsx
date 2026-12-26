@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -6,51 +7,54 @@ interface Props {
 }
 
 /**
- * Kişisel hikaye (2026-11): sade liste. Fotoğraf hero'da olduğu için burada tekrarlanmaz (2026-12).
- * Önceki: Bölüm 8 — Kişisel Hikaye. Büyük portre + timeline.
+ * Kişi + çalışma süreci tek bölümde (2026-12, kullanıcı isteği): eski "Nasıl çalışıyorum" (Engagement)
+ * ve "Tonguç Karaçay" listesi birleştirildi. Solda fotoğraf ve kısa tanıtım, sağda dört adım.
  */
 export default function PersonalStory({ locale }: Props) {
   const isTr = locale === "tr";
   const aboutPath = isTr ? "/hakkimda" : "/en/about";
 
-  // Kariyer ve liderlik perspektifi: bağımsız danışmanlık hizmeti teklifi değil, CV odaklı özet.
-  const timeline = isTr
+  const steps = isTr
     ? [
-        { period: "Dijital Ürün & UX Liderliği", desc: "B2B SaaS, e-ticaret ve kurumsal platformlarda kullanıcı deneyimi stratejisi, tasarım sistemleri ve ürün ekiplerine liderlik." },
-        { period: "AI Ürünleri & İnovasyon", desc: "AI destekli ürün özellikleri, otomasyonlar ve karmaşık iş akışlarını fikir aşamasından canlı ortama taşıma." },
-        { period: "Dijital Büyüme & Analitik", desc: "SEO, GEO, performans pazarlaması ve dönüşüm optimizasyonunu veriyle ve ürün hedefleriyle buluşturma." },
-        { period: "Strateji & Ekip Yönetimi", desc: "Disiplinler arası ekiplerin yönetimi, ürün yol haritası, önceliklendirme ve uçtan uca teslim süreçleri." },
+        { num: "01", title: "Keşif ve Ürün Analizi", desc: "Ürün hedefleri, kullanıcı yolculukları ve mevcut sistemler birlikte değerlendirilir." },
+        { num: "02", title: "Strateji ve Önceliklendirme", desc: "Yol haritası; kullanıcı değeri, iş etkisi ve teknik fizibiliteye göre şekillenir." },
+        { num: "03", title: "Tasarım ve Uygulama", desc: "UX, analitik, dijital büyüme ve uygun AI otomasyonlarının teslim süreçleri koordine edilir." },
+        { num: "04", title: "Ölçüm ve İyileştirme", desc: "Ürün ve iş metriklerinden öğrenilenler yeni önceliklere dönüşür." },
       ]
     : [
-        { period: "Digital Product & UX Leadership", desc: "Leading user experience strategy, design systems and product teams across B2B SaaS, e-commerce and enterprise platforms." },
-        { period: "AI Products & Innovation", desc: "Taking AI-powered product features, automation and complex workflows from concept through production." },
-        { period: "Digital Growth & Analytics", desc: "Connecting SEO, GEO, performance marketing and conversion optimization to product goals and measurable insights." },
-        { period: "Strategy & Team Leadership", desc: "Leading cross-functional teams, product roadmaps, prioritization and end-to-end delivery." },
+        { num: "01", title: "Discovery & Product Analysis", desc: "Align product goals, user journeys and the existing technology landscape." },
+        { num: "02", title: "Strategy & Prioritization", desc: "Shape roadmaps based on user value, business impact and technical feasibility." },
+        { num: "03", title: "Design & Delivery", desc: "Coordinate UX, analytics, digital growth and relevant AI automation through delivery." },
+        { num: "04", title: "Measurement & Improvement", desc: "Turn product and business insights into the next priorities." },
       ];
 
   return (
-    <section id="hakkimda" className="py-16 md:py-24">
-      <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section id="hakkimda" className="scroll-mt-20 bg-band py-16 md:py-24">
+      <div className="container-custom grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-primary-200">
+          <Image src="/tonguc-karacay.jpg" alt={isTr ? "Tonguç Karaçay tabletinde çizim yaparken" : "Tonguç Karaçay sketching on his tablet"} fill sizes="(max-width: 1024px) 100vw, 500px" className="object-cover" />
+        </div>
         <div>
-          <h2 className="section-title">Tonguç Karaçay</h2>
+          <h2 className="section-title">{isTr ? "Doğrudan benimle çalışırsınız" : "You work directly with me"}</h2>
           <p className="max-w-xl text-[17px] leading-relaxed text-ink-body md:text-lg">
             {isTr
-              ? "26 yılı aşkın süredir dijital ürün, UX ve büyüme işlerini yönetiyorum. Türkiye’nin önde gelen kurumsal şirketlerinin yanı sıra ABD, Kanada ve Almanya’daki firmalarla çalıştım. Bugün aynı deneyimi yapay zeka ürünlerine ve otomasyonlarına taşıyorum."
-              : "For over 26 years I have led digital product, UX and growth work, for leading Turkish enterprises as well as companies in the US, Canada and Germany. Today I bring the same experience to AI products and automation."}
+              ? "26 yılı aşkın süredir dijital ürün, UX ve büyüme işlerini yönetiyorum. Türkiye’nin önde gelen kurumlarıyla, ABD, Kanada ve Almanya’daki firmalarla çalıştım. Bugün aynı deneyimi yapay zeka sistemlerine taşıyorum."
+              : "For over 26 years I have led digital product, UX and growth work, with leading Turkish enterprises and companies in the US, Canada and Germany. Today I bring the same experience to AI systems."}
           </p>
-          <Link href={aboutPath} className="mt-7 inline-flex items-center gap-1.5 border-b border-accent-500 pb-0.5 font-semibold text-ink">
-            {isTr ? "Kariyerimi incele" : "Explore my background"}
+          <Link href={aboutPath} className="link-rest mt-5 inline-flex items-center gap-1.5 font-semibold text-ink">
+            {isTr ? "Kariyerimi inceleyin" : "Explore my background"}
             <ArrowRight className="h-4 w-4" />
           </Link>
+          <h3 id="how-i-work" className="mt-10 text-xl font-semibold tracking-tight text-ink">{isTr ? "İş nasıl ilerler?" : "How the work runs"}</h3>
+          <ol className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {steps.map((s) => (
+              <li key={s.num} className="border-t border-line pt-4">
+                <p className="font-semibold text-ink"><span className="mr-2 text-accent-ink">{Number(s.num)}</span>{s.title}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-body">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ul className="border-b border-line">
-          {timeline.map((t) => (
-            <li key={t.period} className="border-t border-line py-5">
-              <h3 className="text-lg font-semibold text-ink">{t.period}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-body">{t.desc}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

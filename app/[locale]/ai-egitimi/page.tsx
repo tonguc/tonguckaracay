@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
-import { ArrowRight, Check } from "lucide-react";
-import PackageVisual from "@/components/PackageVisual";
+import { ArrowRight } from "lucide-react";
+import TrainingCards from "@/components/TrainingCards";
 import { inlineLink } from "@/components/services/ServicePage";
 import { trainingPackages } from "@/lib/training";
 import { ogImage } from "@/lib/og-image";
@@ -232,37 +232,7 @@ export default function AiEgitimiPage({ params }: { params: { locale: string } }
           <p className="max-w-2xl text-[17px] leading-relaxed text-primary-700">
             İhtiyacınız olanı seçin; sıra ya da ön koşul yok, kod bilgisi gerekmez. Dördü birlikte yaklaşık {totalHours} saat.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {packages.map((p) => (
-              <article key={p.id} className="flex flex-col overflow-hidden rounded-md border border-primary-200 bg-white">
-                <PackageVisual id={p.id} />
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
-                  <p className="mt-1 text-[15px] leading-snug text-primary-700 xl:min-h-[42px]">{p.who}</p>
-                  <p className="mt-5 flex items-baseline gap-2">
-                    <span className="text-4xl font-semibold tracking-tight">{p.hours}</span>
-                    <span className="text-base text-primary-700">saat, yaklaşık</span>
-                  </p>
-                  <ul className="mb-7 mt-5 space-y-3 border-t border-primary-200 pt-5 text-[15px] leading-snug">
-                    {p.items.map((item) => (
-                      <li key={item} className="flex gap-2.5">
-                        <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-700" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={waLink(`Merhaba, ${p.title} eğitim paketi hakkında bilgi almak istiyorum.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex min-h-[48px] items-center justify-center rounded bg-primary-950 px-5 py-3 font-semibold text-white transition-colors duration-200 ease-out hover:bg-primary-800"
-                  >
-                    Bilgi alın<span className="sr-only">: {p.title}, WhatsApp</span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+          <TrainingCards whatsapp={(title) => waLink(`Merhaba, ${title} eğitim paketi hakkında bilgi almak istiyorum.`)} />
           <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-primary-700">
             <strong className="font-semibold text-primary-950">Araç üyelikleri:</strong> İçerik Stüdyosu, Dijital Asistan ve Web Atölyesi paketlerindeki bazı araçlar ücretli üyelik ister ve üyelikler eğitime dahil değildir. Hangilerine ihtiyacınız olacağını başlamadan önce yazılı olarak iletirim.
           </p>
