@@ -112,7 +112,7 @@ Tek bir deneme ölçüm sayılmaz, çünkü aynı soruya farklı cevaplar gelebi
 - Markanızın anılıp anılmadığını, sitenizin kaynak gösterilip gösterilmediğini ve bilginin doğru olup olmadığını ayrı sütunlara yazın.
 - Bir ay sonra aynı soruları tekrarlayın.
 
-Google tarafında Search Console'daki üretken yapay zeka performans raporuna bakın. Bu görünürlüğü satışla karıştırmayın; form, telefon ve siparişi ayrıca izleyin.
+Google tarafında Search Console'daki üretken yapay zeka performans raporuna bakın. Bu görünürlüğü satışla karıştırmayın; form, telefon ve siparişi ayrıca izleyin. Ücretsiz ve ücretli seçenekler için [yapay zeka görünürlük araçları](/yapay-zeka-gorunurluk-araclari-karsilastirma) yazısını okuyabilirsiniz.
 
 ## GEO kimler için öncelikli?
 
