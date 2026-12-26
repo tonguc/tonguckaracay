@@ -177,4 +177,6 @@ You need very little on top of the two assistants:
 
 Automate last. Run the workflow by hand until you know which step fails, and only then connect the tools. Our list of [business processes worth automating](/en/ai-business-process-automation-tasks-worth-automating) can help you pick the first one.
 
+Thinking of offering this kind of workflow to clients? See [what to sell as a prompt engineering side hustle](/en/ai-prompt-engineering-ways-to-make-money).
+
 Start this week with one task, one drafting prompt and one review prompt. If you would like help designing an AI workflow for your team, [get in touch](/en/contact) and we can map it out together.

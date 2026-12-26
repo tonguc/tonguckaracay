@@ -147,4 +147,6 @@ MiMo'nun hangi bölümlerinin ücretsiz olduğu [MiMo AI ücretsiz kullanım reh
 
 Bir hafta boyunca aynı üç görevi üç araçta deneyin ve sonuçları bir tabloya yazın: doğruluk, düzeltme süresi, maliyet. En iyi sonucu veren aracı ana asistan yapın, ikincisini kontrol için tutun, üçüncüsünü bırakın.
 
+Prompt'larınızı aynı örneklerle nasıl test edeceğinizi [prompt mühendisliği rehberinde](/prompt-muhendisligi-ile-para-kazanma) anlattım.
+
 Ekibiniz için hangi yapay zeka araçlarının gerektiğini ve iş akışını birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
