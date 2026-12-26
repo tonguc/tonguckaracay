@@ -10,6 +10,7 @@ import { pageTitle } from '@/lib/seo-title';
 import { slugMappingTrToEn, slugMappingEnToTr } from '@/lib/slug-mappings';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import FAQ from '@/components/FAQ';
+import MobileFold from '@/components/MobileFold';
 import ReadingProgress from '@/components/ReadingProgress';
 import TableOfContents, { type Heading } from '@/components/TableOfContents';
 
@@ -240,11 +241,12 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
 
         <div className="flex gap-12 justify-center">
           <div className="w-full max-w-3xl min-w-0">
-            <div className="xl:hidden mb-8">
+            {/* Bölümleri katlanan yazıda telefonda başlıklar zaten içindekiler listesidir. */}
+            <div className={`mb-6 md:mb-8 xl:hidden ${headings.filter((h) => h.level === 2).length >= 4 ? "hidden md:block" : ""}`}>
               <TableOfContents headings={headings} locale={locale} variant="mobile" />
             </div>
             <div className="prose prose-lg max-w-none">
-              <MarkdownRenderer content={post.content} />
+              <MarkdownRenderer content={post.content} locale={locale} />
             </div>
             <div className="mt-8 pt-5 border-t border-line md:mt-12 md:pt-8">
               <div className="flex items-center gap-2 flex-wrap">
@@ -312,7 +314,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                 { title: locale === 'tr' ? 'Son Yazılar' : 'Latest Posts', posts: latestPosts },
               ].filter((list) => list.posts.length > 0).map((list) => (
                 <div key={list.title}>
-                  <h3 className="text-base font-semibold text-ink mb-2 md:mb-4">{list.title}</h3>
+                  <MobileFold title={list.title} titleClass="text-base font-semibold text-ink md:mb-4">
                   <ul className="space-y-2">
                     {list.posts.map((p) => (
                       <li key={p.slug}>
@@ -325,6 +327,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                       </li>
                     ))}
                   </ul>
+                  </MobileFold>
                 </div>
               ))}
             </div>
