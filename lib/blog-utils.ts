@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { buildRelatedMap } from './related-posts';
 
 export interface FAQItem {
   question: string;
@@ -120,29 +121,22 @@ export function getAllSlugs(locale: 'tr' | 'en' = 'tr'): string[] {
   return getAllPosts(locale).map(post => post.slug);
 }
 
+const relatedMaps = new Map<string, Map<string, string[]>>();
+
 /**
- * Get related posts based on category and tags
+ * Konu yakınlığına göre ilgili yazılar, en yakından uzağa (kural: lib/related-posts.ts).
+ * Harita tüm yazılar için birlikte hesaplanır; production'da dil başına bir kez.
  */
 export function getRelatedPosts(currentSlug: string, locale: 'tr' | 'en' = 'tr', limit: number = 3): BlogPost[] {
-  const currentPost = getPostBySlug(currentSlug, locale);
-  if (!currentPost) return [];
-
-  const allPosts = getAllPosts(locale).filter(post => post.slug !== currentSlug);
-
-  const related = allPosts.filter(post =>
-    post.category === currentPost.category ||
-    post.tags.some(tag => currentPost.tags.includes(tag))
-  ).slice(0, limit);
-
-  if (related.length >= limit) return related;
-
-  // Yeterli ilgili yazı yoksa en son yazılarla tamamla
-  const relatedSlugs = new Set(related.map(p => p.slug));
-  const fallback = allPosts
-    .filter(post => !relatedSlugs.has(post.slug))
-    .slice(0, limit - related.length);
-
-  return [...related, ...fallback];
+  const posts = getAllPosts(locale);
+  const key = `${locale}:${limit}`;
+  let map = process.env.NODE_ENV === 'production' ? relatedMaps.get(key) : undefined;
+  if (!map) {
+    map = buildRelatedMap(posts, limit);
+    relatedMaps.set(key, map);
+  }
+  const bySlug = new Map(posts.map(post => [post.slug, post]));
+  return (map.get(currentSlug) ?? []).flatMap(slug => bySlug.get(slug) ?? []);
 }
 
 /**
