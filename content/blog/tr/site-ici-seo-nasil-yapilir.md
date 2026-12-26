@@ -48,4 +48,6 @@ Google'ın arama kriterlerindeki en büyük silahı; kullanıcılar bir sorgu ya
 
 **10. Kullanıcı Katılımı:** Web sitenizin sayfa içi SEO öğelerini geliştirmek savaşın yalnızca yarısıdır. Kullanıcıların hemen çıkmayacağından emin olmak için site hızı, kullanıcı deneyimi ve içerik optimizasyonuna odaklanın.
 
+Site içi SEO, işin yalnızca bir parçası. Teknik ve site dışı çalışmalarla birlikte bütün resmi [SEO nedir](/seo-nedir-nasil-yapilir) yazısında bulabilirsiniz.
+
 Sayfalarınızın bir uzman tarafından incelenmesini isterseniz [SEO danışmanlığı sürecine](/hizmetler/seo-danismanligi) bakın ya da [iletişime geçin](/iletisim).

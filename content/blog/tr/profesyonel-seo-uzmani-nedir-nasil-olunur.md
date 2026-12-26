@@ -60,4 +60,6 @@ Giderek yıldızı parlayan bir uzmanlık alanı olan SEO, dijital pazarlama sek
 - Backlink Risk Yönetimi
 - Google Analytics ile Kullanıcı Davranışı Analizi
 
+Bu alana yeni giriyorsanız önce [SEO'nun ne olduğunu ve nasıl işlediğini](/seo-nedir-nasil-yapilir) örnekle okuyun.
+
 Bir uzmanla çalışmayı düşünüyorsanız [freelance SEO danışmanlığı hizmetinin](/hizmetler/seo-danismanligi) kapsamına ve danışmana sorabileceğiniz sorulara bakın ya da [iletişime geçin](/iletisim).

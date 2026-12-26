@@ -16,7 +16,7 @@ translationSlug: "what-is-serp-why-it-matters-for-google"
 
 Bu SERP sayfasındaki listede, ilk 10 sıra içindekiler en değerli kelimeler olarak görülür. Arama için girilen anahtar kelimeye bağlı olarak oluşan listede yani SERP alanında; eşleşen web sayfalarının başlıkları, bu sayfalara olan bağlantılar ve her sayfadaki içeriğin kısa bir açıklaması görünmektedir.
 
-Bir SERP; arama motoru botu tarafından otomatik olarak üretilen sonuçlar, bir moderatör tarafından eklenen sonuçlar ve belirli bir ürün veya hizmete yönelik reklamlar olarak ücretli biçimde karşımıza gelir.
+Bir SERP; algoritmaların otomatik olarak sıraladığı organik sonuçlardan ve belirli bir ürün veya hizmete yönelik ücretli reklamlardan oluşur.
 
 İnternette yer almak için alan adı alıp bir web sitesi yaptıysanız, henüz denizin dibindeki bir kum tanesi sayılırsınız. Hemen her site sahibinin beklentisi arama motoru üzerinden kendi sitesine fazla sayıda ziyaretçi çekebilmektir. Belirlenen anahtar kelimede öne çıkmak isteniyorsa, SEO açısından birçok çalışmanın yürütülmesi gerekir.
 
@@ -42,5 +42,7 @@ SERP özellikleri kullanılan bir web sitesi, arama sonuç sayfasında daha fazl
 ## SERP Özelliklerini Neden Kullanmalıyız?
 
 SERP özelliklerini kullanmanın temel amacı; hem arama sonuçlarında daha fazla yer kaplamak, hem de sitenizin tıklanma oranını artırmaktır. Reklam sonuç sayfalarında, istatistikleri gözden geçirerek geleceğe yönelik planlama ve stratejileri belirleyebilirsiniz. Hangi sektörde faaliyet gösterseniz de, SERP özellikleri arasında bu planlamaları yapabileceğiniz özellik bulabilirsiniz.
+
+Arama sonuçlarında yer almanın temel adımları için [SEO nedir ve nasıl yapılır](/seo-nedir-nasil-yapilir) yazısına bakın.
 
 Profesyonel SEO danışmanlığı için [iletişime geçin](/iletisim).

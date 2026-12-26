@@ -185,7 +185,7 @@ Regardless of which tool you use, these principles apply:
 
 **Group keywords by topic.** Avoid targeting the same keyword across multiple pages — this causes keyword cannibalization. Use a primary keyword per page and group related terms under the same URL.
 
-**Use Google Search Console to find quick wins.** Filter for keywords ranking in positions 5–15 on existing pages. These pages already have some authority; improving their content often moves them to the top 3 within weeks.
+**Use Google Search Console to find quick wins.** Filter for keywords ranking in positions 5–15 on existing pages. Google already considers these pages relevant, so improving them can pay off sooner than starting from scratch.
 
 **Refresh keyword research annually.** Search behavior shifts. Tools like Ahrefs and SEMrush show keyword trend data — use it to identify rising keywords before competition catches on.
 
