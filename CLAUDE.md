@@ -82,7 +82,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 
 ### Bölüm sırası
 1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda turuncu panelde portre (`public/tonguckaracay-ux-seo-ai.png`)
-2. `Offers` — altı eşit görselli hizmet kartı (`ServiceVisual` çizimleri). **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
+2. `Offers` — altı eşit hizmet kartı. Görseller `ServiceVisual`: canlı gerçek fotoğraf + hizmetin sonucunu gösteren tek ekran parçası, hepsi aynı hayali çiçekçi (kullanıcı isteği: gri şema çizimi YOK, müşteri verisi YOK). Başlık müşterinin kazancı, bağlantı hizmetin adı. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
 3. `TrustedBy` — sade marka satırları
 4. `TrainingBand` — TR: dört eğitim paketi kartı (`lib/training.ts`, /ai-egitimi ile ortak kaynak); EN: kısa tanıtım (R-44)
 5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
