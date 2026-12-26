@@ -1,14 +1,16 @@
 import { Metadata } from "next";
-import { ogImage } from "@/lib/og-image";
 import Link from "next/link";
-import Image from "next/image";
-import { setRequestLocale } from 'next-intl/server';
-import { ArrowRight, CheckCircle2, Users, Layers, MousePointer2, BarChart3, Sparkles, Target, Zap, Award, TrendingUp, Clock, Shield, Lightbulb, Building2, ShoppingCart, Briefcase, HeartPulse, Plane, GraduationCap } from "lucide-react";
+import { setRequestLocale } from "next-intl/server";
+import { ogImage } from "@/lib/og-image";
+import ServicePage, { inlineLink, type ServicePageContent } from "@/components/services/ServicePage";
+
+const title = "UX Consultant & UI/UX Design Services | Tonguç Karaçay";
+const description =
+  "Freelance UX consultant for websites, apps and online stores: UX audits, usability testing and interface design. Start with a free written pre-audit.";
 
 export const metadata: Metadata = {
-  title: "UX Consultant | UI/UX Design & CRO | Tonguç Karaçay",
-  description: "Conversion-focused UX consulting and UI/UX design, backed by Turkish Airlines and BMW work: friction-free flows, CRO and user testing that drive sales.",
-  keywords: ["UI UX design services", "user experience agency", "interface design consulting", "UX design company", "mobile app design", "web interface design", "SaaS product design"],
+  title,
+  description,
   alternates: {
     canonical: "https://tonguckaracay.com/en/services/ui-ux-design",
     languages: {
@@ -19,537 +21,186 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [ogImage.en],
-    title: "UX Consultant | UI/UX Design & CRO | Tonguç Karaçay",
-    description: "Conversion-focused UX consulting and UI/UX design, backed by Turkish Airlines and BMW work: friction-free flows, CRO and user testing that drive sales.",
+    title,
+    description,
     type: "website",
     url: "https://tonguckaracay.com/en/services/ui-ux-design",
   },
 };
 
-// ============================================
-// ENGLISH CONTENT - INDEPENDENT RESEARCH
-// ============================================
-// Competitor Analysis (Google.com):
-// - Clay: Premium branding + UX, San Francisco focus, Webby nominees
-// - Eleken: SaaS-focused, subscription model, free trial approach
-// - IDEO: Design thinking pioneers, enterprise focus, educational angle
-// - Fuselab: Enterprise apps, data visualization specialty
-// - Musemind: Global agency, MVP focus, startup-friendly
-//
-// Key Differentiators Found:
-// - Most agencies lack individual expert positioning
-// - Process transparency varies widely
-// - Few emphasize SEO + UX integration
-// - Enterprise focus dominates, leaving mid-market gap
-//
-// Long-tail Keywords (Commercial/Service Intent):
-// 1. UI UX design services [Commercial]
-// 2. user experience consulting [Service]
-// 3. professional interface design [Commercial]
-// 4. UX design agency [Commercial]
-// 5. mobile app interface design [Service]
-// 6. e-commerce UX design [Commercial]
-// 7. enterprise application design [Service]
-// 8. SaaS product design services [Commercial]
-// 9. UX audit services [Service]
-// 10. conversion-focused design [Commercial]
-// 11. user research services [Service]
-// 12. design system consulting [Service]
-// ============================================
-
-const services = [
-  { 
-    icon: Users, 
-    title: "User Research", 
-    description: "Understanding your users through interviews, surveys, and behavioral analysis. Design decisions backed by data, not assumptions." 
+const content: ServicePageContent = {
+  locale: "en",
+  url: "https://tonguckaracay.com/en/services/ui-ux-design",
+  home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },
+  breadcrumb: "UX Consulting & UI/UX Design",
+  h1: "UX Consultant for Websites, Apps and Online Stores",
+  lead: "I find where people get stuck in your product, show you why, and design the screens that fix it. Hire me for an audit, a redesign, or hands-on UI/UX design through developer handoff.",
+  cta: "Request a free pre-audit",
+  processCta: "See the process",
+  proof: "26+ years in digital · You work with the person doing the design · Remote, based in Istanbul",
+  answer: {
+    title: "What does a UX consultant do?",
+    body: (
+      <>
+        <p>
+          A UX consultant studies how people use a website or app, identifies what stops them from finishing a task, and recommends changes in priority order. The work can end with a written report or continue into wireframes, interface design and testing.
+        </p>
+        <p>
+          Bring one in when the symptoms are clear but the cause isn&apos;t: carts are abandoned, trial users disappear, or support keeps answering the same &ldquo;where do I find…&rdquo; question.
+        </p>
+      </>
+    ),
   },
-  { 
-    icon: Layers, 
-    title: "Wireframing & Prototyping", 
-    description: "Bringing ideas to life with low and high-fidelity prototypes. Early feedback collection and risk minimization before development begins." 
+  compare: {
+    title: "UX consultant vs UX designer",
+    intro: "Titles overlap, and many people do both. The useful difference is what you are buying: a decision or a set of screens.",
+    head: ["", "UX consultant", "UX designer"],
+    rows: [
+      ["Starts with", "A business problem", "A defined feature or product"],
+      ["Main output", "Diagnosis, priorities, direction", "Flows, wireframes, interface, prototype"],
+      ["Typical engagement", "Audit or advisory project", "Design project or embedded role"],
+      ["Best when", "You don't know what to fix first", "You know what must be built"],
+      ["Watch out for", "Reports nobody implements", "Polished screens for the wrong problem"],
+    ],
   },
-  { 
-    icon: Sparkles, 
-    title: "Interface Design (UI)", 
-    description: "Modern, consistent interfaces that reflect your brand identity. Typography, color systems, and visual hierarchy that guide users naturally." 
+  scope: {
+    title: "UX consulting and design services",
+    intro: "Take one piece or run them in sequence. I do both sides, so findings don't get lost between a report and the design file.",
+    items: [
+      { title: "UX audit", desc: "A walk through your key pages and flows, with a screenshot, the likely cause and a recommended fix for each issue. Problems that block a purchase or signup come first." },
+      { title: "User research", desc: "Interviews, surveys and usage data to learn what customers are trying to get done. Where evidence is missing, I label the assumption instead of hiding it." },
+      { title: "Conversion improvements", desc: "Clearer offers, shorter forms and better product and checkout pages. If you have the traffic, changes can be A/B tested; if you don't, usability tests teach you more." },
+      { title: "Interface design and prototypes", desc: "Responsive screens in Figma with a clickable prototype your team can try before any code is written." },
+      {
+        title: "Usability testing",
+        desc: (
+          <>
+            Watch real people attempt real tasks. Nielsen Norman Group recommends <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" className={inlineLink}>small rounds of no more than five users</a>, with more participants when your audiences are very different from each other.
+          </>
+        ),
+      },
+      { title: "Design systems and handoff", desc: "Reusable components, empty and error states, and notes developers can build from. I review the implemented screens against the design." },
+    ],
   },
-  { 
-    icon: MousePointer2, 
-    title: "Usability Testing", 
-    description: "Validating designs with real users. Catching issues early to reduce development costs and ensure product-market fit." 
+  process: {
+    title: "How a UX project works",
+    intro: "You get something usable at every stage, and you can stop after any of them.",
+    steps: [
+      { title: "Free pre-audit", desc: "Send a URL and the action you want more people to take. I reply in writing with the biggest issues I can see from outside." },
+      { title: "Define success", desc: "We pick one primary metric, record today's value, and agree on which users matter most." },
+      { title: "Find the friction", desc: "I review analytics, recordings if you have them, support questions and the interface itself. Output: a ranked list of problems with evidence." },
+      { title: "Design and test", desc: "Fixes go from wireframe to prototype. We test the risky ones with users before they reach your developers." },
+      { title: "Handoff and follow-up", desc: "Your team builds, I answer questions and check the result. Then we compare the metric with the baseline." },
+    ],
   },
-  { 
-    icon: BarChart3, 
-    title: "Conversion Optimization", 
-    description: "Analyzing existing interfaces and implementing improvements that increase conversion rates. Data-driven A/B testing strategies." 
+  measure: {
+    title: "How do you measure better UX?",
+    intro: "Pick the number before the redesign, not after it. Good candidates are:",
+    items: [
+      { title: "Completion rate", desc: "The share of people who start a signup, booking or checkout and finish it." },
+      { title: "Drop-off step", desc: "The screen where most of them leave." },
+      { title: "Task success", desc: "How many test participants complete a task without help." },
+      { title: "Support volume", desc: "How often customers have to ask how something works." },
+    ],
+    note: "I don't promise a percentage uplift. Pricing, traffic quality and seasonality move conversion too, which is why the comparison period has to be chosen carefully.",
   },
-  { 
-    icon: Target, 
-    title: "Design Systems", 
-    description: "Consistent, scalable component libraries. Style guides and documentation that ensure design unity across teams." 
-  }
-];
-
-const process = [
-  { 
-    step: "01", 
-    title: "Discovery Call", 
-    description: "Understanding your business goals, current situation, and expectations. Together we define project scope and priorities." 
+  extra: [
+    {
+      title: "Selected work",
+      intro: "These are team projects I contributed to. Screens for BMW Service, Network Hardwares and Kayseri Cüzdan are in the case studies.",
+      items: [
+        { title: "BMW Service app", desc: "Brought service booking, dealer selection and vehicle information into one mobile experience, with a step-by-step path from service need to appointment." },
+        { title: "Network Hardwares", desc: "Shopify store architecture, categories and purchasing experience for a US electronics retailer, plus planning for AI-assisted product discovery." },
+        { title: "eva.guru", desc: "Led UX/UI for an AI-powered Amazon advertising platform: bidding, campaign analytics and decision-support screens." },
+        { title: "Kayseri Cüzdan", desc: "A municipal digital wallet with balance, cards and recent transactions on one screen, QR-code money transfers and a short sign-up flow." },
+      ],
+    },
+    {
+      title: "Questions to ask before hiring a freelance UX consultant",
+      intro: "A portfolio shows taste. These answers show judgment.",
+      items: [
+        { title: "What was your part in this project?", desc: "Large products are team efforts. Look for a specific answer, not credit for everything." },
+        { title: "What did research make you change?", desc: "If nothing ever changed, the research was decoration." },
+        { title: "What happens after the report?", desc: "Ask who turns findings into tickets and who checks the build." },
+        { title: "Which files will we own?", desc: "Editable design files, components and research notes should be yours at the end." },
+      ],
+    },
+  ],
+  fit: {
+    title: "Is UX consulting the right next step?",
+    yesTitle: "It makes sense when",
+    yes: [
+      "Traffic is healthy but signups, leads or orders are not",
+      "You are planning a redesign and want evidence before spending on it",
+      "You have developers but no senior designer",
+      "A complex tool confuses new users",
+    ],
+    noTitle: "Look elsewhere first when",
+    no: [
+      "Almost nobody visits the site yet: solve traffic first",
+      "You need a logo or brand identity only",
+      "You want a full-time, on-site designer: hire one instead",
+    ],
   },
-  { 
-    step: "02", 
-    title: "Research & Analysis", 
-    description: "Examining your users, competitors, and industry. If you have an existing product, UX audit to identify pain points." 
+  cost: {
+    title: "How much does a UX consultant cost?",
+    intro: "I quote a fixed scope after the pre-audit rather than publishing an hourly rate. The price depends mostly on:",
+    factors: [
+      "The number of distinct flows and screens, not pages",
+      "Whether research and usability testing are included",
+      "Web only, or web and mobile app",
+      "An audit alone, or design through handoff",
+    ],
+    note: "Coding isn't included. I work with your developers or help you find some.",
   },
-  { 
-    step: "03", 
-    title: "Strategy & Architecture", 
-    description: "Creating personas, user flows, and content hierarchy. Laying the strategic foundation for design decisions." 
+  about: {
+    title: "Who you work with",
+    body: (
+      <>
+        <p>
+          I&apos;m Tonguç Karaçay, a UX consultant and product designer based in Istanbul. Over 26+ years I have worked on web and mobile products for Turkish Airlines, BMW, MINI and Land Rover, high-traffic news sites, and two US technology companies.
+        </p>
+        <p>
+          I also do <Link href="/en/services/seo-consulting" className={inlineLink}>SEO consulting</Link>, so a redesign plan includes the URLs and content your search traffic depends on.
+        </p>
+        <p>
+          See the <Link href="/en/case-studies" className={inlineLink}>case studies</Link> or read <Link href="/en/about" className={inlineLink}>more about me</Link>.
+        </p>
+      </>
+    ),
   },
-  { 
-    step: "04", 
-    title: "Design & Prototype", 
-    description: "From wireframes to interactive prototypes, then pixel-perfect UI designs. Feedback at every stage ensures alignment." 
+  faqTitle: "Frequently asked questions",
+  faqs: [
+    { question: "Can I hire you for a UX audit only?", answer: "Yes. You get a ranked list of issues with evidence and recommended fixes, and your own team can implement it." },
+    { question: "How long does a UX project take?", answer: "It depends on the number of flows, how much research is needed and how quickly feedback arrives. A focused audit is much shorter than a full product design. You get a dated plan once the scope is agreed." },
+    { question: "Do you work in our time zone?", answer: "I am in Istanbul (UTC+3) and work remotely. We agree on fixed overlap hours for calls, and the rest runs in writing and in Figma comments." },
+    { question: "Will a redesign hurt our SEO?", answer: "It can if URLs, headings or content change without a plan. Map old pages to new ones and set up redirects before launch, not after traffic drops." },
+  ],
+  reading: {
+    title: "Prefer to learn first?",
+    links: [
+      { href: "/en/what-is-ui-ux-designer-how-do-they-work", label: "What UI/UX designers do" },
+      { href: "/en/ai-ui-design-tools", label: "AI UI design tools compared" },
+      { href: "/en/ai-user-research-automation-tools", label: "AI tools for user research" },
+    ],
   },
-  { 
-    step: "05", 
-    title: "Test & Iterate", 
-    description: "Refining designs through usability tests and stakeholder feedback. Preparing development-ready files after approval." 
+  final: {
+    title: "Show me where people get stuck",
+    body: "Send your URL and the action that matters most. Within a few business days you get my first observations in writing.",
+    email: "Send an email",
   },
-  { 
-    step: "06", 
-    title: "Development Support", 
-    description: "Developer handoff, design QA, and post-launch improvement recommendations. Ensuring successful implementation." 
-  }
-];
-
-const industries = [
-  { icon: ShoppingCart, name: "E-Commerce", desc: "Conversion-focused shopping experiences" },
-  { icon: Building2, name: "Finance & Fintech", desc: "Secure, user-friendly financial interfaces" },
-  { icon: HeartPulse, name: "Healthcare", desc: "Patient and provider portal design" },
-  { icon: Briefcase, name: "SaaS & B2B", desc: "Complex workflows simplified into intuitive dashboards" },
-  { icon: Plane, name: "Travel & Hospitality", desc: "Booking and experience platforms" },
-  { icon: GraduationCap, name: "Education", desc: "Learning management systems and edtech solutions" }
-];
-
-const brands = ["Turkish Airlines", "BMW", "Galatasaray", "Sabah Media", "ATV", "Star TV", "Hürriyet", "Milliyet", "NTV", "CNN Türk"];
-
-const advantages = [
-  {
-    title: "Expert, Not Agency",
-    description: "No coordination overhead or team turnover. You work directly with a senior professional with 26+ years of hands-on experience."
+  service: {
+    name: "UX Consulting and UI/UX Design Services",
+    description: "UX audits, user research, conversion improvements, interface design, prototypes, usability testing and developer handoff.",
+    type: "UX consulting",
+    areaServed: "Worldwide",
   },
-  {
-    title: "Research-Driven Design",
-    description: "Design decisions based on user research and analytics data, not gut feelings. Every recommendation has a rationale."
-  },
-  {
-    title: "SEO Integration",
-    description: "UI/UX design alone isn't enough. Combined with my SEO consulting services, I deliver solutions that satisfy both users and search engines."
-  },
-  {
-    title: "Transparent Communication",
-    description: "Regular updates throughout the project, clear communication, and no surprise costs. You know what to expect from day one."
-  }
-];
-
-const faqs = [
-  {
-    question: "What deliverables are included in UI/UX design services?",
-    answer: "Depending on project scope: user research reports, persona definitions, wireframes, interactive prototypes, UI design files (Figma), design system documentation, and development-ready assets. Deliverables are defined clearly before project kickoff."
-  },
-  {
-    question: "How are project timeline and cost determined?",
-    answer: "During a free discovery call, we evaluate your project scope together. A simple landing page takes 3-4 weeks, while a comprehensive web application may take 8-12 weeks. Proposals include detailed scope, timeline, and pricing."
-  },
-  {
-    question: "Can you redesign my existing website or application?",
-    answer: "Yes. First, I conduct a UX audit of your existing product to identify pain points. Then I offer two approaches: complete redesign or prioritized incremental improvements based on impact."
-  },
-  {
-    question: "Do you also provide development (coding) services?",
-    answer: "My focus is design and strategy. However, I can connect you with trusted development partners or work directly with your existing team. I manage the developer handoff process professionally."
-  },
-  {
-    question: "Is remote collaboration possible?",
-    answer: "Absolutely. Most of my projects are conducted remotely. Using tools like Figma, Zoom, Slack, and Notion, I ensure a transparent and efficient collaboration process. Clients worldwide are welcome."
-  }
-];
+  reviewed: { label: "Last updated: December 26, 2026", iso: "2026-12-26" },
+};
 
 type Props = { params: { locale: string } };
 
 export default function UIUXDesignPage({ params: { locale } }: Props) {
   setRequestLocale(locale);
-  
-  return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-        <div className="container-custom relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-primary-400 mb-6">
-            <Link href="/en" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-white">UI/UX Design Services</span>
-          </nav>
-          
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                <span className="text-gradient">UI/UX Design</span> Services
-              </h1>
-              <p className="text-lg md:text-xl text-primary-300 mb-8 leading-relaxed">
-                Transform your digital products with user-centered design. Research-driven, conversion-focused interface design for websites, mobile apps, and SaaS platforms. Over 26 years of industry experience and 100+ enterprise projects delivering measurable results.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Link href="/en/contact" className="btn-primary group text-lg">
-                  Free Discovery Call
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-                <Link href="#process" className="btn-secondary text-lg">
-                  My Process
-                </Link>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="flex flex-wrap gap-6 text-sm text-primary-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>26+ Years Experience</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>100+ Enterprise Projects</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-500" />
-                  <span>Remote-First</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Stats Card */}
-            <div className="card p-8">
-              <h2 className="text-xl font-semibold text-white mb-6">The impact of well-designed digital products</h2>
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">Conversion uplift</span>
-                    <span className="text-accent-500 font-bold">up to 200%</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-500 rounded-full" style={{ width: '80%' }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">First impressions that are design-related</span>
-                    <span className="text-accent-500 font-bold">94%</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-500 rounded-full" style={{ width: '90%' }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-primary-300">Users who won&apos;t return after a bad experience</span>
-                    <span className="text-accent-500 font-bold">88%</span>
-                  </div>
-                  <div className="h-2 bg-surface-border rounded-full overflow-hidden">
-                    <div className="h-full bg-surface-card rounded-full" style={{ width: '88%' }} />
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs text-primary-500 mt-4">Source: Forrester Research, Stanford Web Credibility, UX industry studies</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Problem Section */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="max-w-3xl">
-            <h2 className="section-title mb-6">
-              What Problems Does This <span className="text-gradient">Service Solve?</span>
-            </h2>
-            <p className="text-primary-300 text-lg mb-12">
-              Common challenges in digital products and how professional UI/UX design addresses them.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Low Conversion Rates</h3>
-              <p className="text-primary-400 text-sm mb-3">Visitors come to your site but don't purchase or fill out forms.</p>
-              <p className="text-accent-400 text-sm">→ Conversion-focused design and user flow optimization</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Clock className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">High Bounce Rates</h3>
-              <p className="text-primary-400 text-sm mb-3">Users enter your site and leave almost immediately.</p>
-              <p className="text-accent-400 text-sm">→ Usability improvements and information architecture restructuring</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Complex User Experience</h3>
-              <p className="text-primary-400 text-sm mb-3">Customers can't find what they're looking for, support tickets increase.</p>
-              <p className="text-accent-400 text-sm">→ User research and intuitive interface design</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Layers className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Inconsistent Brand Experience</h3>
-              <p className="text-primary-400 text-sm mb-3">Different looks on different pages, weakening brand perception.</p>
-              <p className="text-accent-400 text-sm">→ Design system and component library creation</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Development Delays</h3>
-              <p className="text-primary-400 text-sm mb-3">Design ambiguities slow down development, budgets overrun.</p>
-              <p className="text-accent-400 text-sm">→ Detailed prototypes and developer-ready handoff files</p>
-            </div>
-            <div className="card p-6">
-              <div className="w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-primary-300" />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Falling Behind Competition</h3>
-              <p className="text-primary-400 text-sm mb-3">Competitors' digital experience is better than yours.</p>
-              <p className="text-accent-400 text-sm">→ Competitive analysis and differentiation strategy</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Service <span className="text-gradient">Scope</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              We can work on individual services or the complete end-to-end design process based on your needs.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, i) => (
-              <div key={i} className="card p-6">
-                <div className="w-14 h-14 rounded-md bg-accent-500/20 flex items-center justify-center mb-4">
-                  <service.icon className="w-7 h-7 text-accent-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{service.title}</h3>
-                <p className="text-primary-300">{service.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section id="process" className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              My <span className="text-gradient">Process</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              A structured and transparent process I follow on every project.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {process.map((step, i) => (
-              <div key={i} className="card p-6 relative group">
-                <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                <p className="text-primary-300">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="section-title mb-6">
-                Industry <span className="text-gradient">Experience</span>
-              </h2>
-              <p className="text-primary-300 mb-8">
-                Every industry has unique user expectations and business requirements. With over 26 years of experience across different sectors, I deliver solutions tailored to your specific industry context.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {industries.map((industry, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center flex-shrink-0">
-                      <industry.icon className="w-5 h-5 text-accent-500" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-white">{industry.name}</h3>
-                      <p className="text-sm text-primary-400">{industry.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="card p-8">
-              <h3 className="text-xl font-semibold text-white mb-6">Notable Brands I've Worked With</h3>
-              <div className="flex flex-wrap gap-3">
-                {brands.map((brand, i) => (
-                  <span key={i} className="px-4 py-2 bg-surface-border/50 rounded-full text-primary-200 text-sm">
-                    {brand}
-                  </span>
-                ))}
-              </div>
-              <p className="text-primary-400 text-sm mt-6">
-                Web, mobile, and enterprise application projects for Turkey's leading organizations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Me */}
-      <section className="py-16 md:py-20 bg-surface-card/30">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Why <span className="text-gradient">Work With Me?</span>
-            </h2>
-            <p className="text-primary-300 max-w-2xl">
-              Advantages I offer that differ from large agencies.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {advantages.map((adv, i) => (
-              <div key={i} className="card p-6">
-                <h3 className="text-xl font-semibold text-white mb-3">{adv.title}</h3>
-                <p className="text-primary-300">{adv.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 card p-8 border-accent-500/30">
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-semibold text-white mb-2">Integrated SEO Approach</h3>
-                <p className="text-primary-300">
-                  I offer UI/UX design combined with <Link href="/en/services/seo-consulting" className="text-accent-400 underline decoration-accent-500/50 underline-offset-4 hover:decoration-current">SEO consulting</Link> services. With Google's Core Web Vitals update, user experience is now a direct ranking factor. A well-designed site satisfies both users and search engines.
-                </p>
-              </div>
-              <Link href="/en/services/seo-consulting" className="btn-secondary flex-shrink-0">
-                SEO Services
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="section-title mb-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
-            </h2>
-          </div>
-          
-          <div className="max-w-3xl mx-auto space-y-4">
-            {faqs.map((faq, i) => (
-              <details key={i} className="card p-6 group">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h3 className="text-lg font-semibold text-white pr-4">{faq.question}</h3>
-                  <span className="text-accent-500 group-open:rotate-180 transition-transform flex-shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-4 text-primary-300 leading-relaxed">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 md:py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-            Let's Evaluate Your Project
-          </h2>
-          <p className="text-primary-300 mb-8 max-w-xl">
-            In a free, no-obligation discovery call, let's evaluate your project needs together. After a 30-minute conversation, you'll have a clear roadmap.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-start gap-4">
-            <Link href="/en/contact" className="btn-primary group text-lg">
-              Schedule a Call
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Link>
-            <a href="mailto:info@tonguckaracay.com" className="btn-secondary text-lg">
-              Send Email
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Schema.org FAQ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          })
-        }}
-      />
-
-      {/* Schema.org Service */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "url": "https://tonguckaracay.com/en/services/ui-ux-design",
-            "name": "UI/UX Design Services",
-            "description": "Professional UI/UX design services to transform your digital products with research-driven, conversion-focused interface design.",
-            "provider": {
-              "@type": "Person",
-              "name": "Tonguç Karaçay",
-              "url": "https://tonguckaracay.com"
-            },
-            "areaServed": "Worldwide",
-            "serviceType": "UI/UX Design"
-          })
-        }}
-      />
-    </div>
-  );
+  return <ServicePage content={content} />;
 }
