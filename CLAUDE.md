@@ -103,6 +103,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 
 ### Kurallar / notlar
 - **Portreler (kullanıcı seçimi, 2026-12):** `public/tonguc-karacay-portre-2.webp` = siyah polo, arka planı silinmiş; ana sayfa hero, son turuncu bant, /ai-egitimi mentorluk dairesi (yalnızca turuncu zeminde). `public/tonguc-karacay-egitim.webp` = mikrofonlu, /ai-egitimi "Eğitimi kim veriyor?". `public/tonguc-karacay.jpg` = tabletli, `PersonalStory`.
+- **/ai-egitimi sırası (K-26):** açılış → `#kurumsal` / `#bireysel` → `#paketler` (`TrainingCards modules`) → `#secim` (`components/PackageFinder.tsx`) → `#surec` → eğitmen → `#ayrintilar` (tek soru listesi) → turuncu kapanış. Soru değişirse `faqs` hem görünen listeyi hem FAQPage şemasını besler.
 - **Tek H1:** sayfada yalnızca `ValueProposition` H1'i (değer önermesi). Layout'a/başka yere ikinci H1 ekleme.
 - **Eski component'ler** (`Hero, Services, About, BlogPreview, FinalCTA, Expertise`) artık homepage'de kullanılmıyor; geri dönüş için repoda duruyor (silinmedi).
 - **Testimonials:** `components/home/Testimonials.tsx` hazır ama liste boş — gerçek, izinli yorum gelince eklenir. **Uydurma referans/metrik yayınlama** (FTC/AB sahte yorum yasağı + itibar riski). Gerçek veri gelince `components/home/` altına eklenir.

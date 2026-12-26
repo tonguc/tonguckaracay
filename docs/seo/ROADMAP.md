@@ -34,6 +34,7 @@
 
 | ID | İş | Yayın tarihi | Ölçüm tarihleri | Sonuç |
 |---|---|---|---|---|
+| R-47 | Eğitim sayfası düzeni: şirket/birey ayrımı, kartta açılan program, sektöre göre paket seçici, tek soru listesi (/ai-egitimi; bkz. K-26) | 2026-12-26 | R-43 ile aynı ölçüm: 2027-01-09 URL denetimi, 2027-02-01 | etki ölçülecek |
 | R-46 | Ana sayfa yeniden sıralandı: altı hizmet sayfasına (SEO ve GEO ayrı) üstten görünür bağlantı, eğitim paketleri bölümü, yeni H1; site beyaz tema (bkz. K-25) | 2026-12-26 | 2027-02-01: ana sayfa ve hizmet sayfalarının GSC gösterim/tıklaması, önceki eş dönemle | etki ölçülecek |
 | R-45 | Eğitim sayfası sadeleşti: paketler en üstte görselli dört kart, uzun metinler altta açılır başlıklarda (metin HTML içinde duruyor, silinmedi); süreç dört kısa adıma indi (bkz. K-24) | 2026-12-26 (PR #66) | R-43 ile aynı ölçüm: 2027-01-09 URL denetimi, 2027-02-01 | etki ölçülecek |
 | R-43 | Eğitim sayfası baştan yazıldı: kurumsal ve bireysel yapay zeka eğitimi, dört bağımsız paket (Hızlı Ofis 4, İçerik Stüdyosu 6, Dijital Asistan 6, Web Atölyesi 8 saat; yaklaşık), her modülde bir iş, KVKK kaynaklı veri bölümü, fiyat yok. x-default hreflang, Service + Course + FAQPage + BreadcrumbList eklendi (bkz. K-23) | 2026-12-26 (PR #65) | baz (GSC 25.06–24.12): sayfa 12 gösterim, 0 tık, poz. 7,4; "yapay zeka/ai + eğitim, kurs, otomasyon, danışman" sorguları 0 listelenen gösterim. 2027-01-09: URL denetimi (sayfa "tarandı, dizine eklenmedi" durumundaydı); 2027-02-01 (D+37): aynı sorgu grubu | etki ölçülecek |

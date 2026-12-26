@@ -37,9 +37,9 @@ const scenes: Record<string, { from: string; to: string; a: ReactNode; b: ReactN
     a: <Photo id={baklava} className="h-full w-full brightness-75 contrast-75 saturate-50" />,
     b: (
       <div className="relative h-full overflow-hidden bg-accent-500 p-3">
-        <p className="text-[15px] font-semibold sm:text-lg leading-tight tracking-tight">Bayram siparişleri başladı</p>
-        <span className="absolute -bottom-6 -right-4 h-[92px] w-[124px] sm:-bottom-8 sm:-right-5 sm:h-[118px] sm:w-[150px] overflow-hidden rounded-full border-4 border-white"><Photo id={baklava} className="h-full w-full scale-110" /></span>
-        <p className="absolute bottom-3 left-3 hidden w-14 text-xs sm:block font-medium leading-tight">Taze ve günlük</p>
+        <p className="text-[15px] font-semibold leading-tight xl:text-lg tracking-tight">Bayram siparişleri başladı</p>
+        <span className="absolute -bottom-6 -right-4 h-[92px] w-[124px] xl:-bottom-8 xl:-right-5 xl:h-[118px] xl:w-[150px] overflow-hidden rounded-full border-4 border-white"><Photo id={baklava} className="h-full w-full scale-110" /></span>
+        <p className="absolute bottom-3 left-3 hidden w-14 text-xs font-medium xl:block leading-tight">Taze ve günlük</p>
       </div>
     ),
   },
