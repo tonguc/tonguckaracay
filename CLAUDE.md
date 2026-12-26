@@ -82,9 +82,9 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 
 ### Bölüm sırası
 1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda turuncu panelde portre (`public/tonguckaracay-ux-seo-ai.png`)
-2. `Offers` — altı eşit hizmet kartı. Görseller `ServiceVisual`: günlük hayattan insan fotoğrafı + tek küçük yazı; her kart farklı bir işten, kutusuz (kullanıcı isteği: gri şema çizimi YOK, tek sektör hikayesi YOK, müşteri verisi YOK). Başlık müşterinin kazancı, bağlantı hizmetin adı. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
+2. `Offers` — altı eşit hizmet kartı. Görseller `ServiceVisual`: müşterinin telefonunda göreceği Türkçe ekran (Google araması, ChatGPT yanıtı, WhatsApp, önce/sonra mağaza, Instagram, reklam), içinde yerel fotoğraflar; görsel başlığı tek başına anlatmalı (kullanıcı isteği: stok insan fotoğrafı YOK, gri şema çizimi YOK, tek sektör hikayesi YOK, müşteri verisi YOK). Başlık müşterinin kazancı, bağlantı hizmetin adı. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
 3. `TrustedBy` — sade marka satırları
-4. `TrainingBand` — TR: dört eğitim paketi kartı, masaüstünde 2x2 (`components/TrainingCards.tsx` + `lib/training.ts`, /ai-egitimi ile ortak); EN: kısa tanıtım (R-44)
+4. `TrainingBand` — TR: dört eğitim paketi kartı, masaüstünde 2x2 (`components/TrainingCards.tsx` + önce-sonra görselleri `components/TrainingVisual.tsx` + `lib/training.ts`, /ai-egitimi ile ortak); EN: kısa tanıtım (R-44)
 5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
 6. `PersonalStory` — fotoğraf + kısa tanıtım + dört adımlı süreç, tek bölüm (eski `Engagement` buraya katıldı)
 7. `FeaturedPost` + `Insights` — en yeni yazı büyük kart, sonraki 3 yazı liste
@@ -102,7 +102,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - `app/[locale]/[slug]/page.tsx`: `dynamicParams = false` — bilinmeyen URL'ler 500 yerine 404 döner.
 
 ### Kurallar / notlar
-- **Portre görseli:** `public/tonguckaracay-ux-seo-ai.png` = arka planı silinmiş kesit; ana sayfa hero'sunda düz turuncu zeminde. Gerçek fotoğraf `public/tonguc-karacay-portre.jpg` /ai-egitimi'nde.
+- **Portre görseli:** `public/tonguckaracay-ux-seo-ai.png` = arka planı silinmiş kesit; ana sayfa hero'sunda düz turuncu zeminde ve /ai-egitimi mentorluk dairesinde. Gerçek fotoğraf `public/tonguc-karacay-portre.jpg` /ai-egitimi'nde.
 - **Tek H1:** sayfada yalnızca `ValueProposition` H1'i (değer önermesi). Layout'a/başka yere ikinci H1 ekleme.
 - **Eski component'ler** (`Hero, Services, About, BlogPreview, FinalCTA, Expertise`) artık homepage'de kullanılmıyor; geri dönüş için repoda duruyor (silinmedi).
 - **Testimonials:** `components/home/Testimonials.tsx` hazır ama liste boş — gerçek, izinli yorum gelince eklenir. **Uydurma referans/metrik yayınlama** (FTC/AB sahte yorum yasağı + itibar riski). Gerçek veri gelince `components/home/` altına eklenir.
