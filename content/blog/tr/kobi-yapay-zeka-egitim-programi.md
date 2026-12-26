@@ -118,6 +118,6 @@ Bu sayfa bir eğitim programının sonucunu önceden ilan etmez. İlk çalışma
 
 ## Programdan sonraki adım
 
-Uygulamalı program ve katılım seçenekleri için [AI eğitimi sayfasını](/ai-egitimi) inceleyin. Eğitim yerine süreç analizi, kontrollü pilot, entegrasyon ve bakım gerekiyorsa [KOBİ'ler için AI otomasyon danışmanlığı](/hizmetler/yapay-zeka-cozumleri) daha uygun başlangıçtır.
+Uygulamalı program ve katılım seçenekleri için [kurumsal yapay zeka eğitimi sayfasını](/ai-egitimi) inceleyin. Eğitim yerine süreç analizi, kontrollü pilot, entegrasyon ve bakım gerekiyorsa [KOBİ'ler için AI otomasyon danışmanlığı](/hizmetler/yapay-zeka-cozumleri) daha uygun başlangıçtır.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
