@@ -266,6 +266,18 @@ MEETING BEHAVIOR:
         }),
       });
 
+      // Login expired: keep the typed message and ask for the password again.
+      if (res.status === 401) {
+        conversationRef.current.pop();
+        setInput(text);
+        addMessage({ agentId: null, text: lang === 'TR' ? 'Oturumun süresi doldu. Tekrar giriş yapıp mesajı yeniden gönderin.' : 'Your session expired. Sign in and send the message again.', isUser: false, isSystem: true });
+        setSpeaking(null);
+        setIsLoading(false);
+        setAuthenticated(false);
+        setPasswordInput('');
+        return;
+      }
+
       const data = await res.json();
       if (!data.content?.[0]) throw new Error('No response');
 

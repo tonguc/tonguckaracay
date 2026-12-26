@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { SQUAD_COOKIE, isSquadToken } from '@/lib/squad-session';
 
 export async function POST(req: NextRequest) {
+  // Every call is billed, so the login is checked here, not only on the page.
+  if (!isSquadToken(req.cookies.get(SQUAD_COOKIE)?.value, process.env.SQUAD_PASSWORD)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const { messages, systemPrompt } = await req.json();
 
