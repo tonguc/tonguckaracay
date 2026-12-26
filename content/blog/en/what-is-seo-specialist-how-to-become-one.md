@@ -62,4 +62,6 @@ SEO, a rising star expertise area, is considered the golden bracelet of the digi
 
 New to the field? Start with [how SEO works, from crawling to break-even](/en/what-is-seo-how-does-it-work).
 
+For what backlink risk management involves, read [what Google counts as link spam](/en/what-are-quality-backlinks-how-to-get-them).
+
 Hiring rather than training? See what my [freelance SEO consulting](/en/services/seo-consulting) covers and which questions to ask any consultant, or [get in touch](/en/contact).

@@ -33,10 +33,12 @@ When conducting SEO work with social media accounts, it's quite possible to say 
 ## Social Media Activities for SEO Purposes
 
 - Work with accounts or groups in the name of the site, brand, or company on these platforms. This is of great importance for awareness and branding.
-- Instead of getting large numbers of backlinks, the SEO goal should be to make your pages able to get quick indexing. You can achieve this by sharing quality content on high-value social media sites.
+- Don't chase large numbers of backlinks. Create content worth sharing first, then promote it on the social channels your audience uses.
 - By joining communities and groups, stay actively engaged so new users can get to know you.
 - Make your shares with carefully selected content and titles that will attract user interest and spark curiosity.
 - Try to increase your activities by making new campaigns and important announcements on these platforms.
 - For image or video content, include content that best promotes the brand, product, or service.
+
+To earn links from other sites as well, follow this [30-day backlink plan](/en/what-are-quality-backlinks-how-to-get-them).
 
 For digital marketing consulting, [get in touch](/en/contact).
