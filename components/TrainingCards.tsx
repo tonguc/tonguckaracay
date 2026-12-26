@@ -23,7 +23,7 @@ export default function TrainingCards({ locale, whatsapp, modules }: Props) {
   const t = copy[locale];
   const packages = locale === "tr" ? trainingPackages : trainingPackagesEn;
   return (
-    <div className={modules ? "mt-10 grid items-start gap-6 lg:grid-cols-2" : "swipe-row mt-7 [&>*]:w-[88%] md:mt-10 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:p-0 lg:[&>*]:w-auto lg:[&>*]:max-w-none"}>
+    <div className={`swipe-row ${modules ? "items-start " : ""} mt-7 [&>*]:w-[88%] md:mt-10 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:p-0 lg:[&>*]:w-auto lg:[&>*]:max-w-none`}>
       {packages.map((p) => (
         <article key={p.id} id={`paket-${p.id}`} className="group relative scroll-mt-28 flex flex-col overflow-hidden rounded-lg bg-white text-primary-950">
           <TrainingVisual id={p.id} locale={locale} />
