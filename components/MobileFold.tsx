@@ -15,7 +15,7 @@ export default function MobileFold({ title, as: Tag = "h3", titleClass, classNam
     <>
       <div className="relative flex min-h-[28px] items-start justify-between gap-4">
         <Tag id={`${id}-t`} className={titleClass}>{title}</Tag>
-        <span aria-hidden="true" className={`text-2xl leading-none text-ink-muted transition-transform md:hidden ${open ? "rotate-45" : ""}`}>+</span>
+        <span aria-hidden="true" className={`text-2xl leading-none text-ink-muted transition-transform md:hidden [.bg-accent-500_&]:text-primary-950 ${open ? "rotate-45" : ""}`}>+</span>
         <button
           type="button"
           aria-expanded={open}

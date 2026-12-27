@@ -131,6 +131,25 @@
     animation-delay: calc(var(--n) * 160ms);
   }
   @keyframes flow-draw { from { transform: scaleY(0); } }
+  /* Hizmet sayfaları (dergi düzeni): açılış yazısında iri ilk harf */
+  .drop-cap > p:first-child::first-letter {
+    float: left;
+    @apply font-display font-semibold text-ink;
+    font-size: 4.9em;
+    line-height: 0.76;
+    padding: 0.09em 0.1em 0 0;
+  }
+  /* Alıntı fotoğrafı ekrandan geçerken yavaşça yaklaşır; desteklemeyen tarayıcıda sabit durur */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .quote-photo {
+        animation: quote-drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+      @keyframes quote-drift { from { scale: 1.12; } to { scale: 1; } }
+    }
+  }
   .img-zoom {
     transition: scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }

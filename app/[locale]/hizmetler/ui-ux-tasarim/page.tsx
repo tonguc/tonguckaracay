@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "ux",
   locale: "tr",
   url: "https://tonguckaracay.com/hizmetler/ui-ux-tasarim",
   home: { label: "Ana Sayfa", href: "/", url: "https://tonguckaracay.com" },

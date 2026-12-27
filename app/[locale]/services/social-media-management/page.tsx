@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "social",
   locale: "en",
   url: "https://tonguckaracay.com/en/services/social-media-management",
   home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },

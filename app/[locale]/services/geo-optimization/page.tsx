@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "geo",
   locale: "en",
   url,
   home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },
