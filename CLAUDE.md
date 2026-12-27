@@ -81,10 +81,10 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - Bölüm ritmi: beyaz ve açık gri bant dönüşümlü, sonda turuncu iletişim bandı ve siyah footer.
 
 ### Bölüm sırası
-1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda turuncu panelde portre (`public/tonguc-karacay-portre-2.webp`)
-2. `Offers` — altı eşit hizmet kartı. Görseller `ServiceVisual`: müşterinin telefonunda göreceği Türkçe ekran (Google araması, ChatGPT yanıtı, WhatsApp, önce/sonra mağaza, Instagram, reklam), içinde yerel fotoğraflar; görsel başlığı tek başına anlatmalı (kullanıcı isteği: stok insan fotoğrafı YOK, gri şema çizimi YOK, tek sektör hikayesi YOK, müşteri verisi YOK). Başlık müşterinin kazancı, bağlantı hizmetin adı. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
+1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda kütüphane önündeki gerçek fotoğraf (`public/tonguc-karacay-portre-3.webp`; yalnızca arka plan bulanık, yüz ve kıyafete dokunulmadı). Siyah polo portre (`portre-2`) turuncu iletişim bandında kalır (kullanıcı isteği)
+2. `Offers` — altı eşit hizmet kartı. **Başlık hizmetin adı**, altındaki satır müşterinin kazancı (kullanıcı: "hizmet olduğu belli değil"). Görseller `ServiceVisual` + `public/hizmet/<id>.webp`: işi anlatan tek sahne, AI ile üretildi, insanlar ve yerler Türkiye'den. **YASAK (kullanıcı isteği): telefon ekranı maketi, birbirine benzeyen kartlar, gri şema, Türkiye'yle ilgisiz stok insanlar, müşteri verisi.** Görselin içine yazı koyma; yazı HTML katmanında, iki dilli. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
 3. `TrustedBy` — sade marka satırları
-4. `TrainingBand` — TR: dört eğitim paketi kartı, masaüstünde 2x2 (`components/TrainingCards.tsx` + önce-sonra görselleri `components/TrainingVisual.tsx` + `lib/training.ts`, /ai-egitimi ile ortak); EN: aynı kartlar `trainingPackagesEn` ile
+4. `TrainingBand` — dört eğitim paketi kartı (TR + EN), masaüstünde 2x2 (`components/TrainingCards.tsx` + `lib/training.ts`, /ai-egitimi ile ortak). Görseller `TrainingVisual` + `public/egitim/<id>.webp`: paketi bitirenin işini yaparkenki hali (önce-sonra maketi beğenilmedi)
 5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
 6. `PersonalStory` — fotoğraf + kısa tanıtım + dört adımlı süreç, tek bölüm (eski `Engagement` buraya katıldı)
 7. `FeaturedPost` + `Insights` — en yeni yazı büyük kart, sonraki 3 yazı liste
