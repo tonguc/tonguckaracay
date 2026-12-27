@@ -266,6 +266,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
                   <p className="text-sm text-ink-muted">
                     {author.jobTitle} | {locale === 'tr' ? '26+ Yıl Deneyim' : '26+ Years Experience'}
                   </p>
+                  <p className="mt-1 text-sm text-ink-body">{locale === 'tr' ? author.bio.tr : author.bio.en}</p>
                 </div>
               </div>
             </div>
