@@ -8,7 +8,7 @@ interface Props {
 }
 
 /**
- * Hero (2026-12, K-25): beyaz zemin; solda ne yaptığımı söyleyen tek H1, sağda turuncu panelde Tonguç'un portresi.
+ * Hero (2026-12, K-25): beyaz zemin; solda ne yaptığımı söyleyen tek H1, sağda Tonguç'un kütüphane önündeki gerçek fotoğrafı (yalnızca arka plan bulanıklaştırıldı).
  * Sayfa kişiyi tanıtır; markalar ve işler hizmetlerin altında kalır.
  */
 export default function ValueProposition({ locale }: Props) {
@@ -54,8 +54,8 @@ export default function ValueProposition({ locale }: Props) {
           </p>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-md bg-accent-500 lg:max-w-none">
-          <Image src="/tonguc-karacay-portre-2.webp" alt="Tonguç Karaçay" fill priority sizes="(max-width: 1024px) 90vw, 560px" className="origin-top scale-[1.015] object-cover object-bottom" />
+        <div className="relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-md bg-primary-900 lg:aspect-[15/16] lg:max-w-none">
+          <Image src="/tonguc-karacay-portre-3.webp" alt="Tonguç Karaçay" fill priority sizes="(max-width: 1024px) 90vw, 560px" className="object-cover object-top" />
         </div>
       </div>
     </section>

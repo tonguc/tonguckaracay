@@ -4,7 +4,7 @@ import ServiceVisual from "@/components/home/ServiceVisual";
 
 /**
  * Hizmetler (2026-12, K-25): hero'nun hemen altında altı eşit görselli kart, markaların ÜSTÜNDE (kullanıcı isteği).
- * Başlık müşterinin kazancını, bağlantı hizmetin adını söyler (SEO için adı koru). SEO ve GEO iki ayrı, eşit hizmet. Kartın tamamı tıklanır.
+ * Başlık hizmetin adı (kullanıcı isteği: hizmet olduğu belli olsun), altındaki satır müşterinin kazancı. SEO ve GEO iki ayrı, eşit hizmet. Kartın tamamı tıklanır.
  */
 const services = [
   { id: "seo", href: { tr: "/hizmetler/seo-danismanligi", en: "/en/services/seo-consulting" }, name: { tr: "SEO Danışmanlığı", en: "SEO Consulting" },
@@ -42,12 +42,14 @@ export default function Offers({ locale }: { locale: string }) {
           {services.map((s) => (
             <article key={s.id} className="group relative flex flex-col">
               <ServiceVisual id={s.id} isTr={isTr} />
-              <h3 className="mt-5 font-display text-2xl font-semibold leading-snug tracking-tight text-ink">{s.title[loc]}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink-body">{s.text[loc]}</p>
-              <Link href={s.href[loc]} className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink after:absolute after:inset-0">
-                <span className="link-draw">{s.name[loc]}</span>
-                <ArrowRight className="h-4 w-4 text-accent-ink" />
-              </Link>
+              <h3 className="mt-5 font-display text-[22px] font-semibold leading-snug tracking-tight text-ink xl:text-2xl">
+                <Link href={s.href[loc]} className="after:absolute after:inset-0">
+                  <span className="link-draw">{s.name[loc]}</span>
+                  <ArrowRight className="ml-2 inline h-5 w-5 align-[-0.15em] text-accent-ink" />
+                </Link>
+              </h3>
+              <p className="mt-2 text-[17px] font-medium leading-snug text-ink">{s.title[loc]}</p>
+              <p className="mt-1.5 text-base leading-relaxed text-ink-body">{s.text[loc]}</p>
             </article>
           ))}
         </div>
