@@ -76,6 +76,10 @@ function Markdown({ content, foldable = false }: { content: string; foldable?: b
         th: ({ children }) => <th className="text-ink border-line font-semibold p-2 text-left md:p-3 border">{children}</th>,
         td: ({ children }) => <td className="p-2 border border-line md:p-3 text-ink-body">{children}</td>,
         tr: ({ children }) => <tr className="hover:bg-panel/50 transition-colors">{children}</tr>,
+        img: ({ src, alt }) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={typeof src === 'string' ? src : undefined} alt={alt || ''} width={1200} height={900} loading="lazy" decoding="async" className="h-auto w-full rounded-md border border-line" />
+        ),
         hr: () => <hr className="border-line my-6 md:my-8" />,
       }}
     >

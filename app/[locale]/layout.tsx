@@ -11,6 +11,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnFunnel from "@/components/HideOnFunnel";
 import ProjectTransition from "@/components/ProjectTransition";
 import { ogImage } from "@/lib/og-image";
+import { authorSchema } from "@/lib/author";
 import { poppins } from "@/lib/fonts";
 
 const GA_ID = "G-0YHTLZPKKZ";
@@ -86,21 +87,12 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Tonguç Karaçay",
-              "url": "https://tonguckaracay.com",
-              "image": "https://tonguckaracay.com/tonguc-karacay.jpg",
-              "jobTitle": "Digital Product, UX & AI Leadership",
+              ...authorSchema,
               "description": "26+ yıllık dijital ürün geliştirme, kullanıcı deneyimi, ekip yönetimi ve yapay zeka destekli ürün deneyimi.",
               "knowsAbout": [
                 "SEO", "Generative Engine Optimization", "UX Design",
                 "Conversion Rate Optimization", "AI Automation", "Google Ads",
                 "Social Media Management", "E-commerce", "Web Analytics"
-              ],
-              "sameAs": [
-                "https://www.linkedin.com/in/tongu%C3%A7-kara%C3%A7ay-36311040/",
-                "https://www.instagram.com/tonguckaracay",
-                "https://www.behance.net/tonguc"
               ]
             })
           }}
@@ -113,6 +105,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": "https://tonguckaracay.com/#organization",
               "name": "Tonguç Karaçay",
               "url": "https://tonguckaracay.com",
               "logo": "https://tonguckaracay.com/logo.png",

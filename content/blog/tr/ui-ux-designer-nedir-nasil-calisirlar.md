@@ -1,11 +1,13 @@
 ---
 title: "UI/UX Nedir? UI ve UX Tasarım Farkı, Tasarımcı Ne Yapar?"
 slug: "ui-ux-designer-nedir-nasil-calisirlar"
-description: "UI ekranın görünümü ve kontrolleri, UX ise kullanıcının yaşadığı deneyimin tamamıdır. Farkı örneklerle, tasarımcının işini ve mesleğe başlama yolunu okuyun."
+description: "UI ekranın görünümü, UX ise yaşanan deneyimin tamamıdır. Farkı gerçek bir projeyle, tasarımcının işini, araçlarını, maaşını ve mesleğe başlama yolunu okuyun."
+lead: "UI (User Interface, kullanıcı arayüzü), dijital üründe gördüğünüz ve dokunduğunuz her şeydir: butonlar, yazılar, renkler, formlar. UX (User Experience, kullanıcı deneyimi) ise işinizi hallederken yaşadığınız deneyimin tamamıdır. UI/UX tasarımcısı (UI/UX designer), ürünün hem kolay kullanılmasından hem de anlaşılır görünmesinden sorumludur."
 date: "2020-07-22"
+updatedDate: "2026-12-27"
 category: "UI/UX"
 tags: ["UI Design", "UX Design", "Kullanıcı Deneyimi", "Arayüz Tasarımı"]
-readTime: "7 dk"
+readTime: "8 dk"
 image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "what-is-ui-ux-designer-how-do-they-work"
 faq:
@@ -15,13 +17,11 @@ faq:
     answer: "Evet, özellikle küçük ekiplerde iki işi aynı kişi yapar. Proje büyüdükçe kullanıcı araştırması, arayüz tasarımı ve tasarım sistemi ayrı uzmanlıklara bölünebilir. Tek kişiyle çalışıyorsanız araştırma ve test için takvimde ayrı zaman bırakın; süre daraldığında bu adımlar kolayca atlanabilir."
   - question: "UI/UX tasarımcısı kod bilmek zorunda mı?"
     answer: "Hayır, tasarımcının kod yazması şart değildir. Yine de HTML ve CSS'in temel mantığını bilmek, uygulanabilir ekranlar çizmeyi ve yazılımcıyla anlaşmayı kolaylaştırır. Bazı ilanlarda kod bilgisi ayrıca istenebilir."
-  - question: "UI/UX tasarım hangi araçlarla yapılır?"
-    answer: "Arayüz ve prototip için Figma gibi tasarım araçları, davranış verisi için Google Analytics gibi analiz araçları kullanılır. Kullanıcı görüşmesi ve test için bir görüntülü görüşme aracı ile düzenli not tutmak başlangıçta yeterlidir. Araç seçimi, doğru soruyu sormaktan sonra gelir."
+  - question: "UI/UX ile grafik tasarım aynı şey mi?"
+    answer: "Hayır. Ortak temelleri renk, yazı ve yerleşimdir. Afiş basıldığında değişmez; arayüz ise tıklanır, hata verir, yüklenir ve farklı ekranlara uyar. Grafik tasarımdan geçiş yapanın eklemesi gereken, araştırma, akış ve test bilgisidir."
 ---
 
-**Kısa cevap:** UI (User Interface, kullanıcı arayüzü), bir dijital üründe gördüğünüz ve dokunduğunuz her şeydir: butonlar, yazılar, renkler, formlar. UX (User Experience, kullanıcı deneyimi) ise kişinin o ürünle işini hallederken yaşadığı deneyimin tamamıdır. UI/UX tasarımcısı, ürünün hem kolay kullanılmasından hem de anlaşılır görünmesinden sorumludur.
-
-Kısacası UX "Kullanıcı işini kolayca bitirebiliyor mu?" sorusuna, UI "Ekranda ne yapacağını hemen anlıyor mu?" sorusuna cevap arar.
+UI/UX tasarım, bir web sitesinin veya uygulamanın nasıl işleyeceğini ve nasıl görüneceğini birlikte planlama işidir. Kısacası UX "Kullanıcı işini kolayca bitirebiliyor mu?" sorusuna, UI "Ekranda ne yapacağını hemen anlıyor mu?" sorusuna cevap arar.
 
 ## UI nedir?
 
@@ -32,13 +32,11 @@ UI, kullanıcının ürünle temas ettiği yüzeydir. UI tasarımı şu kararlar
 - Bir bileşenin normal, üzerine gelinmiş, hatalı ve pasif durumları
 - Ekranın telefonda, tablette ve bilgisayarda nasıl yerleşeceği
 
-İyi bir arayüz yalnızca güzel değildir, okunur ve kullanılır. Örneğin web erişilebilirlik standardı WCAG 2.2'nin AA düzeyi, normal boyuttaki metin ile arka plan arasında [en az 4,5:1 kontrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ister. Aynı düzey, tıklanan alanların birkaç istisna dışında [en az 24 × 24 CSS pikseli](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) olmasını ister. Yani açık gri zemindeki gri bir metin bu oranın altında kalıyorsa, bu zevk meselesi değil ölçülebilir bir hatadır.
-
-UI tasarımı grafik tasarımla ortak bir temele dayanır, ama aynı iş değildir. Bir afiş basıldığında değişmez; arayüz ise kullanıldıkça tepki verir. UI tasarımcısı tıklanan, hata veren, yüklenen ve farklı ekranlara uyan bir sistem tasarlar.
+İyi bir arayüz yalnızca güzel değildir, okunur ve kullanılır. Açık gri zemindeki gri yazı zevk meselesi gibi görünür, ama ölçülebilir bir hatadır: web erişilebilirlik standardı WCAG 2.2'nin AA düzeyi, normal boyuttaki metin ile arka plan arasında [en az 4,5:1 kontrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ister. Aynı düzey, tıklanan alanların birkaç istisna dışında [en az 24 × 24 CSS pikseli](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) olmasını ister. CSS pikseli, tarayıcının ekran çözünürlüğünden bağımsız ölçü birimidir.
 
 ## UX nedir?
 
-UX, bir kişinin ürün, hizmet ve şirketle yaşadığı bütün etkileşimdir. Don Norman ve Jakob Nielsen, kullanıcı deneyimini [son kullanıcının şirketle, hizmetleriyle ve ürünleriyle etkileşiminin tüm yönleri](https://www.nngroup.com/articles/definition-user-experience/) olarak tanımlar.
+UX, bir kişinin ürün, hizmet ve şirketle yaşadığı bütün etkileşimdir. Nielsen Norman Group'un kurucuları Don Norman ve Jakob Nielsen, kullanıcı deneyimini [son kullanıcının şirketle, hizmetleriyle ve ürünleriyle etkileşiminin tüm yönleri](https://www.nngroup.com/articles/definition-user-experience/) olarak tanımlar.
 
 Bu yüzden UX ekranda başlayıp ekranda bitmez. Bir e-ticaret sitesinde ürünü bulmak, kargo ücretini zamanında görmek, sipariş e-postasını almak ve iadeyi kolayca yapmak da deneyimin parçasıdır.
 
@@ -51,12 +49,14 @@ UI ürünün yüzeyi, UX ise o yüzeyi kullanarak yaşanan bütün yolculuktur. 
 | | UI tasarımı | UX tasarımı |
 |---|---|---|
 | Temel soru | Ekran anlaşılır ve tutarlı mı? | Kullanıcı işini bitirebiliyor mu? |
-| Çalışma alanı | Renk, tipografi, bileşen, yerleşim | Araştırma, akış, bilgi mimarisi, test |
-| Tipik çıktı | Ekran tasarımları, tasarım sistemi | Kullanıcı akışı, wireframe, test bulguları |
+| Çalışma alanı | Renk, tipografi, bileşen, yerleşim | Araştırma, akış, bilgi mimarisi (içeriğin nasıl gruplandığı), test |
+| Tipik çıktı | Ekran tasarımları, tasarım sistemi | Kullanıcı akışı, wireframe (ekranın renksiz iskeleti), test bulguları |
 | Kötüyse ne olur? | Buton fark edilmez, metin okunmaz | Kullanıcı yolda kaybolur, işlemi bırakır |
 | Nasıl kontrol edilir? | Kontrast, tutarlılık, farklı ekran boyutları | Görev tamamlama, terk edilen adım, kullanıcı testi |
 
-Norman ve Nielsen'in film sitesi örneği farkı iyi anlatır: Arama ekranı kusursuz olsa bile, aradığınız bağımsız film veritabanında yoksa deneyim kötüdür. Burada UI iyi, UX kötüdür.
+![Kötü UI örneği: devam butonu zemine karışıyor. Kötü UX örneği: buton net ama kargo ücreti son adımda çıkıyor](/yazi/ui-ux-farki.webp)
+
+[Norman ve Nielsen'in film sitesi örneği](https://www.nngroup.com/articles/definition-user-experience/) farkı iyi anlatır: Arama ekranı kusursuz olsa bile, aradığınız bağımsız film veritabanında yoksa deneyim kötüdür. O film sitesinin UI'ı iyi, UX'i kötüdür.
 
 ### Sorun UI'da mı, UX'te mi?
 
@@ -74,30 +74,67 @@ Sorun UX'teyse butonun rengini değiştirmek işe yaramaz. Önce akışı düzel
 
 ## UI/UX tasarımcısı ne iş yapar?
 
-UI/UX tasarımcısı, bir iş hedefini kullanıcının kolayca tamamlayabildiği ekranlara dönüştürür. Süreç çoğu projede şu sırayla ilerler:
+UI/UX tasarımcısı, bir iş hedefini kullanıcının kolayca tamamlayabildiği ekranlara dönüştürür. İki uzmanlığın ayrıldığı ekiplerde UX tasarımcısı araştırma ve akıştan, UI tasarımcısı görünüm ve bileşenlerden sorumlu olur. Küçük ekiplerde ikisini aynı kişi yapar.
+
+### Tasarım süreci nasıl ilerler?
 
 1. **Sorunu tanımlar.** İşletmenin hedefini ve kullanıcının yapmak istediği işi netleştirir.
-2. **Araştırır.** Kullanıcılarla görüşür, analiz verisini, destek taleplerini ve rakipleri inceler.
-3. **Akışı kurar.** Kullanıcının hangi adımdan hangisine geçeceğini ve sayfa yapısını çizer.
-4. **Wireframe ve prototip hazırlar.** Renk ve görsel eklemeden önce ekranların iskeletini dener.
-5. **Arayüzü tasarlar.** Bileşenleri, durumları ve mobil görünümü tamamlar.
-6. **Test eder.** Gerçek kullanıcılardan belirli bir görevi yapmalarını ister ve nerede takıldıklarını izler.
-7. **Yazılımcıya teslim eder.** Ölçüleri ve hata durumlarını açıklar, yayına çıkan ekranı tasarımla karşılaştırır.
+2. **Araştırır.** Kullanıcılarla görüşür; analiz verisini, destek taleplerini ve rakipleri inceler.
+3. **Akışı kurar.** Kullanıcının hangi adımdan hangisine geçeceğini çizer.
+4. **Wireframe ve prototip hazırlar.** Prototip, tıklanabilen denemedir; renk eklemeden önce akışı sınar.
+5. **Arayüzü tasarlar.** Bileşenleri, hata durumlarını ve mobil görünümü tamamlar.
+6. **Test eder.** Gerçek kullanıcılardan bir görevi yapmalarını ister, takıldıkları yeri izler.
+7. **Yazılımcıya teslim eder.** Ölçüleri açıklar, yayına çıkan ekranı tasarımla karşılaştırır.
 
-Test için büyük bir bütçe gerekmez. Jakob Nielsen, tek seferlik büyük bir çalışma yerine [beşer kişilik küçük testleri](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) tekrarlamayı önerir. Onun modeline göre beş kullanıcı, kullanılabilirlik sorunlarının yaklaşık %85'ini ortaya çıkarır. Bu oran bir ortalamadır; çok farklı kullanıcı gruplarınız varsa her grubu ayrı test edin.
+### Kullanıcı testi için kaç kişi gerekir?
 
-### Gerçek bir örnek: servis randevusu
+Tek bir kullanıcı grubu için beş kişi iyi bir başlangıçtır. Jakob Nielsen'in modeline göre [beş kullanıcı, kullanılabilirlik sorunlarının yaklaşık %85'ini](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) ortaya çıkarır. Bu oran, incelediği projelerin ortalamasına dayanır. Nielsen büyük tek bir test yerine beşer kişilik turları tekrarlamayı, çocuk ve ebeveyn gibi çok farklı iki grubunuz varsa her gruptan 3–4 kişiyle çalışmayı önerir.
 
-Üzerinde çalıştığım [BMW Servis mobil uygulamasının](/projeler/bmw-servis-uygulamasi) amacı servis randevusunu, yetkili servis seçimini ve araç bilgilerini tek yerde toplamaktı. Bu projede iki alan şöyle ayrılıyor:
+## Gerçek bir örnek: BMW servis randevusu
 
-- **UX tarafı:** Servis ihtiyacından randevu saatine kadar adımların sırası ve kullanıcının her adımda neye karar vereceği.
-- **UI tarafı:** Yetkili servislerin harita ve liste olarak gösterilmesi, araç bilgilerinin tek bir kartta okunur biçimde toplanması.
+Üzerinde çalıştığım [BMW Servis mobil uygulamasının](/projeler/bmw-servis-uygulamasi) amacı servis randevusunu, yetkili servis seçimini ve araç bilgilerini tek yerde toplamaktı.
+
+![BMW Servis uygulamasından beş ekran: servis ihtiyacı listesi, İstanbul haritasında yetkili servisler, araç kartı, randevu günü ve saati seçimi, açılış ekranı](/cases/bmw-mobil-uygulama.webp)
+
+Ekranlara bakınca iki alanın nerede ayrıldığı görülüyor:
+
+| Karar | Ekranda ne var? | Hangi alan? |
+|---|---|---|
+| Adımların sırası | Önce servis yeri, sonra servis ihtiyacı, sonra gün ve saat | UX |
+| Seçimi hatırlatmak | Seçilen servis yeri, sonraki adımların üstünde yazmaya devam ediyor | UX |
+| İki arama yolu | Yetkili servisler hem liste hem harita olarak açılıyor | UX |
+| Seçili günü ayırt etmek | Seçilen gün dolu mavi, diğerleri beyaz | UI |
+| Aynı buton düzeni | "Geri" gri ve solda, "Devam Et" mavi ve sağda | UI |
 
 Adımların sırası yanlış olsaydı en şık harita ekranı bile randevuyu kolaylaştırmazdı.
 
+## UI/UX tasarımda hangi araçlar kullanılır?
+
+UI/UX tasarıma başlamak için Figma gibi tek bir tasarım aracı ve düzenli not yeter. İşe göre dağılım şöyle:
+
+| İş | Araç örnekleri |
+|---|---|
+| Ekran tasarımı ve prototip | Figma (tarayıcıda çalışır), Sketch (yalnızca Mac), Penpot (açık kaynak) |
+| Davranış verisi | Google Analytics, Microsoft Clarity |
+| Kullanıcı görüşmesi ve testi | Görüntülü görüşme aracı, ortak not dosyası |
+| İlk taslak ve fikir | [Yapay zeka ile UI tasarım araçları](/yapay-zeka-ui-tasarim-araclari) |
+
+Yapay zeka ilk taslağı hızlandırır, ama hangi sorunun çözüleceğine karar vermez.
+
+## UI/UX tasarımcısı maaşı ne kadar?
+
+Eleman.net'in 2026 verilerine göre Türkiye'de [kullanıcı deneyimi tasarımcısı](https://www.eleman.net/meslek/kullanici-deneyimi-tasarimcisi/maas) ayda ortalama 73.700 TL, [arayüz tasarımcısı](https://www.eleman.net/meslek/arayuz-tasarimcisi/maas) ortalama 55.100 TL alıyor.
+
+| Unvan | En düşük | Ortalama | En yüksek |
+|---|---|---|---|
+| Kullanıcı deneyimi (UX) tasarımcısı | 50.100 TL | 73.700 TL | 118.300 TL |
+| Arayüz (UI) tasarımcısı | 42.000 TL | 55.100 TL | 90.600 TL |
+
+Eleman.net'e göre UX tasarımcısının ortalaması ilk yılda 53.500 TL, 5–9 yıl deneyimde 77.600 TL. Unvan ayrıntısı da fark yaratıyor: sitede ayrı listelenen [web arayüz tasarımcısının](https://www.eleman.net/meslek/web-arayuz-tasarimcisi/maas) ortalaması 71.600 TL. Rakamlar 27 Aralık 2026'da kontrol edildi. Tek bir iş ilanı sitesinin verisidir ve sayfada net mi brüt mü olduğu yazmıyor; görüşmeye giderken güncel ilanlarla karşılaştırın.
+
 ## UI/UX tasarımcısı nasıl olunur?
 
-UI/UX tasarımcısı olmak için belirli bir bölümden mezun olmanız şart değildir. İşverene asıl gösterdiğiniz şey, bir sorunu nasıl çözdüğünüzü anlatan portfolyodur. Şu sırayla ilerleyebilirsiniz:
+UI/UX tasarımcısı olmak için yasal bir diploma şartı yoktur. Yaptığınız işi portfolyo anlatır: hangi sorunu, hangi adımlarla çözdüğünüz. Şu sırayla ilerleyebilirsiniz:
 
 1. **Temelleri öğrenin.** Tipografi, renk, hizalama, görsel hiyerarşi ve erişilebilirlikle başlayın.
 2. **Bir tasarım aracında ustalaşın.** Figma gibi tek bir araç seçin; bileşen, otomatik yerleşim ve prototip özelliklerini öğrenin.
@@ -106,9 +143,7 @@ UI/UX tasarımcısı olmak için belirli bir bölümden mezun olmanız şart de�
 5. **Çözümü tasarlayıp yeniden test edin.** Neyi, neden değiştirdiğinizi not alın.
 6. **Süreci portfolyoya koyun.** Yalnızca son ekranı değil; sorunu, denediğiniz seçenekleri ve kararınızın gerekçesini gösterin.
 
-Portfolyoda gerçekleşmemiş sonuçları gerçekmiş gibi yazmayın. Bir çalışma projesi hayaliyse bunu açıkça belirtin; işverenin asıl görmek istediği, nasıl düşündüğünüzdür.
-
-Yapay zeka araçları ilk taslağı hızlandırır, ama hangi sorunun çözüleceğine karar vermez. Araçları karşılaştırmak için [UI tasarımda yapay zeka araçları](/yapay-zeka-ui-tasarim-araclari) rehberine göz atabilirsiniz.
+Portfolyoda gerçekleşmemiş sonuçları gerçekmiş gibi yazmayın. Çalışma projesi hayaliyse bunu açıkça belirtin.
 
 ## İşletmeniz için UI mı, UX mi gerekiyor?
 
