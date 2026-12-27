@@ -81,7 +81,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 - Bölüm ritmi: beyaz ve açık gri bant dönüşümlü, sonda turuncu iletişim bandı ve siyah footer.
 
 ### Bölüm sırası
-1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda kütüphane önündeki gerçek fotoğraf (`public/tonguc-karacay-portre-3.webp`; yalnızca arka plan bulanık, yüz ve kıyafete dokunulmadı). Siyah polo portre (`portre-2`) turuncu iletişim bandında kalır (kullanıcı isteği)
+1. `ValueProposition` — ne yaptığını söyleyen tek H1, CTA, tek satır kanıt; sağda gün ışığında çekilmiş gerçek fotoğraf (`public/tonguc-karacay-portre-4.webp`; arka plan bulanık, ten hafif rötuşlu, yüz hatları aynı). Kütüphane fotoğrafı (`portre-3`) soluk ve kırışık göründüğü için girişten çıkarıldı (kullanıcı isteği). Siyah polo portre (`portre-2`) turuncu iletişim bandında kalır (kullanıcı isteği)
 2. `Offers` — altı eşit hizmet kartı. **Başlık hizmetin adı**, altındaki satır müşterinin kazancı (kullanıcı: "hizmet olduğu belli değil"). Görseller `ServiceVisual` + `public/hizmet/<id>.webp`: işi anlatan tek sahne, AI ile üretildi, insanlar ve yerler Türkiye'den. **YASAK (kullanıcı isteği): telefon ekranı maketi, birbirine benzeyen kartlar, gri şema, Türkiye'yle ilgisiz stok insanlar, müşteri verisi.** Görselin içine yazı koyma; yazı HTML katmanında, iki dilli. **Hizmetler markaların ÜSTÜNDE (kullanıcı isteği); THY/BMW gibi markalar öne çıkarılmaz.**
 3. `TrustedBy` — sade marka satırları
 4. `TrainingBand` — dört eğitim paketi kartı (TR + EN), masaüstünde 2x2 (`components/TrainingCards.tsx` + `lib/training.ts`, /ai-egitimi ile ortak). Görseller `TrainingVisual` + `public/egitim/<id>.webp`: paketi bitirenin işini yaparkenki hali (önce-sonra maketi beğenilmedi)
