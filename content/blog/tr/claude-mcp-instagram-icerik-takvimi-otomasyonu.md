@@ -2,26 +2,28 @@
 title: "Claude Instagram'a Nasıl Bağlanır? MCP ile İçerik Takvimi"
 slug: "claude-mcp-instagram-icerik-takvimi-otomasyonu"
 description: "Claude'u Instagram'a bağlama adımları: gereken hesap türü, Metricool bağlayıcısı, ücretsiz plan sınırı, örnek haftalık takvim ve yayın öncesi onay."
-lead: "Claude tek başına Instagram'a gönderi yayınlayamaz. Bağlamak için bir Instagram işletme veya içerik üretici hesabı ve arada çalışan bir hizmet gerekir. Hazır yollardan biri, Claude'un bağlayıcı dizinindeki Metricool'dur: hesabınızı Metricool'a bağlar, Claude'da izin verir, gönderileri sohbetten takvime eklersiniz. Takvime giren gönderi saati gelince yayınlanır; onayınızı eklemeden önce verin."
+lead: "Claude tek başına Instagram'a gönderi yayınlayamaz. Bağlamak için bir Instagram işletme veya içerik üretici hesabı ve arada çalışan bir hizmet gerekir. İçerik takvimi için Metricool'u, yorum ve mesaj otomasyonu için benim de kullandığım ChatPlace'i bağlayabilirsiniz. Metricool'da takvime giren gönderi saati gelince yayınlanır; onayınızı eklemeden önce verin."
 date: "2026-05-26"
 updatedDate: "2026-12-27"
 category: "Yapay Zeka"
 tags: ["Claude MCP", "Instagram Otomasyonu", "İçerik Takvimi", "AI Agent"]
-readTime: "8 dk"
+readTime: "9 dk"
 featured: false
 image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80"
 translationSlug: "automate-instagram-content-calendar-claude-mcp"
 faq:
   - question: "Claude Instagram mesajlarına ve yorumlarına cevap verebilir mi?"
-    answer: "Metricool bağlantısıyla hayır. Metricool'un belgesine göre gelen kutusu, mesajlar ve yorumlar bu bağlantının dışında. Bağlantı markalarınızı, istatistikleri ve yayın takvimini kapsar."
+    answer: "Metricool bağlantısıyla hayır; gelen kutusu, mesajlar ve yorumlar o bağlantının dışında. ChatPlace bağlantısıyla evet: yoruma belirli bir kelime yazana otomatik mesaj gönderen akış kurabilir, sohbetlere cevap yazabilirsiniz."
+  - question: "Aynı bağlantı ChatGPT'de de çalışır mı?"
+    answer: "ChatPlace'te evet. ChatPlace'in rehberine göre ChatGPT'ye de aynı adres eklenir; tek fark, önce ChatGPT ayarlarında geliştirici modunu açmanızdır."
   - question: "Claude Instagram için görsel ya da Reels videosu hazırlar mı?"
-    answer: "Claude metni, carousel planını ve video senaryosunu yazar; bitmiş videoyu kurgulamaz. Görsel veya video dosyasını siz hazırlarsınız ve Claude'a herkese açık bir bağlantı olarak verirsiniz."
+    answer: "Claude metni, carousel planını ve video senaryosunu yazar; bitmiş videoyu kurgulamaz. Metricool ile çalışırken görsel veya video dosyasını siz hazırlar, Claude'a herkese açık bir bağlantı olarak verirsiniz. ChatPlace'in rehberine göre o bağlantıyla tasarımlı carousel de ürettirebilirsiniz."
   - question: "Kişisel Instagram hesabı Claude'a bağlanır mı?"
     answer: "Hayır. Meta'nın yayın arayüzü yalnızca profesyonel hesaplarda, yani işletme ve içerik üretici hesaplarında çalışır. Hesap türünü Instagram ayarlarından değiştirebilirsiniz."
   - question: "Bağlantıyı sonradan kaldırabilir miyim?"
-    answer: "Evet. Claude'da Customize, ardından Connectors bölümüne girip Metricool bağlantısını kesmeniz yeterli. Ekipten biri ayrıldığında ya da denemeniz bittiğinde bunu yapın."
+    answer: "Evet. Claude'da Customize, ardından Connectors bölümüne girip bağlantıyı kesin. ChatPlace kullanıyorsanız oradaki API anahtarını da iptal edin. Ekipten biri ayrıldığında ya da denemeniz bittiğinde bunu yapın."
 ---
-Aşağıdaki adımlar 27 Aralık 2026'da [Metricool](https://metricool.com/schedule-instagram-posts-claude/), [Claude](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) ve [Meta](https://developers.facebook.com/docs/instagram-platform/content-publishing/) belgelerinden alındı. Metricool'u, Claude'un dizininde olduğu ve ücretsiz planla çalıştığı için örnek seçtim; tek seçenek değil.
+Aşağıdaki adımlar 27 Aralık 2026'da [Metricool](https://metricool.com/schedule-instagram-posts-claude/), [Claude](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) ve [Meta](https://developers.facebook.com/docs/instagram-platform/content-publishing/) belgelerinden alındı. Ana örnek Metricool, çünkü Claude'un dizininde ve ücretsiz planla çalışıyor. Kendi hesabımda ise ChatPlace bağlı; onu aşağıda ayrı bir bölümde anlattım.
 
 ![Claude ile Instagram arasındaki zincir: Claude metni yazar, siz onaylarsınız, Metricool takvime koyar, Instagram yayınlar](/yazi/claude-instagram-baglanti-zinciri.webp)
 
@@ -35,7 +37,7 @@ Aşağıdaki adımlar 27 Aralık 2026'da [Metricool](https://metricool.com/sched
 
 MCP'nin arkasındaki "aracı kullanan yapay zeka" fikrini [AI agent nedir](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısında anlattım.
 
-## Claude Instagram'da neyi yapabilir, neyi yapamaz?
+## Claude, Metricool ile Instagram'da neyi yapabilir, neyi yapamaz?
 
 Claude, Metricool bağlantısıyla gönderi yazar, planlar ve istatistik okur; mesajlara ve yorumlara dokunamaz. Kaynak: [Metricool'un sık sorulan sorular belgesi](https://help.metricool.com/faqs-about-the-metricool-mcp-1i3w0).
 
@@ -79,8 +81,33 @@ Claude marka adınızı yazıyorsa bağlantı çalışıyordur. Metricool'a hiç
 |---|---|---|
 | Claude markalarınızı görmüyor | Bağlayıcı bu sohbette kapalı | Sohbette **+ > Connectors** altından Metricool'u açın |
 | Marka var, Instagram yok | Instagram, Metricool'a bağlı değil | Metricool'da hesabı yeniden bağlayın |
-| Gönderi planlanmıyor | Aylık plan sınırı dolmuş | Metricool'daki planlanmış gönderi sayısına bakın |
+| Gönderi planlanmıyor | Aylık plan sınırı dolmuş | Metricool'da planınızın aylık gönderi sınırını kontrol edin |
 | Görsel yüklenmiyor | Görselin adresi herkese açık değil | Paylaşım iznini açın; Drive kullanıyorsanız Drive'ı Metricool'a bağlayın (ücretli plan gerekir) |
+
+## Benim kullandığım yol: Claude'u ChatPlace ile bağlamak
+
+ChatPlace, Instagram'da yorum ve mesajlara otomatik cevap veren akışlar kurduğunuz bir hizmettir. Kendi hesabım [@tonguckaracay](https://www.instagram.com/tonguckaracay/) Claude'a ChatPlace üzerinden bağlı. Yoruma belirli bir kelime yazan takipçiye otomatik mesaj gönderen akışlarım orada çalışıyor. Bağlamak bir iki dakikalık iş: bir anahtar alıyor, bir adres yapıştırıyorsunuz. Süreyi kronometreyle ölçmedim; ChatPlace kendi rehberinde beş dakika diyor.
+
+[ChatPlace'in rehberindeki](https://blog.chatplace.io/tr/chatplace-claude-tek-bir-komutla-huni-bot-veya-carousel-olusturun/) adımlar şöyle:
+
+1. Instagram hesabınızı ChatPlace'e bağlayın.
+2. ChatPlace'in API ayarlarında **Create key** ile anahtar oluşturup kopyalayın. Anahtar bir daha gösterilmez; kimseyle paylaşmayın.
+3. Claude'da **Customize > Connectors > + > Add custom connector** yolunu açın.
+4. Ad olarak "ChatPlace", adres olarak `https://mcp.chatplace.io/mcp` yazın, sonra anahtarı yapıştırın.
+5. Sohbette **+** menüsünden ChatPlace'i açın ve sorun: "Hangi Instagram hesabım bağlı?"
+
+### Metricool mu, ChatPlace mi?
+
+Takvim için Metricool, yorum ve mesaj otomasyonu için ChatPlace daha uygun. ChatPlace satırlarındaki yayın bilgisini kendi bağlantımdaki araçlardan 27 Aralık 2026'da kontrol ettim.
+
+| | Metricool | ChatPlace |
+|---|---|---|
+| İleri tarihe planlama | Var | Claude'daki yayın aracında tarih alanı yok; gönderi hemen yayınlanır |
+| Yoruma ve mesaja otomatik cevap | Yok | Var |
+| Bağlama biçimi | Dizinden seçip izin verme | Adres ve anahtar yapıştırma |
+| Ücret | Ücretsiz planla çalışır | Ücretli plan ister; 14 günlük deneme var, kart gerekir |
+
+İki uyarı: ChatPlace'ten yapılan yayın geri alınamaz, bu yüzden Claude'a "önce bana göster" deyin. Claude'un ücretli planı gerekip gerekmediğinde ise kaynaklar çelişiyor: ChatPlace gerekir diyor, Claude'un yardım sayfası ücretsiz sürümde bir özel bağlayıcıya izin veriyor.
 
 ## İlk gönderi sohbetten nasıl planlanır?
 
@@ -174,7 +201,7 @@ Metricool'un ücretsiz planında ayrı bir onay ekranı olmadığı için bu kon
 
 ## Ne kadara mal olur, zaman kazandırır mı?
 
-Metricool'un ve Claude'un ücretsiz planlarıyla deneme sıfır lirayla başlar. Masraf, ayda 20 gönderiyi aşınca, birden çok marka yönetince veya Claude'un ücretsiz kullanım sınırı yetmeyince çıkar. Güncel fiyat için iki hizmetin fiyat sayfasına bakın.
+Metricool'un ve Claude'un ücretsiz planlarıyla deneme sıfır lirayla başlar; ChatPlace ücretli plan ister. Masraf, ayda 20 gönderiyi aşınca, birden çok marka yönetince veya Claude'un ücretsiz kullanım sınırı yetmeyince çıkar. Güncel fiyat için iki hizmetin fiyat sayfasına bakın.
 
 Zaman kazancını varsaymayın, ölçün. Aynı sayıda gönderiyi bir hafta elle, bir hafta Claude ile hazırlayın ve şu dört süreyi yazın: taslak, düzeltme, bilgi kontrolü, takvime ekleme. Düzeltme süresi taslakta kazandığınızı geri alıyorsa sorun araçta değil, verdiğiniz marka bilgisindedir.
 

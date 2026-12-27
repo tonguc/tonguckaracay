@@ -32,7 +32,7 @@ UI, kullanıcının ürünle temas ettiği yüzeydir. UI tasarımı şu kararlar
 - Bir bileşenin normal, üzerine gelinmiş, hatalı ve pasif durumları
 - Ekranın telefonda, tablette ve bilgisayarda nasıl yerleşeceği
 
-İyi bir arayüz yalnızca güzel değildir, okunur ve kullanılır. Açık gri zemindeki gri yazı zevk meselesi gibi görünür, ama ölçülebilir bir hatadır: web erişilebilirlik standardı WCAG 2.2'nin AA düzeyi, normal boyuttaki metin ile arka plan arasında [en az 4,5:1 kontrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ister. Aynı düzey, tıklanan alanların birkaç istisna dışında [en az 24 × 24 CSS pikseli](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) olmasını ister. CSS pikseli, tarayıcının ekran çözünürlüğünden bağımsız ölçü birimidir.
+İyi bir arayüz yalnızca güzel değildir, okunur ve kullanılır. Açık gri zemindeki gri yazı zevk meselesi gibi görünür, ama ölçülebilir bir hatadır: web erişilebilirlik standardı WCAG 2.2'nin AA düzeyi, normal boyuttaki metin ile arka plan arasında [en az 4,5:1 kontrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ister. WCAG 2.2 AA, tıklanan alanların birkaç istisna dışında [en az 24 × 24 CSS pikseli](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) olmasını ister. CSS pikseli, tarayıcının ekran çözünürlüğünden bağımsız ölçü birimidir.
 
 ## UX nedir?
 
@@ -88,11 +88,11 @@ UI/UX tasarımcısı, bir iş hedefini kullanıcının kolayca tamamlayabildiği
 
 ### Kullanıcı testi için kaç kişi gerekir?
 
-Tek bir kullanıcı grubu için beş kişi iyi bir başlangıçtır. Jakob Nielsen'in modeline göre [beş kullanıcı, kullanılabilirlik sorunlarının yaklaşık %85'ini](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) ortaya çıkarır. Bu oran, incelediği projelerin ortalamasına dayanır. Nielsen büyük tek bir test yerine beşer kişilik turları tekrarlamayı, çocuk ve ebeveyn gibi çok farklı iki grubunuz varsa her gruptan 3–4 kişiyle çalışmayı önerir.
+Tek bir kullanıcı grubu için beş kişi iyi bir başlangıçtır. Jakob Nielsen'in modeline göre [beş kullanıcı, kullanılabilirlik sorunlarının yaklaşık %85'ini](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) ortaya çıkarır. Hesap, incelediği projelerde tek bir kullanıcının sorunların ortalama %31'ini bulmasına dayanır. Nielsen büyük tek bir test yerine beşer kişilik turları tekrarlamayı, çocuk ve ebeveyn gibi çok farklı iki grubunuz varsa her gruptan 3–4 kişiyle çalışmayı önerir.
 
 ## Gerçek bir örnek: BMW servis randevusu
 
-Üzerinde çalıştığım [BMW Servis mobil uygulamasının](/projeler/bmw-servis-uygulamasi) amacı servis randevusunu, yetkili servis seçimini ve araç bilgilerini tek yerde toplamaktı.
+[BMW Servis mobil uygulamasının](/projeler/bmw-servis-uygulamasi) UX ve UI tasarım sürecini ben yönettim. Amaç servis randevusunu, yetkili servis seçimini ve araç bilgilerini tek yerde toplamaktı.
 
 ![BMW Servis uygulamasından beş ekran: servis ihtiyacı listesi, İstanbul haritasında yetkili servisler, araç kartı, randevu günü ve saati seçimi, açılış ekranı](/cases/bmw-mobil-uygulama.webp)
 
@@ -107,6 +107,15 @@ Ekranlara bakınca iki alanın nerede ayrıldığı görülüyor:
 | Aynı buton düzeni | "Geri" gri ve solda, "Devam Et" mavi ve sağda | UI |
 
 Adımların sırası yanlış olsaydı en şık harita ekranı bile randevuyu kolaylaştırmazdı.
+
+## İkinci örnek: online araç satışında iki UX kararı
+
+[Borusan Otomotiv](/projeler/borusan-otomotiv) döneminde BMW, Range Rover ve MINI için e-ticaret altyapılarının kullanıcı deneyimi tasarımını da yönettim. İki karar, UX'in ekran güzelliğinden farkını iyi gösteriyor:
+
+- **Bagajı valizle göstermek.** Araç detay sayfalarında bagaj fotoğraflarını içine valiz koyarak kullandık. Boş bir bagajın büyüklüğünü ekrandan kestirmek zordur; tanıdık boyda bir valiz, ne kadar eşya sığacağını bir bakışta anlatır.
+- **Ödemeden sonrasını baştan anlatmak.** Online araç satın alırken insan yalnızca fiyatı değil, sonra ne olacağını da merak eder. Bu yüzden yatırılan parayı ve kredi sürecini adım adım anlatan bir yapı kurduk: araç kaç gün sizin için ayrılıyor, kredi başvurusuna olumlu ya da olumsuz cevap kaç günde geliyor.
+
+İkisi de süsleme değil, kullanıcının aklındaki soruya cevaptır: "Eşyam sığar mı?" ve "Paramı yatırınca ne olacak?"
 
 ## UI/UX tasarımda hangi araçlar kullanılır?
 
@@ -130,7 +139,7 @@ Eleman.net'in 2026 verilerine göre Türkiye'de [kullanıcı deneyimi tasarımc�
 | Kullanıcı deneyimi (UX) tasarımcısı | 50.100 TL | 73.700 TL | 118.300 TL |
 | Arayüz (UI) tasarımcısı | 42.000 TL | 55.100 TL | 90.600 TL |
 
-Eleman.net'e göre UX tasarımcısının ortalaması ilk yılda 53.500 TL, 5–9 yıl deneyimde 77.600 TL. Unvan ayrıntısı da fark yaratıyor: sitede ayrı listelenen [web arayüz tasarımcısının](https://www.eleman.net/meslek/web-arayuz-tasarimcisi/maas) ortalaması 71.600 TL. Rakamlar 27 Aralık 2026'da kontrol edildi. Tek bir iş ilanı sitesinin verisidir ve sayfada net mi brüt mü olduğu yazmıyor; görüşmeye giderken güncel ilanlarla karşılaştırın.
+Eleman.net'e göre UX tasarımcısının maaşı ilk yılda 37.300 ile 86.700 TL arasında, ortalaması 53.500 TL. Ortalama 5–9 yıl deneyimde 77.600 TL'ye çıkıyor. Unvan ayrıntısı da fark yaratıyor: sitede ayrı listelenen [web arayüz tasarımcısının](https://www.eleman.net/meslek/web-arayuz-tasarimcisi/maas) ortalaması 71.600 TL. Rakamlar 27 Aralık 2026'da kontrol edildi. Tek bir iş ilanı sitesinin verisidir ve sayfada net mi brüt mü olduğu yazmıyor; görüşmeye giderken güncel ilanlarla karşılaştırın.
 
 ## UI/UX tasarımcısı nasıl olunur?
 
