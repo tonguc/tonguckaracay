@@ -76,7 +76,7 @@ export default function ContactPage() {
               <div className="mt-6 md:mt-10">
                 <h3 className="text-ink font-medium mb-4">Social Media</h3>
                 <div className="flex gap-3">
-                  <a href="https://linkedin.com/in/tonguckaracay" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-lg bg-panel border border-line flex items-center justify-center text-ink-body hover:text-accent-ink hover:border-accent-500/50 transition-all">
+                  <a href="https://www.linkedin.com/in/tongu%C3%A7-kara%C3%A7ay-36311040/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-lg bg-panel border border-line flex items-center justify-center text-ink-body hover:text-accent-ink hover:border-accent-500/50 transition-all">
                     <Linkedin className="w-5 h-5" />
                   </a>
                   <a href="https://www.instagram.com/tonguckaracay" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-lg bg-panel border border-line flex items-center justify-center text-ink-body hover:text-accent-ink hover:border-accent-500/50 transition-all">
