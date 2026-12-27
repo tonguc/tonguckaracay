@@ -60,8 +60,8 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     },
     quote: {
       text: { tr: "Tek bir ChatGPT ekran görüntüsü ölçüm değildir.", en: "One ChatGPT screenshot proves nothing." },
-      alt: { tr: "Gece koltuğunda tabletteki yapay zeka asistanına soru soran adam", en: "Man asking an AI assistant on a tablet at night" },
-      at: "middle", focus: "88% 50%",
+      alt: { tr: "Yapay zeka asistanına klinik soran kadın, ekranda sıralı üç öneri", en: "Woman asking an AI assistant for a clinic, three ranked suggestions on screen" },
+      at: "middle", focus: "78% 50%",
     },
   },
   ai: {
@@ -74,12 +74,13 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
       note: { tr: "Önce akışı çizeriz, sonra kurarız.", en: "We draw the flow first, then build it." },
     },
     detail: {
-      alt: { tr: "Usta döşeme yaparken arkadaki bilgisayarda yanıtlanan müşteri mesajları", en: "Upholsterer at work while customer messages are answered on the laptop behind" },
+      alt: { tr: "Çiçekçi buket sararken tezgahtaki bilgisayarda kendiliğinden yanıtlanan müşteri mesajları", en: "Florist wrapping a bouquet while the laptop on the counter answers customer messages by itself" },
       note: { tr: "Eliniz doluyken mesajlar yanıtlanır.", en: "Your hands are busy. Messages still get answered." },
+      focus: "50% 8%",
     },
     quote: {
       text: { tr: "Kuralla çözülebilen adım için yapay zeka önermem.", en: "If a simple rule solves it, I'll say so." },
-      alt: { tr: "Kapanan kuaförde tezgahtaki bilgisayar mesajı yanıtlayıp randevuyu takvime yazıyor", en: "Closed hair salon, the laptop on the counter answers a message and books the appointment" },
+      alt: { tr: "Gece kapalı kuaförde bilgisayar müşteri mesajını yanıtlayıp randevuyu takvime yazıyor", en: "Hair salon closed for the night, the laptop answers a customer and books the appointment by itself" },
       at: "middle", focus: "84% 50%",
     },
   },
@@ -98,8 +99,8 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     },
     quote: {
       text: { tr: "“Daha güzel oldu” ölçüt değildir.", en: "Pick the number before the redesign, not after it." },
-      alt: { tr: "Kağıttan kesilmiş sayfa taslakları, sonuncusuna turuncu düğme yerleştiriliyor", en: "Paper cut-out page layouts, an orange button being placed on the last one" },
-      at: "bottom", focus: "88% 50%",
+      alt: { tr: "Geniş ekranda bir mağaza sayfasının karışık eski hali ile sade yeni halini karşılaştıran tasarımcı", en: "Designer comparing the cluttered old version of a shop page with the clean new one" },
+      at: "middle", focus: "86% 50%",
     },
     work: {
       tr: ["/cases/bmw-mobil-uygulama.webp", "/cases/shopify-e-ticaret.webp", "/cases/sigorta-sirketi.webp", "/cases/fotomac.webp"],
@@ -108,8 +109,8 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
   },
   social: {
     cover: "orange",
-    coverFocus: "66% 50%",
-    coverAlt: { tr: "İstanbul'da bir terasta kahvaltı masasını merdivenden çeken fotoğrafçı ve gülen işletme sahibi", en: "Photographer on a ladder shooting a breakfast table on an Istanbul terrace while the owner laughs" },
+    coverFocus: "48% 50%",
+    coverAlt: { tr: "Terasta kafe sahibinin tabağını telefonla çeken içerik sorumlusu, önde kafenin sosyal medya sayfası açık bilgisayar", en: "Content manager filming a cafe owner's plate on a terrace, the cafe's social media page open on a laptop in front" },
     coverNote: { tr: "İyi paylaşımın arkasında plan vardır.", en: "Behind a good post there is a plan." },
     portrait: {
       alt: { tr: "Halka ışık önünde telefonla sabun tanıtım videosu çeken dükkan sahibi ve içerik sorumlusu", en: "Shop owner filming a soap video with a phone and ring light, helped by a content manager" },
@@ -121,8 +122,8 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     },
     quote: {
       text: { tr: "Onaylanmayan içerik yayınlanmaz.", en: "Anything you don't approve isn't published." },
-      alt: { tr: "Duvardaki aylık içerik takvimine fotoğraf yerleştiren iki kişi", en: "Two people placing photos on a monthly content calendar" },
-      at: "middle", focus: "84% 50%",
+      alt: { tr: "Fırınının sosyal medya profilini ve yeni pasta paylaşımını ekranda inceleyen iki kişi", en: "Baker and content manager checking the bakery's social profile and a new cake post" },
+      at: "middle", focus: "86% 50%",
     },
   },
   ads: {
@@ -135,13 +136,14 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
       note: { tr: "Reklamınız doğru kişinin karşısına çıkıyor mu?", en: "Is your ad in front of the right person?" },
     },
     detail: {
-      alt: { tr: "Aynı çantanın üç reklamından turuncu olanı seçen el", en: "Hand choosing the orange one of three adverts for the same backpack" },
-      note: { tr: "Aynı ürün, üç deneme. Kararı sonuç verir.", en: "Same product, three versions. Results decide." },
+      alt: { tr: "Ekranda tıklanan çanta reklamı, arkada aynı çantayı kargo kutusuna koyan dükkan sahibi", en: "A backpack advert being clicked on a laptop while the shop owner packs the same bag behind it" },
+      note: { tr: "Hangi tıklama siparişe döndü?", en: "Which click became an order?" },
+      focus: "50% 8%",
     },
     quote: {
       text: { tr: "Onayınız olmadan bütçe değişmez.", en: "No budget moves without your approval." },
-      alt: { tr: "Akşam ekranında ürün reklamlarını ve bütçelerini yöneten uzman", en: "Specialist managing product ads and budgets on a monitor in the evening" },
-      at: "middle", focus: "84% 50%",
+      alt: { tr: "Aynı ayakkabı reklamı bilgisayarda, tablette ve telefonda, önünde ayakkabının kendisi", en: "The same shoe advert on a laptop, a tablet and a phone, with the real shoe in front" },
+      at: "top", focus: "72% 50%",
     },
   },
 };

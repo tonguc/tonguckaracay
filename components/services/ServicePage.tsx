@@ -230,11 +230,11 @@ export default function ServicePage({ content: c }: { content: ServicePageConten
       <section className="on-dark relative overflow-hidden bg-page text-ink">
         <Photo
           src={`${img}-genis.webp`} small={`${img}-genis-kucuk.webp 1200w`} alt={art.quote.alt[c.locale]} w={2240} h={960}
-          className="quote-photo aspect-[5/4] w-full object-cover md:aspect-[21/9]"
+          className="quote-photo aspect-[5/4] w-full object-cover md:aspect-[8/5] lg:aspect-[21/9]"
           style={{ objectPosition: art.quote.focus }}
         />
         <div className={`px-4 pb-12 pt-7 sm:px-6 lg:absolute lg:inset-0 lg:flex lg:py-14 2xl:py-20 ${{ top: "lg:items-start", middle: "lg:items-center", bottom: "lg:items-end" }[art.quote.at]}`}>
-          <div className="mx-auto w-full max-w-7xl lg:px-2">
+          <div className="mx-auto w-full max-w-7xl lg:px-2 2xl:max-w-[88rem]">
             <p className="max-w-[15ch] font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:max-w-[18ch] md:text-5xl lg:max-w-[12ch] xl:text-6xl">{art.quote.text[c.locale]}</p>
           </div>
         </div>
