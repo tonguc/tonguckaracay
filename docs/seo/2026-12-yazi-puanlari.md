@@ -2,6 +2,45 @@
 
 İlgili iş: R-49. Yöntem: AI SEO Squad v6.10 puan kapısı. Her yazıyı, yazıyı yazmamış ayrı bir puanlayıcı 0–4 arası 16 maddede puanladı; toplamlar kodla hesaplandı, puanlara dokunulmadı. Geçme sınırı: dört puanın her biri en az 90.
 
+## 90 turu: elde veri olmadan ne kadar çıkar? (2026-12-27, üç puanlama turu)
+
+Hedef: ekran görüntüsü ve müşteri sonucu istemeden dört puanın da 90'a çıkması. Her turda beş yeni, birbirinden habersiz puanlayıcı çalıştı. Sıra: önceki → 1. tur → 2. tur → **3. (son) tur**.
+
+| Yazı | SEO | GEO | AEO | AIO hazırlık |
+|---|---|---|---|---|
+| UI/UX | 87,5 → 87,5 → 95,0 → **86,3** | 81,3 → 84,4 → 87,5 → **87,5** | 87,5 → 87,5 → 87,5 → **87,5** | 75,0 → 75,0 → 81,3 → **87,5** |
+| ChatGPT GEO | 90,0 → 93,8 → 90,0 → **90,0** | 75,0 → 84,4 → 84,4 → **78,1** | 81,3 → 87,5 → 87,5 → **75,0** | 68,8 → 81,3 → 81,3 → **81,3** |
+| MiMo | 90,0 → 90,0 → 86,3 → **86,3** | 78,1 → 84,4 → 84,4 → **84,4** | 81,3 → 87,5 → 87,5 → **87,5** | 75,0 → 81,3 → 81,3 → **81,3** |
+| Yapay zeka SEO | 86,3 → 92,5 → 93,8 → **90,0** | 75,0 → 81,3 → 81,3 → **84,4** | 81,3 → 87,5 → 87,5 → **87,5** | 68,8 → 75,0 → 75,0 → **81,3** |
+| Claude + Instagram | 88,8 → 93,8 → 90,0 → **93,8** | 78,1 → 78,1 → 84,4 → **84,4** | 81,3 → 75,0 → 87,5 → **93,8** | 75,0 → 81,3 → 81,3 → **75,0** |
+
+**Sonuç: 90 kapısı geçilmedi.** Dört puanı birden 90'ı bulan yazı yok; durum REQUIRES HUMAN REVIEW. Zorunlu kontrollerin hepsi üç turda da geçti. Yayın, Tonguç'un "puanlar gelince eksikleri düzelt ve yayına al" talimatıyla yapıldı. 3. turun bulduğu eksikler puandan sonra düzeltildi ve **yeniden puanlanmadı** (tur sınırı üç).
+
+- **Puanlayıcı farkı:** aynı maddeye farklı puanlayıcılar 3 ya da 4 veriyor (örnek: ChatGPT GEO B1 ve B2 iki turda 4, son turda 3). Bir maddenin değişmesi AEO ve AIO'yu 6,3 puan oynatıyor; 5 puanın altındaki farkları ilerleme ya da gerileme sayma.
+- **Sabit tavan:** B5 (bilgi kazancı) beş yazıda da 3. 4 için ölçülmüş sonuç gerekiyor: tasarım kararının etkisi, Metricool'da gerçekten yayınlanan bir hafta, giriş yapılmış MiMo denemesi, düzeltme öncesi/sonrası Search Console sayıları. A6 (görsel) 3: kapaklar stok fotoğraf ve açılıp görülemedi, bu yüzden alt metinleri genel.
+- **Eklenen gerçek veri:** ChatGPT'ye 10 Türkçe soru × 3 deneme (29 cevap, 1 teknik hata; `public/veri/chatgpt-kaynak-testi.csv`), takvim promptunun 3 denemesi, MiMo giriş ekranı testi, WCAG kontrast hesabı, yapay zeka SEO yazısının önce/sonra ekranı.
+- **Bu testte sitemiz:** tonguckaracay.com 29 ChatGPT cevabının hiçbirinde kaynak gösterilmedi. Yazıda belirtilmedi, burada kayıtlı.
+- **Rakipler:** Türkçe rakip sayfaların çoğu ağ izni yüzünden açılamadı; B5 geçicidir.
+- **Şema:** `about` / `mentions` adlarının resmi adresleri `lib/entities.ts` içinde.
+
+| Yazı | Tur | A1–A8 | B1–B8 |
+|---|---|---|---|
+| ChatGPT GEO | 1 | 4 4 3 4 4 3 4 4 | 4 4 3 3 3 3 4 3 |
+| ChatGPT GEO | 2 | 4 4 3 3 4 3 4 4 | 4 4 3 3 3 3 4 3 |
+| ChatGPT GEO | 3 | 4 4 3 4 4 3 4 3 | 3 3 3 3 3 3 4 3 |
+| Claude + Instagram | 1 | 4 4 3 4 4 3 4 4 | 3 3 3 4 3 3 3 3 |
+| Claude + Instagram | 2 | 4 4 3 4 4 3 4 3 | 4 4 3 4 3 3 3 3 |
+| Claude + Instagram | 3 | 4 4 3 4 4 3 4 4 | 4 4 3 3 3 4 3 3 |
+| MiMo | 1 | 4 4 3 3 4 3 4 4 | 4 4 3 3 3 3 4 3 |
+| MiMo | 2 | 4 4 3 3 4 3 4 3 | 4 4 3 4 3 3 3 3 |
+| MiMo | 3 | 3 4 3 3 4 3 4 4 | 4 4 3 3 3 3 4 3 |
+| UI/UX | 1 | 4 3 3 3 4 3 4 4 | 4 4 3 3 3 3 3 4 |
+| UI/UX | 2 | 4 4 4 3 4 3 4 4 | 4 4 3 3 3 3 4 4 |
+| UI/UX | 3 | 3 4 3 3 4 3 4 4 | 4 4 3 4 3 3 4 3 |
+| Yapay zeka SEO | 1 | 4 4 3 4 4 2 4 4 | 4 4 3 3 3 3 3 3 |
+| Yapay zeka SEO | 2 | 4 4 3 4 4 3 4 4 | 4 4 3 3 3 3 3 3 |
+| Yapay zeka SEO | 3 | 4 4 3 3 4 3 4 4 | 4 4 3 3 3 3 4 3 |
+
 ## Düzeltme sonrası (2026-12-27)
 
 Beş yazı ve ortak yazı şablonu düzeltildi. Aynı yöntemle, eski puanları ve metni yazanın görüşünü bilmeyen beş yeni puanlayıcı puanladı. Zorunlu kontrollerin hepsinden beşi de geçti; **dört puanı birden 90'a ulaşan yazı yok**, yani kapı hâlâ geçilmedi. Yayın, Tonguç'un açık onayıyla yapıldı.

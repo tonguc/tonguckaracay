@@ -8,6 +8,7 @@ import { Calendar, Clock, ArrowLeft, Hash } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts, getAllSlugs, getAllPosts } from '@/lib/blog-utils';
 import { pageTitle } from '@/lib/seo-title';
 import { author, authorSchema } from '@/lib/author';
+import { schemaThing } from '@/lib/entities';
 import { stripLinks } from '@/lib/inline-links';
 import { slugMappingTrToEn, slugMappingEnToTr } from '@/lib/slug-mappings';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
@@ -29,6 +30,11 @@ function extractHeadings(content: string): Heading[] {
     });
   }
   return headings;
+}
+
+/** Yazının içindeki yerel görsellerin tam adresleri (şemadaki `image` için). */
+function contentImages(content: string): string[] {
+  return Array.from(content.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)/g), m => `https://tonguckaracay.com${m[1]}`);
 }
 
 type Locale = 'tr' | 'en';
@@ -144,7 +150,9 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
-        "image": post.image,
+        "image": [post.image, ...contentImages(post.content)],
+        ...(post.about && { "about": post.about.map(schemaThing) }),
+        ...(post.mentions && { "mentions": post.mentions.map(schemaThing) }),
         "author": authorSchema,
         "inLanguage": locale,
         "publisher": {
@@ -231,7 +239,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
           <div className="aspect-video rounded-md overflow-hidden border border-line">
             <BlogImage
               src={post.image}
-              alt={post.title}
+              alt={post.imageAlt || post.title}
               className="w-full h-full object-cover"
               sizes="(min-width: 960px) 896px, calc(100vw - 2rem)"
               priority
