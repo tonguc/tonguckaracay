@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "social",
   locale: "tr",
   url: "https://tonguckaracay.com/hizmetler/sosyal-medya-yonetimi",
   home: { label: "Ana Sayfa", href: "/", url: "https://tonguckaracay.com" },

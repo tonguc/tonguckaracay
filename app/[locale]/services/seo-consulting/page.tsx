@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "seo",
   locale: "en",
   url: "https://tonguckaracay.com/en/services/seo-consulting",
   home: { label: "Home", href: "/en", url: "https://tonguckaracay.com/en" },

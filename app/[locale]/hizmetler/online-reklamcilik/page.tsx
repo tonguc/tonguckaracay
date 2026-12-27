@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  id: "ads",
   locale: "tr",
   url: "https://tonguckaracay.com/hizmetler/online-reklamcilik",
   home: { label: "Ana Sayfa", href: "/", url: "https://tonguckaracay.com" },
