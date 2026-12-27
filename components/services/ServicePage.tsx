@@ -88,8 +88,8 @@ export default function ServicePage({ content: c }: { content: ServicePageConten
   const isTr = c.locale === "tr";
   const art = serviceArt[c.id];
   const img = `/hizmet/${c.id}`;
-  const split = art.cover !== "over";
   const orange = art.cover === "orange";
+  const coverTone = { orange: "bg-accent-500 text-primary-950", white: "bg-page text-ink border-b border-line", black: "on-dark bg-page text-ink" }[art.cover];
   const contents = [
     { href: "#compare", label: c.compare.title },
     { href: "#process", label: c.process.title },
@@ -99,34 +99,32 @@ export default function ServicePage({ content: c }: { content: ServicePageConten
 
   return (
     <div className="pt-20">
-      {/* Kapak: telefonda fotoğraf üstte; masaüstünde yazı fotoğrafın boş solunda ya da turuncu / siyah blokta */}
-      <section className={`relative lg:grid lg:min-h-[min(calc(100svh-5rem),820px)] ${orange ? "bg-accent-500 text-primary-950" : "on-dark bg-page text-ink"} ${split ? "lg:grid-cols-[0.82fr_1.18fr]" : ""}`}>
-        <div className={`relative ${split ? "lg:order-2" : "lg:absolute lg:inset-0"}`}>
+      {/* Kapak: telefonda fotoğraf üstte; masaüstünde yazı yandaki turuncu / siyah / beyaz blokta, fotoğrafın üstüne binmez */}
+      <section className={`relative lg:grid lg:min-h-[min(calc(100svh-5rem),820px)] lg:grid-cols-[0.82fr_1.18fr] ${coverTone}`}>
+        <div className="relative lg:order-2">
           <Photo
             src={`${img}-kapak.webp`} small={`${img}-kapak-kucuk.webp 960w`} alt={art.coverAlt[c.locale]} w={2048} h={1152} eager
             style={{ objectPosition: art.coverFocus }}
             className="aspect-[5/4] w-full object-cover sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
           />
-          {!split && <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(0_0_0/0.78),rgb(0_0_0/0.55)_38%,transparent_66%)] lg:block" />}
-          {/* Masaüstünde sağda yüzen WhatsApp düğmesine yer bırakır */}
-          <p className={`absolute bottom-0 right-0 bg-white px-3 py-2 text-[13px] text-primary-950 md:px-4 md:text-sm ${split ? "lg:left-0 lg:right-auto" : "lg:right-28"}`}>{art.coverNote[c.locale]}</p>
+          <p className="absolute bottom-0 right-0 bg-white px-3 py-2 text-[13px] text-primary-950 md:px-4 md:text-sm lg:left-0 lg:right-auto">{art.coverNote[c.locale]}</p>
         </div>
-        <div className={`container-custom relative flex w-full flex-col justify-between pb-10 pt-5 lg:pb-16 lg:pt-8 ${split ? "lg:mr-0 lg:max-w-[calc(min(100vw,80rem)*0.41)]" : ""}`}>
-          <nav aria-label={isTr ? "Sayfa yolu" : "Breadcrumb"} className={`mb-5 flex items-center gap-2 text-sm ${orange ? "" : "text-ink-muted lg:text-ink-soft"}`}>
+        <div className="container-custom relative flex w-full flex-col justify-between pb-10 pt-5 lg:mr-0 lg:max-w-[calc(min(100vw,80rem)*0.41)] lg:pb-16 lg:pt-8">
+          <nav aria-label={isTr ? "Sayfa yolu" : "Breadcrumb"} className={`mb-5 flex items-center gap-2 text-sm ${orange ? "" : "text-ink-muted"}`}>
             <Link href={c.home.href} className={orange ? "underline-offset-4 hover:underline" : "link-draw"}>{c.home.label}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page" className={orange ? "font-medium" : "text-ink"}>{c.breadcrumb}</span>
           </nav>
-          <div className={split ? "" : "lg:max-w-[46%]"}>
-            <h1 className={`font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance [overflow-wrap:break-word] md:text-6xl ${split ? "lg:text-5xl xl:text-6xl" : "lg:text-5xl xl:text-7xl"}`}>{c.h1}</h1>
-            <p className={`mt-5 max-w-xl text-lg leading-relaxed lg:mt-7 xl:text-xl xl:leading-relaxed ${orange ? "" : "text-ink-body lg:text-ink-soft"}`}>{c.lead}</p>
+          <div>
+            <h1 className="font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance [overflow-wrap:break-word] md:text-6xl lg:text-5xl xl:text-6xl">{c.h1}</h1>
+            <p className={`mt-5 max-w-xl text-lg leading-relaxed lg:mt-7 xl:text-xl xl:leading-relaxed ${orange ? "" : "text-ink-body"}`}>{c.lead}</p>
             <div className="mt-7 lg:mt-9">
               <Link href={preAuditPath(c.locale)} className={orange ? "inline-flex min-h-[56px] items-center justify-center rounded bg-primary-950 px-7 text-lg font-semibold text-white transition-colors hover:bg-primary-800" : "btn-primary min-h-[56px] text-lg"}>
                 {c.cta}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </div>
-            <p className={`mt-5 text-sm ${orange ? "" : "text-ink-muted lg:text-ink-soft"}`}>{c.proof}</p>
+            <p className={`mt-5 text-sm ${orange ? "" : "text-ink-muted"}`}>{c.proof}</p>
           </div>
         </div>
       </section>
@@ -232,13 +230,12 @@ export default function ServicePage({ content: c }: { content: ServicePageConten
       <section className="on-dark relative overflow-hidden bg-page text-ink">
         <Photo
           src={`${img}-genis.webp`} small={`${img}-genis-kucuk.webp 1200w`} alt={art.quote.alt[c.locale]} w={2240} h={960}
-          className={`quote-photo w-full object-cover ${c.id === "geo" ? "aspect-[21/9]" : "aspect-[5/4]"} md:aspect-[21/9]`}
+          className="quote-photo aspect-[5/4] w-full object-cover md:aspect-[21/9]"
           style={{ objectPosition: art.quote.focus }}
         />
         <div className={`px-4 pb-12 pt-7 sm:px-6 lg:absolute lg:inset-0 lg:flex lg:py-14 2xl:py-20 ${{ top: "lg:items-start", middle: "lg:items-center", bottom: "lg:items-end" }[art.quote.at]}`}>
           <div className="mx-auto w-full max-w-7xl lg:px-2">
-            <p className="max-w-[15ch] font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:max-w-[18ch] md:text-5xl xl:text-6xl 2xl:text-7xl">{art.quote.text[c.locale]}</p>
-            {art.quote.note && <p className="mt-4 text-base text-ink-body">{art.quote.note[c.locale]}</p>}
+            <p className="max-w-[15ch] font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] md:max-w-[18ch] md:text-5xl lg:max-w-[12ch] xl:text-6xl">{art.quote.text[c.locale]}</p>
           </div>
         </div>
       </section>

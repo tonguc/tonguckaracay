@@ -1,7 +1,9 @@
 import type { Locale } from "./cases";
 
 /**
- * Hizmet detay sayfalarının dergi görselleri (2026-12). Metinler sayfa dosyalarında; burada yalnızca görsel, görsel altı yazı ve
+ * Hizmet detay sayfalarının dergi görselleri (2026-12).
+ * KURAL (kullanıcı isteği): fotoğraf hizmetin kendisini yazısız anlatır, yani işin aracı (arama sonucu, asistan yanıtı, reklam ekranı,
+ * uygulama testi, çekim, otomasyon) karede net görünür. Mecaz (saatçi, saksı, hortum) koyma: başka sektör gibi okunuyor. Metinler sayfa dosyalarında; burada yalnızca görsel, görsel altı yazı ve
  * tam genişlik alıntı var. Alıntı, sayfanın kendi metnindeki bir cümledir; yeni vaat ekleme.
  * Dosyalar `public/hizmet/<id>-{kapak,dikey,genis,detay}.webp`, AI ile üretildi (sayfa sonunda belirtilir).
  */
@@ -9,91 +11,90 @@ export type ServiceId = "seo" | "geo" | "ai" | "ux" | "social" | "ads";
 type L = Record<Locale, string>;
 
 export interface ServiceArt {
-  /** Masaüstü kapak: yazı fotoğrafın üstünde ("over") ya da yanındaki turuncu / siyah blokta */
-  cover: "over" | "orange" | "black";
+  /** Masaüstü kapakta yazının durduğu bloğun rengi */
+  cover: "orange" | "black" | "white";
   /** Telefonda kapak kırpması (object-position) */
   coverFocus: string;
   coverAlt: L;
   coverNote: L;
   portrait: { alt: L; note: L };
   detail: { alt: L; note: L; focus?: string };
-  quote: { text: L; alt: L; at: "top" | "middle" | "bottom"; note?: L; focus: string };
+  quote: { text: L; alt: L; at: "top" | "middle" | "bottom"; focus: string };
   /** `extra[0]` maddelerinin yanındaki gerçek iş görselleri (sıra, maddelerin sırası); null = görseli yok */
   work?: Record<Locale, (string | null)[]>;
 }
 
 export const serviceArt: Record<ServiceId, ServiceArt> = {
   seo: {
-    cover: "over",
-    coverFocus: "84% 50%",
-    coverAlt: { tr: "Akşam karanlığında İstanbul çatıları, ışığı yanan tek teras", en: "Istanbul rooftops at nightfall with a single lit terrace" },
-    coverNote: { tr: "Yüzlerce çatı, ışığı yanan bir tane.", en: "Hundreds of rooftops. One with the lights on." },
+    cover: "black",
+    coverFocus: "100% 50%",
+    coverAlt: { tr: "Dükkan sahibine arama sonuçlarındaki yerini gösteren danışman", en: "Consultant showing a shop owner where she appears in the search results" },
+    coverNote: { tr: "Müşteriniz arıyor. Siz kaçıncı sıradasınız?", en: "Your customer is searching. Where do you show up?" },
     portrait: {
-      alt: { tr: "Büyüteçle saat mekanizmasını inceleyen saat ustası", en: "Watchmaker examining a clock movement through a loupe" },
-      note: { tr: "Önce teşhis. Parça değiştirmek sonra gelir.", en: "Diagnosis first. Replacing parts comes later." },
+      alt: { tr: "Haritada yakınındaki dükkanları arayan genç adam", en: "Man looking up nearby shops on a map" },
+      note: { tr: "Yakınınızda arayan biri sizi görüyor mu?", en: "Can someone nearby find you?" },
     },
     detail: {
-      alt: { tr: "Kartları önem sırasına dizen eller, en üstte turuncu kart", en: "Hands sorting cards by priority, an orange one on top" },
-      note: { tr: "Etkisi en büyük iş en üste.", en: "The change that matters most goes on top." },
+      alt: { tr: "Arama kutusu açıkken enter tuşuna basan parmak", en: "Finger pressing enter with a search box on screen" },
+      note: { tr: "Her şey bu tuşla başlar.", en: "It all starts with this key." },
+      focus: "12% 50%",
     },
     quote: {
       text: { tr: "Birinci sıra garantisi vermem.", en: "I don't guarantee rankings." },
-      alt: { tr: "Eski kütüphane kart dolabı, ışık saçan tek açık çekmece", en: "Old library card catalogue with one glowing open drawer" },
-      at: "middle", focus: "82% 50%",
+      alt: { tr: "Büyük ekranda arama sonuçlarının ilk sırasını kalemle gösteren danışman", en: "Consultant pointing a pencil at the first search result on a large monitor" },
+      at: "middle", focus: "78% 50%",
     },
   },
   geo: {
-    cover: "black",
-    coverFocus: "88% 50%",
-    coverAlt: { tr: "Genç bir kadına sokağın ilerisindeki dükkanı gösteren esnaf", en: "Shopkeeper pointing a young woman to a shop down the street" },
-    coverNote: { tr: "Tavsiye, sorulan yerde verilir.", en: "Recommendations happen where people ask." },
+    cover: "white",
+    coverFocus: "50% 50%",
+    coverAlt: { tr: "Mutfakta tablete soru soran kadın, ekranda üç mekan öneren yapay zeka yanıtı", en: "Woman asking a tablet a question, the AI answer suggests three places" },
+    coverNote: { tr: "“Nereye gidelim?” Cevabı artık yapay zeka veriyor.", en: "“Where should we go?” Now an AI assistant answers." },
     portrait: {
-      alt: { tr: "Yüzünün önünde turuncu konuşma balonu tutan kadın", en: "Woman holding an orange speech bubble in front of her face" },
-      note: { tr: "Müşteri soruyor. Yanıtta kimin adı var?", en: "Your buyer asks. Whose name is in the answer?" },
+      alt: { tr: "Bilgisayardaki yapay zeka yanıtında görünen dükkan, sokağın karşısında", en: "The shop in the AI answer on the laptop stands right across the street" },
+      note: { tr: "Yanıttaki dükkan siz olabilirsiniz.", en: "The shop in the answer could be yours." },
     },
     detail: {
-      alt: { tr: "Turuncu ayraçlarla işaretlenmiş kitap ve gazete yığını", en: "Stack of books and newspapers marked with orange bookmarks" },
-      note: { tr: "Yapay zeka da kaynağa bakar.", en: "AI tools check their sources too." },
+      alt: { tr: "Kahvaltı masasında tabletin mikrofon düğmesine basan kadın, ekranda otel önerisi", en: "Woman pressing a tablet's microphone button at breakfast, a hotel suggestion on screen" },
+      note: { tr: "Sor, dinle, seç. Arama artık böyle de yapılıyor.", en: "Ask, listen, choose. People search this way too." },
     },
     quote: {
       text: { tr: "Tek bir ChatGPT ekran görüntüsü ölçüm değildir.", en: "One ChatGPT screenshot proves nothing." },
-      alt: { tr: "Yan yana asılı on konuşma balonu, üçü turuncu", en: "Ten speech bubbles in a row, three of them orange" },
-      at: "bottom", focus: "50% 0%",
-      note: { tr: "Örnek: on deneme, üç anılma.", en: "Example: ten runs, three mentions." },
+      alt: { tr: "Gece koltuğunda tabletteki yapay zeka asistanına soru soran adam", en: "Man asking an AI assistant on a tablet at night" },
+      at: "middle", focus: "88% 50%",
     },
   },
   ai: {
     cover: "black",
-    coverFocus: "62% 50%",
-    coverAlt: { tr: "Dağınık kağıt yığını düzenli destelere dönüşüyor, en üste turuncu sayfa konuyor", en: "A mess of paper turning into neat stacks, an orange sheet placed on top" },
-    coverNote: { tr: "Dağınık iş, düzenli akış, son söz sizde.", en: "Messy work, an orderly flow, and you have the last word." },
+    coverFocus: "100% 50%",
+    coverAlt: { tr: "Fişleri tarayıcıya veren atölye sahibi, bilgisayarda kendiliğinden dolan tablo", en: "Workshop owner feeding receipts into a scanner while a table fills in on the laptop" },
+    coverNote: { tr: "Fiş girer, tablo çıkar.", en: "Receipt in, table out." },
     portrait: {
-      alt: { tr: "Kağıt yığınının arkasından bakan ofis çalışanı", en: "Office worker peeking over a tall stack of paper" },
-      note: { tr: "Her gün aynı belgeler, aynı sorular.", en: "The same documents and questions, every day." },
+      alt: { tr: "Beyaz tahtada iş akışını anlatan danışman: zarf, otomasyon, takvim, onay", en: "Consultant explaining a workflow on a whiteboard: envelope, automation, calendar, check" },
+      note: { tr: "Önce akışı çizeriz, sonra kurarız.", en: "We draw the flow first, then build it." },
     },
     detail: {
-      alt: { tr: "Gece kepenk indiren çiçekçi, dükkanın ışığı yanıyor", en: "Florist closing the shutter at night, the light still on inside" },
-      note: { tr: "Siz çıkarsınız, ışık açık kalır.", en: "You go home. The light stays on." },
+      alt: { tr: "Usta döşeme yaparken arkadaki bilgisayarda yanıtlanan müşteri mesajları", en: "Upholsterer at work while customer messages are answered on the laptop behind" },
+      note: { tr: "Eliniz doluyken mesajlar yanıtlanır.", en: "Your hands are busy. Messages still get answered." },
     },
     quote: {
       text: { tr: "Kuralla çözülebilen adım için yapay zeka önermem.", en: "If a simple rule solves it, I'll say so." },
-      alt: { tr: "Belgeyi turuncu saplı mühürle onaylayan yönetici", en: "Manager approving a document with an orange-handled stamp" },
-      at: "top", focus: "78% 50%",
+      alt: { tr: "Kapanan kuaförde tezgahtaki bilgisayar mesajı yanıtlayıp randevuyu takvime yazıyor", en: "Closed hair salon, the laptop on the counter answers a message and books the appointment" },
+      at: "middle", focus: "84% 50%",
     },
   },
   ux: {
-    cover: "over",
-    coverFocus: "56% 50%",
-    coverAlt: { tr: "Parkta taş yol yerine çimdeki kestirmeden yürüyen turuncu paltolu kadın", en: "Woman in an orange coat taking a worn shortcut across the grass instead of the paved path" },
-    coverNote: { tr: "Yol çizilmiş, ama herkes çimden yürümüş.", en: "Someone designed the path. Everyone took the shortcut." },
+    cover: "white",
+    coverFocus: "85% 50%",
+    coverAlt: { tr: "Uygulamayı deneyen yaşlı adam, onu izleyip not alan tasarımcı ve duvardaki ekran", en: "Older man trying an app while a designer watches and takes notes" },
+    coverNote: { tr: "Kullanıcı dener, ben izlerim.", en: "The user tries it. I watch." },
     portrait: {
-      alt: { tr: "Beş ayrı kolu olan turuncu kapının önünde düşünen adam", en: "Man puzzled by an orange door with five handles" },
-      note: { tr: "Hangi kol? Sorun ziyaretçide değil, kapıda.", en: "Which handle? The problem is the door, not the visitor." },
+      alt: { tr: "Kalemli ekranda uygulama sayfaları tasarlayan tasarımcı", en: "Designer drawing app screens on a pen display" },
+      note: { tr: "Düğmenin yeri tahminle değil, testle bulunur.", en: "A button's place comes from testing, not guessing." },
     },
     detail: {
-      alt: { tr: "Ocağın düğmelerini deneyen yaşlı kadını izleyip not alan araştırmacı", en: "Researcher taking notes while an older woman works out which stove knob to turn" },
-      note: { tr: "Test budur: yardım etmeden izlemek.", en: "That is a usability test: watching without helping." },
-      focus: "88% 50%",
+      alt: { tr: "Kağıttaki web sayfası çizimi ve arkasında aynı sayfanın bitmiş hali", en: "Paper sketch of a web page with the finished page on a laptop behind it" },
+      note: { tr: "Önce kalem, sonra ekran.", en: "Pencil first, then pixels." },
     },
     quote: {
       text: { tr: "“Daha güzel oldu” ölçüt değildir.", en: "Pick the number before the redesign, not after it." },
@@ -111,8 +112,8 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     coverAlt: { tr: "İstanbul'da bir terasta kahvaltı masasını merdivenden çeken fotoğrafçı ve gülen işletme sahibi", en: "Photographer on a ladder shooting a breakfast table on an Istanbul terrace while the owner laughs" },
     coverNote: { tr: "İyi paylaşımın arkasında plan vardır.", en: "Behind a good post there is a plan." },
     portrait: {
-      alt: { tr: "Elinde turuncu kaseyle gülen seramik ustası", en: "Laughing potter holding an orange bowl" },
-      note: { tr: "Gösterecek işiniz varsa anlatacak konunuz da var.", en: "If you have work to show, you have something to post." },
+      alt: { tr: "Halka ışık önünde telefonla sabun tanıtım videosu çeken dükkan sahibi ve içerik sorumlusu", en: "Shop owner filming a soap video with a phone and ring light, helped by a content manager" },
+      note: { tr: "Kamera açık, sıra ürününüzde.", en: "Camera on. Your product's turn." },
     },
     detail: {
       alt: { tr: "Sahilde havaya simit atan simitçiyi kameraya çeken kadın", en: "Woman filming a simit seller tossing a simit by the sea" },
@@ -120,27 +121,27 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     },
     quote: {
       text: { tr: "Onaylanmayan içerik yayınlanmaz.", en: "Anything you don't approve isn't published." },
-      alt: { tr: "İpe asılı fotoğraf baskıları, sıradaki boş turuncu kare takılıyor", en: "Photo prints on a line, the next one a blank orange square" },
-      at: "bottom", focus: "86% 50%",
+      alt: { tr: "Duvardaki aylık içerik takvimine fotoğraf yerleştiren iki kişi", en: "Two people placing photos on a monthly content calendar" },
+      at: "middle", focus: "84% 50%",
     },
   },
   ads: {
-    cover: "over",
-    coverFocus: "78% 50%",
-    coverAlt: { tr: "Akşam vakti İstanbul'da bir çatıda boş turuncu reklam panosu", en: "Blank orange billboard on an Istanbul rooftop at dusk" },
-    coverNote: { tr: "Yer hazır. Asıl soru, kimin göreceği.", en: "The space is ready. The question is who will see it." },
+    cover: "orange",
+    coverFocus: "76% 50%",
+    coverAlt: { tr: "Masada turuncu ayakkabı, ekranda aynı ayakkabının üç farklı reklamı", en: "An orange shoe on the desk and three adverts for it on the screen" },
+    coverNote: { tr: "Tek ürün, üç reklam. Hangisi satıyor?", en: "One product, three ads. Which one sells?" },
     portrait: {
-      alt: { tr: "Terazinin bir kefesinde bozuk para, diğerinde portakal tartan manav", en: "Greengrocer weighing coins against oranges on a brass scale" },
-      note: { tr: "Giden para ile gelen müşteri aynı teraziye konur.", en: "What you spend and what you earn go on the same scale." },
+      alt: { tr: "Haber okurken sayfadaki turuncu reklama tıklamak üzere olan kadın", en: "Woman reading the news, about to click the orange advert on the page" },
+      note: { tr: "Reklamınız doğru kişinin karşısına çıkıyor mu?", en: "Is your ad in front of the right person?" },
     },
     detail: {
-      alt: { tr: "Su kaçıran hortumu bantlayan bahçıvan", en: "Gardener taping a leaking hose" },
-      note: { tr: "Suyu açmadan önce kaçağı bulun.", en: "Find the leaks before you turn up the water." },
+      alt: { tr: "Aynı çantanın üç reklamından turuncu olanı seçen el", en: "Hand choosing the orange one of three adverts for the same backpack" },
+      note: { tr: "Aynı ürün, üç deneme. Kararı sonuç verir.", en: "Same product, three versions. Results decide." },
     },
     quote: {
       text: { tr: "Onayınız olmadan bütçe değişmez.", en: "No budget moves without your approval." },
-      alt: { tr: "Boş saksıların arasında sulanan tek çiçekli saksı", en: "A single flowering pot being watered in a row of empty ones" },
-      at: "top", focus: "84% 50%",
+      alt: { tr: "Akşam ekranında ürün reklamlarını ve bütçelerini yöneten uzman", en: "Specialist managing product ads and budgets on a monitor in the evening" },
+      at: "middle", focus: "84% 50%",
     },
   },
 };
