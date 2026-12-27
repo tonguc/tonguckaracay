@@ -22,10 +22,22 @@ Beş yazı ve ortak yazı şablonu düzeltildi. Aynı yöntemle, eski puanları 
 | Yapay zeka SEO | 4 | 4 | 3 | 4 | 3 | 2 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 2 | 3 |
 | Claude + Instagram | 4 | 4 | 3 | 3 | 4 | 2 | 4 | 3 | 4 | 3 | 3 | 3 | 2 | 3 | 3 | 3 |
 
+### İkinci tur: Tonguç'un kendi deneyimi eklendi (2026-12-27)
+
+- **Claude + Instagram:** Tonguç'un hesabı Claude'a ChatPlace üzerinden bağlı (bağlantı ve çalışan yorum otomasyonları ChatPlace'ten görüldü). Yeni bölüm: bağlama adımları, Metricool–ChatPlace karşılaştırması. "1–2 dakika" süresi Tonguç'un tahmini, yazıda ölçüm olmadığı belirtiliyor.
+- **UI/UX:** BMW Servis'te UX ve UI sürecini yönettiği, Borusan Otomotiv'de iki gerçek karar ve nedeni (bagajı valizle göstermek; ödeme, araç ayırma ve kredi süresini baştan anlatmak).
+
+| Yazı | SEO | GEO | AEO | AIO hazırlık |
+|---|---|---|---|---|
+| Claude + Instagram | 85,0 → **88,8** | 75,0 → **78,1** | 81,3 | 68,8 → **75,0** |
+| UI/UX | 90,0 → **87,5** | 81,3 | 87,5 | 75,0 |
+
+Ham maddeler (A1–A8, B1–B8): Claude + Instagram 4 4 3 3 4 2 4 4 · 4 3 3 3 3 3 3 3. UI/UX 4 3 3 3 4 3 4 4 · 4 4 3 3 3 3 3 3. UI/UX'te SEO puanını düşüren tek madde yeni bölümün yanlış başlık altında durmasıydı; başlık düzeltildi ama yeniden puanlanmadı. İki yazıda da B5 (bilgi kazancı) 3: 4 için kararın ölçülmüş sonucu ya da gerçek bir haftanın süreleri gerekir.
+
 - **Puandan sonra değişenler:** puanlayıcıların gösterdiği küçük hatalar düzeltildi (belirsiz cümleler, eksik kaynak bağlantıları, MiMo Claw'da çelişen "3 saat" bilgisi). Metin bu düzeltmelerden sonra yeniden puanlanmadı.
 - **Doğruluk denetimi:** ayrı bir denetçi yaklaşık 150 iddiayı kaynağıyla karşılaştırdı; bulduğu 13 sorun düzeltildi.
 - **Rakip karşılaştırması DOĞRULANMADI:** rakip sayfalar ağ izni yüzünden açılamadı, bu yüzden B5 puanları geçicidir. Yapay zeka görünürlüğü ölçülmedi.
-- **90 için eksik kalan, Tonguç'tan gelecek veri:** gerçek Claude–Instagram bağlantı ekranları ve süresi; BMW Servis'te bir tasarım kararının nedeni; 10 soruluk gerçek ChatGPT ölçümü; MiMo sohbetinde Türkçe deneme.
+- **90 için eksik kalan:** Claude–Instagram ekran görüntüleri ve gerçek bir haftanın süreleri; tasarım kararlarının ölçülmüş sonucu; 10 soruluk gerçek ChatGPT ölçümü; MiMo sohbetinde Türkçe deneme.
 - **Ölçüm:** Search Console tık, gösterim ve sıra: 2027-02-02 ve 2027-03-02. Karşılaştırma dönemi: 2026-09-29 → 2026-12-27.
 
 Aşağısı ilk puanlamanın kaydıdır.
