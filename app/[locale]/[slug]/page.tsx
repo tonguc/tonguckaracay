@@ -7,6 +7,8 @@ import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, Hash } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts, getAllSlugs, getAllPosts } from '@/lib/blog-utils';
 import { pageTitle } from '@/lib/seo-title';
+import { author, authorSchema } from '@/lib/author';
+import { stripLinks } from '@/lib/inline-links';
 import { slugMappingTrToEn, slugMappingEnToTr } from '@/lib/slug-mappings';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import FAQ from '@/components/FAQ';
@@ -125,7 +127,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
     .slice(0, 3);
 
   const headings = extractHeadings(post.content);
-  const formattedDate = new Date(post.date).toLocaleDateString(
+  const formatDate = (value: string) => new Date(value).toLocaleDateString(
     locale === 'tr' ? 'tr-TR' : 'en-US',
     { day: 'numeric', month: 'long', year: 'numeric' }
   );
@@ -143,19 +145,11 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         "headline": post.title,
         "description": post.description,
         "image": post.image,
-        "author": {
-          "@type": "Person",
-          "name": "Tonguç Karaçay",
-          "url": "https://tonguckaracay.com",
-          "image": "https://tonguckaracay.com/tonguc-karacay.jpg",
-          "jobTitle": "AI-Driven UX & Growth Consultant",
-          "sameAs": [
-            "https://www.linkedin.com/in/tonguckaracay",
-            "https://twitter.com/tonguckaracay"
-          ]
-        },
+        "author": authorSchema,
+        "inLanguage": locale,
         "publisher": {
           "@type": "Organization",
+          "@id": "https://tonguckaracay.com/#organization",
           "name": "Tonguç Karaçay",
           "logo": { "@type": "ImageObject", "url": "https://tonguckaracay.com/logo.png" }
         },
@@ -176,7 +170,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
           "mainEntity": post.faq.map(item => ({
             "@type": "Question",
             "name": item.question,
-            "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+            "acceptedAnswer": { "@type": "Answer", "text": stripLinks(item.answer) }
           }))
         }) }} />
       )}
@@ -215,8 +209,14 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         <header className="max-w-3xl mx-auto md:text-center mb-7 md:mb-12">
           <div className="flex items-center justify-start gap-4 mb-3 flex-wrap md:mb-6">
             <span className="flex items-center gap-1 text-sm text-ink-muted">
-              <Calendar className="w-4 h-4" />{formattedDate}
+              <Calendar className="w-4 h-4" /><time dateTime={post.date}>{formatDate(post.date)}</time>
             </span>
+            {post.updatedDate && (
+              <span className="text-sm text-ink-muted">
+                {locale === 'tr' ? 'Güncellendi: ' : 'Updated: '}
+                <time dateTime={post.updatedDate}>{formatDate(post.updatedDate)}</time>
+              </span>
+            )}
             <span className="flex items-center gap-1 text-sm text-ink-muted">
               <Clock className="w-4 h-4" />{post.readTime}
             </span>
@@ -224,7 +224,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
           <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-4 leading-tight md:mb-6">
             {post.title}
           </h1>
-          <p className="text-lg text-ink-body">{post.description}</p>
+          <p className="text-lg text-ink-body">{post.lead || post.description}</p>
         </header>
 
         <div className="max-w-4xl mx-auto mb-6 md:mb-12">
@@ -262,9 +262,9 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
               <div className="flex items-center gap-4">
                 <img src="/tonguc-karacay.jpg" alt="Tonguç Karaçay" className="w-16 h-16 rounded-full object-cover" width={64} height={64} />
                 <div>
-                  <h3 className="font-display font-semibold text-ink">Tonguç Karaçay</h3>
+                  <p className="font-display font-semibold text-ink">{author.name}</p>
                   <p className="text-sm text-ink-muted">
-                    {locale === 'tr' ? 'AI-Driven UX & Growth Partner | 26+ Yıl Deneyim' : 'AI-Driven UX & Growth Partner | 26+ Years Experience'}
+                    {author.jobTitle} | {locale === 'tr' ? '26+ Yıl Deneyim' : '26+ Years Experience'}
                   </p>
                 </div>
               </div>

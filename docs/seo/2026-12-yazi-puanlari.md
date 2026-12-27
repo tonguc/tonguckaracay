@@ -2,6 +2,34 @@
 
 İlgili iş: R-49. Yöntem: AI SEO Squad v6.10 puan kapısı. Her yazıyı, yazıyı yazmamış ayrı bir puanlayıcı 0–4 arası 16 maddede puanladı; toplamlar kodla hesaplandı, puanlara dokunulmadı. Geçme sınırı: dört puanın her biri en az 90.
 
+## Düzeltme sonrası (2026-12-27)
+
+Beş yazı ve ortak yazı şablonu düzeltildi. Aynı yöntemle, eski puanları ve metni yazanın görüşünü bilmeyen beş yeni puanlayıcı puanladı. Zorunlu kontrollerin hepsinden beşi de geçti; **dört puanı birden 90'a ulaşan yazı yok**, yani kapı hâlâ geçilmedi. Yayın, Tonguç'un açık onayıyla yapıldı.
+
+| Yazı | SEO | GEO | AEO | AIO hazırlık |
+|---|---|---|---|---|
+| UI/UX | 75,0 → **90,0** | 71,9 → **81,3** | 75,0 → **87,5** | 68,8 → **75,0** |
+| ChatGPT GEO | 71,3 → **90,0** | 65,6 → **75,0** | 75,0 → **81,3** | 56,3 → **68,8** |
+| MiMo | 66,3 → **90,0** | 56,3 → **78,1** | 56,3 → **81,3** | 56,3 → **75,0** |
+| Yapay zeka SEO | 57,5 → **86,3** | 50,0 → **75,0** | 62,5 → **81,3** | 37,5 → **68,8** |
+| Claude + Instagram | 58,8 → **85,0** | 43,8 → **75,0** | 43,8 → **81,3** | 43,8 → **68,8** |
+
+| Yazı | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| UI/UX | 4 | 4 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3 | 3 |
+| ChatGPT GEO | 4 | 4 | 3 | 4 | 3 | 2 | 4 | 4 | 4 | 3 | 3 | 3 | 2 | 3 | 3 | 3 |
+| MiMo | 4 | 4 | 3 | 4 | 3 | 2 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Yapay zeka SEO | 4 | 4 | 3 | 4 | 3 | 2 | 4 | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 2 | 3 |
+| Claude + Instagram | 4 | 4 | 3 | 3 | 4 | 2 | 4 | 3 | 4 | 3 | 3 | 3 | 2 | 3 | 3 | 3 |
+
+- **Puandan sonra değişenler:** puanlayıcıların gösterdiği küçük hatalar düzeltildi (belirsiz cümleler, eksik kaynak bağlantıları, MiMo Claw'da çelişen "3 saat" bilgisi). Metin bu düzeltmelerden sonra yeniden puanlanmadı.
+- **Doğruluk denetimi:** ayrı bir denetçi yaklaşık 150 iddiayı kaynağıyla karşılaştırdı; bulduğu 13 sorun düzeltildi.
+- **Rakip karşılaştırması DOĞRULANMADI:** rakip sayfalar ağ izni yüzünden açılamadı, bu yüzden B5 puanları geçicidir. Yapay zeka görünürlüğü ölçülmedi.
+- **90 için eksik kalan, Tonguç'tan gelecek veri:** gerçek Claude–Instagram bağlantı ekranları ve süresi; BMW Servis'te bir tasarım kararının nedeni; 10 soruluk gerçek ChatGPT ölçümü; MiMo sohbetinde Türkçe deneme.
+- **Ölçüm:** Search Console tık, gösterim ve sıra: 2027-02-02 ve 2027-03-02. Karşılaştırma dönemi: 2026-09-29 → 2026-12-27.
+
+Aşağısı ilk puanlamanın kaydıdır.
+
 ## Kaynaklar ve sınırlar
 - Seçim: Search Console (OpenRush üzerinden, Web araması, 2026-09-29 → 2026-12-27; son günler eksik olabilir). Sıra tıklamaya, eşitlikte gösterime göre.
 - GA4 (OpenRush, aynı dönem) seçimde kullanılmadı: en çok görüntülenen beş yazı İngilizce, 197 oturumun 160'ı Singapur'dan ve etkileşimsiz (bot olduğu çıkarımdır).

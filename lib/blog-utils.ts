@@ -14,7 +14,10 @@ export interface BlogPost {
   /** Yalnızca <title> etiketi için kısa başlık (≤60 karakter); H1 `title` olarak kalır. */
   seoTitle?: string;
   description: string;
+  /** H1'in hemen altındaki cevap (2-3 cümle). Yoksa orada `description` görünür. */
+  lead?: string;
   date: string;
+  /** İçerik gerçekten değiştiğinde. Yazıda, şemada ve site haritasında görünür; sıralama `date`'e göre kalır. */
   updatedDate?: string;
   category: string;
   tags: string[];
@@ -55,6 +58,7 @@ export function getAllPosts(locale: 'tr' | 'en' = 'tr'): BlogPost[] {
         seoTitle: data.seoTitle,
         description: data.description || '',
         date: data.date || '',
+        lead: data.lead,
         updatedDate: data.updatedDate,
         category: data.category || '',
         tags: data.tags || [],

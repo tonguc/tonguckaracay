@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { splitLinks } from '@/lib/inline-links';
 
 interface FAQItem {
   question: string;
@@ -34,18 +35,20 @@ export default function FAQ({ items, title }: FAQProps) {
             key={index}
             className="bg-panel border border-line rounded-md overflow-hidden"
           >
-            <button
-              onClick={() => toggleItem(index)}
-              className="w-full flex items-center justify-between p-3.5 text-left md:p-5 hover:bg-panel/80 transition-colors"
-              aria-expanded={openIndex === index}
-            >
-              <span className="font-semibold text-ink pr-4">{item.question}</span>
-              <ChevronDown 
-                className={`w-5 h-5 text-accent-ink flex-shrink-0 transition-transform duration-300 ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`} 
-              />
-            </button>
+            <h3>
+              <button
+                onClick={() => toggleItem(index)}
+                className="w-full flex items-center justify-between p-3.5 text-left md:p-5 hover:bg-panel/80 transition-colors"
+                aria-expanded={openIndex === index}
+              >
+                <span className="font-semibold text-ink pr-4">{item.question}</span>
+                <ChevronDown
+                  className={`w-5 h-5 text-accent-ink flex-shrink-0 transition-transform duration-300 ${
+                    openIndex === index ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </h3>
             
             <div
               className={`overflow-hidden transition-all duration-300 ${
@@ -53,7 +56,9 @@ export default function FAQ({ items, title }: FAQProps) {
               }`}
             >
               <div className="p-3.5 pt-0 md:p-5 md:pt-0 text-ink-body leading-relaxed">
-                {item.answer}
+                {splitLinks(item.answer).map((part, i) =>
+                  part.href ? <a key={i} href={part.href} className="link-rest">{part.text}</a> : part.text
+                )}
               </div>
             </div>
           </div>

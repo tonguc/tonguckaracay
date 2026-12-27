@@ -165,6 +165,8 @@ title: "Başlık"
 seoTitle: "Kısa title"         # isteğe bağlı: title 60 karakteri aşıyorsa yalnızca <title> için; H1 `title` kalır
 slug: "url-dostu-slug"
 description: "150-160 karakter meta açıklama"
+lead: "2-4 cümle"               # isteğe bağlı: H1 altındaki asıl cevap; yoksa description görünür
+updatedDate: "YYYY-MM-DD"     # isteğe bağlı: metin gerçekten değiştiyse
 date: "YYYY-MM-DD"            # bot saatle yazar: "YYYY-MM-DDTHH:MM:SSZ" (UTC) — aynı gün sıralaması için
 category: "SEO"
 tags: ["tag1", "tag2"]
@@ -180,7 +182,9 @@ faq:
 
 **Kurallar:**
 - `featured: false` — her zaman
-- `updatedDate` kullanma — `date`'i override eder, karışıklık yaratır
+- `updatedDate: "YYYY-MM-DD"` yalnızca metin gerçekten değişince yazılır; sayfada "Güncellendi" olarak görünür, şema ve site haritası da onu okur. Sıralama her zaman `date`'e göredir, `date`'i değiştirme (K-28)
+- Yazı içi görseller `public/yazi/` klasöründe durur; `/blog/...` altına koyma, `/blog/:slug` yönlendirmesi görseli 404 yapar
+- Yazar unvanı ve profil adresleri tek yerde: `lib/author.ts`
 - Her yazı TR + EN çift olarak yazılır, asla tek başına
 - **TR ve EN birbirinin çevirisi DEĞİL** — her dil kendi kitlesi için özgün yazılır. TR: Türkiye pazarı (TL fiyat, Trendyol/Hepsiburada gibi yerel platformlar, KOBİ örnekleri). EN: ABD/UK ağırlıklı uluslararası kitle (USD fiyat, Shopify/Amazon gibi global platformlar, Batı pazarı vakaları). H2 sırası, örnekler, istatistikler her dilde bağımsız tasarlanır.
 - Kelime sayısı hedefi: 1.200–1.800 kelime
