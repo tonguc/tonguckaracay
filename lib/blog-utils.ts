@@ -23,6 +23,11 @@ export interface BlogPost {
   tags: string[];
   readTime: string;
   image: string;
+  /** Kapak görselinin alt metni. Yoksa başlık kullanılır. */
+  imageAlt?: string;
+  /** Yazı şemasındaki `about` ve `mentions`: konu ve adı geçen ürün/kurumlar (yalnızca metinde geçenler). */
+  about?: string[];
+  mentions?: string[];
   content: string;
   translationSlug?: string;
   faq?: FAQItem[];
@@ -64,6 +69,9 @@ export function getAllPosts(locale: 'tr' | 'en' = 'tr'): BlogPost[] {
         tags: data.tags || [],
         readTime: data.readTime || '',
         image: data.image || '',
+        imageAlt: data.imageAlt,
+        about: data.about,
+        mentions: data.mentions,
         content: content,
         translationSlug: data.translationSlug,
         faq: data.faq || undefined,

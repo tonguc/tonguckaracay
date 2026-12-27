@@ -173,6 +173,9 @@ tags: ["tag1", "tag2"]
 readTime: "X dk"
 featured: false
 image: "https://images.unsplash.com/photo-XXXXX?w=1200&auto=format&fit=crop&q=80"
+imageAlt: "Kapakta ne var"      # isteğe bağlı: kapak alt metni; yoksa başlık kullanılır
+about: ["Konu"]                # isteğe bağlı: yazı şemasında asıl konu (resmi adresi varsa lib/entities.ts'e ekle)
+mentions: ["Araç", "Kurum"]    # isteğe bağlı: yazıda adı geçenler
 translationSlug: "karsi-dilin-slug"
 faq:
   - question: "Soru?"
@@ -183,6 +186,7 @@ faq:
 **Kurallar:**
 - `featured: false` — her zaman
 - `updatedDate: "YYYY-MM-DD"` yalnızca metin gerçekten değişince yazılır; sayfada "Güncellendi" olarak görünür, şema ve site haritası da onu okur. Sıralama her zaman `date`'e göredir, `date`'i değiştirme (K-28)
+- Yazıda anılan ham veri dosyaları (CSV) `public/veri/` klasöründe durur; Search Console verisi ve müşteri verisi konmaz
 - Yazı içi görseller `public/yazi/` klasöründe durur; `/blog/...` altına koyma, `/blog/:slug` yönlendirmesi görseli 404 yapar
 - Yazar unvanı ve profil adresleri tek yerde: `lib/author.ts`
 - Her yazı TR + EN çift olarak yazılır, asla tek başına
