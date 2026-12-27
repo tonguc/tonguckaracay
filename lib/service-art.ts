@@ -51,7 +51,7 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
     coverAlt: { tr: "Mutfakta tablete soru soran kadın, ekranda üç mekan öneren yapay zeka yanıtı", en: "Woman asking a tablet a question, the AI answer suggests three places" },
     coverNote: { tr: "“Nereye gidelim?” Cevabı artık yapay zeka veriyor.", en: "“Where should we go?” Now an AI assistant answers." },
     portrait: {
-      alt: { tr: "Bilgisayardaki yapay zeka yanıtında görünen dükkan, sokağın karşısında", en: "The shop in the AI answer on the laptop stands right across the street" },
+      alt: { tr: "Yapay zeka yanıtında ilk sırada önerilen çiçekçi, arkada müşterisini kapıda karşılıyor", en: "The flower shop an AI assistant suggests first, with its owner welcoming a customer behind the laptop" },
       note: { tr: "Yanıttaki dükkan siz olabilirsiniz.", en: "The shop in the answer could be yours." },
     },
     detail: {
@@ -128,9 +128,9 @@ export const serviceArt: Record<ServiceId, ServiceArt> = {
   },
   ads: {
     cover: "orange",
-    coverFocus: "76% 50%",
-    coverAlt: { tr: "Masada turuncu ayakkabı, ekranda aynı ayakkabının üç farklı reklamı", en: "An orange shoe on the desk and three adverts for it on the screen" },
-    coverNote: { tr: "Tek ürün, üç reklam. Hangisi satıyor?", en: "One product, three ads. Which one sells?" },
+    coverFocus: "50% 50%",
+    coverAlt: { tr: "Zeytinyağı dükkanında danışman, dükkan sahibine bilgisayardaki reklamını ve yükselen grafiği gösteriyor", en: "Consultant showing an olive oil shop owner his online advert and a rising chart on a laptop" },
+    coverNote: { tr: "Reklam açık. Karşılığı geliyor mu?", en: "The ad is on. Is it paying off?" },
     portrait: {
       alt: { tr: "Haber okurken sayfadaki turuncu reklama tıklamak üzere olan kadın", en: "Woman reading the news, about to click the orange advert on the page" },
       note: { tr: "Reklamınız doğru kişinin karşısına çıkıyor mu?", en: "Is your ad in front of the right person?" },
