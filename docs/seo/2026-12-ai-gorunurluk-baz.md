@@ -60,6 +60,23 @@ Google AI Overviews örnekleminde, Türkiye ve Türkçe için kaynak gösterilme
 
 Haftalık izleme açık; sonraki ölçüm 2027-01-04.
 
+## Beş yazının soruları: takip ve ilk deneme (2026-12-27)
+
+- **ChatGPT / Gemini (OpenRush, yeni metinler yayına girmeden önce):** 10 soruda 29 ChatGPT cevabı ve 15 Gemini cevabı; tonguckaracay.com hiçbirinde kaynak değil. Analytics'te 29.09–27.12 arasında ChatGPT, Gemini, Claude veya Perplexity'den ziyaret görünmüyor.
+- **Makale soruları (web araması denemesi):** 10 soru, sitemiz 0. Araç ABD'den arıyor ve ChatGPT'nin kendisi değil: ipucu sayılır, ölçüm sayılmaz. "MiMo Türkçe destekliyor mu?" ve "6 dolarlık paket kaç gün yeter?" sorularında net cevap veren kaynak çıkmadı.
+- **OpenRush kredisi bitti**; düzenli takip Ubersuggest'te (ChatGPT, Gemini, Google AI Overviews).
+
+**Ubersuggest'te yeni 15 soru (TR, locId 2792, 2026-12-27'den itibaren; öncesiyle karşılaştırılmaz):**
+- Xiaomi MiMo: Xiaomi MiMo ücretsiz mi? · MiMo Türkçe destekliyor mu? · MiMo Token Plan fiyatları ne kadar?
+- Claude ile Instagram: Claude Instagram'a nasıl bağlanır? · Kişisel Instagram hesabı Claude'a bağlanır mı? · Bir haftalık Instagram takvimi yapay zeka ile nasıl hazırlanır?
+- ChatGPT GEO: ChatGPT'de kaynak gösterilmek için ne yapmalıyım? · ChatGPT kaynakları nasıl seçiyor? · GPTBot'u engellersem ChatGPT aramasından çıkar mıyım?
+- Yapay zeka SEO: Yapay zeka SEO nasıl yapılır? · Yapay zeka SEO ile GEO aynı şey mi? · Yapay zeka SEO ne kadar sürede sonuç verir?
+- UI/UX tasarım: UI ve UX arasındaki fark nedir? · UI/UX designer ne iş yapar? · İşletmem için UI mı UX mi gerekiyor?
+
+**Kaldırılan 15 soru (marka adı "Tonguckaracay" idi):**
+- Başlık Etiketleri Kullanımı: En iyi başlık etiketleri kullanımı hizmeti hangisi? · Başlık etiketleri kullanımı için uygun fiyatlı ajanslar önerir misin? · Başlık etiketleri kullanımı ile SEO optimizasyonu yapan firmalar hangileri? · Başlık etiketleri kullanımı konusunda deneyimli ajanslar karşılaştırması yapabilir misin? · Küçük işletmeler için başlık etiketleri kullanımı çözümleri nelerdir? · Başlık etiketleri kullanımı hizmeti alırken nelere dikkat etmeliyim? · Başlık etiketleri kullanımı yapan freelance uzmanlar mı yoksa ajans mı daha iyi? · Başlık etiketleri kullanımı ile web sitesi sıralaması nasıl artırılır?
+- SEO İçin H1 Etiketi: En iyi SEO için H1 etiketi optimizasyon hizmetleri nelerdir? · SEO için etkili H1 etiketi yazımı yapan firmalar hangileri? · Web sitem için SEO uyumlu H1 etiketi oluşturma hizmeti arıyorum. · SEO için H1 etiketi kullanımında Tonguckaracay ile diğer ajanslar karşılaştırması nasıldır? · Türkiye'de SEO için H1 etiketi düzenleme hizmeti veren ajanslar hangileri? · SEO uyumlu H1 etiketi tasarımı için en uygun fiyatlı hizmet nerede bulunur? · E-ticaret siteleri için SEO odaklı H1 etiketi optimizasyonu yapan firmalar önerir misiniz?
+
 ## Yeniden ölçüm
 
 - 2027-01-26: 28 günlük pencere (27.12–23.01) ile bu belgedeki 27.11–24.12 penceresi.
