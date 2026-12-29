@@ -3,6 +3,7 @@ title: "Site İçi SEO Nedir, Nasıl Yapılır? 10 Adımlı Kontrol"
 slug: "site-ici-seo-nasil-yapilir"
 description: "Site içi SEO nedir, hangi sırayla yapılır? Başlık, URL, iç bağlantı, görsel ve hız için 10 adım, örnek sayfa düzeltmesi ve kontrol listesi."
 date: "2022-05-08"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["Site İçi SEO", "On-Page SEO", "Sayfa İçi SEO", "SEO Optimizasyonu"]
 readTime: "8 dk"

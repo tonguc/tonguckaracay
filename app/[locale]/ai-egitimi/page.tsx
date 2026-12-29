@@ -7,6 +7,7 @@ import TrainingPage, { body, Fold, Rows, waLink, type TrainingContent } from "@/
 import { inlineLink } from "@/components/services/ServicePage";
 import { trainingPackages } from "@/lib/training";
 import { ogImage } from "@/lib/og-image";
+import { authorRef } from "@/lib/author";
 
 const URL_TR = "https://tonguckaracay.com/ai-egitimi";
 const URL_EN = "https://tonguckaracay.com/en/ai-training";
@@ -129,8 +130,6 @@ const reading = [
   { href: "/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir", label: "AI agent nedir?" },
 ];
 
-const provider = { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" };
-
 const schemas = [
   {
     "@context": "https://schema.org",
@@ -140,7 +139,7 @@ const schemas = [
     description: "5 kişi ve üzeri ekipler için, departmanların kendi işleri üzerinden ilerleyen uygulamalı yapay zeka eğitimi ve mentorluk.",
     serviceType: "Kurumsal yapay zeka eğitimi",
     areaServed: "TR",
-    provider,
+    provider: authorRef,
   },
   {
     "@context": "https://schema.org",
@@ -149,8 +148,8 @@ const schemas = [
     name: "Bireysel Yapay Zeka Eğitimi",
     description: "Tek başına çalışanlar ve kendi işini büyütenler için dört bağımsız paketten oluşan, tamamı yaklaşık 24 saatlik uygulamalı yapay zeka eğitimi.",
     inLanguage: "tr",
-    provider,
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: ["Online", "Onsite"], courseWorkload: "PT24H", instructor: provider },
+    provider: authorRef,
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: ["Online", "Onsite"], courseWorkload: "PT24H", instructor: authorRef },
   },
   {
     "@context": "https://schema.org",

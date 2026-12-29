@@ -3,6 +3,7 @@ title: "GEO Checklist: Yayından Önce 10 Kontrol"
 slug: "geo-checklist-turkce-icerik-optimizasyonu"
 description: "İçeriğinizi yapay zeka aramasına hazırlamak için 10 maddelik GEO kontrol listesi: erişim, doğrudan cevap, kaynak, iç bağlantı ve ölçüm adımları."
 date: "2026-09-21"
+updatedDate: "2026-12-26"
 category: "SEO"
 readTime: "11 dk"
 featured: false

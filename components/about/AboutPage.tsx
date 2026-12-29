@@ -5,6 +5,7 @@ import MobileMore from "@/components/MobileMore";
 import { portfolio } from "@/lib/portfolio";
 import { casesPath, type Locale } from "@/lib/cases";
 import { countriesWithProjects, countriesWithProjectsCount } from "@/lib/geography";
+import { author, authorSchema } from "@/lib/author";
 
 /**
  * Hakkımda: kişisel kariyer, ürün ve ekip liderliği odaklı portfolyo.
@@ -92,6 +93,19 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="pt-20">
+      {/* ProfilePage: sayfanın site genelindeki Person kaydını (layout) anlattığını söyler. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            url: isTr ? "https://tonguckaracay.com/hakkimda" : "https://tonguckaracay.com/en/about",
+            inLanguage: locale,
+            mainEntity: { ...authorSchema, description: author.description[isTr ? "tr" : "en"] },
+          }),
+        }}
+      />
       {/* Kariyer ve liderlik odaklı giriş */}
       <section className="relative overflow-hidden pb-10 pt-8 md:py-24">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">

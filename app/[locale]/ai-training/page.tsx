@@ -7,6 +7,7 @@ import TrainingPage, { body, Fold, Rows, waLink, type TrainingContent } from "@/
 import { inlineLink } from "@/components/services/ServicePage";
 import { trainingPackagesEn } from "@/lib/training";
 import { ogImage } from "@/lib/og-image";
+import { authorRef } from "@/lib/author";
 
 const URL_TR = "https://tonguckaracay.com/ai-egitimi";
 const URL_EN = "https://tonguckaracay.com/en/ai-training";
@@ -92,7 +93,7 @@ const schemas = [
     name: "AI Training for Employees and Teams",
     description: "Hands-on AI training and mentoring for teams of five or more, taught on each department's own tasks.",
     serviceType: "Corporate AI training",
-    provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
+    provider: authorRef,
   },
   {
     "@context": "https://schema.org",
@@ -101,8 +102,8 @@ const schemas = [
     name: "AI Training for Individuals",
     description: "Four standalone packages of hands-on AI training for freelancers and business owners, about 24 hours in total.",
     inLanguage: "en",
-    provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: ["Online", "Onsite"], courseWorkload: "PT24H", instructor: { "@type": "Person", name: "Tonguç Karaçay" } },
+    provider: authorRef,
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: ["Online", "Onsite"], courseWorkload: "PT24H", instructor: authorRef },
   },
   {
     "@context": "https://schema.org",

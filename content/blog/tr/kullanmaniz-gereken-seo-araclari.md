@@ -3,6 +3,7 @@ title: "SEO Araçları: Ücretsiz mi, Ücretli mi? Seçim Rehberi"
 slug: "kullanmaniz-gereken-seo-araclari"
 description: "Küçük bir site için ücretsiz SEO araçları çoğu zaman yeter. Hangi aracın hangi soruyu yanıtladığını, güncel fiyatları ve ücretliye geçme zamanını okuyun."
 date: "2021-10-12"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SEO Araçları", "Google Search Console", "Ahrefs", "SEMrush"]
 readTime: "6 dk"

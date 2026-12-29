@@ -3,6 +3,7 @@ title: "What Is GEO? Generative Engine Optimization vs. SEO"
 slug: "what-is-geo-generative-engine-optimization"
 description: "GEO (generative engine optimization) helps your pages get cited in AI answers. See how GEO and SEO differ, which one to fund first and what to skip."
 date: "2026-01-06"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["GEO", "Generative Engine Optimization", "GEO vs SEO", "AI Search", "ChatGPT", "AI Overviews"]
 readTime: "7 min"

@@ -3,6 +3,7 @@ title: "Google Ads Kampanya Optimizasyonu: Ölçüm ve Deney Rehberi"
 slug: "google-ads-kampanya-optimizasyonu-rehberi"
 description: "Google Ads optimizasyonunu doğru dönüşüm tanımı, arama terimleri, kontrollü deney ve kayıtlı kararlarla yönetin."
 date: "2026-09-21"
+updatedDate: "2026-12-29"
 category: "Dijital Pazarlama"
 tags: ["Google Ads", "PPC optimizasyonu", "dönüşüm ölçümü", "kampanya deneyi"]
 readTime: "11 dk"
@@ -21,10 +22,6 @@ faq:
   - question: "Optimizasyon sonucunu ne zaman yayımlayabilirim?"
     answer: "Hipotez, tarih aralığı, kontrol ve deney kolları, ana metrik, harcama, dönüşüm gecikmesi ve belirsizlik kayıtlıysa; sonuç yalnız bu kapsamla sınırlı olarak yayımlanabilir."
 ---
-
-## 21 Eylül 2026 güncellemesi
-
-Bu rehberdeki belgesiz müşteri sonuçları, evrensel performans yüzdeleri ve kanıtsız vaka anlatıları kaldırıldı. Yeni sürüm, Google Ads arayüzündeki bir puanı başarı sonucu saymak yerine ölçüm doğruluğu, kontrollü deney ve kayıtlı karar akışı kullanır.
 
 ## Kısa cevap
 
@@ -92,4 +89,6 @@ Sonucu seçerken yalnız platform içi mikro dönüşüme bakmayın. Nitelikli l
 
 Kampanya optimizasyonunun yayınlanabilir kanıtı, tek bir puan veya belgesiz vaka değil; yeniden üretilebilir deney kaydı ve doğrulanmış iş sonucudur.
 
-Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+Bu süreci hesabınızda benim yürütmemi isterseniz [Google Ads danışmanlığı ve reklam yönetimi](/hizmetler/online-reklamcilik) sayfasına bakın veya [benimle iletişime geçin](/iletisim).
+
+*21 Eylül 2026'da güncellendi: belgesiz müşteri sonuçları ve genel performans yüzdeleri kaldırıldı. Giriş 29 Aralık 2026'da düzenlendi.*

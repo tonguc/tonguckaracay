@@ -4,6 +4,7 @@ seoTitle: "Google Ads Campaign Optimization: Measurement & Testing"
 slug: "google-ads-campaign-optimization-guide"
 description: "Optimize Google Ads with defined conversions, search-term evidence, controlled experiments and documented decisions."
 date: "2026-09-21"
+updatedDate: "2026-12-29"
 category: "Digital Marketing"
 tags: ["Google Ads", "PPC optimization", "conversion measurement", "campaign experiments"]
 readTime: "11 min"
@@ -22,10 +23,6 @@ faq:
   - question: "When can an optimization result be published?"
     answer: "Publish only a bounded result with the hypothesis, dates, control and treatment, primary metric, spend, conversion delay and uncertainty."
 ---
-
-## Updated September 21, 2026
-
-This guide removes undocumented client outcomes, universal performance percentages and unsupported case narratives. The revised method does not treat an interface score as a business result. It uses measurement integrity, controlled experiments and a documented decision trail.
 
 ## Quick answer
 
@@ -107,4 +104,6 @@ Google's [data-driven attribution documentation](https://support.google.com/goog
 
 Publishable evidence is not a perfect-looking score or an undocumented anecdote. It is a reproducible experiment record tied to a verified business outcome and bounded to the account, market and dates actually observed.
 
-If you would like help applying this to your own business, [get in touch](/en/contact).
+If you would rather have someone run this process on your account, see [Google Ads management services](/en/services/online-advertising) or [get in touch](/en/contact).
+
+*Updated September 21, 2026: undocumented client outcomes and universal performance percentages were removed. Opening edited December 29, 2026.*

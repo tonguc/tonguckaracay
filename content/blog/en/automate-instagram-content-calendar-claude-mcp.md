@@ -4,6 +4,7 @@ seoTitle: "Claude MCP for Instagram Content Calendars: A Workflow"
 slug: "automate-instagram-content-calendar-claude-mcp"
 description: "Build a controlled Claude MCP Instagram workflow with permission checks, human approval, cost accounting, and a manual-versus-assisted pilot."
 date: "2026-05-26"
+updatedDate: "2026-09-20"
 category: "Artificial Intelligence"
 tags: ["Claude MCP", "Instagram Automation", "Content Calendar", "Social Media AI", "Marketing Automation"]
 readTime: "9 min"
@@ -135,4 +136,4 @@ provides a practical starting point. For permission testing, draft and publish
 gates, integration, and maintenance delivered as a project, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
 
-If you would like help applying this to your own business, [get in touch](/en/contact).
+If you want the account itself managed, not only the workflow, see [social media management services](/en/services/social-media-management) or [get in touch](/en/contact).

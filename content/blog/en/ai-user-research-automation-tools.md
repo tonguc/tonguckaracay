@@ -3,6 +3,7 @@ title: "AI User Research Automation Tools: Complete Guide"
 slug: "ai-user-research-automation-tools"
 description: "Compare AI user research automation tools for synthetic users, transcript analysis and rapid prototype testing, and learn when to trust their output."
 date: "2026-11-10T22:41:48Z"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 readTime: "12 min"
 featured: false
@@ -364,4 +365,4 @@ AI should accelerate decisions you were already going to make with research, not
 
 For related reading, see our guides on [AI-assisted trend analysis for content planning](/en/ai-trend-analysis-instagram-reels-content-planning) and [AI UI design tools](/en/ai-ui-design-tools).
 
-If you want help building a research workflow that blends AI speed with real user validation, [get in touch](/en/contact) and we can map out the right setup for your team.
+If you want help building a research workflow that blends AI speed with real user validation, see my [UX consulting and UI/UX design services](/en/services/ui-ux-design) or [get in touch](/en/contact).

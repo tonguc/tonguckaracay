@@ -3,6 +3,7 @@ title: "AI Patient Follow-Up and Appointment Reminder Systems"
 slug: "ai-agent-patient-follow-up-appointment-reminders"
 description: "A practical guide to piloting AI-assisted patient reminders with human escalation, measurable acceptance criteria, and explicit health-data boundaries."
 date: "2026-06-04"
+updatedDate: "2026-12-29"
 category: "Artificial Intelligence"
 tags: ["AI Agent", "Healthcare Automation", "Patient Follow-Up", "Data Protection"]
 readTime: "9 min"
@@ -22,10 +23,7 @@ faq:
     answer: "Timing depends on the scheduling system API, communication channels, data transfers, security and legal review, testing, and pilot scope. Give a delivery range only after these dependencies have been verified."
 ---
 
-> **Updated September 20, 2026:** Unsupported performance percentages, fixed
-> prices, vendor rankings, and blanket compliance claims were removed. This
-> guide now focuses on a measurable pilot, human control, and explicit data
-> boundaries.
+**Quick answer:** Start an AI patient reminder system with one low-risk workflow: appointment reminders and attendance confirmation. Record your current confirmation rate and staff time, send the system only the data it needs, route unclear or clinical messages to staff, and test with synthetic records before any live patient data. Diagnosis, treatment advice and emergency decisions stay with people.
 
 ## What is an AI patient reminder system?
 
@@ -159,3 +157,5 @@ integration, and maintenance delivered as a project, review
 workflows still require separate legal and security review.
 
 If you would like help applying this to your own business, [get in touch](/en/contact).
+
+*Updated September 20, 2026: unsupported performance percentages, fixed prices, vendor rankings and blanket compliance claims were removed. Opening rewritten December 29, 2026.*

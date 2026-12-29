@@ -3,6 +3,7 @@ title: "Claude MCP Token Costs: How to Estimate and Cut Them"
 slug: "claude-mcp-integration-token-cost-comparison-chart"
 description: "How Claude MCP token costs work: model tiers, prompt caching, Batch API discounts, tokenizer changes, and a calculator template to estimate your own bill."
 date: "2026-10-01"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 tags: ["Claude API", "MCP Integration", "Token Optimization", "AI Cost Management"]
 readTime: "12 min"

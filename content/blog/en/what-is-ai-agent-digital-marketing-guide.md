@@ -3,6 +3,7 @@ title: "AI Agents for Marketing: What They Do and How to Start"
 slug: "what-is-ai-agent-digital-marketing-guide"
 description: "AI agents for marketing can read reports, draft ads and flag problems. See which tasks suit a small business, what to keep human and how to run a safe pilot."
 date: "2026-04-11"
+updatedDate: "2026-12-26"
 category: "Artificial Intelligence"
 tags: ["AI agents", "marketing automation", "agentic AI", "digital marketing"]
 readTime: "6 min"

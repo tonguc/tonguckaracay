@@ -40,4 +40,4 @@ Arama motoru optimizasyonu ve pazarlaması için kullanabileceğiniz araçlar:
 
 **Google Search Console:** Google'ın ücretsiz sunduğu, sitenizin arama performansını izlemenizi sağlayan araçtır.
 
-Dijital pazarlama danışmanlığı için [iletişime geçin](/iletisim).
+Hangi kanalı seçeceğinizi biliyorsanız [reklam yönetimi](/hizmetler/online-reklamcilik), [sosyal medya yönetimi](/hizmetler/sosyal-medya-yonetimi) ya da [SEO danışmanlığı](/hizmetler/seo-danismanligi) sayfasına bakın. Emin değilseniz [benimle iletişime geçin](/iletisim).

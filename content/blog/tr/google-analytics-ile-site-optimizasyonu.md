@@ -3,6 +3,7 @@ title: "Google Analytics Nedir, Ne İşe Yarar? Kurulum ve Kullanım"
 slug: "google-analytics-ile-site-optimizasyonu"
 description: "Google Analytics nedir, nasıl kurulur, hangi raporlara bakılır? GA4 kurulumu, önemli etkinlikler, çerez izni ve raporu karara çevirme adımları."
 date: "2022-01-20"
+updatedDate: "2026-12-26"
 category: "UI/UX"
 tags: ["Google Analytics", "GA4", "Web Analytics", "Site Optimizasyonu"]
 readTime: "9 dk"

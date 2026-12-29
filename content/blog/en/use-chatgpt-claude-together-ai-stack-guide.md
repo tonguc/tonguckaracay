@@ -3,6 +3,7 @@ title: "Use ChatGPT and Claude Together: Complete AI Stack Guide"
 slug: "use-chatgpt-claude-together-ai-stack-guide"
 description: "Use ChatGPT and Claude together without doing the work twice: role split, copy-paste prompts, a fair test, cost checks and when one tool is enough."
 date: "2026-09-25"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 tags: ["ChatGPT", "Claude AI", "AI Tools", "Workflow Automation"]
 featured: false
@@ -179,4 +180,4 @@ Automate last. Run the workflow by hand until you know which step fails, and onl
 
 Thinking of offering this kind of workflow to clients? See [what to sell as a prompt engineering side hustle](/en/ai-prompt-engineering-ways-to-make-money).
 
-Start this week with one task, one drafting prompt and one review prompt. If you would like help designing an AI workflow for your team, [get in touch](/en/contact) and we can map it out together.
+Start this week with one task, one drafting prompt and one review prompt. To teach your team this workflow, see [AI training](/en/ai-training). To have it built and connected to your tools, see [AI automation consulting](/en/services/ai-solutions) or [get in touch](/en/contact).

@@ -3,6 +3,7 @@ title: "SEO Nedir, Ne İşe Yarar ve Nasıl Yapılır?"
 slug: "seo-nedir-nasil-yapilir"
 description: "SEO, sitenizin Google gibi arama motorlarında bulunmasını kolaylaştıran çalışmadır. Nasıl çalıştığını, türlerini ve nereden başlayacağınızı örnekle öğrenin."
 date: "2020-03-15"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SEO", "Arama Motoru Optimizasyonu", "Google", "Organik Trafik"]
 readTime: "7 dk"

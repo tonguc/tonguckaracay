@@ -4,6 +4,7 @@ seoTitle: "AI Agents in Customer Service: Pilot & Measurement Guide"
 slug: "ai-agent-customer-service-automation"
 description: "Plan a customer-service AI agent pilot with bounded tasks, human handoff, privacy controls, quality measurement, and cost per accepted task."
 date: "2026-04-11"
+updatedDate: "2026-09-20"
 category: "Artificial Intelligence"
 tags: ["AI Agents", "Customer Service Automation", "Digital Marketing", "Chatbots"]
 readTime: "9 min"

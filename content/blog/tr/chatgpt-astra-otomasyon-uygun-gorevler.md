@@ -3,6 +3,7 @@ title: "ChatGPT Astra ile Otomasyon: Hangi Görevler Uygun?"
 slug: "chatgpt-astra-otomasyon-uygun-gorevler"
 description: "Astra tipi AI agent ile hangi iş süreçlerini otomatikleştirmelisiniz? Uygun görevler, riskli alanlar, hazır promptlar ve şablonlarla adım adım rehber."
 date: "2026-09-23"
+updatedDate: "2026-12-13"
 category: "Yapay Zeka"
 tags: ["chatgpt astra", "otomasyon", "yapay zeka", "iş süreçleri", "dijital pazarlama"]
 readTime: "9 dk"

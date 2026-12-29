@@ -3,6 +3,7 @@ title: "Yapay Zeka UI Tasarım Araçları: Hangisi Ne İşe Yarar?"
 slug: "yapay-zeka-ui-tasarim-araclari"
 description: "Figma Make, Google Stitch, Uizard, v0 ve Claude Design'ı ne işe yaradığına ve fiyatına göre karşılaştırın. Örnek istem ve Türkçe arayüz kontrolleriyle."
 date: "2026-01-12"
+updatedDate: "2026-12-26"
 category: "UI/UX"
 tags: ["Yapay Zeka", "UI Tasarım", "Figma AI", "Uizard", "UX Araçları", "AI Design Tools"]
 readTime: "5 dk"

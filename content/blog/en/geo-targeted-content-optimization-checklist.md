@@ -3,6 +3,7 @@ title: "Generative Engine Optimization (GEO) Checklist: 10 Checks"
 slug: "geo-targeted-content-optimization-checklist"
 description: "A 10-point GEO checklist for AI search: crawler access, a direct answer, sources, internal links and measurement, with the evidence behind each check."
 date: "2026-09-21"
+updatedDate: "2026-12-26"
 category: "SEO"
 readTime: "11 min"
 featured: false

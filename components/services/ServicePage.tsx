@@ -9,6 +9,7 @@ import ServiceVisual from "@/components/home/ServiceVisual";
 import ServiceFigure, { BudgetFigure } from "@/components/services/ServiceFigure";
 import { getPostBySlug } from "@/lib/blog-utils";
 import { serviceArt, type ServiceId } from "@/lib/service-art";
+import { authorRef } from "@/lib/author";
 
 /**
  * Altı hizmet sayfasının TR/EN ortak düzeni (2026-12: dergi düzeni, kullanıcı isteği).
@@ -449,7 +450,7 @@ export default function ServicePage({ content: c }: { content: ServicePageConten
           url: c.url,
           name: c.service.name,
           description: c.service.description,
-          provider: { "@type": "Person", name: "Tonguç Karaçay", url: "https://tonguckaracay.com" },
+          provider: authorRef,
           areaServed: c.service.areaServed,
           serviceType: c.service.type,
         })}

@@ -205,4 +205,4 @@ Yapay zekanın dijital pazarlamadaki rolünü daha geniş çerçevede görmek i�
 
 Yapay zeka reklam üretiminin süresini kısaltır ama stratejinin yerini tutmaz; hedefi net koyan, çıktıyı doğrulayan ve sonucu ölçen işletme, ücretsiz araçlardan en iyi verimi alır.
 
-Yapay zekayla hazırladığınız reklamı gerçek müşteriye dönüştürecek bir kampanya kurmak isterseniz [benimle iletişime geçin](/iletisim); teklifinizi, hedef kitlenizi ve mevcut reklam hesabınızı birlikte gözden geçirelim.
+Yapay zekayla hazırladığınız reklamı gerçek müşteriye dönüştürecek bir kampanya kurmak isterseniz [reklam yönetimi hizmetine](/hizmetler/online-reklamcilik) bakın veya [benimle iletişime geçin](/iletisim); teklifinizi, hedef kitlenizi ve mevcut reklam hesabınızı birlikte gözden geçirelim.

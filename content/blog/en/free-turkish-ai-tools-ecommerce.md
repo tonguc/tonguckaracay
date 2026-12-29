@@ -4,6 +4,7 @@ seoTitle: "Free AI Tools with Turkish Support for E-Commerce"
 slug: "free-turkish-ai-tools-ecommerce"
 description: "Free AI tools that can write, design and answer customers in Turkish, with a setup order, ready prompts and the checks small online stores should make."
 date: "2026-04-14"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 tags: ["ai tools", "e-commerce", "free ai tools", "turkish ai", "e-commerce seo", "ai content creation", "small business"]
 featured: true

@@ -3,6 +3,7 @@ title: "What Is On-Page SEO? A Checklist for Any Page"
 slug: "on-page-seo-complete-guide"
 description: "On-page SEO is everything you improve on your own pages to help people and search engines. See how it differs from off-page SEO and score a page today."
 date: "2022-05-08"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["On-Page SEO", "Site Optimization", "SEO Checklist", "Content SEO"]
 readTime: "8 min"

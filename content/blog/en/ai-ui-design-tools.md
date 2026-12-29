@@ -3,6 +3,7 @@ title: "AI UI Design Tools: Which One Fits Your Job?"
 slug: "ai-ui-design-tools"
 description: "Compare Figma Make, Google Stitch, Uizard, v0 and Claude Design by what you start with and what you get out. Includes prices, a test brief and review checks."
 date: "2026-01-12"
+updatedDate: "2026-12-26"
 category: "UI/UX"
 tags: ["Artificial Intelligence", "UI Design", "Figma AI", "Uizard", "UX Tools", "Prompt-to-UI", "AI Design Tools"]
 readTime: "6 min"

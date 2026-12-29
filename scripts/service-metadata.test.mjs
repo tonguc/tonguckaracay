@@ -88,7 +88,7 @@ assert.match(
 );
 assert.match(
   llms,
-  /Last updated: September 2026/,
+  /Last updated: December 2026/,
   'llms.txt must carry the current publication month',
 );
 

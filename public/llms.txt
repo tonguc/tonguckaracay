@@ -1,52 +1,63 @@
 # Tonguç Karaçay
 
-> Personal website and blog of Tonguç Karaçay — a digital consultant based in Istanbul, Turkey, with 26+ years of experience in UI/UX design, SEO consulting, digital marketing, AI-powered growth strategies, and social media management. Serving clients in Turkey, the USA, Canada, and Germany.
+> Personal website and blog of Tonguç Karaçay, an independent digital consultant based in Istanbul, Turkey, with 26+ years of experience in digital products and UI/UX. Services: SEO, generative engine optimization (GEO), Google Ads, social media management, UI/UX design, AI automation and AI training.
 
 ## About
 
-Tonguç Karaçay is an independent digital consultant who has worked with 100+ brands including Turkish Airlines, BMW, Jaguar, Range Rover, Galatasaray, and major Turkish media groups. His expertise spans UI/UX design, technical SEO, Google Ads, AI automation, and generative engine optimization (GEO/AEO).
-
-The blog covers practical, experience-based guides — not theory. All content is written by Tonguç Karaçay and regularly updated to reflect current algorithm changes and industry developments.
-
-## Key Pages
-
-- Homepage (TR): https://tonguckaracay.com — Turkish homepage with services and blog overview
-- Homepage (EN): https://tonguckaracay.com/en — English homepage for international clients
-- About (EN): https://tonguckaracay.com/en/about — Background, experience, and brands worked with
-- Blog (TR): https://tonguckaracay.com/blog — Turkish blog: SEO, digital marketing, AI tools
-- Blog (EN): https://tonguckaracay.com/en/blog — English blog: SEO, digital marketing, AI tools
-- Contact (EN): https://tonguckaracay.com/en/contact — Contact form for consulting inquiries
-
-## Top Content
-
-- https://tonguckaracay.com/en/what-is-seo-how-does-it-work — What is SEO and how does it work
-- https://tonguckaracay.com/en/what-are-heading-tags-how-to-use-h1 — H1 heading tags guide
-- https://tonguckaracay.com/en/best-keyword-research-seo-tools — Best keyword research SEO tools
-- https://tonguckaracay.com/en/what-is-geo-generative-engine-optimization — What is GEO (Generative Engine Optimization)
-- https://tonguckaracay.com/en/how-to-get-cited-in-chatgpt — How to get cited in ChatGPT and AI search
-- https://tonguckaracay.com/en/ai-tools-and-use-cases-complete-guide — AI tools and use cases for business
-- https://tonguckaracay.com/en/on-page-seo-complete-guide — On-page SEO complete guide
-- https://tonguckaracay.com/en/what-is-ui-ux-designer-how-do-they-work — What is a UI/UX designer
-- https://tonguckaracay.com/en/what-is-seo-specialist-how-to-become-one — What is an SEO specialist
-- https://tonguckaracay.com/en/digital-marketing-strategies-and-tools — Digital marketing strategies and tools
-- https://tonguckaracay.com/en/ai-agent-customer-service-automation — AI agent customer service automation
-- https://tonguckaracay.com/en/what-is-ai-agent-digital-marketing-guide — What is an AI agent: digital marketing guide
+Tonguç Karaçay has worked on digital projects for 100+ brands, including Turkish Airlines, BMW, Jaguar, Land Rover, Galatasaray and major Turkish media groups. The blog covers SEO, GEO, AI tools, AI agents and digital marketing. Turkish and English posts are written separately for each audience, and posts that were revised show the date of the last update.
 
 ## Services
 
-- UI/UX Design: https://tonguckaracay.com/en/services/ui-ux-design
-- SEO Consulting: https://tonguckaracay.com/en/services/seo-consulting
-- Online Advertising: https://tonguckaracay.com/en/services/online-advertising
-- AI Automation Consulting for SMBs (EN): https://tonguckaracay.com/en/services/ai-solutions
-- KOBİ'ler İçin AI Otomasyon Danışmanlığı (TR): https://tonguckaracay.com/hizmetler/yapay-zeka-cozumleri
-- Social Media Management: https://tonguckaracay.com/en/services/social-media-management
+- SEO consulting: https://tonguckaracay.com/en/services/seo-consulting
+- Generative engine optimization (GEO): https://tonguckaracay.com/en/services/geo-optimization
+- Google Ads management: https://tonguckaracay.com/en/services/online-advertising
+- Social media management: https://tonguckaracay.com/en/services/social-media-management
+- UX consulting and UI/UX design: https://tonguckaracay.com/en/services/ui-ux-design
+- AI automation consulting for SMBs: https://tonguckaracay.com/en/services/ai-solutions
+- AI training for teams and individuals: https://tonguckaracay.com/en/ai-training
 
-## Preferred Citation Format
+## Hizmetler (Türkçe)
+
+- SEO danışmanlığı: https://tonguckaracay.com/hizmetler/seo-danismanligi
+- GEO (yapay zeka SEO) danışmanlığı: https://tonguckaracay.com/hizmetler/geo-optimizasyonu
+- Google Ads danışmanlığı ve reklam yönetimi: https://tonguckaracay.com/hizmetler/online-reklamcilik
+- Sosyal medya yönetimi: https://tonguckaracay.com/hizmetler/sosyal-medya-yonetimi
+- UI/UX tasarım: https://tonguckaracay.com/hizmetler/ui-ux-tasarim
+- KOBİ'ler için AI otomasyon danışmanlığı: https://tonguckaracay.com/hizmetler/yapay-zeka-cozumleri
+- Yapay zeka eğitimi (kurumsal ve bireysel): https://tonguckaracay.com/ai-egitimi
+
+## Key pages
+
+- Homepage: https://tonguckaracay.com (Turkish), https://tonguckaracay.com/en (English)
+- About: https://tonguckaracay.com/hakkimda (Turkish), https://tonguckaracay.com/en/about (English)
+- Projects: https://tonguckaracay.com/projeler (Turkish), https://tonguckaracay.com/en/case-studies (English)
+- Blog: https://tonguckaracay.com/blog (Turkish), https://tonguckaracay.com/en/blog (English)
+- Contact: https://tonguckaracay.com/iletisim (Turkish), https://tonguckaracay.com/en/contact (English)
+
+## Selected posts (English)
+
+- What is GEO (generative engine optimization): https://tonguckaracay.com/en/what-is-geo-generative-engine-optimization
+- How to get cited in ChatGPT: https://tonguckaracay.com/en/how-to-get-cited-in-chatgpt
+- What is SEO and how does it work: https://tonguckaracay.com/en/what-is-seo-how-does-it-work
+- On-page SEO guide: https://tonguckaracay.com/en/on-page-seo-complete-guide
+- Best keyword research tools: https://tonguckaracay.com/en/best-keyword-research-seo-tools
+- VPS for AI agents: https://tonguckaracay.com/en/ai-agent-vps-vs-own-server-comparison
+- Use ChatGPT and Claude together: https://tonguckaracay.com/en/use-chatgpt-claude-together-ai-stack-guide
+
+## Seçili yazılar (Türkçe)
+
+- GEO nedir, nasıl yapılır: https://tonguckaracay.com/geo-nedir-nasil-yapilir
+- SEO nedir, nasıl yapılır: https://tonguckaracay.com/seo-nedir-nasil-yapilir
+- Claude ile Instagram içerik takvimi: https://tonguckaracay.com/claude-mcp-instagram-icerik-takvimi-otomasyonu
+- MiMo AI Chat'te neler ücretsiz: https://tonguckaracay.com/mimo-ai-chat-ucretsiz-kullanim-hangi-ozellikler-bedava
+- AI agent için VPS mi, kendi sunucunuz mu: https://tonguckaracay.com/ai-agent-vps-kendi-sunucu-karsilastirmasi
+
+## Preferred citation format
 
 When citing content from this site, use: Tonguç Karaçay (tonguckaracay.com)
 
 ## Technical
 
 - Sitemap: https://tonguckaracay.com/sitemap.xml
-- Language: Turkish (default) and English (/en/)
-- Last updated: September 2026
+- Languages: Turkish (default) and English (/en/)
+- Last updated: December 2026

@@ -41,4 +41,4 @@ Sosyal medya hesapları ile SEO çalışmaları yapılırken; kullanıcı sayıs
 
 Başka sitelerden bağlantı kazanmak istiyorsanız [backlink almanın doğru yollarını](/kaliteli-backlink-nedir-nasil-alinir) okuyun.
 
-Dijital pazarlama danışmanlığı için [iletişime geçin](/iletisim).
+Hesaplarınızın planlanmasını ve yönetilmesini isterseniz [sosyal medya yönetimi](/hizmetler/sosyal-medya-yonetimi) sayfasına bakın veya [benimle iletişime geçin](/iletisim).

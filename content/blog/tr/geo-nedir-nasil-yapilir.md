@@ -3,6 +3,7 @@ title: "GEO Nedir? SEO'dan Farkı ve Nasıl Yapılır"
 slug: "geo-nedir-nasil-yapilir"
 description: "GEO, yapay zeka yanıtlarında kaynak gösterilmek için yapılan çalışmadır. SEO'dan farkını, nasıl yapıldığını ve boşa vakit harcatan önerileri öğrenin."
 date: "2026-01-06"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["GEO", "Generative Engine Optimization", "Yapay Zeka", "SEO", "ChatGPT", "AI Overviews"]
 readTime: "7 dk"

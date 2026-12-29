@@ -161,4 +161,4 @@ For the official rules on what you can run, review the [Google Ads policy center
 - **If you have run ads before:** Use AI to generate many variations of your best-performing angle, then test hooks and offers against each other. Build the brief template above and reuse it across channels.
 - **If you are advanced:** Use free tools for rapid concept testing and ideation, and reserve paid tiers or human production for the winners. Focus your time on audience, measurement and landing-page alignment, where AI helps least.
 
-If you want help turning AI-assisted creative into a campaign that actually converts, [get in touch](/en/contact) and we can review your offer, audience and current ad setup together.
+If you want help turning AI-assisted creative into a campaign that actually converts, see [Google Ads management](/en/services/online-advertising) or [get in touch](/en/contact) and we can review your offer, audience and current ad setup together.

@@ -3,6 +3,7 @@ title: "H1 Tag for SEO: What It Does and How to Use Headings"
 slug: "what-are-heading-tags-how-to-use-h1"
 description: "What an H1 tag does for SEO, how many you need, and how H2 and H3 fit in. Common heading myths checked against Google, W3C and MDN documentation."
 date: "2026-04-24"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["Heading Tags", "H1 Tag", "HTML", "On-Page SEO", "SEO"]
 readTime: "7 min"

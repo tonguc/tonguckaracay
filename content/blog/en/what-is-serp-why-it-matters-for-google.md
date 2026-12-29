@@ -3,6 +3,7 @@ title: "What Is a SERP? Features, Examples and How to Read One"
 slug: "what-is-serp-why-it-matters-for-google"
 description: "A SERP is the page a search engine shows after you search. See the main SERP features, what each one means for your site and how to check a keyword in minutes."
 date: "2023-01-25"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SERP", "Google", "Search Results", "SEO"]
 readTime: "4 min"
