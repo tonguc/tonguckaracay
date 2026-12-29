@@ -172,6 +172,39 @@ class Resume(unittest.TestCase):
             asyncio.run(A._run(A._ChatUpdate(bot, 1), "konu"))
         self.assertFalse(os.path.exists(A._JOB_FILE))
 
+class UpdatedDate(unittest.TestCase):
+    NEW = MD.replace("Sonra test edin.", "Sonra küçük bütçeyle test edin.")
+    DATED = MD.replace('date: "2026-12-01"', 'date: "2026-12-01"\nupdatedDate: "2026-12-10"')
+    def value(self, md): return SQ.fm_value(SQ.split_post(md)[0], "updatedDate")
+    def test_changed_text_gets_today_and_keeps_date(self):
+        for live in (MD, self.DATED, ""):
+            out = A.stamp_updated(self.NEW, live, "2026-12-29")
+            self.assertEqual(self.value(out), "2026-12-29"); self.assertEqual(out.count("updatedDate:"), 1)
+            self.assertIn('\ndate: "2026-12-01"\n', out); A._validate_frontmatter(out, "TR")
+            self.assertEqual(SQ.split_post(out)[1], SQ.split_post(self.NEW)[1])
+    def test_old_value_is_replaced_not_duplicated(self):
+        new = self.DATED.replace("Sonra test edin.", "Sonra ölçün.")
+        out = A.stamp_updated(new, self.DATED, "2026-12-29")
+        self.assertEqual((self.value(out), out.count("updatedDate:")), ("2026-12-29", 1))
+    def test_faq_change_counts_as_text(self):
+        out = A.stamp_updated(MD.replace("Hazırlık ücretsizdir.", "Hazırlık bedavadır."), MD, "2026-12-29")
+        self.assertEqual(self.value(out), "2026-12-29")
+    def test_unchanged_text_keeps_live_value(self):
+        self.assertEqual(self.value(A.stamp_updated(MD, self.DATED, "2026-12-29")), "2026-12-10")
+        self.assertEqual(A.stamp_updated(MD.replace("## Maliyet\n", "## Maliyet\n\n"), MD, "2026-12-29").count("updatedDate"), 0)
+        img = MD.replace('date: "2026-12-01"', 'date: "2026-12-01"\nimage: "https://x/y"')
+        self.assertEqual(self.value(A.stamp_updated(img, MD, "2026-12-29")), "")
+    def test_same_day_fix_is_not_an_update(self):
+        new = self.NEW.replace('"2026-12-01"', '"2026-12-29T10:00:00Z"')
+        self.assertEqual(self.value(A.stamp_updated(new, MD, "2026-12-29")), "")
+    def test_publish_stamps_updates_only(self):
+        for kind, n in (("update", 1), ("new", 0)):
+            post = {l: {"slug": "x", "file": f"{l}.md", "content": self.NEW} for l in ("tr", "en")}
+            with mock.patch.object(A, "gh_read", return_value=MD), mock.patch.object(A, "gh_update_slug_mappings"), \
+                 mock.patch.object(A, "gh_push", return_value=True) as push:
+                self.assertEqual(A.publish_post(post, kind, "revize"), (True, True))
+            self.assertEqual([c.args[1].count("updatedDate:") for c in push.call_args_list], [n, n])
+
 class Misc(unittest.TestCase):
     def test_truncated_answer_is_rejected(self):
         with self.assertRaises(ValueError):

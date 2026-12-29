@@ -186,7 +186,7 @@ faq:
 
 **Kurallar:**
 - `featured: false` — her zaman
-- `updatedDate: "YYYY-MM-DD"` yalnızca metin gerçekten değişince yazılır; sayfada "Güncellendi" olarak görünür, şema ve site haritası da onu okur. Sıralama her zaman `date`'e göredir, `date`'i değiştirme (K-28)
+- `updatedDate: "YYYY-MM-DD"` yalnızca metin gerçekten değişince yazılır; sayfada "Güncellendi" olarak görünür, şema ve site haritası da onu okur. Sıralama her zaman `date`'e göredir, `date`'i değiştirme (K-28). Bot bunu `/revize` ve `/optimize` yayınında kendisi yazar (`stamp_updated`, `tc-agent/agent.py`); elle düzenlemede sen yaz
 - Yazıda anılan ham veri dosyaları (CSV) `public/veri/` klasöründe durur; Search Console verisi ve müşteri verisi konmaz
 - Yazı içi görseller `public/yazi/` klasöründe durur; `/blog/...` altına koyma, `/blog/:slug` yönlendirmesi görseli 404 yapar
 - Yazar unvanı ve profil adresleri tek yerde: `lib/author.ts`
