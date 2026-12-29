@@ -49,6 +49,7 @@ export default function Header() {
     contact: '/iletisim',
     cases: '/projeler',
     training: '/ai-egitimi',
+    products: '/urunler',
 
     home: '/'
   } : {
@@ -57,6 +58,7 @@ export default function Header() {
     contact: '/en/contact',
     cases: '/en/case-studies',
     training: '/en/ai-training',
+    products: '/en/products',
 
     home: '/en'
   };
@@ -203,6 +205,7 @@ export default function Header() {
                 </div>
               )}
             </div>
+            <Link href={navLinks.products} className="link-draw py-1 font-medium text-ink-soft hover:text-ink">{t('products')}</Link>
             <Link href={navLinks.training} className="link-draw py-1 whitespace-nowrap font-medium text-ink-soft hover:text-ink">{trainingLabel}</Link>
             <Link href={navLinks.blog} className="link-draw py-1 text-ink-soft hover:text-ink font-medium">
               {t('blog')}
@@ -269,6 +272,7 @@ export default function Header() {
                     <Link key={service.href} href={service.href} className="rounded-lg px-2 py-2 text-sm text-ink-soft hover:bg-accent-500/10 hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{service.label}</Link>
                   ))}
                 </div>
+                <Link href={navLinks.products} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{t('products')}</Link>
                 <Link href={navLinks.training} className="block px-2 py-2 font-semibold text-accent-ink hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{trainingLabel}</Link>
                 <Link href={navLinks.blog} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{t('blog')}</Link>
                 <Link href={navLinks.about} className="block px-2 py-2 text-ink-soft hover:text-ink" onClick={() => setIsMobileMenuOpen(false)}>{t('about')}</Link>
