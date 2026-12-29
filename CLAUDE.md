@@ -351,3 +351,10 @@ document.execCommand('insertText', false, content);
 - On phones (max 760px) the four steps and the sample report pages swipe sideways to keep the page short. Price, buy buttons and the "does not do" list always stay visible: never fold them.
 - Site header, footer and WhatsApp button are hidden on these URLs (`components/HideOnFunnel.tsx`). Keep it that way: a funnel has one exit, the buy button.
 - Language comes from the URL alone (`localeDetection: false` in `middleware.ts`), so a TR ad stays Turkish for every visitor.
+
+## Finance OS satış sayfası (AuditPro ile aynı düzen)
+
+- `/urunler/finance-os` (TR) ve `/en/products/finance-os` (EN). Metin, fiyat ve bağlantılar `lib/products/finance-os.ts`; sayfa `components/finance-os/FinanceOSFunnel.tsx`. Düzen `components/auditpro/auditpro.css` ve `FunnelBehavior` ile ortaktır; `finance-os.css` yalnızca yeşil paleti ve "harcanabilir para" hesabını ekler. `auditpro.css` değişirse iki sayfayı da kontrol et.
+- Fiyat Etsy'den: $10.99, Türkiye'de + KDV. Site başlığı, footer ve WhatsApp bu sayfada da gizli.
+- Ekran görüntüleri (`public/products/finance-os/*-tr.jpg`, `*-en.jpg`) satılan sürümden örnek veriyle alındı; TR ₺, EN $. "Harcanabilir" bölümündeki rakamlar ekranlardakiyle aynıdır, birini değiştirirsen ötekini de değiştir.
+- Ürün videosu gelince `#demo` bölümüne, AuditPro'daki `.demo-wide` / `.demo-tall` yapısıyla konur.

@@ -8,6 +8,8 @@ type Props = {
   currency: string;
   checkoutUrl: string | null;
   pixelId: string | null;
+  product?: string; // content name in the ad and analytics events
+  leadName?: string;
 };
 
 declare global {
@@ -18,7 +20,7 @@ declare global {
   }
 }
 
-// Standard Meta Pixel bootstrap, loaded only on the AuditPro pages.
+// Standard Meta Pixel bootstrap, loaded only on the product sales pages.
 function loadMetaPixel(id: string) {
   if (window.fbq) return;
   const n: any = function (...args: unknown[]) {
@@ -57,7 +59,7 @@ function withAdParams(url: string): string {
   }
 }
 
-export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pixelId }: Props) {
+export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pixelId, product = "AuditPro", leadName = "auditpro_sample_report" }: Props) {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".ap");
     if (!root) return;
@@ -90,7 +92,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
     }
 
     root.classList.add("js");
-    track("ViewContent", "view_item", { ...money, content_name: "AuditPro" });
+    track("ViewContent", "view_item", { ...money, content_name: product });
 
     // Buy buttons
     const buyHref = checkoutUrl ? withAdParams(checkoutUrl) : null;
@@ -102,7 +104,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
       on(a, "click", () => track("InitiateCheckout", "begin_checkout", money));
     });
     root.querySelectorAll<HTMLAnchorElement>("[data-lead]").forEach((a) =>
-      on(a, "click", () => track("Lead", "generate_lead", { content_name: "auditpro_sample_report" }))
+      on(a, "click", () => track("Lead", "generate_lead", { content_name: leadName }))
     );
 
     // Carousel dots
@@ -219,7 +221,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
     }
 
     return () => cleanups.forEach((c) => c());
-  }, [mode, value, currency, checkoutUrl, pixelId]);
+  }, [mode, value, currency, checkoutUrl, pixelId, product, leadName]);
 
   return null;
 }

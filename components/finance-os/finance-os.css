@@ -1,0 +1,37 @@
+/* Finance OS: AuditPro's page system in green. Only the palette, the logo mark,
+   the demo link and the "safe to spend" calculation differ. */
+.ap.fo {
+  --blue:#08714A; --blue-h:#0A875A; --blue-d:#065A3B; --navy:#04382A; --ink:#07130E; --text:#26382F; --muted:#4A5D53;
+  --soft:#F0F7F3; --line:#D0E0D7; --yellow:#D8F34E; --tint:#D3F3E3; --bar-hover:#14281F; --night-line:#2C5B4A; --dot:#A9C4B7;
+  --night:linear-gradient(#000 0%,#02140E 55%,var(--navy) 100%);
+}
+.ap.fo .mark { display:grid; place-content:center; width:32px; height:32px; border-radius:8px; background:var(--yellow); color:#12200A; font-size:20px; font-weight:700; letter-spacing:0; }
+.ap.fo .sticker { color:#12200A; }
+.ap.fo .hero-shot img { box-shadow:0 0 50px rgba(2,20,14,.45); }
+
+.ap.fo .demo-link { display:block; color:inherit; text-decoration:none; }
+.ap.fo .demo-link img { width:100%; border:1px solid var(--night-line); border-radius:14px; }
+.ap.fo .demo-link .demo-sound { font-size:17px; line-height:1.2; font-weight:600; }
+.ap.fo .demo-link:hover .demo-sound { background:var(--tint); }
+
+/* safe to spend, as a waterfall */
+.ap .calc li { display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:center; padding:18px 0; border-top:1px solid var(--line); }
+.ap .calc p { font-size:17px; }
+.ap .calc .n { color:var(--ink); font-size:26px; font-weight:500; letter-spacing:-.03em; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
+.ap .calc i { grid-column:1/-1; grid-row:2; height:12px; margin-top:8px; }
+.ap .calc i b { display:block; height:100%; min-width:3px; border-radius:3px; background:#93B5A4; }
+.ap .calc .in i b { background:var(--ink); }
+.ap .calc .total { border-top:3px solid var(--ink); }
+.ap .calc .total i b { background:var(--blue); }
+.ap .calc .total .n { color:var(--blue); font-size:44px; line-height:1; font-weight:600; letter-spacing:-.05em; }
+@media (min-width:960px) {
+  .ap .calc li { grid-template-columns:minmax(0,4fr) minmax(0,7fr) 260px; gap:32px; padding:20px 0; }
+  .ap .calc i { grid-column:auto; grid-row:auto; height:34px; margin:0; }
+  .ap .calc i b { border-radius:5px; }
+  .ap .calc .n { font-size:36px; font-weight:400; }
+  .ap .calc .total .n { font-size:64px; }
+}
+@media (max-width:760px) {
+  .ap .calc li { padding:12px 0; }
+  .ap .calc p { font-size:16px; line-height:1.4; }
+}

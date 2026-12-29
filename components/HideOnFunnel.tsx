@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 // footer and WhatsApp button so visitors are not pulled away from the offer.
 // On Vercel the TR page is rendered internally as /tr/urunler/..., so the
 // optional /tr prefix must match too (found live: header showed on TR only).
-const FUNNEL_PATHS = [/^(\/tr)?\/urunler\/auditpro(\/|$)/, /^\/en\/products\/auditpro(\/|$)/];
+const FUNNEL_PATHS = [/^(\/tr)?\/urunler\/(auditpro|finance-os)(\/|$)/, /^\/en\/products\/(auditpro|finance-os)(\/|$)/];
 
 export function isFunnelPath(pathname: string | null): boolean {
   return !!pathname && FUNNEL_PATHS.some((re) => re.test(pathname));
