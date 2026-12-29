@@ -118,6 +118,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
               "contactPoint": {
                 "@type": "ContactPoint",
                 "contactType": "customer service",
+                "url": locale === 'tr' ? "https://tonguckaracay.com/iletisim" : "https://tonguckaracay.com/en/contact",
                 "availableLanguage": ["Turkish", "English"]
               }
             })

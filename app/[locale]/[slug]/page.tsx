@@ -4,7 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { Calendar, Clock, ArrowLeft, Hash } from 'lucide-react';
+import { Calendar, Clock, ChevronRight, Hash } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts, getAllSlugs, getAllPosts } from '@/lib/blog-utils';
 import { pageTitle } from '@/lib/seo-title';
 import { author, authorSchema } from '@/lib/author';
@@ -35,6 +35,12 @@ function extractHeadings(content: string): Heading[] {
 /** Yazının içindeki yerel görsellerin tam adresleri (şemadaki `image` için). */
 function contentImages(content: string): string[] {
   return Array.from(content.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)/g), m => `https://tonguckaracay.com${m[1]}`);
+}
+
+/** Yazı sonundaki "Kaynaklar" / "Sources" listesindeki dış bağlantılar; şemadaki `citation` alanına yazılır. */
+function sourceLinks(content: string) {
+  const list = content.match(/\*\*(?:Kaynaklar|Sources):?\*\*:?\s*\n([\s\S]*)$/)?.[1] ?? '';
+  return Array.from(list.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g), m => ({ '@type': 'WebPage', name: m[1], url: m[2] }));
 }
 
 type Locale = 'tr' | 'en';
@@ -139,6 +145,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
   );
 
   const blogPath = locale === 'tr' ? '/blog' : '/en/blog';
+  const citations = sourceLinks(post.content);
 
   return (
     <article className="pb-12 pt-24 md:pb-20 md:pt-28">
@@ -153,6 +160,7 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         "image": [post.image, ...contentImages(post.content)],
         ...(post.about && { "about": post.about.map(schemaThing) }),
         ...(post.mentions && { "mentions": post.mentions.map(schemaThing) }),
+        ...(citations.length > 0 && { "citation": citations }),
         "author": authorSchema,
         "inLanguage": locale,
         "publisher": {
@@ -209,10 +217,20 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
       }) }} />
 
       <div className="container-custom">
-        <Link href={blogPath} className="inline-flex items-center link-draw gap-2 text-ink-muted hover:text-ink mb-5 md:mb-8">
-          <ArrowLeft className="w-4 h-4" />
-          {t('allPosts')}
-        </Link>
+        {/* Görünen yol, yukarıdaki BreadcrumbList şemasıyla aynı üç adımı gösterir. */}
+        <nav aria-label={locale === 'tr' ? 'Sayfa yolu' : 'Breadcrumb'} className="mb-5 text-sm text-ink-muted md:mb-8">
+          <ol className="flex min-w-0 items-center gap-1.5">
+            <li className="shrink-0">
+              <Link href={locale === 'tr' ? '/' : '/en'} className="link-draw hover:text-ink">{locale === 'tr' ? 'Ana Sayfa' : 'Home'}</Link>
+            </li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+            <li className="shrink-0">
+              <Link href={blogPath} className="link-draw hover:text-ink">Blog</Link>
+            </li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+            <li aria-current="page" className="truncate text-ink-body">{post.title}</li>
+          </ol>
+        </nav>
 
         <header className="max-w-3xl mx-auto md:text-center mb-7 md:mb-12">
           <div className="flex items-center justify-start gap-4 mb-3 flex-wrap md:mb-6">
