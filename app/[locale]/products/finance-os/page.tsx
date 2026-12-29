@@ -1,289 +1,30 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import MobileFold from "@/components/MobileFold";
-import { setRequestLocale } from 'next-intl/server';
-import { ArrowRight, Wallet, TrendingDown, PieChart, Target, ShieldCheck, Download, CheckCircle2 } from "lucide-react";
-import { FINANCE_OS_ETSY_URL, FINANCE_OS_DEMO_URL } from "@/lib/products/finance-os";
+import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import FinanceOSFunnel from "@/components/finance-os/FinanceOSFunnel";
+import { FINANCE_OS_COPY, FINANCE_OS_IMG } from "@/lib/products/finance-os";
+
+const c = FINANCE_OS_COPY.en;
 
 export const metadata: Metadata = {
+  title: c.meta.title,
+  description: c.meta.description,
   alternates: {
     canonical: "https://tonguckaracay.com/en/products/finance-os",
-    languages: { tr: "https://tonguckaracay.com/urunler/finance-os", en: "https://tonguckaracay.com/en/products/finance-os", "x-default": "https://tonguckaracay.com/en/products/finance-os" },
+    languages: {
+      tr: "https://tonguckaracay.com/urunler/finance-os",
+      en: "https://tonguckaracay.com/en/products/finance-os",
+      "x-default": "https://tonguckaracay.com/en/products/finance-os",
+    },
   },
-  title: "Finance OS — Personal Budget & Net Worth Tracker",
-  description: "Track your budget, debt payoff, and net worth in one single-file, fully offline app. No account required, your data stays on your device.",
-  keywords: ["budget app", "personal finance tracker", "net worth tracker", "debt payoff planner", "offline budget app"],
-  openGraph: {
-    title: "Finance OS — Personal Budget & Net Worth Tracker",
-    description: "Track your budget, debt payoff, and net worth in one single-file, fully offline app.",
-    type: "website",
-    images: ["/products/finance-os/dashboard.jpg"],
-  },
+  openGraph: { title: c.meta.title, description: c.meta.description, type: "website", locale: "en_US", images: [{ url: `${FINANCE_OS_IMG}/og-en.jpg`, width: 1200, height: 630, alt: c.meta.ogAlt }] },
 };
-
-const features = [
-  {
-    icon: Wallet,
-    title: "Your Budget at a Glance",
-    description: "Truly unclaimed cash this month, real cash flow, and savings rate — all on one Dashboard, no spreadsheet math required."
-  },
-  {
-    icon: TrendingDown,
-    title: "Debt Payoff Planner",
-    description: "Automatic Snowball or Avalanche payoff order, a real APR-based debt-free date estimate, and credit-limit utilization tracking."
-  },
-  {
-    icon: PieChart,
-    title: "One Real Net Worth Number",
-    description: "Assets and liabilities combine automatically — every debt payment reflects correctly instead of quietly inflating your net worth."
-  },
-  {
-    icon: Target,
-    title: "Goals & Categories",
-    description: "Savings goals, per-category budget limits, and automatic over/watch/safe zones so you know where you stand at a glance."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Calm, Honest Guidance",
-    description: "A Monthly Review that answers 'what should I do this month' in plain language — no gamification, no streaks, no guilt."
-  },
-  {
-    icon: Download,
-    title: "100% Local, Zero Account",
-    description: "Your data lives only on your device — no internet required, no sign-up, no subscription. One file, runs in your browser, backs up to JSON."
-  },
-];
-
-const steps = [
-  { step: "01", title: "Download & Open", description: "One HTML file — opens directly in Chrome, Edge, or Safari, nothing to install." },
-  { step: "02", title: "Add Your Accounts", description: "Enter your bank/credit card accounts, categories, and any existing debts." },
-  { step: "03", title: "Log Transactions", description: "Expense, income, debt payment, or goal contribution — each one updates the right account automatically." },
-  { step: "04", title: "Follow the Dashboard", description: "Dashboard, Budget, Debt, and Reports all refresh themselves the moment you log something new." },
-];
-
-const faqs = [
-  {
-    question: "Do I need an internet connection?",
-    answer: "No. Finance OS runs entirely in your browser and stores data in localStorage on your own device. Nothing is ever sent to a server."
-  },
-  {
-    question: "Is there a subscription?",
-    answer: "No — a one-time purchase, unlimited use. No monthly fee, no renewal."
-  },
-  {
-    question: "What if I lose my data?",
-    answer: "Export a full JSON backup any time and import it on another device the same way."
-  },
-  {
-    question: "How is this different from a Google Sheets or Excel template?",
-    answer: "No broken formulas, row-shifting, or spreadsheet setup - a real app interface with automatic calculations and debt/net-worth logic built in."
-  },
-];
 
 type Props = { params: { locale: string } };
 
-export default function FinanceOSPage({ params: { locale } }: Props) {
+export default function FinanceOSEnPage({ params: { locale } }: Props) {
+  // EN copy only lives under /en; /products/finance-os (TR locale) goes to the TR page.
+  if (locale !== "en") permanentRedirect("/urunler/finance-os");
   setRequestLocale(locale);
-
-  return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="relative pb-10 pt-8 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        </div>
-        <div className="container-custom relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-ink-muted mb-4 md:mb-6">
-            <Link href="/en" className="hover:text-ink transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/en/products" className="hover:text-ink transition-colors">Products</Link>
-            <span>/</span>
-            <span className="text-ink">Finance OS</span>
-          </nav>
-
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-3 md:mb-6 leading-tight">
-                <span className="text-gradient">Finance OS</span>
-              </h1>
-              <p className="text-lg md:text-xl text-ink-body mb-6 md:mb-8 leading-relaxed">
-                Track your budget, debt payoff plan, and net worth in one place — no account, no subscription, your data never leaves your device.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 md:gap-4 mb-6 md:mb-8">
-                <a href={FINANCE_OS_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-primary group text-lg">
-                  Try the Free Demo
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </a>
-                {FINANCE_OS_ETSY_URL ? (
-                  <a href={FINANCE_OS_ETSY_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary text-lg">
-                    Buy on Etsy
-                  </a>
-                ) : (
-                  <span className="btn-secondary text-lg opacity-50 cursor-not-allowed select-none" aria-disabled="true">
-                    Buy on Etsy — Coming Soon
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-wrap gap-x-5 gap-y-2 md:gap-6 text-sm text-ink-muted">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
-                  <span>One-time purchase</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
-                  <span>Works 100% offline</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-ink" />
-                  <span>No account required</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="card overflow-hidden p-0">
-              <div className="relative aspect-video">
-                <Image src="/products/finance-os/dashboard.jpg" alt="Finance OS Dashboard" fill className="object-cover object-top" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Screenshots gallery */}
-      <section className="py-10 md:py-20 bg-panel/30">
-        <div className="container-custom">
-          <div className="mb-5 md:mb-12">
-            <h2 className="section-title mb-2 md:mb-4">A Look <span className="text-gradient">Inside</span></h2>
-            <p className="text-ink-body max-w-2xl">Sample data shown — real screenshots from the actual app.</p>
-          </div>
-          <div className="swipe-row [&>*]:w-[88%] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:p-0 md:[&>*]:w-auto md:[&>*]:max-w-none">
-            <div className="card overflow-hidden p-0">
-              <div className="relative aspect-video">
-                <Image src="/products/finance-os/debt.jpg" alt="Finance OS Debt Tracking" fill className="object-cover object-top" />
-              </div>
-            </div>
-            <div className="card overflow-hidden p-0">
-              <div className="relative aspect-video">
-                <Image src="/products/finance-os/reports.jpg" alt="Finance OS Monthly Review" fill className="object-cover object-top" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-10 md:py-20">
-        <div className="container-custom">
-          <div className="mb-5 md:mb-12">
-            <h2 className="section-title mb-2 md:mb-4">What Can You <span className="text-gradient">Do?</span></h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-6">
-            {features.map((f, i) => (
-              <div key={i} className="card px-4 py-3.5 md:p-6">
-                <div className="hidden w-14 h-14 rounded-md bg-accent-500/20 md:flex items-center justify-center mb-4">
-                  <f.icon className="w-7 h-7 text-accent-ink" />
-                </div>
-                <MobileFold title={f.title} titleClass="text-lg font-semibold text-ink md:mb-3 md:text-xl">
-                  <p className="mt-1.5 text-ink-body md:mt-0">{f.description}</p>
-                </MobileFold>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-10 md:py-20 bg-panel/30">
-        <div className="container-custom">
-          <div className="mb-5 md:mb-12">
-            <h2 className="section-title mb-2 md:mb-4">How It <span className="text-gradient">Works</span></h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-6">
-            {steps.map((s, i) => (
-              <div key={i} className="card px-4 py-3.5 md:p-6 relative group">
-                <h3 className="text-lg font-semibold text-ink mb-1 md:mb-3 md:text-xl">{s.title}</h3>
-                <p className="text-ink-body">{s.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-10 md:py-20">
-        <div className="container-custom">
-          <div className="mb-5 md:mb-12">
-            <h2 className="section-title mb-2 md:mb-4">Frequently Asked <span className="text-gradient">Questions</span></h2>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-2.5 md:space-y-4">
-            {faqs.map((faq, i) => (
-              <details key={i} className="card px-4 py-3.5 md:p-6 group">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <h3 className="text-base font-semibold text-ink pr-4 md:text-lg">{faq.question}</h3>
-                  <span className="text-accent-ink group-open:rotate-180 transition-transform flex-shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-2.5 text-ink-body leading-relaxed md:mt-4">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-10 md:py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-3 md:mb-6">
-            Take Control of Your Budget Today
-          </h2>
-          <p className="text-ink-body mb-5 md:mb-8 max-w-xl">
-            No sign-up - try it right in your browser.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-start gap-4">
-            <a href={FINANCE_OS_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-primary group text-lg">
-              Try the Free Demo
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Schema.org FAQ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
-            }))
-          })
-        }}
-      />
-
-      {/* Schema.org Product */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Finance OS",
-            "applicationCategory": "FinanceApplication",
-            "operatingSystem": "Web Browser",
-            "description": "A single-file, fully offline app for personal budget, debt payoff, and net worth tracking.",
-            "offers": FINANCE_OS_ETSY_URL ? { "@type": "Offer", "url": FINANCE_OS_ETSY_URL } : undefined,
-          })
-        }}
-      />
-    </div>
-  );
+  return <FinanceOSFunnel locale="en" />;
 }
