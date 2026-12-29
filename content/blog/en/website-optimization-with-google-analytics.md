@@ -3,6 +3,7 @@ title: "How to Use Google Analytics to Improve Your Website"
 slug: "website-optimization-with-google-analytics"
 description: "How to use Google Analytics 4 to improve a website: the reports to open first, key events, metrics that replaced the old ones, and a worked example."
 date: "2022-01-20"
+updatedDate: "2026-12-26"
 category: "UI/UX"
 tags: ["Google Analytics", "GA4", "Web Analytics", "Site Optimization"]
 readTime: "8 min"

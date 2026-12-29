@@ -3,6 +3,7 @@ title: "H1 Nedir? Heading Etiketleri (H1-H6) Nasıl Kullanılır?"
 slug: "heading-tags-nedir-h1-etiketi-nasil-kullanilir"
 description: "H1 nedir, title etiketinden farkı ne, sayfada kaç tane olmalı? Heading etiketlerinin doğru kullanımı, sık söylenen yanlışlar ve kontrol listesi."
 date: "2026-04-24"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["Heading Tags", "H1 Etiketi", "HTML", "Sayfa İçi SEO", "SEO"]
 readTime: "7 dk"

@@ -3,6 +3,7 @@ title: "AI Agent Nedir? Nasıl Çalışır, İşletmede Ne İşe Yarar?"
 slug: "ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir"
 description: "AI agent (yapay zeka ajanı), verilen hedefe ulaşmak için adımlarını kendi seçen ve araç kullanan yazılımdır. Farkını, örneklerini ve güvenli başlangıcı okuyun."
 date: "2026-04-11"
+updatedDate: "2026-12-26"
 category: "Yapay Zeka"
 tags: ["ai agent", "yapay zeka ajanı", "otomasyon", "dijital pazarlama"]
 readTime: "6 dk"

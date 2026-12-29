@@ -3,6 +3,7 @@ title: "Prompt Mühendisliği Nedir? Ne İş Yapar, Nasıl Kazandırır?"
 slug: "prompt-muhendisligi-ile-para-kazanma"
 description: "Prompt mühendisliği, yapay zekaya verilen talimatı tasarlayıp test etme işidir. Ne iş yaptığını, nasıl öğrenileceğini ve gelire nasıl dönüşebileceğini okuyun."
 date: "2026-04-11"
+updatedDate: "2026-12-26"
 category: "Yapay Zeka"
 tags: ["prompt mühendisliği", "prompt yazma", "yapay zeka", "freelance"]
 readTime: "5 dk"

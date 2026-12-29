@@ -4,6 +4,7 @@ seoTitle: "KOBİ'ler İçin Yapay Zeka Eğitimi: Program Rehberi"
 slug: "kobi-yapay-zeka-egitim-programi"
 description: "KOBİ yapay zeka eğitimini görev bazlı pilot, ön test, son test, insan kontrolü ve yatırım geri dönüşü ölçümüyle planlama rehberi."
 date: "2026-05-21"
+updatedDate: "2026-09-20"
 category: "Yapay Zeka"
 tags: ["yapay zeka eğitimi", "kobi dijital dönüşüm", "chatgpt eğitimi", "ai araçları", "işletme otomasyonu"]
 readTime: "8 dk"

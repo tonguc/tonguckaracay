@@ -3,6 +3,7 @@ title: "Claude ve OpenAI API Token Maliyeti Nasıl Karşılaştırılır?"
 slug: "claude-gpt-4-token-maliyet-karsilastirmasi"
 description: "AI API maliyetini girdi, çıktı, önbellek, araç ve insan emeğiyle birlikte karşılaştıran yeniden üretilebilir yöntem."
 date: "2026-09-21"
+updatedDate: "2026-12-29"
 category: "Yapay Zeka"
 tags: ["AI API", "token maliyeti", "Claude", "OpenAI", "Gemini", "maliyet analizi"]
 readTime: "11 dk"
@@ -21,10 +22,6 @@ faq:
   - question: "Model karşılaştırmasında kalite nasıl korunur?"
     answer: "Aynı anonimleştirilmiş görevleri, aynı kabul rubriğini ve kör insan değerlendirmesini kullanın. Güvenlik veya doğruluk kapısını geçmeyen çıktıyı ucuz olduğu için kabul etmeyin."
 ---
-
-## 21 Eylül 2026 güncellemesi
-
-Bu rehberdeki eski model fiyatları, sabit döviz kuru, belgesiz müşteri sonuçları ve genellenebilir tasarruf yüzdeleri kaldırıldı. Amaç, belirli bir modeli kazanan ilan etmek değil; aynı iş yükünü güncel resmî fiyatlarla yeniden hesaplayabileceğiniz bir karar sistemi kurmaktır.
 
 ## Kısa cevap
 
@@ -109,3 +106,5 @@ Bir model veya mimari için tasarruf iddiası yayımlamadan önce görev kümesi
 Doğru karar, en düşük fiyat etiketini bulmak değil; kaynakları izlenebilir, kalitesi kabul edilmiş ve toplam maliyeti yeniden hesaplanabilir iş akışını seçmektir.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+
+*21 Eylül 2026'da güncellendi: eski model fiyatları, sabit döviz kuru ve belgesiz tasarruf yüzdeleri kaldırıldı. Giriş 29 Aralık 2026'da düzenlendi.*

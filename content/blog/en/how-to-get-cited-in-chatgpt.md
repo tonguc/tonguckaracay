@@ -3,6 +3,7 @@ title: "How to Get Cited by ChatGPT: What the Evidence Shows"
 slug: "how-to-get-cited-in-chatgpt"
 description: "Learn how to get cited by ChatGPT: which factors have evidence behind them, how a mention differs from a citation, and how to measure your own results."
 date: "2026-01-11"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["ChatGPT GEO", "LLM Optimization", "ChatGPT SEO", "AI Optimization", "GEO", "AI Visibility", "ChatGPT Visibility"]
 readTime: "7 min"

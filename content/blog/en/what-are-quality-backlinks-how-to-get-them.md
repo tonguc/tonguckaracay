@@ -3,6 +3,7 @@ title: "What Are Backlinks? How to Get Them Without Buying"
 slug: "what-are-quality-backlinks-how-to-get-them"
 description: "Backlinks are links from other websites to yours. Learn what makes one worth having, what Google counts as link spam and a 30-day plan to earn your first ones."
 date: "2020-11-10"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["Backlinks", "Link Building", "SEO", "Off-Page SEO"]
 readTime: "7 min"

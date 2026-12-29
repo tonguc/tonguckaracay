@@ -184,4 +184,4 @@ mimo
 
 Mac'te yerleşik Terminal uygulaması desteklenmiyor; iTerm2 veya VS Code terminalini kullanın. Kurulum betiğini, özellikle iş bilgisayarında, çalıştırmadan önce açıp okuyun. İlk açılışta araç hangi modeli kullanacağınızı sorar; Xiaomi hesabıyla girebilir veya başka bir sağlayıcının anahtarını ekleyebilirsiniz. Ticari projede kullanmadan önce depodaki [kullanım kısıtlamalarını](https://github.com/XiaomiMiMo/MiMo-Code/blob/main/USE_RESTRICTIONS.md) da okuyun.
 
-İşletmeniz için hangi aracın ve bütçenin doğru olduğunu birlikte netleştirmek isterseniz [benimle iletişime geçin](/iletisim).
+Ekibinizin MiMo, ChatGPT ve Claude gibi araçları kendi işinde kullanmasını istiyorsanız [uygulamalı yapay zeka eğitimi](/ai-egitimi) sayfasına bakın. İşletmeniz için hangi aracın ve bütçenin doğru olduğunu birlikte netleştirmek isterseniz [benimle iletişime geçin](/iletisim).

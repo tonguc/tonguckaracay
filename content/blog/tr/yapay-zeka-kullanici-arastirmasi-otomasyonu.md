@@ -3,6 +3,7 @@ title: "Yapay Zeka ile Kullanıcı Araştırması Otomasyonu Rehberi"
 slug: "yapay-zeka-kullanici-arastirmasi-otomasyonu"
 description: "ChatGPT ve Claude ile kullanıcı araştırması nasıl otomatikleştirilir? Hazır promptlar, şablonlar ve hızlı insight çıkarma teknikleri."
 date: "2026-11-10T22:41:48Z"
+updatedDate: "2026-12-13"
 category: "Yapay Zeka"
 tags: ["kullanıcı araştırması", "yapay zeka", "otomasyon", "chatgpt", "insight analizi"]
 readTime: "12 dk"

@@ -3,6 +3,7 @@ title: "How to Compare Claude, OpenAI and Gemini API Costs"
 slug: "claude-gpt-4-token-cost-comparison"
 description: "A reproducible method for comparing AI API costs across input, output, caching, tools, retries and human review."
 date: "2026-09-21"
+updatedDate: "2026-12-29"
 category: "Artificial Intelligence"
 tags: ["AI API", "token cost", "Claude", "OpenAI", "Gemini", "cost analysis"]
 readTime: "11 min"
@@ -21,10 +22,6 @@ faq:
   - question: "How do I preserve quality in a model comparison?"
     answer: "Use the same sanitized tasks, the same acceptance rubric and blinded human review. Do not accept an unsafe or inaccurate output merely because it costs less."
 ---
-
-## Updated September 21, 2026
-
-This guide removes stale model prices, fixed exchange rates, undocumented client outcomes and universal savings claims. Its purpose is not to declare a permanent winner. It provides a decision system that can be rerun against current official prices and a fixed workload.
 
 ## Quick answer
 
@@ -111,3 +108,5 @@ Before publishing a savings claim, disclose the task set, dates, model IDs, pric
 The goal is not to crown the cheapest label. It is to choose a workflow whose sources are traceable, quality is accepted and total cost can be recalculated.
 
 If you would like help applying this to your own business, [get in touch](/en/contact).
+
+*Updated September 21, 2026: stale model prices, fixed exchange rates and universal savings claims were removed. Opening edited December 29, 2026.*

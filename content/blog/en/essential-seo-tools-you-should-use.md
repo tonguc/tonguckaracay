@@ -3,6 +3,7 @@ title: "SEO Tools for Small Business: Start Free, Then Decide"
 slug: "essential-seo-tools-you-should-use"
 description: "Which SEO tools does a small business need? Start with four free ones, see what paid plans cost and use a simple test to decide whether to upgrade."
 date: "2021-10-12"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SEO Tools", "Google Search Console", "Ahrefs", "SEMrush"]
 readTime: "5 min"

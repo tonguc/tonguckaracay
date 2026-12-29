@@ -3,6 +3,7 @@ title: "Claude MCP Token Maliyeti: Gerçek Ölçüm ve Optimizasyon"
 slug: "claude-mcp-token-maliyeti-olcum"
 description: "Claude MCP entegrasyonunda token maliyeti hangi katmanlardan oluşur, nasıl ölçülür ve nasıl düşürülür? Hesaplama şablonları ve optimizasyon teknikleri."
 date: "2026-10-01"
+updatedDate: "2026-12-13"
 category: "Yapay Zeka"
 tags: ["claude", "mcp", "token maliyeti", "ai optimizasyon"]
 readTime: "11 dk"

@@ -11,7 +11,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import HideOnFunnel from "@/components/HideOnFunnel";
 import ProjectTransition from "@/components/ProjectTransition";
 import { ogImage } from "@/lib/og-image";
-import { authorSchema } from "@/lib/author";
+import { author, authorSchema } from "@/lib/author";
 import { poppins } from "@/lib/fonts";
 
 const GA_ID = "G-0YHTLZPKKZ";
@@ -88,7 +88,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
             __html: JSON.stringify({
               "@context": "https://schema.org",
               ...authorSchema,
-              "description": "26+ yıllık dijital ürün geliştirme, kullanıcı deneyimi, ekip yönetimi ve yapay zeka destekli ürün deneyimi.",
+              "description": author.description[locale === 'en' ? 'en' : 'tr'],
               "knowsAbout": [
                 "SEO", "Generative Engine Optimization", "UX Design",
                 "Conversion Rate Optimization", "AI Automation", "Google Ads",
@@ -109,6 +109,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
               "name": "Tonguç Karaçay",
               "url": "https://tonguckaracay.com",
               "logo": "https://tonguckaracay.com/logo.png",
+              "founder": { "@id": author.id },
               "sameAs": [
                 "https://www.linkedin.com/in/tongu%C3%A7-kara%C3%A7ay-36311040/",
                 "https://www.instagram.com/tonguckaracay",

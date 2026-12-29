@@ -3,6 +3,7 @@ title: "SERP Nedir? Google Arama Sonuç Sayfası Nasıl Okunur?"
 slug: "serp-nedir-google-icin-neden-onemlidir"
 description: "SERP, bir arama yaptığınızda karşınıza çıkan sonuç sayfasıdır. Sayfadaki alanları, SEO için ne anlattıklarını ve 5 dakikada SERP analizini örnekle öğrenin."
 date: "2023-01-25"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SERP", "Google", "Arama Sonuçları", "SEO"]
 readTime: "5 dk"

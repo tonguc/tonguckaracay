@@ -3,6 +3,7 @@ title: "What Is SEO? How It Works and Whether It's Worth It"
 slug: "what-is-seo-how-does-it-work"
 description: "SEO helps search engines understand your site and helps the right people find it. See how it works, then use a simple break-even check before you pay for it."
 date: "2020-03-15"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["SEO", "Search Engine Optimization", "Google", "Small Business"]
 readTime: "7 min"

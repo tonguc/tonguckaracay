@@ -3,6 +3,7 @@ title: "İçerik Pazarlaması Nedir? SEO Uyumlu İçerik Nasıl Yazılır?"
 slug: "icerik-pazarlamasi-ve-seo-optimizasyonu"
 description: "İçerik pazarlaması, müşterinin sorusunu cevaplayan içerikle güven ve talep oluşturmaktır. SEO uyumlu, özgün içeriği 7 adımda ve örnekle öğrenin."
 date: "2024-09-15"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["İçerik Pazarlaması", "SEO", "SEO Uyumlu İçerik", "Özgün İçerik"]
 readTime: "7 dk"

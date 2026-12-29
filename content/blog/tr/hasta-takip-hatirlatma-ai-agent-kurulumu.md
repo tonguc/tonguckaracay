@@ -3,6 +3,7 @@ title: "Hasta Takip ve Hatırlatma Sistemleri İçin AI Agent Kurulumu"
 slug: "hasta-takip-hatirlatma-ai-agent-kurulumu"
 description: "Sağlık kurumlarında randevu hatırlatma ve takip iş akışları için ölçümlü, insan onaylı ve veri sınırları tanımlanmış AI agent pilotu kurma rehberi."
 date: "2026-06-04"
+updatedDate: "2026-12-29"
 category: "Yapay Zeka"
 tags: ["AI Agent", "Sağlık Otomasyonu", "Hasta Takibi", "KVKK"]
 readTime: "9 dk"
@@ -22,9 +23,7 @@ faq:
     answer: "Süre; hastane bilgi sisteminin API yeteneğine, kullanılacak kanallara, veri aktarımına, hukuk ve güvenlik incelemesine ve pilot kapsamına bağlıdır. Takvim ancak bu bağımlılıklar doğrulandıktan sonra proje planında verilebilir."
 ---
 
-> **20 Eylül 2026 güncellemesi:** Doğrulanabilir yöntemi bulunmayan başarı
-> yüzdeleri, sabit maliyetler ve koşulsuz KVKK uyumu ifadeleri kaldırıldı. Bu
-> rehber artık ölçümlü pilotu, insan onayını ve veri sınırlarını esas alıyor.
+**Kısa cevap:** Hasta takip için AI agent kurmaya tek ve düşük riskli bir işle başlayın: randevu hatırlatma ve katılım teyidi. Bugünkü teyit oranını ve görevli süresini ölçün, agent'a yalnızca gerekli veriyi verin, belirsiz ve klinik mesajları insana aktarın, sistemi önce sentetik kayıtlarla deneyin. Teşhis, tedavi ve acil durum kararı otomasyona bırakılmaz.
 
 ## Hasta takip AI agent'ı nedir?
 
@@ -160,3 +159,5 @@ inceleyin. Sağlık iş akışları ayrı hukuk ve güvenlik incelemesi gerektir
 Agent ile klasik otomasyon arasındaki farkı [AI agent nedir](/ai-agent-nedir-dijital-pazarlamada-nasil-kullanilir) yazısında anlattım.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+
+*20 Eylül 2026 güncellemesi: yöntemi doğrulanamayan başarı yüzdeleri, sabit maliyetler ve koşulsuz KVKK uyumu ifadeleri kaldırıldı. Giriş 29 Aralık 2026'da yeniden yazıldı.*

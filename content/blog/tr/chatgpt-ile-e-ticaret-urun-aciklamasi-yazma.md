@@ -3,6 +3,7 @@ title: "ChatGPT ile E-ticaret Ürün Açıklaması Yazma Rehberi"
 slug: "chatgpt-ile-e-ticaret-urun-aciklamasi-yazma"
 description: "Ürün verisini kaynak kabul eden, insan onaylı ve ölçülebilir bir yapay zeka destekli ürün açıklaması iş akışı kurun."
 date: "2026-09-20"
+updatedDate: "2026-12-29"
 category: "Yapay Zeka"
 tags: ["ChatGPT", "E-ticaret", "Ürün Açıklaması", "İçerik Kalitesi"]
 readTime: "10 dk"
@@ -21,9 +22,7 @@ faq:
     answer: "Sağlık, güvenlik, çocuk ürünleri, takviyeler, kozmetik iddiaları, finansal sonuçlar ve mevzuata tabi ürünlerde alan uzmanı veya hukuk onayı gerekir. Modelin ürettiği bir iddia kaynak yerine geçmez."
 ---
 
-## 20 Eylül 2026 güncellemesi
-
-Bu rehber, doğrulanmamış başarı yüzdelerini ve sabit maliyet vaatlerini kaldıracak şekilde yenilendi. ChatGPT burada **ürün gerçeğinin kaynağı değil, kontrollü taslak yardımcısıdır**. Modelin bilmediği bir özelliği tahmin etmesine izin vermeyen, ölçülebilir ve insan onaylı bir iş akışı aşağıdadır.
+**Kısa cevap:** ChatGPT ile ürün açıklaması yazmak için önce onaylı ürün verisini (malzeme, ölçü, uyumluluk, bakım) hazırlayın, modele yalnızca bu veriyi kullanmasını ve eksik alanı tahmin etmemesini söyleyin, çıkan taslağı da bir insana onaylatın. ChatGPT taslak yazar; ürün bilgisinin kaynağı değildir. Kopyalayabileceğiniz prompt şablonu ve onay listesi aşağıda.
 
 ## Önce ürün gerçeğini sabitleyin
 
@@ -110,3 +109,5 @@ inceleyin.
 Bu yaklaşımı başka işlere uygulamak için [prompt yazma ve test etme adımlarını](/prompt-muhendisligi-ile-para-kazanma) okuyun.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+
+*20 Eylül 2026'da güncellendi: doğrulanmamış başarı yüzdeleri ve sabit maliyetler kaldırıldı. Giriş 29 Aralık 2026'da yeniden yazıldı.*

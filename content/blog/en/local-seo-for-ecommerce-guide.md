@@ -4,6 +4,7 @@ seoTitle: "Local SEO for Ecommerce: Store Pages and Measurement"
 slug: "local-seo-for-ecommerce-guide"
 description: "A policy-safe local SEO workflow for ecommerce stores with verified locations, product data, store pages and measurable outcomes."
 date: "2026-09-21"
+updatedDate: "2026-12-29"
 category: "SEO"
 readTime: "12 min"
 image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1200&auto=format&fit=crop&q=80"
@@ -21,10 +22,6 @@ faq:
   - question: "How should multiple stores be represented?"
     answer: "Use accurate details for each real, staffed location and follow Google's rules for chains and departments. Keep names and core categories consistent where the real-world business is consistent."
 ---
-
-## Updated September 21, 2026
-
-This guide removes unsupported ranking timelines, traffic lifts, review thresholds and client anecdotes. It starts with Business Profile eligibility, then connects real locations, store pages, product data and a documented measurement contract.
 
 ## Quick answer
 
@@ -106,3 +103,5 @@ Use an implementation date and change log. Compare the same locations and outcom
 A defensible local SEO result names the locations, dates, changes, denominator and business outcome. It does not promise a position, traffic increase or completion date.
 
 If you would like help applying this to your own business, [get in touch](/en/contact).
+
+*Updated September 21, 2026: unsupported ranking timelines, traffic lifts and review thresholds were removed. Opening edited December 29, 2026.*

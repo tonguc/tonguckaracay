@@ -3,6 +3,7 @@ title: "AI Training for Small Businesses: A Measurable Program Guide"
 slug: "ai-tools-small-business-owners-training"
 description: "Plan small-business AI training with task-based pilots, pre/post tests, human review, data boundaries, and a reproducible ROI calculation."
 date: "2026-05-21"
+updatedDate: "2026-09-20"
 category: "Artificial Intelligence"
 readTime: "8 min"
 featured: false

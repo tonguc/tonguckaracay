@@ -4,6 +4,7 @@ seoTitle: "Chatbot Token Maliyetini Düşüren 7 Ayar"
 slug: "musteri-hizmetleri-chatbotunda-token-maliyetini-dusuren-ayarlamalar"
 description: "Chatbot token maliyetini ölçmek ve kaliteyi bozmadan azaltmak için güncel fiyat bağlantıları, hesap formülü, test protokolü ve yedi teknik ayar."
 date: "2026-05-01"
+updatedDate: "2026-12-29"
 category: "Yapay Zeka"
 tags: ["AI Chatbot", "Token Optimizasyonu", "Müşteri Hizmetleri", "LLM Maliyet"]
 readTime: "10 dk"
@@ -27,10 +28,7 @@ faq:
     answer: "Bu sonuç tokenizer, model ve metne göre değişir. Tahmin yürütmek yerine kullanılacak modelin tokenizerı veya API kullanım alanıyla aynı Türkçe ve İngilizce görev seti ölçülmelidir."
 ---
 
-> **20 Eylül 2026 güncellemesi:** Eski model fiyatları, doğrulanmamış müşteri
-> sonuçları ve genel tasarruf yüzdeleri kaldırıldı. Yazı artık sağlayıcıların
-> güncel resmi fiyat sayfalarını, yeniden üretilebilir maliyet formülünü ve
-> kalite kapılı bir karşılaştırma yöntemini kullanıyor.
+**Kısa cevap:** Chatbotta token maliyetini düşürmek için önce gerçek kullanımı ölçün, sonra şu ayarları sırayla deneyin: sistem promptunu kısaltın, bütün konuşma yerine özet gönderin, yalnızca ilgili bilgiyi getirin, kolay işi küçük modele yönlendirin, yanıt uzunluğunu sınırlayın, önbellek ve toplu işlemeyi kullanın. Sonucu istek başına değil, tamamlanan görev başına maliyetle karşılaştırın.
 
 ## Chatbot token maliyeti nasıl hesaplanır?
 
@@ -188,3 +186,5 @@ karşılaştırmak ve entegrasyonu yürütmek için [KOBİ'ler için AI otomasyo
 inceleyin.
 
 Bu konuyu kendi işletmeniz için birlikte planlamak isterseniz [benimle iletişime geçin](/iletisim).
+
+*20 Eylül 2026 güncellemesi: eski model fiyatları, doğrulanmamış müşteri sonuçları ve genel tasarruf yüzdeleri kaldırıldı. Giriş 29 Aralık 2026'da yeniden yazıldı.*

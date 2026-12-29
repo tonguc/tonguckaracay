@@ -4,6 +4,7 @@ seoTitle: "ChatGPT Product Descriptions for E-commerce: A Workflow"
 slug: "chatgpt-ecommerce-product-descriptions-guide"
 description: "Build a source-grounded, human-reviewed and measurable workflow for AI-assisted ecommerce product descriptions."
 date: "2026-09-20"
+updatedDate: "2026-12-29"
 category: "Artificial Intelligence"
 tags: ["ChatGPT", "E-commerce", "Product Descriptions", "Content Quality"]
 readTime: "10 min"
@@ -22,9 +23,7 @@ faq:
     answer: "Health, safety, children's products, supplements, cosmetic claims, financial outcomes and regulated goods need qualified subject-matter or legal review. A model-generated statement is not evidence."
 ---
 
-## Updated September 20, 2026
-
-This guide now removes unsupported performance percentages and fixed cost promises. ChatGPT is treated as a **controlled drafting assistant, not a source of product truth**. The workflow below prevents the model from guessing missing attributes and makes quality measurable.
+**Quick answer:** To write product descriptions with ChatGPT, give it an approved product record (materials, dimensions, compatibility, care), tell it to use only that data and to flag missing fields instead of guessing, then have a person approve the draft. ChatGPT drafts the copy; it is not the source of product facts. The prompt template and approval checklist are below.
 
 ## Establish the product source of truth
 
@@ -109,3 +108,5 @@ product data, drafting, human approval, and commerce-system integration, review
 [AI automation consulting for SMBs](/en/services/ai-solutions).
 
 If you would like help applying this to your own business, [get in touch](/en/contact).
+
+*Updated September 20, 2026: unsupported performance percentages and fixed cost promises were removed. Opening rewritten December 29, 2026.*

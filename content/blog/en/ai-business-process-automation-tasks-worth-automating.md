@@ -3,6 +3,7 @@ title: "AI Business Process Automation: Which Tasks to Automate"
 slug: "ai-business-process-automation-tasks-worth-automating"
 description: "Learn which business processes are worth automating with AI, from customer support to invoice handling, with ready prompts and a step-by-step rollout plan."
 date: "2026-09-23"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 tags: ["AI automation", "business processes", "workflow optimization", "enterprise AI"]
 readTime: "12 min"
@@ -383,4 +384,4 @@ Complex workflows that span multiple systems take longer than a simple email-rou
 
 ## Where to Go From Here
 
-Pick one repetitive, high-volume task, measure it, and automate it before expanding. If you want help prioritizing processes, choosing tools, or building the AI workflow that fits your business, [get in touch](/en/contact) and we can map out a realistic first project together.
+Pick one repetitive, high-volume task, measure it, and automate it before expanding. If you want help prioritizing processes, choosing tools, or building the AI workflow that fits your business, see [AI automation consulting for SMBs](/en/services/ai-solutions) or [get in touch](/en/contact).

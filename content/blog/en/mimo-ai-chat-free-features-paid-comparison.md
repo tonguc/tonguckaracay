@@ -3,6 +3,7 @@ title: "MiMo AI Chat Free Features vs Paid: Complete Breakdown"
 slug: "mimo-ai-chat-free-features-paid-comparison"
 description: "What is free in Xiaomi MiMo, what the paid Token Plan really covers, and how its four tiers compare with pay-as-you-go API prices, checked in MiMo docs."
 date: "2026-09-24"
+updatedDate: "2026-12-13"
 category: "Artificial Intelligence"
 featured: false
 image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1200&auto=format&fit=crop&q=80"

@@ -3,6 +3,7 @@ title: "Best Keyword Research SEO Tools: Ahrefs, SEMrush & More"
 slug: "best-keyword-research-seo-tools"
 description: "The best keyword research SEO tools compared: Ahrefs, SEMrush, Moz, Google Keyword Planner, and free alternatives. Find the right tool for your budget and goals."
 date: "2026-04-24"
+updatedDate: "2026-12-26"
 category: "SEO"
 tags: ["Keyword Research", "SEO Tools", "Ahrefs", "SEMrush", "Moz", "On-Page SEO"]
 readTime: "10 min"
@@ -193,4 +194,4 @@ Regardless of which tool you use, these principles apply:
 
 For speed, crawling and indexing, see [SEO tools for small business](/en/essential-seo-tools-you-should-use).
 
-For a tailored keyword strategy for your site, [get in touch with Tonguç Karaçay](/en/contact).
+If you would rather hand over the research and the plan that follows it, see what my [SEO consulting services](/en/services/seo-consulting) cover or [get in touch](/en/contact).

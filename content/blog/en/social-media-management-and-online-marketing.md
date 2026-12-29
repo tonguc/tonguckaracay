@@ -41,4 +41,4 @@ When conducting SEO work with social media accounts, it's quite possible to say 
 
 To earn links from other sites as well, follow this [30-day backlink plan](/en/what-are-quality-backlinks-how-to-get-them).
 
-For digital marketing consulting, [get in touch](/en/contact).
+If you want your accounts planned and run for you, see [social media management services](/en/services/social-media-management) or [get in touch](/en/contact).

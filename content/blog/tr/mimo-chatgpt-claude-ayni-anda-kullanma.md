@@ -3,6 +3,7 @@ title: "MiMo ile ChatGPT ve Claude'u Aynı Anda Kullanmanın Faydaları"
 slug: "mimo-chatgpt-claude-ayni-anda-kullanma"
 description: "MiMo, ChatGPT ve Claude birlikte nasıl kullanılır? Görev paylaşımı, MiMo Code'a sağlayıcı bağlama, maliyet takibi ve hazır promptlar bu rehberde."
 date: "2026-09-25"
+updatedDate: "2026-12-13"
 category: "Yapay Zeka"
 tags: ["MiMo", "ChatGPT", "Claude", "AI platformu", "yapay zeka araçları"]
 featured: false

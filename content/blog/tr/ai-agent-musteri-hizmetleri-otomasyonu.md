@@ -4,6 +4,7 @@ seoTitle: "Müşteri Hizmetlerinde AI Agent: Pilot ve Ölçüm Rehberi"
 slug: "ai-agent-musteri-hizmetleri-otomasyonu"
 description: "Müşteri hizmetleri AI agent pilotunu kapsam, insan devri, KVKK veri sınırı, kalite ölçümü ve görev başı maliyetle planlama rehberi."
 date: "2026-04-11"
+updatedDate: "2026-09-20"
 category: "Yapay Zeka"
 tags: ["ai agent", "müşteri hizmetleri", "chatbot", "otomasyon", "yapay zeka"]
 readTime: "9 dk"

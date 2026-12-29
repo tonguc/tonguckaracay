@@ -3,6 +3,7 @@ title: "AI SEO Strategy: Implementation Guide for Search Success"
 slug: "ai-seo-strategy-implementation-guide"
 description: "Build an AI SEO strategy with intent mapping, extractable content, reusable prompts and a human review workflow for AI Overviews, ChatGPT and Perplexity."
 date: "2026-10-01T18:23:23Z"
+updatedDate: "2026-12-13"
 category: "SEO"
 readTime: "14 min"
 featured: false
