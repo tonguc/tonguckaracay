@@ -9,6 +9,7 @@ import { getPostBySlug, getRelatedPosts, getAllSlugs, getAllPosts } from '@/lib/
 import { pageTitle } from '@/lib/seo-title';
 import { author, authorSchema } from '@/lib/author';
 import { schemaThing } from '@/lib/entities';
+import { articleDatasets } from '@/lib/veri';
 import { stripLinks } from '@/lib/inline-links';
 import { slugMappingTrToEn, slugMappingEnToTr } from '@/lib/slug-mappings';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
@@ -146,6 +147,8 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
 
   const blogPath = locale === 'tr' ? '/blog' : '/en/blog';
   const citations = sourceLinks(post.content);
+  const datasets = articleDatasets(post.content, `https://tonguckaracay.com${locale === 'tr' ? '' : '/en'}/${post.slug}`);
+  const cover = post.image.startsWith('/') ? `https://tonguckaracay.com${post.image}` : post.image;
 
   return (
     <article className="pb-12 pt-24 md:pb-20 md:pt-28">
@@ -157,10 +160,11 @@ export default async function BlogPostPage({ params: { locale, slug } }: Props) 
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
-        "image": [post.image, ...contentImages(post.content)],
+        "image": [cover, ...contentImages(post.content)],
         ...(post.about && { "about": post.about.map(schemaThing) }),
         ...(post.mentions && { "mentions": post.mentions.map(schemaThing) }),
         ...(citations.length > 0 && { "citation": citations }),
+        ...(datasets.length > 0 && { "hasPart": datasets }),
         "author": authorSchema,
         "inLanguage": locale,
         "publisher": {
