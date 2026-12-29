@@ -1682,8 +1682,46 @@ async def send_draft_files(u, post: dict):
                 logger.error(f"Taslak dosyası gönderilemedi: {e}")
 
 
+# Okurun gördüğü metin sayılmayan alanlar: yalnızca bunlar değişirse yazı "güncellenmiş" olmaz.
+_NON_TEXT_FM = re.compile(
+    r'^(?:slug|translationSlug|date|updatedDate|image|imageAlt|category|tags|readTime|featured|section|about|mentions):.*$',
+    re.MULTILINE)
+
+
+def stamp_updated(new_md: str, live_md: str, today: str | None = None) -> str:
+    """Metin canlıdakinden farklıysa updatedDate'i bugüne çeker (K-28); `date` değişmez.
+    Metin aynıysa canlıdaki updatedDate korunur. Yayınlandığı gün düzeltilen yazıya
+    tarih yazılmaz: gün, saatli `date`'ten önce görünürdü."""
+    today = today or datetime.utcnow().strftime("%Y-%m-%d")
+    fm, _ = SQ.split_post(new_md)
+    if not fm:
+        return new_md
+    def text(md: str) -> str:
+        f, body = SQ.split_post(md)
+        return " ".join((_NON_TEXT_FM.sub("", f) + "\n" + body).split())
+    old = SQ.fm_value(SQ.split_post(live_md)[0], "updatedDate") if live_md else ""
+    if live_md and text(new_md) == text(live_md):
+        value = old
+    elif SQ.fm_value(fm, "date")[:10] == today:
+        value = old
+    else:
+        value = today
+    clean = re.sub(r'^updatedDate:.*\n?', '', fm, flags=re.MULTILINE).rstrip("\n")
+    if value:
+        line = f'updatedDate: "{value}"'
+        clean, n = re.subn(r'^(date:.*)$', lambda m: f"{m.group(1)}\n{line}", clean, count=1, flags=re.MULTILINE)
+        if not n:
+            clean += f"\n{line}"
+    return new_md.replace(fm, clean, 1)
+
+
 def publish_post(post: dict, kind: str, msg_prefix: str) -> tuple[bool, bool]:
     ok_tr = ok_en = False
+    if kind == "update":
+        for lang in ("tr", "en"):
+            if post.get(lang) and post[lang].get("content"):
+                post[lang]["content"] = stamp_updated(post[lang]["content"], gh_read(post[lang]["file"]))
+                _validate_frontmatter(post[lang]["content"], lang.upper())
     if post.get("tr"):
         ok_tr = gh_push(post["tr"]["file"], post["tr"]["content"], f"{msg_prefix}: {post['tr']['slug']}")
     if post.get("en") and post["en"].get("content"):
