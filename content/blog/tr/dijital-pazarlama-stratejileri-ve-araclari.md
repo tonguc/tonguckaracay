@@ -96,7 +96,7 @@ Size uygun strateji, satışınızın tıkandığı yeri açan stratejidir. Bu e
 
 Birden fazla satır size uyuyorsa "Gelen almıyor" ve "Satış var, kâr yok" satırlarından başlayın. Sayfası satmayan ya da kârı olmayan bir ürüne ziyaretçi getirmek, sorunu büyütür.
 
-Kanalları tek tek tanımıyorsanız önce [dijital pazarlama yöntemleri](/en-etkili-dijital-pazarlama-yontemleri) yazısına bakın.
+Kanalları tek tek tanımıyorsanız önce [dijital pazarlama yöntemlerinin hangi işletmeye uyduğunu](/en-etkili-dijital-pazarlama-yontemleri) okuyun.
 
 ## Müşteri hangi kelimeleri yazıyor? 10 kelimelik deneme
 
@@ -224,7 +224,7 @@ Küçük bir işletme bu yedi araçla başlayabilir; planda karşılığı olmay
 
 ### E-posta ve SMS göndermeden önce onay alın
 
-Ticari ileti, kural olarak alıcının önceden onayı alınarak gönderilir; bunu [6563 sayılı Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6563.pdf) şart koşuyor. Esnaf ve tacirler için ayrı hüküm var. Formla aldığınız onayı üç iş günü içinde İleti Yönetim Sistemi'ne (İYS) kaydetmeniz gerekir; kaydedilmeyen onay [yönetmeliğe göre](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=20914&MevzuatTertip=5) geçersizdir (madde 7/11 ve 7/12).
+Ticari ileti, kural olarak alıcının önceden onayı alınarak gönderilir; bunu [6563 sayılı Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6563.pdf) şart koşuyor. Esnaf ve tacirler için ayrı hüküm var. Formla aldığınız onayı üç iş günü içinde İleti Yönetim Sistemi'ne (İYS) kaydetmeniz gerekir; kaydedilmeyen onay [yönetmeliğe göre](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=20914&MevzuatTertip=5) geçersizdir (madde 7/11 ve 7/12). Örnek form ve kuralların özeti [inbound marketing yazısında](/inbound-marketing-nedir-nasil-yapilir).
 
 ### Hangi rehberle devam etmelisiniz?
 
