@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { setRequestLocale } from 'next-intl/server';
 import { ArrowRight } from "lucide-react";
+import EtsyProductGrid from "@/components/EtsyProductGrid";
 
 export const metadata: Metadata = {
   alternates: {
@@ -93,6 +94,8 @@ export default function ProductsPage({ params: { locale } }: Props) {
           </div>
         </div>
       </section>
+
+      <EtsyProductGrid locale="tr" />
     </div>
   );
 }

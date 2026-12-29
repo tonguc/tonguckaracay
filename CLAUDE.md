@@ -88,6 +88,7 @@ Amaç: "AI ile yapılmış şablon" görünümünden çıkmak. **Tüm bölümler
 3. `TrustedBy` — sade marka satırları
 4. `TrainingBand` — dört eğitim paketi kartı (TR + EN), masaüstünde 2x2 (`components/TrainingCards.tsx` + `lib/training.ts`, /ai-egitimi ile ortak). Görseller `TrainingVisual` + `public/egitim/<id>.webp`: paketi bitirenin işini yaparkenki hali (önce-sonra maketi beğenilmedi)
 5. `PortfolioMarquee` — "200+ projeden seçkiler" akan şerit (`id="projeler"`, kartlar ~%14 küçültüldü). `CaseHighlights` ("Öne çıkan projeler") tekrar olduğu için kaldırıldı (kullanıcı isteği)
+   - Hemen altında `ProductStrip`: Etsy ürünlerinden altı küçük kutu. Bütün Etsy ürünleri `lib/etsy-products.ts` içinde (yeni ilan = yeni satır, fiyat yazılmaz); tamamı `/urunler` ve `/en/products` sayfasında (`EtsyProductGrid`).
 6. `PersonalStory` — fotoğraf + kısa tanıtım + dört adımlı süreç, tek bölüm (eski `Engagement` buraya katıldı)
 7. `FeaturedPost` + `Insights` — en yeni yazı büyük kart, sonraki 3 yazı liste
 8. `FinalCTASection` — TURUNCU bant; `preAuditPath` birincil CTA + e-posta + WhatsApp
