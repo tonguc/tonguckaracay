@@ -137,7 +137,7 @@ Write the answer first, have an expert check it, then prepare how the page will 
 2. **Let the expert talk.** Record a ten-minute call and build the draft from it.
 3. **Check every fact.** If AI helped with the draft, Google calls a [manual fact-check and review](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) before publishing critical.
 
-Before the page goes live, read it sentence by sentence and ask who else could have written each one. Keep what only you could say, and cut what nobody would miss. The basics are in my article on [quality content for SEO](/en/importance-of-quality-original-content-for-seo).
+Before the page goes live, read it sentence by sentence and ask who else could have written each one. Keep what only you could say, and cut what nobody would miss. The full highlighter test is in my guide to [high-quality content](/en/importance-of-quality-original-content-for-seo).
 
 ### Prepare the search result
 
