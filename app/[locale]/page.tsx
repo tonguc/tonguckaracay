@@ -9,6 +9,7 @@ import Insights from "@/components/home/Insights";
 import PersonalStory from "@/components/home/PersonalStory";
 import Offers from "@/components/home/Offers";
 import PortfolioMarquee from "@/components/home/PortfolioMarquee";
+import ProductStrip from "@/components/home/ProductStrip";
 import FinalCTASection from "@/components/home/FinalCTASection";
 
 type Props = {
@@ -37,12 +38,13 @@ export default async function Home({ params: { locale } }: Props) {
 
   return (
     <>
-      {/* 2026-12 beyaz tasarım (K-25): kişi → hizmetler → markalar → eğitim → projeler → kişi ve süreç → yazılar → iletişim. */}
+      {/* 2026-12 beyaz tasarım (K-25): kişi → hizmetler → markalar → eğitim → projeler → Etsy ürünleri → kişi ve süreç → yazılar → iletişim. */}
       <ValueProposition locale={locale} />
       <Offers locale={locale} />
       <TrustedBy locale={locale} />
       <TrainingBand locale={locale} />
       <PortfolioMarquee locale={locale} />
+      <ProductStrip locale={locale} />
       <PersonalStory locale={locale} />
       <FeaturedPost locale={locale} />
       <Insights locale={locale} />
