@@ -154,7 +154,7 @@ Birçok işletme hibrit mimari ile iki seçeneğin avantajlarını birleştirir.
 - VPS bekleme modunda yedek olarak tutulur.
 - Elektrik kesintisi veya donanım arızasında trafik VPS'e yönlendirilir.
 
-Bu yaklaşım, [dijital pazarlama stratejilerinde](/dijital-pazarlama-stratejileri-ve-araclari) farklı model sürümlerini ayrı ortamlarda test etmek için de esneklik sağlar.
+Bu yaklaşım, farklı model sürümlerini ayrı ortamlarda test etmek için de esneklik sağlar.
 
 ## Hangi Durumda VPS, Hangi Durumda Kendi Sunucu?
 

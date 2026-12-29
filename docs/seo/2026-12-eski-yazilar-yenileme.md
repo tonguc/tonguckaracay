@@ -71,3 +71,20 @@ Her sayfayı her turda ayrı, önceki puanı bilmeyen bir puanlayıcı değerlen
 | 13 EN SEO uzmanı | 82,5 → 86,2 | 78,1 → 84,4 | 81,2 → 87,5 | 75,0 → 87,5 | geçti |
 
 Puanlamadan sonra 05 ve 11 numaralı yazılarda bir cümle düzeltildi (Search Console platform mülkleri 29 Temmuz 2026'dan beri herkese açık).
+
+### 3. ve son tur (2026-12-29)
+
+Altı yazı düzeltildi, bağımsız doğruluk denetiminden geçti ve altı yeni puanlayıcıya verildi. 04 ve 09 (dropshipping) bu tura girmedi; mali müşavir ya da avukat görüşü bekliyor.
+
+| Yazı | SEO | GEO | AEO | AIO | Sınır |
+|---|---|---|---|---|---|
+| 01 TR inbound marketing | 83,8 → 83,8 | 84,4 → 87,5 | 93,8 → 100 | 81,2 → 81,2 | geçmedi (SEO) |
+| 02 TR dijital pazarlama stratejileri | 83,8 → 87,5 | 81,2 → 84,4 | 87,5 → 87,5 | 75,0 → 81,2 | geçti |
+| 03 TR en etkili yöntemler | 83,8 → 87,5 | 78,1 → 81,2 | 81,2 → 87,5 | 75,0 → 75,0 | geçmedi (AIO) |
+| 08 EN UI/UX tasarımcısı | 83,8 → 90,0 | 87,5 → 87,5 | 81,2 → 87,5 | 87,5 → 93,8 | geçti |
+| 10 EN kaliteli içerik | 83,8 → 81,2 | 84,4 → 87,5 | 87,5 → 93,8 | 75,0 → 81,2 | geçmedi (SEO) |
+| 12 EN içerik pazarlaması ve SEO | 83,8 → 87,5 | 84,4 → 84,4 | 87,5 → 81,2 | 75,0 → 81,2 | geçti |
+
+Puanlamadan sonra 02, 03, 08, 10 ve 12'de puanlayıcıların bulduğu birer ikişer cümle düzeltildi; puan yeniden alınmadı. 3 tur sınırı doldu. Kullanıcı kararı (2026-12-30): yalnızca geçen üçü (02, 08, 12) yayına alındı. 02 ve 12'nin, yayındaki eski 01, 03 ve 10'a giden bağlantı cümleleri eski sayfalarda gerçekten olan bilgiye göre değiştirildi. 01, 03, 04, 09 ve 10'un yeni metinleri yerel `feat/bekleyen-5-yazi` dalında duruyor.
+
+Yayın: 05, 06, 07, 11 ve 13 numaralı yazılar 2026-12-29'da yayına alındı (PR #108) ve aynı gün Search Console'da dizine ekleme istekleri gönderildi. 07, 11 ve 13 o gün "Tarandı - şu anda dizine eklenmiş değil" durumundaydı. 01, 03, 04, 09 ve 10 yayında eski haliyle duruyor.

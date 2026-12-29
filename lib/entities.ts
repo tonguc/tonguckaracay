@@ -1,4 +1,4 @@
-/** Yazı şemasındaki `about` / `mentions` adlarının resmi adresleri (sameAs). Listede olmayan ad yalnızca adıyla yazılır. */
+/** Yazı şemasındaki `about` / `mentions` adlarının resmi adresleri (sameAs). Kurum ya da ürün olmayan kavramlarda Vikipedi maddesi yazılır. Listede olmayan ad yalnızca adıyla yazılır. */
 const officialUrl: Record<string, string> = {
   'Advertising Standards Authority': 'https://www.asa.org.uk/',
   'Amazon': 'https://www.amazon.com/',
@@ -64,6 +64,14 @@ const officialUrl: Record<string, string> = {
   'Facebook': 'https://www.facebook.com/',
   'Kişisel Verileri Koruma Kurumu': 'https://www.kvkk.gov.tr/',
   'Merchant Center': 'https://www.google.com/retail/get-started/',
+  'Google Anahtar Kelime Planlayıcı': 'https://ads.google.com/intl/tr_tr/home/tools/keyword-planner/',
+  'KVKK': 'https://www.kvkk.gov.tr/',
+  'Dijital pazarlama': 'https://tr.wikipedia.org/wiki/Dijital_pazarlama',
+  'Content marketing': 'https://en.wikipedia.org/wiki/Content_marketing',
+  'SEO': 'https://en.wikipedia.org/wiki/Search_engine_optimization',
+  'UX design': 'https://en.wikipedia.org/wiki/User_experience_design',
+  'UI design': 'https://en.wikipedia.org/wiki/User_interface_design',
+  'Search intent': 'https://en.wikipedia.org/wiki/User_intent',
 };
 
 export function schemaThing(name: string) {
