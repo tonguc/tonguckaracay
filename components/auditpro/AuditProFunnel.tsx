@@ -2,6 +2,7 @@
    screenshots at their natural aspect ratio without layout wrappers. */
 import "./auditpro.css";
 import FunnelBehavior from "./FunnelBehavior";
+import SiteLinks from "./SiteLinks";
 import { publicSans } from "./font";
 import {
   AUDITPRO_COPY,
@@ -67,7 +68,8 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
         <div className="wrap">
           <Logo href={AUDITPRO_PATHS[locale].page} />
           <div className="topbar-right">
-            <a className="lang" href={AUDITPRO_PATHS[other].page} data-lang={other} hrefLang={other} lang={other}>{c.nav.lang}</a>
+            <SiteLinks locale={locale} place="bar" />
+            <a className="lang" href={AUDITPRO_PATHS[other].page} data-lang={other} hrefLang={other} lang={other} aria-label={c.nav.lang}><span className="lang-full">{c.nav.lang}</span><span className="lang-short">{other.toUpperCase()}</span></a>
             <a className="btn btn-blue" href={buyHref} {...buyProps}>{c.nav.buy}</a>
           </div>
         </div>
@@ -239,7 +241,7 @@ export default function AuditProFunnel({ locale }: { locale: FunnelLocale }) {
       <footer className="ap-footer">
         <div className="wrap">
           <span>{c.footer}</span>
-          <a href={locale === "tr" ? "/" : "/en"}>tonguckaracay.com</a>
+          <SiteLinks locale={locale} place="foot" />
         </div>
       </footer>
 
@@ -267,7 +269,7 @@ export function AuditProThanks({ locale }: { locale: FunnelLocale }) {
   const contact = locale === "tr" ? "/iletisim" : "/en/contact";
   return (
     <div className={`ap ${publicSans.variable}`} lang={locale}>
-      <div className="topbar"><div className="wrap"><Logo href={AUDITPRO_PATHS[locale].page} /></div></div>
+      <div className="topbar"><div className="wrap"><Logo href={AUDITPRO_PATHS[locale].page} /><div className="topbar-right"><SiteLinks locale={locale} place="bar" /></div></div></div>
       <header className="thanks-head">
         <div className="wrap"><h1>{c.thanks.h1}</h1><p className="lead">{c.thanks.lead}</p></div>
       </header>

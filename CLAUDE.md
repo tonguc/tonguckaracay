@@ -349,7 +349,7 @@ document.execCommand('insertText', false, content);
 - URLs: `/urunler/auditpro` (TR) and `/en/products/auditpro` (EN), both $14.90 via the Etsy listing; thank-you pages `/urunler/auditpro/tesekkurler` and `/en/products/auditpro/thank-you` (noindex). Set the thank-you URL as the checkout's redirect-after-payment.
 - All copy, prices, checkout links and the Meta Pixel ID live in `lib/products/auditpro.ts`. The page is `components/auditpro/AuditProFunnel.tsx` (the look of AuditPro v1.5 and its Etsy listing: Public Sans, blue `#1B43E0`, black to navy, yellow only for the "Pay once" sticker; styles scoped under `.ap` in `auditpro.css`); tracking and interactions in `FunnelBehavior.tsx`.
 - On phones (max 760px) the four steps and the sample report pages swipe sideways to keep the page short. Price, buy buttons and the "does not do" list always stay visible: never fold them.
-- Site header, footer and WhatsApp button are hidden on these URLs (`components/HideOnFunnel.tsx`). Keep it that way: a funnel has one exit, the buy button.
+- Site header, footer and WhatsApp button are hidden on these URLs (`components/HideOnFunnel.tsx`). Keep them hidden, but the way back must stay (owner's request, 2026-12: visitors got lost): `components/auditpro/SiteLinks.tsx` puts plain Home and Products links in the sticky bar and the page footer. The buy button stays the only button in the bar.
 - Language comes from the URL alone (`localeDetection: false` in `middleware.ts`), so a TR ad stays Turkish for every visitor.
 
 ## Finance OS satış sayfası (AuditPro ile aynı düzen)
