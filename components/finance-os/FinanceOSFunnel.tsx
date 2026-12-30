@@ -16,6 +16,12 @@ import {
   FINANCE_OS_PRICING,
 } from "@/lib/products/finance-os";
 
+const Speaker = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6" />
+  </svg>
+);
+
 export default function FinanceOSFunnel({ locale }: { locale: FunnelLocale }) {
   const c = FINANCE_OS_COPY[locale];
   const p = FINANCE_OS_PRICING[locale];
@@ -89,16 +95,27 @@ export default function FinanceOSFunnel({ locale }: { locale: FunnelLocale }) {
         </div>
       </header>
 
-      {/* 2. Live demo. The product video goes here once it exists: use the
-          .demo-wide / .demo-tall markup from AuditProFunnel. */}
+      {/* 2. Product film: the sold version's real screens. Plays muted when in view, tap for the
+          narration. Phones get the vertical film; only the visible one ever loads. */}
       <section id="demo" className="demo">
         <div className="wrap">
           <div className="head"><h2>{c.demo.h2}</h2><p className="lead">{c.demo.lead}</p></div>
-          <a className="demo-screen demo-link" {...demo}>
-            <img src={`${IMG}/dark-${locale}.jpg`} alt={c.demo.alt} width={1600} height={1000} loading="lazy" />
-            <span className="demo-sound">{c.demo.button}</span>
-          </a>
-          <p className="note">{c.demo.note}</p>
+          <div className="demo-screen demo-wide">
+            <video data-demo="wide" muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}.jpg`} width={1600} height={1000} aria-label={c.demo.label}>
+              <source src={`${IMG}/demo-${locale}.mp4`} type="video/mp4" />
+            </video>
+            <button type="button" className="demo-sound" data-demo-sound><Speaker /> {c.demo.sound}</button>
+          </div>
+          <div className="demo-screen demo-tall">
+            <video data-demo="tall" muted loop playsInline preload="none" poster={`${IMG}/demo-${locale}-v.jpg`} width={1080} height={1920} aria-label={c.demo.label}>
+              <source src={`${IMG}/demo-${locale}-v.mp4`} type="video/mp4" />
+            </video>
+            <button type="button" className="demo-sound" data-demo-sound><Speaker /> {c.demo.sound}</button>
+          </div>
+          <div className="demo-try">
+            <a className="btn btn-line" {...demo}>{c.demo.button}</a>
+            <p>{c.demo.note}</p>
+          </div>
         </div>
       </section>
 
@@ -240,7 +257,7 @@ export default function FinanceOSFunnel({ locale }: { locale: FunnelLocale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
-      <FunnelBehavior mode="funnel" product="Finance OS" leadName="finance_os_demo" value={p.value} currency={p.currency} checkoutUrl={FINANCE_OS_ETSY_URL} pixelId={META_PIXEL_ID} />
+      <FunnelBehavior mode="funnel" product="Finance OS" leadName="finance_os_demo" videoTitle="finance_os_film" value={p.value} currency={p.currency} checkoutUrl={FINANCE_OS_ETSY_URL} pixelId={META_PIXEL_ID} />
     </div>
   );
 }

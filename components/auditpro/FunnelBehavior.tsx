@@ -10,6 +10,7 @@ type Props = {
   pixelId: string | null;
   product?: string; // content name in the ad and analytics events
   leadName?: string;
+  videoTitle?: string;
 };
 
 declare global {
@@ -59,7 +60,7 @@ function withAdParams(url: string): string {
   }
 }
 
-export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pixelId, product = "AuditPro", leadName = "auditpro_sample_report" }: Props) {
+export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pixelId, product = "AuditPro", leadName = "auditpro_sample_report", videoTitle = "auditpro_demo" }: Props) {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".ap");
     if (!root) return;
@@ -182,7 +183,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
       let started = false;
       const vo = new IntersectionObserver((es) => {
         if (es[0].isIntersecting) {
-          demo.play().then(() => { if (!started) { started = true; try { window.fbq?.("trackCustom", "ViewDemo"); } catch {} try { window.gtag?.("event", "video_start", { video_title: "auditpro_demo" }); } catch {} } }).catch(() => {});
+          demo.play().then(() => { if (!started) { started = true; try { window.fbq?.("trackCustom", "ViewDemo"); } catch {} try { window.gtag?.("event", "video_start", { video_title: videoTitle }); } catch {} } }).catch(() => {});
         } else demo.pause();
       }, { threshold: 0.35 });
       vo.observe(demo);
@@ -199,7 +200,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
           if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else v.webkitEnterFullscreen?.();
         }
         try { window.fbq?.("trackCustom", "ViewDemoSound"); } catch {}
-        try { window.gtag?.("event", "video_sound_on", { video_title: "auditpro_demo" }); } catch {}
+        try { window.gtag?.("event", "video_sound_on", { video_title: videoTitle }); } catch {}
       };
       on(demo, "click", withSound);
       const soundBtn = box?.querySelector("[data-demo-sound]");
@@ -221,7 +222,7 @@ export default function FunnelBehavior({ mode, value, currency, checkoutUrl, pix
     }
 
     return () => cleanups.forEach((c) => c());
-  }, [mode, value, currency, checkoutUrl, pixelId, product, leadName]);
+  }, [mode, value, currency, checkoutUrl, pixelId, product, leadName, videoTitle]);
 
   return null;
 }
