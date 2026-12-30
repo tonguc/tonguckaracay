@@ -49,6 +49,23 @@ html:has(.ap), body:has(.ap) { background:#fff; }
 .ap .topbar-right { display:flex; align-items:center; gap:8px; }
 .ap .lang { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; font-size:16px; font-weight:500; text-decoration:none; border-radius:8px; }
 .ap .lang:hover { background:var(--bar-hover); }
+/* way back to the site: home and all products */
+.ap .site-links { display:flex; align-items:center; }
+.ap .site-links-bar a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:0 14px; font-size:16px; font-weight:500; text-decoration:none; border-radius:8px; white-space:nowrap; }
+.ap .site-links-bar a:hover { background:var(--bar-hover); }
+.ap .site-links-bar svg { display:none; }
+.ap .site-links-foot { flex-wrap:wrap; gap:0 24px; }
+@media (max-width:720px) {
+  .ap .topbar-right { gap:0; }
+  .ap .site-links-bar a, .ap .lang { padding:0 8px; }
+  .ap .site-links-bar svg { display:block; }
+  .ap .site-links-bar .site-home span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+.ap .topbar .logo { white-space:nowrap; }
+.ap .lang { justify-content:center; min-width:44px; }
+.ap .lang-short { display:none; }
+@media (max-width:560px) { .ap .lang-full { display:none; } .ap .lang-short { display:inline; } }
+@media (max-width:374px) { .ap .topbar .wrap { gap:4px; padding:0 12px; } .ap .topbar .logo { font-size:18px; gap:8px; } }
 .ap .topbar .btn { min-height:44px; padding:8px 18px; font-size:16px; border-radius:8px; }
 @media (max-width:560px) { .ap .topbar .btn { display:none; } }
 
@@ -181,6 +198,7 @@ html:has(.ap), body:has(.ap) { background:#fff; }
 /* final */
 .ap .final { background:var(--night); color:#fff; }
 .ap .final h2 { max-width:14em; font-size:clamp(38px,6vw,80px); }
+@media (max-width:374px) { .ap .final h2 { font-size:30px; } }
 .ap .final .lead { margin:24px 0 32px; }
 .ap .ap-footer { background:var(--navy); color:#fff; padding:22px 0 110px; font-size:16px; }
 .ap .ap-footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; }

@@ -5,6 +5,7 @@
 import "../auditpro/auditpro.css";
 import "./finance-os.css";
 import FunnelBehavior from "../auditpro/FunnelBehavior";
+import SiteLinks from "../auditpro/SiteLinks";
 import { publicSans } from "../auditpro/font";
 import { META_PIXEL_ID, type FunnelLocale } from "@/lib/products/auditpro";
 import {
@@ -65,7 +66,8 @@ export default function FinanceOSFunnel({ locale }: { locale: FunnelLocale }) {
         <div className="wrap">
           <a className="logo" href={FINANCE_OS_PATHS[locale]}><span className="mark" aria-hidden="true">$</span>Finance OS</a>
           <div className="topbar-right">
-            <a className="lang" href={FINANCE_OS_PATHS[other]} data-lang={other} hrefLang={other} lang={other}>{c.nav.lang}</a>
+            <SiteLinks locale={locale} place="bar" />
+            <a className="lang" href={FINANCE_OS_PATHS[other]} data-lang={other} hrefLang={other} lang={other} aria-label={c.nav.lang}><span className="lang-full">{c.nav.lang}</span><span className="lang-short">{other.toUpperCase()}</span></a>
             <a className="btn btn-blue" {...buy}>{c.nav.buy}</a>
           </div>
         </div>
@@ -240,7 +242,7 @@ export default function FinanceOSFunnel({ locale }: { locale: FunnelLocale }) {
       <footer className="ap-footer">
         <div className="wrap">
           <span>{c.footer}</span>
-          <a href={locale === "tr" ? "/" : "/en"}>tonguckaracay.com</a>
+          <SiteLinks locale={locale} place="foot" />
         </div>
       </footer>
 
