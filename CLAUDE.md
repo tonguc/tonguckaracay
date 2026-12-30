@@ -357,4 +357,4 @@ document.execCommand('insertText', false, content);
 - `/urunler/finance-os` (TR) ve `/en/products/finance-os` (EN). Metin, fiyat ve bağlantılar `lib/products/finance-os.ts`; sayfa `components/finance-os/FinanceOSFunnel.tsx`. Düzen `components/auditpro/auditpro.css` ve `FunnelBehavior` ile ortaktır; `finance-os.css` yalnızca yeşil paleti ve "harcanabilir para" hesabını ekler. `auditpro.css` değişirse iki sayfayı da kontrol et.
 - Fiyat Etsy'den: $10.99, Türkiye'de + KDV. Site başlığı, footer ve WhatsApp bu sayfada da gizli.
 - Ekran görüntüleri (`public/products/finance-os/*-tr.jpg`, `*-en.jpg`) satılan sürümden örnek veriyle alındı; TR ₺, EN $. "Harcanabilir" bölümündeki rakamlar ekranlardakiyle aynıdır, birini değiştirirsen ötekini de değiştir.
-- Ürün videosu gelince `#demo` bölümüne, AuditPro'daki `.demo-wide` / `.demo-tall` yapısıyla konur.
+- Ürün videosu `#demo` bölümünde (`demo-<dil>.mp4` yatay, `demo-<dil>-v.mp4` telefon), satılan sürümün gerçek ekranlarıyla yapıldı. Kaynağı bu deponun yanında: `../ultimate-budget-dashboard/video/` (README orada). Ses ElevenLabs (TR: Egeli), görüntü kodla üretilir. Sayfadaki rakamlar değişirse video da yenilenir.
