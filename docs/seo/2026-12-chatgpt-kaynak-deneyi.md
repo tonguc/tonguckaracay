@@ -83,7 +83,7 @@ Betik eksik ya da çelişkili kayıtta tablo üretmez. Türkçe testte kalan iki
 | Tam cevapların dışa aktarımı (gerekirse, cevap kümesi başına 1) | en çok 6 | 6 |
 | **Toplam** | | **en çok 186** (yeniden deneme hariç) |
 
-Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 Aralık'ta bitmişti; **güncel bakiye bilinmiyor.** Yeniden deneme çağrı başına 25 kredi ekler. Bakiye yetmezse yarım veriyle yazı yazılmaz: eksik turlar kredi gelince, üç tur birden baştan alınır.
+Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 Aralık'ta bitmişti; **31 Aralık 11:16 UTC'de ilk çağrı "yetersiz kredi" (402) ile reddedildi, hiç cevap alınmadı.** Bu, deneme sayılmaz; kayıt tabloları boş. Yeniden deneme çağrı başına 25 kredi ekler. Bakiye yetmezse yarım veriyle yazı yazılmaz: eksik turlar kredi gelince, üç tur birden baştan alınır.
 
 ## Neyi söyleyebiliriz, neyi söyleyemeyiz
 
