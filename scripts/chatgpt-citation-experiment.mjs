@@ -116,7 +116,8 @@ export function summarize({ questions, runs, sources, google }) {
       sites: sites.size, stable,
       // Kararlılık yalnızca üç deneme de cevaplandıysa ve en az bir kaynak varsa hesaplanır.
       stability: completed.length === 3 && sites.size ? stable / sites.size : null,
-      sharedSites, sharedUrls: [...urls].filter((u) => gUrls.has(u)).length, urls: urls.size,
+      sharedSites, // Araç Google sonuçlarını yolsuz (yalnızca site) verdiyse aynı sayfa sayılamaz.
+      sharedUrls: g.some((x) => new URL(x.url).pathname !== '/') ? [...urls].filter((u) => gUrls.has(u)).length : null, urls: urls.size,
       overlap: sites.size ? sharedSites / sites.size : null,
       ownCited: sets.filter((s) => [...s.sites].some(isOwn)).length,
       ownNamed: completed.filter((r) => r.site_named === 'yes').length,
@@ -149,7 +150,7 @@ export function report(s) {
   return [
     '| Soru | Tür | Cevap | Kaynak sayısı | Site | Üçünde de çıkan site | Google ilk 10\'da da olan site | Aynı sayfa |',
     '|---|---|---|---|---|---|---|---|',
-    ...s.perQuestion.map((q) => `| ${q.id} | ${q.type} | ${q.completed}/${q.attempts} | ${q.counts.join(', ') || '-'} | ${q.sites} | ${q.stability === null ? 'yok' : `${q.stable} (${pct(q.stability)})`} | ${q.overlap === null ? 'yok' : `${q.sharedSites} (${pct(q.overlap)})`} | ${q.sharedUrls}/${q.urls} |`),
+    ...s.perQuestion.map((q) => `| ${q.id} | ${q.type} | ${q.completed}/${q.attempts} | ${q.counts.join(', ') || '-'} | ${q.sites} | ${q.stability === null ? 'yok' : `${q.stable} (${pct(q.stability)})`} | ${q.overlap === null ? 'yok' : `${q.sharedSites} (${pct(q.overlap)})`} | ${q.sharedUrls === null ? 'yok' : `${q.sharedUrls}/${q.urls}`} |`),
     '',
     `Cevaplanan: ${t.completed}/${t.attempts} (ayrıca ${t.errors} teknik hata, oranlara girmez)`,
     `Kaynak gösteren cevap: ${t.withSources}/${t.completed}`,

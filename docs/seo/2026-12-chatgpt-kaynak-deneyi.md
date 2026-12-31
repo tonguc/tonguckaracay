@@ -1,6 +1,6 @@
 # ChatGPT kaynak deneyi (EN): plan (2026-12-31)
 
-İş: R-59. Durum: **yarım.** 30 denemenin 24'ü cevaplandı, 1'i teknik hata, 5'i eksik; Google sonuçları alınmadı. Bu dosya sonuç içermez.
+İş: R-59. Durum: **yarım.** 30 denemenin hepsi cevaplandı; Google sonuçlarının 8/10'u alındı (Q02 ve Q09 eksik). Bu dosya sonuç içermez.
 Kayıtlar: [`deney-chatgpt-kaynak/`](./deney-chatgpt-kaynak/) · Hesap: `scripts/chatgpt-citation-experiment.mjs`
 
 ## Neden
@@ -87,11 +87,12 @@ Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 A
 
 ## Uygulama notları (31 Aralık)
 
-- **Önbellek:** ikinci turda Q01-Q05 çağrısı birinci turun cevaplarını aynen verdi (`cache_hit: true`, saatler aynı). Yeni deneme sayılmadı; beş satır boş. Aynı sorular kısa süre sonra aynı sırayla gönderilince araç yeni soru sormuyor.
+- **Önbellek:** ikinci turda Q01-Q05 çağrısı birinci turun cevaplarını aynen verdi (`cache_hit: true`, saatler aynı). Yeni deneme sayılmadı; beş soru üçüncü turdan sonra (11:31 UTC) yeni bir sırayla yeniden soruldu ve yeni cevap geldi; `run` = 2 olarak yazıldı. Aynı sorular kısa süre sonra aynı sırayla gönderilince araç yeni soru sormuyor.
 - **Soru sırası:** bu yüzden üçüncü turda iki çağrının içindeki soru sırası ters çevrildi. Soru metinleri ve ayarlar değişmedi, cevaplar yeni geldi (`cache_hit: false`).
-- **Teknik hata:** Q08 birinci turda cevaplanmadı. Tekrarı kredi harcadığı için onaysız yapılmadı.
-- **Tur sırası bozuldu:** eksik denemeler üçüncü turdan sonra alınacak.
+- **Teknik hata:** Q08 birinci turda cevaplanmadı. Tonguç'un onayıyla 11:31 UTC'de bir kez tekrarlandı ve cevaplandı.
+- **Tur sırası bozuldu:** altı eksik deneme üçüncü turdan sonra alındı. `run` numarası bu altısında zaman sırasını göstermez.
 - **Konum:** bazı cevaplar Washington DC ve Kuzey Virginia'ya göre yazılmış. Konum "United States" seçildi, ama özellikle Q10 bu bölgeye ait siteler verdi.
+- **Google sonuçları:** `inspect_serp` sayfa değil yalnızca site adresi veriyor; "aynı sayfa" karşılaştırması yapılamaz. Adresi boş gelen sonuçlar (video ve forum gibi görünenler) yazılmadı, bu yüzden soru başına 8-9 site var. Q02 ve Q09 aracın sunucu hatasıyla (40101) dönmedi, kredi yazmadı.
 - **Arama:** araç arama sorgusu göstermediyse `search_shown` = unknown yazıldı; bu, arama yapılmadığını kanıtlamaz.
 - **Sayfa türü:** Shopify, HubSpot ve Semrush'ın bütün sayfaları (yardım ve dizin sayfaları dahil) vendor; Bing Webmaster official sayıldı. Türler sitelerin ana sayfasına bakılarak verildi.
 - **Adres parametreleri:** `rc`, `trk`, `y`, `authuser` gibi ekler tanım gereği silinmez, bu yüzden aynı sayfa iki adres sayılabilir. Site düzeyindeki paylar etkilenmez.

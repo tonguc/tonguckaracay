@@ -30,6 +30,7 @@ test('özet elle hesaplanan değerleri verir', () => {
   assert.equal(q1.stability, 1 / 3); // a.com üçünde de; b.com ve kendi sitemiz birer kez
   assert.equal(q1.overlap, 1 / 3);
   assert.equal(q1.sharedUrls, 1);
+  assert.equal(q2.sharedUrls, null); // Google adresi yalnızca site: aynı sayfa ölçülemez
   assert.equal(q2.stability, null);
   assert.equal(q2.overlap, null);
   assert.equal(s.totals.attempts, 5); // red paydada, teknik hata değil
