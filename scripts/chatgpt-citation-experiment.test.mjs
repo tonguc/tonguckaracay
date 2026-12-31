@@ -39,6 +39,15 @@ test('özet elle hesaplanan değerleri verir', () => {
   assert.equal(s.citations, 5);
 });
 
+test('alınamayan Google sorgusu ortalamaya girmez', () => {
+  const d = base();
+  d.google[0] = { question_id: 'Q01', position: 'technical_error', url: '', time_utc: T };
+  assert.deepEqual(validate(d), []);
+  assert.equal(summarize(d).perQuestion[0].overlap, null);
+  d.google.push({ question_id: 'Q01', position: '1', url: 'https://a.com/', time_utc: T });
+  assert.equal(validate(d).length, 1);
+});
+
 test('eksik adres listesi ve saat yakalanır', () => {
   const d = base();
   d.runs[0].source_count = '14';

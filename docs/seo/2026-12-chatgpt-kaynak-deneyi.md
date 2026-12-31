@@ -1,6 +1,6 @@
 # ChatGPT kaynak deneyi (EN): plan (2026-12-31)
 
-İş: R-59. Durum: **yarım.** 30 denemenin hepsi cevaplandı; Google sonuçlarının 8/10'u alındı (Q02 ve Q09 eksik). Bu dosya sonuç içermez.
+İş: R-59. Durum: **tamamlandı.** 30/30 cevap, 9/10 Google sonucu (Q09 alınamadı). Sonuç: [2026-12-chatgpt-kaynak-deneyi-sonuc.md](./2026-12-chatgpt-kaynak-deneyi-sonuc.md).
 Kayıtlar: [`deney-chatgpt-kaynak/`](./deney-chatgpt-kaynak/) · Hesap: `scripts/chatgpt-citation-experiment.mjs`
 
 ## Neden
@@ -91,10 +91,10 @@ Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 A
 - **Soru sırası:** bu yüzden üçüncü turda iki çağrının içindeki soru sırası ters çevrildi. Soru metinleri ve ayarlar değişmedi, cevaplar yeni geldi (`cache_hit: false`).
 - **Teknik hata:** Q08 birinci turda cevaplanmadı. Tonguç'un onayıyla 11:31 UTC'de bir kez tekrarlandı ve cevaplandı.
 - **Tur sırası bozuldu:** altı eksik deneme üçüncü turdan sonra alındı. `run` numarası bu altısında zaman sırasını göstermez.
-- **Konum:** bazı cevaplar Washington DC ve Kuzey Virginia'ya göre yazılmış. Konum "United States" seçildi, ama özellikle Q10 bu bölgeye ait siteler verdi.
-- **Google sonuçları:** `inspect_serp` sayfa değil yalnızca site adresi veriyor; "aynı sayfa" karşılaştırması yapılamaz. Adresi boş gelen sonuçlar (video ve forum gibi görünenler) yazılmadı, bu yüzden soru başına 8-9 site var. Q02 ve Q09 aracın sunucu hatasıyla (40101) dönmedi, kredi yazmadı.
+- **Konum:** bazı cevaplar Washington DC ve Kuzey Virginia'ya, biri de Kansas City'ye göre yazılmış. Konum "United States" seçildi, ama özellikle Q10 bu bölgeye ait siteler verdi.
+- **Google sonuçları:** `inspect_serp` sayfa değil yalnızca site adresi veriyor; "aynı sayfa" karşılaştırması yapılamaz. Adresi boş gelen sonuçlar (video ve forum gibi görünenler) yazılmadı; Q01 ve Q04'te araç 10. sırayı da vermedi. Soru başına 8-9 sonuç var. Q02 ilk denemede, Q09 üç denemede de aracın sunucu hatasıyla (40101) dönmedi; hatalı çağrılar kredi yazmadı. Q02 tekrarda alındı; Q09 `google.csv` içinde `technical_error` ve ortalamaya girmiyor.
 - **Arama:** araç arama sorgusu göstermediyse `search_shown` = unknown yazıldı; bu, arama yapılmadığını kanıtlamaz.
-- **Sayfa türü:** Shopify, HubSpot ve Semrush'ın bütün sayfaları (yardım ve dizin sayfaları dahil) vendor; Bing Webmaster official sayıldı. Türler sitelerin ana sayfasına bakılarak verildi.
+- **Sayfa türü:** Shopify, HubSpot ve Semrush'ın bütün sayfaları (yardım ve dizin sayfaları dahil) vendor; Backlinko (Semrush'ın) vendor, heycarson agency, Bing Webmaster official sayıldı. Türler sitelerin ana sayfasına bakılarak verildi.
 - **Adres parametreleri:** `rc`, `trk`, `y`, `authuser` gibi ekler tanım gereği silinmez, bu yüzden aynı sayfa iki adres sayılabilir. Site düzeyindeki paylar etkilenmez.
 
 ## Neyi söyleyebiliriz, neyi söyleyemeyiz

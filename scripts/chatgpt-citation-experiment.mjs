@@ -41,6 +41,8 @@ export function canonicalUrl(raw) {
 /** Site düzeyi: baştaki www. atılır, diğer alt alan adları ayrı site sayılır. */
 export const siteOf = (raw) => new URL(raw).hostname.replace(/^www\./, '');
 
+/** Google sorgusu alınamadıysa tek satır yazılır: position = technical_error, url boş. */
+const failed = (g) => g.position === 'technical_error';
 const isOwn = (site) => site === SITE || site.endsWith(`.${SITE}`);
 const filled = (v) => v !== undefined && v !== '';
 const validUrl = (v) => { try { return /^https?:$/.test(new URL(v).protocol); } catch { return false; } };
@@ -82,6 +84,10 @@ export function validate({ questions, runs, sources, google }) {
   }
   for (const g of google) {
     if (!ids.has(g.question_id)) errors.push(`google: bilinmeyen soru ${g.question_id}`);
+    if (failed(g)) {
+      if (filled(g.url) || !filled(g.time_utc) || google.filter((x) => x.question_id === g.question_id).length > 1) errors.push(`google ${g.question_id}: technical_error satırı tek, adressiz ve saatli olmalı`);
+      continue;
+    }
     if (!validUrl(g.url)) errors.push(`google ${g.question_id}: geçersiz adres "${g.url}"`);
     if (!(Number.isInteger(Number(g.position)) && Number(g.position) >= 1 && Number(g.position) <= 10)) errors.push(`google ${g.question_id}: sıra 1-10 olmalı`);
     if (!filled(g.time_utc)) errors.push(`google ${g.question_id}: time_utc eksik`);
@@ -102,7 +108,7 @@ export function summarize({ questions, runs, sources, google }) {
     });
     const sites = new Set(sets.flatMap((s) => [...s.sites]));
     const urls = new Set(sets.flatMap((s) => [...s.urls]));
-    const g = google.filter((x) => x.question_id === q.question_id);
+    const g = google.filter((x) => x.question_id === q.question_id && !failed(x));
     const gSites = new Set(g.map((x) => siteOf(x.url)));
     const gUrls = new Set(g.map((x) => canonicalUrl(x.url)));
     const stable = [...sites].filter((d) => sets.every((s) => s.sites.has(d))).length;
@@ -118,7 +124,7 @@ export function summarize({ questions, runs, sources, google }) {
       stability: completed.length === 3 && sites.size ? stable / sites.size : null,
       sharedSites, // Araç Google sonuçlarını yolsuz (yalnızca site) verdiyse aynı sayfa sayılamaz.
       sharedUrls: g.some((x) => new URL(x.url).pathname !== '/') ? [...urls].filter((u) => gUrls.has(u)).length : null, urls: urls.size,
-      overlap: sites.size ? sharedSites / sites.size : null,
+      overlap: sites.size && g.length ? sharedSites / sites.size : null,
       ownCited: sets.filter((s) => [...s.sites].some(isOwn)).length,
       ownNamed: completed.filter((r) => r.site_named === 'yes').length,
     };
