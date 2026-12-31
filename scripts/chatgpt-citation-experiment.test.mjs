@@ -30,12 +30,22 @@ test('özet elle hesaplanan değerleri verir', () => {
   assert.equal(q1.stability, 1 / 3); // a.com üçünde de; b.com ve kendi sitemiz birer kez
   assert.equal(q1.overlap, 1 / 3);
   assert.equal(q1.sharedUrls, 1);
+  assert.equal(q2.sharedUrls, null); // Google adresi yalnızca site: aynı sayfa ölçülemez
   assert.equal(q2.stability, null);
   assert.equal(q2.overlap, null);
   assert.equal(s.totals.attempts, 5); // red paydada, teknik hata değil
   assert.equal(s.totals.completed, 4);
   assert.equal(s.totals.ownCited, 1);
   assert.equal(s.citations, 5);
+});
+
+test('alınamayan Google sorgusu ortalamaya girmez', () => {
+  const d = base();
+  d.google[0] = { question_id: 'Q01', position: 'technical_error', url: '', time_utc: T };
+  assert.deepEqual(validate(d), []);
+  assert.equal(summarize(d).perQuestion[0].overlap, null);
+  d.google.push({ question_id: 'Q01', position: '1', url: 'https://a.com/', time_utc: T });
+  assert.equal(validate(d).length, 1);
 });
 
 test('eksik adres listesi ve saat yakalanır', () => {

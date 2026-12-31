@@ -1,6 +1,6 @@
 # ChatGPT kaynak deneyi (EN): plan (2026-12-31)
 
-İş: R-59. Durum: **plan hazır, deneme yapılmadı.** Bu dosya sonuç içermez.
+İş: R-59. Durum: **tamamlandı.** 30/30 cevap, 9/10 Google sonucu (Q09 alınamadı). Sonuç: [2026-12-chatgpt-kaynak-deneyi-sonuc.md](./2026-12-chatgpt-kaynak-deneyi-sonuc.md).
 Kayıtlar: [`deney-chatgpt-kaynak/`](./deney-chatgpt-kaynak/) · Hesap: `scripts/chatgpt-citation-experiment.mjs`
 
 ## Neden
@@ -83,7 +83,19 @@ Betik eksik ya da çelişkili kayıtta tablo üretmez. Türkçe testte kalan iki
 | Tam cevapların dışa aktarımı (gerekirse, cevap kümesi başına 1) | en çok 6 | 6 |
 | **Toplam** | | **en çok 186** (yeniden deneme hariç) |
 
-Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 Aralık'ta bitmişti; **güncel bakiye bilinmiyor.** Yeniden deneme çağrı başına 25 kredi ekler. Bakiye yetmezse yarım veriyle yazı yazılmaz: eksik turlar kredi gelince, üç tur birden baştan alınır.
+Fiyatlar 31 Aralık'ta aracın kendi listesinden okundu (25 / 3 / 1). Kredi 27 Aralık'ta bitmişti; **31 Aralık 11:16 UTC'de ilk çağrı "yetersiz kredi" (402) ile reddedildi, hiç cevap alınmadı.** Bu, deneme sayılmaz. Kredi aynı gün yüklendi ve denemeler başladı. Yeniden deneme çağrı başına 25 kredi ekler. Bakiye yetmezse yarım veriyle yazı yazılmaz: eksik turlar kredi gelince, üç tur birden baştan alınır.
+
+## Uygulama notları (31 Aralık)
+
+- **Önbellek:** ikinci turda Q01-Q05 çağrısı birinci turun cevaplarını aynen verdi (`cache_hit: true`, saatler aynı). Yeni deneme sayılmadı; beş soru üçüncü turdan sonra (11:31 UTC) yeni bir sırayla yeniden soruldu ve yeni cevap geldi; `run` = 2 olarak yazıldı. Aynı sorular kısa süre sonra aynı sırayla gönderilince araç yeni soru sormuyor.
+- **Soru sırası:** bu yüzden üçüncü turda iki çağrının içindeki soru sırası ters çevrildi. Soru metinleri ve ayarlar değişmedi, cevaplar yeni geldi (`cache_hit: false`).
+- **Teknik hata:** Q08 birinci turda cevaplanmadı. Tonguç'un onayıyla 11:31 UTC'de bir kez tekrarlandı ve cevaplandı.
+- **Tur sırası bozuldu:** altı eksik deneme üçüncü turdan sonra alındı. `run` numarası bu altısında zaman sırasını göstermez.
+- **Konum:** bazı cevaplar Washington DC ve Kuzey Virginia'ya, biri de Kansas City'ye göre yazılmış. Konum "United States" seçildi, ama özellikle Q10 bu bölgeye ait siteler verdi.
+- **Google sonuçları:** `inspect_serp` sayfa değil yalnızca site adresi veriyor; "aynı sayfa" karşılaştırması yapılamaz. Adresi boş gelen sonuçlar (video ve forum gibi görünenler) yazılmadı; Q01 ve Q04'te araç 10. sırayı da vermedi. Soru başına 8-9 sonuç var. Q02 ilk denemede, Q09 üç denemede de aracın sunucu hatasıyla (40101) dönmedi; hatalı çağrılar kredi yazmadı. Q02 tekrarda alındı; Q09 `google.csv` içinde `technical_error` ve ortalamaya girmiyor.
+- **Arama:** araç arama sorgusu göstermediyse `search_shown` = unknown yazıldı; bu, arama yapılmadığını kanıtlamaz.
+- **Sayfa türü:** Shopify, HubSpot ve Semrush'ın bütün sayfaları (yardım ve dizin sayfaları dahil) vendor; Backlinko (Semrush'ın) vendor, heycarson agency, Bing Webmaster official sayıldı. Türler sitelerin ana sayfasına bakılarak verildi.
+- **Adres parametreleri:** `rc`, `trk`, `y`, `authuser` gibi ekler tanım gereği silinmez, bu yüzden aynı sayfa iki adres sayılabilir. Site düzeyindeki paylar etkilenmez.
 
 ## Neyi söyleyebiliriz, neyi söyleyemeyiz
 
